@@ -1,18 +1,27 @@
 {
-  "updated": "2026-11-28T07:28:56Z",
+  "updated": "2026-11-28T19:53:40Z",
   "session_date": "2026-11-27",
   "universe": 558,
   "up": {
-    "count": 461,
+    "count": 458,
     "by_length": {
-      "1": 146,
-      "2": 98,
-      "3": 48,
+      "1": 116,
+      "2": 121,
+      "3": 52,
       "4": 134,
-      "5": 34,
-      "6": 1
+      "5": 33,
+      "6": 2
     },
     "top": [
+      {
+        "symbol": "HER.MI",
+        "name": "Hera",
+        "indices": [
+          "ftsemib"
+        ],
+        "days": 6,
+        "cum_pct": 4.32
+      },
       {
         "symbol": "EG",
         "name": "Everest Group",
@@ -67,6 +76,15 @@
         ],
         "days": 5,
         "cum_pct": 10.64
+      },
+      {
+        "symbol": "NEXI.MI",
+        "name": "Nexi",
+        "indices": [
+          "ftsemib"
+        ],
+        "days": 5,
+        "cum_pct": 9.56
       },
       {
         "symbol": "DOC",
@@ -132,31 +150,13 @@
         ],
         "days": 5,
         "cum_pct": 6.75
-      },
-      {
-        "symbol": "WY",
-        "name": "Weyerhaeuser",
-        "indices": [
-          "sp500"
-        ],
-        "days": 5,
-        "cum_pct": 6.6
-      },
-      {
-        "symbol": "MRSH",
-        "name": "Marsh McLennan",
-        "indices": [
-          "sp500"
-        ],
-        "days": 5,
-        "cum_pct": 6.54
       }
     ]
   },
   "down": {
-    "count": 96,
+    "count": 98,
     "by_length": {
-      "1": 75,
+      "1": 77,
       "2": 16,
       "3": 3,
       "4": 1,
@@ -302,6 +302,6 @@
     ]
   },
   "flat": {
-    "count": 1
+    "count": 2
   }
 }

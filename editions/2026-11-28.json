@@ -1307,218 +1307,47 @@
     },
     "ftsemib": {
       "stats": {
-        "n_up": 40,
-        "n_down": 0,
-        "n_flat": 0,
+        "n_up": 37,
+        "n_down": 2,
+        "n_flat": 1,
         "n_total": 40,
-        "avg_pct": 2.59,
+        "avg_pct": 1.6,
         "best_sectors": [
           {
             "sector": "Industrial Goods and Services",
-            "avg_pct": 4.76
+            "avg_pct": 2.01
           },
           {
-            "sector": "Automobiles and Parts",
-            "avg_pct": 3.9
+            "sector": "Banks",
+            "avg_pct": 2.01
           },
           {
             "sector": "Energy",
-            "avg_pct": 2.76
+            "avg_pct": 2.01
           }
         ],
         "worst_sectors": [
           {
             "sector": "Utilities",
-            "avg_pct": 1.2
+            "avg_pct": 0.57
           },
           {
-            "sector": "Banks",
-            "avg_pct": 2.28
+            "sector": "Automobiles and Parts",
+            "avg_pct": 0.73
           },
           {
             "sector": "Financial Services",
-            "avg_pct": 2.47
+            "avg_pct": 1.65
           }
         ]
       },
       "gainers": [
         {
-          "symbol": "STLAM.MI",
-          "name": "Stellantis",
-          "sector": "Automobiles and Parts",
-          "pct_change": 8.82,
-          "last_close": 3.52,
-          "indices": [
-            "ftsemib"
-          ],
-          "reason": null,
-          "news": [],
-          "news_historical": []
-        },
-        {
-          "symbol": "PRY.MI",
-          "name": "Prysmian",
-          "sector": "Industrial Goods and Services",
-          "pct_change": 6.57,
-          "last_close": 99.24,
-          "indices": [
-            "ftsemib"
-          ],
-          "reason": null,
-          "news": [],
-          "news_historical": []
-        },
-        {
-          "symbol": "SPM.MI",
-          "name": "Saipem",
-          "sector": "Energy",
-          "pct_change": 4.64,
-          "last_close": 4.47,
-          "indices": [
-            "ftsemib"
-          ],
-          "reason": null,
-          "news": [],
-          "news_historical": []
-        },
-        {
-          "symbol": "STMMI.MI",
-          "name": "STMicroelectronics",
-          "sector": "Technology",
-          "pct_change": 4.58,
-          "last_close": 35.76,
-          "indices": [
-            "ftsemib"
-          ],
-          "reason": null,
-          "news": [],
-          "news_historical": []
-        },
-        {
-          "symbol": "TPRO.MI",
-          "name": "Technoprobe",
-          "sector": "Technology",
-          "pct_change": 4.31,
-          "last_close": 17.9,
-          "indices": [
-            "ftsemib"
-          ],
-          "reason": null,
-          "news": [],
-          "news_historical": []
-        },
-        {
-          "symbol": "NEXI.MI",
-          "name": "Nexi",
-          "sector": "Industrial Goods and Services",
-          "pct_change": 4.23,
-          "last_close": 4.49,
-          "indices": [
-            "ftsemib"
-          ],
-          "reason": null,
-          "news": [],
-          "news_historical": []
-        },
-        {
           "symbol": "FCT.MI",
           "name": "Fincantieri",
           "sector": "Shipbuilding",
-          "pct_change": 4.09,
-          "last_close": 11.45,
-          "indices": [
-            "ftsemib"
-          ],
-          "reason": null,
-          "news": [],
-          "news_historical": []
-        },
-        {
-          "symbol": "AMP.MI",
-          "name": "Amplifon",
-          "sector": "Health Care",
-          "pct_change": 3.53,
-          "last_close": 11.59,
-          "indices": [
-            "ftsemib"
-          ],
-          "reason": null,
-          "news": [],
-          "news_historical": []
-        },
-        {
-          "symbol": "LDO.MI",
-          "name": "Leonardo",
-          "sector": "Industrial Goods and Services",
-          "pct_change": 3.49,
-          "last_close": 50.67,
-          "indices": [
-            "ftsemib"
-          ],
-          "reason": null,
-          "news": [],
-          "news_historical": []
-        },
-        {
-          "symbol": "UNI.MI",
-          "name": "Unipol",
-          "sector": "Insurance",
-          "pct_change": 3.49,
-          "last_close": 24.89,
-          "indices": [
-            "ftsemib"
-          ],
-          "reason": null,
-          "news": [],
-          "news_historical": []
-        }
-      ],
-      "losers": [
-        {
-          "symbol": "MONC.MI",
-          "name": "Moncler",
-          "sector": "Consumer Products and Services",
-          "pct_change": 0.07,
-          "last_close": 40.31,
-          "indices": [
-            "ftsemib"
-          ],
-          "reason": null,
-          "news": [],
-          "news_historical": []
-        },
-        {
-          "symbol": "A2A.MI",
-          "name": "A2A",
-          "sector": "Utilities",
-          "pct_change": 0.59,
-          "last_close": 2.22,
-          "indices": [
-            "ftsemib"
-          ],
-          "reason": null,
-          "news": [],
-          "news_historical": []
-        },
-        {
-          "symbol": "AVIO.MI",
-          "name": "Avio",
-          "sector": "Aerospace",
-          "pct_change": 0.62,
-          "last_close": 38.89,
-          "indices": [
-            "ftsemib"
-          ],
-          "reason": null,
-          "news": [],
-          "news_historical": []
-        },
-        {
-          "symbol": "IG.MI",
-          "name": "Italgas",
-          "sector": "Utilities",
-          "pct_change": 0.71,
-          "last_close": 9.04,
+          "pct_change": 5.72,
+          "last_close": 12.1,
           "indices": [
             "ftsemib"
           ],
@@ -1530,8 +1359,8 @@
           "symbol": "UCG.MI",
           "name": "UniCredit",
           "sector": "Banks",
-          "pct_change": 0.87,
-          "last_close": 73.85,
+          "pct_change": 4.27,
+          "last_close": 77.0,
           "indices": [
             "ftsemib"
           ],
@@ -1539,12 +1368,118 @@
           "news": [],
           "news_historical": []
         },
+        {
+          "symbol": "STMMI.MI",
+          "name": "STMicroelectronics",
+          "sector": "Technology",
+          "pct_change": 3.91,
+          "last_close": 37.17,
+          "indices": [
+            "ftsemib"
+          ],
+          "reason": null,
+          "news": [],
+          "news_historical": []
+        },
+        {
+          "symbol": "SPM.MI",
+          "name": "Saipem",
+          "sector": "Energy",
+          "pct_change": 3.8,
+          "last_close": 4.64,
+          "indices": [
+            "ftsemib"
+          ],
+          "reason": null,
+          "news": [],
+          "news_historical": []
+        },
+        {
+          "symbol": "LDO.MI",
+          "name": "Leonardo",
+          "sector": "Industrial Goods and Services",
+          "pct_change": 2.98,
+          "last_close": 52.18,
+          "indices": [
+            "ftsemib"
+          ],
+          "reason": null,
+          "news": [],
+          "news_historical": []
+        },
+        {
+          "symbol": "UNI.MI",
+          "name": "Unipol",
+          "sector": "Insurance",
+          "pct_change": 2.97,
+          "last_close": 25.63,
+          "indices": [
+            "ftsemib"
+          ],
+          "reason": null,
+          "news": [],
+          "news_historical": []
+        },
+        {
+          "symbol": "TPRO.MI",
+          "name": "Technoprobe",
+          "sector": "Technology",
+          "pct_change": 2.63,
+          "last_close": 18.37,
+          "indices": [
+            "ftsemib"
+          ],
+          "reason": null,
+          "news": [],
+          "news_historical": []
+        },
+        {
+          "symbol": "BAMI.MI",
+          "name": "Banco BPM",
+          "sector": "Banks",
+          "pct_change": 2.52,
+          "last_close": 13.85,
+          "indices": [
+            "ftsemib"
+          ],
+          "reason": null,
+          "news": [],
+          "news_historical": []
+        },
+        {
+          "symbol": "FBK.MI",
+          "name": "FinecoBank",
+          "sector": "Banks",
+          "pct_change": 2.5,
+          "last_close": 21.77,
+          "indices": [
+            "ftsemib"
+          ],
+          "reason": null,
+          "news": [],
+          "news_historical": []
+        },
+        {
+          "symbol": "PST.MI",
+          "name": "Poste italiane",
+          "sector": "Financial Services",
+          "pct_change": 2.44,
+          "last_close": 24.35,
+          "indices": [
+            "ftsemib"
+          ],
+          "reason": null,
+          "news": [],
+          "news_historical": []
+        }
+      ],
+      "losers": [
         {
           "symbol": "PIRC.MI",
           "name": "Pirelli & C.",
           "sector": "Automobiles and Parts",
-          "pct_change": 0.88,
-          "last_close": 6.32,
+          "pct_change": -0.32,
+          "last_close": 6.3,
           "indices": [
             "ftsemib"
           ],
@@ -1553,11 +1488,24 @@
           "news_historical": []
         },
         {
-          "symbol": "BC.MI",
-          "name": "Brunello Cucinelli",
-          "sector": "Consumer Products and Services",
-          "pct_change": 1.07,
-          "last_close": 88.88,
+          "symbol": "CPR.MI",
+          "name": "Campari",
+          "sector": "Food, Beverage and Tobacco",
+          "pct_change": -0.03,
+          "last_close": 6.81,
+          "indices": [
+            "ftsemib"
+          ],
+          "reason": null,
+          "news": [],
+          "news_historical": []
+        },
+        {
+          "symbol": "A2A.MI",
+          "name": "A2A",
+          "sector": "Utilities",
+          "pct_change": 0.0,
+          "last_close": 2.22,
           "indices": [
             "ftsemib"
           ],
@@ -1569,8 +1517,34 @@
           "symbol": "TRN.MI",
           "name": "Terna",
           "sector": "Utilities",
-          "pct_change": 1.13,
-          "last_close": 9.53,
+          "pct_change": 0.1,
+          "last_close": 9.54,
+          "indices": [
+            "ftsemib"
+          ],
+          "reason": null,
+          "news": [],
+          "news_historical": []
+        },
+        {
+          "symbol": "MONC.MI",
+          "name": "Moncler",
+          "sector": "Consumer Products and Services",
+          "pct_change": 0.15,
+          "last_close": 40.37,
+          "indices": [
+            "ftsemib"
+          ],
+          "reason": null,
+          "news": [],
+          "news_historical": []
+        },
+        {
+          "symbol": "BC.MI",
+          "name": "Brunello Cucinelli",
+          "sector": "Consumer Products and Services",
+          "pct_change": 0.16,
+          "last_close": 89.02,
           "indices": [
             "ftsemib"
           ],
@@ -1582,8 +1556,21 @@
           "symbol": "INW.MI",
           "name": "INWIT",
           "sector": "Telecommunications",
-          "pct_change": 1.38,
-          "last_close": 7.36,
+          "pct_change": 0.54,
+          "last_close": 7.4,
+          "indices": [
+            "ftsemib"
+          ],
+          "reason": null,
+          "news": [],
+          "news_historical": []
+        },
+        {
+          "symbol": "HER.MI",
+          "name": "Hera",
+          "sector": "Utilities",
+          "pct_change": 0.54,
+          "last_close": 3.72,
           "indices": [
             "ftsemib"
           ],
@@ -1595,8 +1582,21 @@
           "symbol": "SRG.MI",
           "name": "Snam",
           "sector": "Energy",
-          "pct_change": 1.39,
-          "last_close": 6.13,
+          "pct_change": 0.55,
+          "last_close": 6.17,
+          "indices": [
+            "ftsemib"
+          ],
+          "reason": null,
+          "news": [],
+          "news_historical": []
+        },
+        {
+          "symbol": "ENEL.MI",
+          "name": "Enel",
+          "sector": "Utilities",
+          "pct_change": 0.55,
+          "last_close": 9.66,
           "indices": [
             "ftsemib"
           ],
@@ -1607,14 +1607,14 @@
       ],
       "paragraphs": {
         "en": [
-          "In the November 27, 2026 session the FTSE MIB closed with 40 stocks higher, 0 lower, out of 40 tracked. The average move was +2.59%.",
-          "Best-performing sectors by average move: Industrial Goods and Services (+4.76%); Automobiles and Parts (+3.90%); Energy (+2.76%). Weakest: Utilities (+1.20%); Banks (+2.28%); Financial Services (+2.47%).",
-          "Leading the session: Stellantis (STLAM.MI, +8.82%); Prysmian (PRY.MI, +6.57%); Saipem (SPM.MI, +4.64%). At the bottom: Moncler (MONC.MI, +0.07%); A2A (A2A.MI, +0.59%); Avio (AVIO.MI, +0.62%)."
+          "In the November 27, 2026 session the FTSE MIB closed with 37 stocks higher, 2 lower and 1 unchanged, out of 40 tracked. The average move was +1.60%.",
+          "Best-performing sectors by average move: Industrial Goods and Services (+2.01%); Banks (+2.01%); Energy (+2.01%). Weakest: Utilities (+0.57%); Automobiles and Parts (+0.73%); Financial Services (+1.65%).",
+          "Leading the session: Fincantieri (FCT.MI, +5.72%); UniCredit (UCG.MI, +4.27%); STMicroelectronics (STMMI.MI, +3.91%). At the bottom: Pirelli & C. (PIRC.MI, -0.32%); Campari (CPR.MI, -0.03%); A2A (A2A.MI, 0.00%)."
         ],
         "it": [
-          "Nella seduta del 27 novembre 2026 il FTSE MIB ha chiuso con 40 societa' in rialzo, 0 in ribasso, su 40 titoli monitorati. La variazione media dell'indice e' stata di +2,59%.",
-          "Settori con la variazione media migliore: Industrial Goods and Services (+4,76%); Automobiles and Parts (+3,90%); Energy (+2,76%). Settori piu' debolli: Utilities (+1,20%); Banks (+2,28%); Financial Services (+2,47%).",
-          "In cima alla seduta: Stellantis (STLAM.MI, +8,82%); Prysmian (PRY.MI, +6,57%); Saipem (SPM.MI, +4,64%). In fondo: Moncler (MONC.MI, +0,07%); A2A (A2A.MI, +0,59%); Avio (AVIO.MI, +0,62%)."
+          "Nella seduta del 27 novembre 2026 il FTSE MIB ha chiuso con 37 societa' in rialzo, 2 in ribasso e 1 invariate, su 40 titoli monitorati. La variazione media dell'indice e' stata di +1,60%.",
+          "Settori con la variazione media migliore: Industrial Goods and Services (+2,01%); Banks (+2,01%); Energy (+2,01%). Settori piu' debolli: Utilities (+0,57%); Automobiles and Parts (+0,73%); Financial Services (+1,65%).",
+          "In cima alla seduta: Fincantieri (FCT.MI, +5,72%); UniCredit (UCG.MI, +4,27%); STMicroelectronics (STMMI.MI, +3,91%). In fondo: Pirelli & C. (PIRC.MI, -0,32%); Campari (CPR.MI, -0,03%); A2A (A2A.MI, 0,00%)."
         ]
       }
     },
@@ -1938,81 +1938,252 @@
       }
     }
   },
-  "manual_commentary_html": "<p>I mercati azionari statunitensi hanno registrato un rialzo il 27 novembre 2026, con il mercato ampio in avanzamento dell&#x27;1,4 percento in media. I rendimenti dei Treasury sono aumentati insieme al rally azionario, secondo il Wall Street Journal. La seduta ha seguito la festività del Ringraziamento, con Bitcoin che ha rimbalzato mentre l&#x27;ottimismo è tornato nei mercati, secondo Bloomberg.com. Il rally è avvenuto nel contesto di una settimana volatile a Wall Street plasmata dalle iniziative di Trump sull&#x27;intelligenza artificiale, come riportato da Bloomberg.com, anche se MarketWatch ha avvertito che avvertimenti si nascondevano dietro i guadagni della settimana nei mercati azionari. Il panorama dei mercati rimane complesso, con gli americani più esposti che mai al mercato azionario, ha notato il Journal, mentre l&#x27;S&amp;P 500 rimane in territorio di correzione—sebbene i mercati ribassisti e le recessioni non seguano sempre tali movimenti, secondo CNBC.</p><p>Il Nasdaq-100 ha significativamente sovraperformato, guadagnando il 2,59 percento in media con 93 titoli in avanzamento e solo 7 in calo, mentre l&#x27;S&amp;P 500 è salito dell&#x27;1,33 percento con 407 guadagnatori e 94 perdenti, e il Dow Jones ha guadagnato l&#x27;1,14 percento con 27 guadagnatori e 3 perdenti. I settori Technology e Information Technology hanno guidato l&#x27;avanzata, con medie rispettivamente del 4,14 percento e del 3,42 percento, mentre Materials ha aggiunto l&#x27;1,94 percento. I nomi legati ai semiconduttori e alla memoria hanno dominato l&#x27;elenco dei guadagnatori. Coherent Corp. è balzata del 14,07 percento; Astera Labs ha guadagnato l&#x27;8,67 percento; Rocket Lab ha avanzato dell&#x27;8,21 percento; Lumentum è salito del 7,98 percento; Seagate Technology ha avanzato del 7,9 percento; Micron Technology ha guadagnato il 7,6 percento; Generac ha aggiunto il 7,44 percento; Marvell Technology ha guadagnato il 7,34 percento; Western Digital è salito del 7,22 percento; ed Everpure ha aggiunto il 7,15 percento. Le fonti monitorate non hanno riportato catalizzatori aziendali specifici per questi movimenti. La forza nei chip di memoria ha riflesso quella che il Wall Street Journal ha descritto come una corsa sfrenata ai chip di memoria che sta causando dolore agli acquirenti durante le festività natalizie.</p><p>Consumer Staples, Utilities e Health Care hanno registrato performance inferiori, con medie rispettivamente dello 0,21 percento, dello 0,21 percento e dello 0,27 percento. Tra i perdenti, Vertex Pharmaceuticals è scesa del 5,24 percento; Insulet Corporation ha registrato un calo del 2,65 percento; J.M. Smucker Company è scesa del 2,46 percento; Dollar Tree è calata del 2,42 percento; GoDaddy è scesa dell&#x27;1,97 percento; eBay Inc. ha registrato un calo dell&#x27;1,91 percento; West Pharmaceutical Services è scesa dell&#x27;1,82 percento; Targa Resources è calata dell&#x27;1,74 percento; Baxter International ha registrato un calo dell&#x27;1,72 percento; e Hormel Foods è scesa dell&#x27;1,6 percento. Le fonti monitorate non hanno riportato catalizzatori aziendali specifici nemmeno per questi cali.</p>",
-  "manual_commentary_html_en": "<p>U.S. equities rallied on November 27, 2026, with the broad market advancing 1.4 percent on average. Treasury yields gained alongside the equity rally, according to the Wall Street Journal. The session followed the Thanksgiving holiday, with Bitcoin bouncing as optimism returned to markets, per Bloomberg.com. The rally came amid a volatile week on Wall Street shaped by Trump&#x27;s AI initiatives, as Bloomberg.com reported, though MarketWatch cautioned that warnings lay behind the week&#x27;s stock-market gains. The market landscape remained complex, with Americans more exposed to the stock market than ever before, the Journal noted, while the S&amp;P 500 remained in correction territory—though bear markets and recessions do not always follow such moves, according to CNBC.</p><p>The Nasdaq-100 significantly outperformed, gaining 2.59 percent on average with 93 stocks advancing and only 7 declining, while the S&amp;P 500 rose 1.33 percent with 407 gainers and 94 losers, and the Dow Jones climbed 1.14 percent with 27 gainers and 3 losers. Technology and Information Technology sectors led the advance, averaging 4.14 percent and 3.42 percent respectively, with Materials adding 1.94 percent. Semiconductor and memory-related names dominated the gainers list. Coherent Corp. surged 14.07 percent; Astera Labs jumped 8.67 percent; Rocket Lab gained 8.21 percent; Lumentum rose 7.98 percent; Seagate Technology advanced 7.9 percent; Micron Technology climbed 7.6 percent; Generac added 7.44 percent; Marvell Technology gained 7.34 percent; Western Digital rose 7.22 percent; and Everpure added 7.15 percent. Tracked outlets reported no specific company catalysts for these moves. The strength in memory chips reflected what the Wall Street Journal described as a mad dash for memory chips that has been causing pain for holiday shoppers.</p><p>Consumer Staples, Utilities, and Health Care lagged, averaging 0.21 percent, 0.21 percent, and 0.27 percent respectively. Among losers, Vertex Pharmaceuticals fell 5.24 percent; Insulet Corporation declined 2.65 percent; J.M. Smucker Company dropped 2.46 percent; Dollar Tree slid 2.42 percent; GoDaddy fell 1.97 percent; eBay Inc. declined 1.91 percent; West Pharmaceutical Services fell 1.82 percent; Targa Resources slipped 1.74 percent; Baxter International declined 1.72 percent; and Hormel Foods fell 1.6 percent. Tracked outlets reported no specific company catalysts for these declines either.</p>",
+  "manual_commentary_html": "<p>I mercati azionari statunitensi hanno registrato un rally il 27 novembre 2026, con l&#x27;S&amp;P 500 in rialzo dell&#x27;1,33 percento e il Nasdaq-100 che ha sovraperformato al 2,59 percento. Secondo il Wall Street Journal, i rendimenti dei Treasury sono aumentati mentre le azioni salivano, mentre i futures sul petrolio hanno chiuso in ribasso in vista di una riunione sulla politica dell&#x27;OPEC+. La seduta ha riflesso una forza di mercato diffusa, con 421 titoli in rialzo contro 95 in calo su un campione di 517 titoli, mentre anche i metalli preziosi hanno registrato un rally poiché il commercio dell&#x27;IA ha riavviato l&#x27;appetito per il rischio, secondo i rapporti del WSJ.</p><p>Tecnologia e Information Technology hanno guidato la performance settoriale, guadagnando rispettivamente il 4,14 percento e il 3,42 percento, mentre i Materiali hanno aggiunto l&#x27;1,94 percento. Tra i singoli rialzisti, Coherent Corp. è salita del 14,07 percento, Astera Labs è salita dell&#x27;8,67 percento e Rocket Lab è salita dell&#x27;8,21 percento, sebbene gli outlet tracciati non abbiano segnalato catalizzatori aziendali specifici per questi movimenti. Lumentum, Seagate Technology, Micron Technology, Generac, Marvell Technology e Western Digital hanno ciascuno guadagnato tra il 7,2 e il 7,98 percento, senza ragioni divulgate dagli outlet monitorati per questa seduta.</p><p>Consumer Staples e Utilities hanno sottoperformato, guadagnando ciascuno solo lo 0,21 percento, mentre Health Care ha avanzato dello 0,27 percento. I perdenti includevano Vertex Pharmaceuticals, scesa del 5,24 percento; Insulet Corporation, in calo del 2,65 percento; J.M. Smucker Company, in ribasso del 2,46 percento; e Dollar Tree, in calo del 2,42 percento. GoDaddy, eBay Inc., West Pharmaceutical Services, Targa Resources, Baxter International e Hormel Foods hanno ciascuno registrato un calo tra l&#x27;1,6 e l&#x27;1,97 percento, senza notizie aziendali specifiche divulgate dagli outlet tracciati per nessuno di questi movimenti.</p>",
+  "manual_commentary_html_en": "<p>U.S. equities rallied on November 27, 2026, with the S&amp;P 500 advancing 1.33 percent and the Nasdaq-100 outperforming at 2.59 percent. According to the Wall Street Journal, treasury yields gained as equities climbed, while oil futures settled lower ahead of an OPEC+ policy meeting. The session reflected broad market strength, with 421 stocks advancing against 95 declining across a 517-stock sample, though precious metals also rallied as AI trade revived risk appetite, per WSJ reporting.</p><p>Technology and Information Technology led sectoral performance, gaining 4.14 percent and 3.42 percent respectively, while Materials added 1.94 percent. Among individual gainers, Coherent Corp. surged 14.07 percent, Astera Labs climbed 8.67 percent, and Rocket Lab rose 8.21 percent, though tracked outlets reported no specific company catalysts for these moves. Lumentum, Seagate Technology, Micron Technology, Generac, Marvell Technology, and Western Digital each gained between 7.2 and 7.98 percent, with no disclosed reasons cited by the outlets monitored for this session.</p><p>Consumer Staples and Utilities lagged, each gaining just 0.21 percent, while Health Care advanced 0.27 percent. Losers included Vertex Pharmaceuticals, which fell 5.24 percent; Insulet Corporation, down 2.65 percent; J.M. Smucker Company, declining 2.46 percent; and Dollar Tree, off 2.42 percent. GoDaddy, eBay Inc., West Pharmaceutical Services, Targa Resources, Baxter International, and Hormel Foods each declined between 1.6 and 1.97 percent, with no specific company news disclosed by the tracked outlets for any of these moves.</p>",
   "manual_highlights": [],
   "feed": [
     {
-      "title": "RBI Steps Up Gold Loan Scrutiny as Bullion Rout Signals Strain",
+      "title": "Best JBL Black Friday Deals (2026): Save on JBL Flip 7 and More",
+      "source": "Wired",
+      "category": "tech",
+      "published": "Sat, 28 Nov 2026 19:00:00 +0000",
+      "link": "https://www.wired.com/story/best-black-friday-jbl-deals-11-28-26/",
+      "summary": "It’s our favorite portable Bluetooth speaker for three reasons—namely portability, durability, and sound quality.",
+      "image": "https://media.wired.com/photos/6945849bed16db374076daad/master/pass/Deal%20JBL%20Flip%207%20Bluetooth%20Speaker%20top%20art%20122025%20SOURCE%20Amazon.jpg"
+    },
+    {
+      "title": "Best Black Friday Meal Kit Deals: CookUnity, Green Chef, & More",
+      "source": "Wired",
+      "category": "tech",
+      "published": "Sat, 28 Nov 2026 18:30:00 +0000",
+      "link": "https://www.wired.com/story/black-friday-meal-kit-deals-11-28-2026/",
+      "summary": "Give your DoorDash habit a much-needed intervention with a nutritious meal kit.",
+      "image": "https://media.wired.com/photos/6a823658a0ec4702efa7eaf3/master/pass/Review-(2026)--CookUnity-Prepared-Delivery-Meals.jpg"
+    },
+    {
+      "title": "My husband spent $80,000 on a boat, yet says my plans for a $100,000 pottery studio are irresponsible. Who’s right?",
+      "source": "MarketWatch",
+      "category": "mercati",
+      "published": "Sat, 28 Nov 2026 18:15:00 GMT",
+      "link": "https://www.marketwatch.com/story/my-husband-spent-80-000-on-a-boat-yet-says-my-plans-for-a-100-000-pottery-studio-are-irresponsible-whos-right-1a69436a?mod=mw_rss_topstories",
+      "summary": "“We have $2.9 million in retirement accounts. That includes some money that we inherited about 10 years ago.”",
+      "image": "https://images.mktw.net/im-13717696"
+    },
+    {
+      "title": "Report: Bureau Of Prisons Got Billions But Problems Persist",
+      "source": "Forbes",
+      "category": "mercati",
+      "published": "Sat, 28 Nov 2026 13:08:14 -0500",
+      "link": "https://www.forbes.com/sites/walterpavlo/2026/11/28/report-bureau-of-prisons-got-billions-but-problems-persist/",
+      "summary": "The OIG released its report to Congress and the Federal Bureau of Prisons was one of the problems it highlighted. While progress has been made, more needs to be done.",
+      "image": "https://imageio.forbes.com/specials-images/imageserve/6a8dd2544b49335662d014a4/0x0.jpg"
+    },
+    {
+      "title": "Netanyahu offers Eisenkot first turn as prime minister in grand coalition bid",
+      "source": "Financial Times",
+      "category": "mercati",
+      "published": "Sat, 28 Nov 2026 18:05:51 GMT",
+      "link": "https://www.ft.com/content/26da81df-9d4c-48d4-b72b-081090948649?syn-25a6b1a6=1",
+      "summary": "Israeli premier presents rival with a potential compromise as he attempts to cling to power after inconclusive election results",
+      "image": "https://images.ft.com/v3/image/raw/https%3A%2F%2Fd1e00ek4ebabms.cloudfront.net%2Fproduction%2F393a991b-c0dc-4774-a910-7f7dd9d4710c.jpg?source=next-home-page&dpr=2&width=580&fit=scale-down"
+    },
+    {
+      "title": "A 66-year-old nurse is facing down retirement with just $500 saved. Who’s to blame?",
+      "source": "MarketWatch",
+      "category": "mercati",
+      "published": "Sat, 28 Nov 2026 18:03:00 GMT",
+      "link": "https://www.marketwatch.com/story/a-66-year-old-nurse-faces-retirement-with-just-500-saved-whos-to-blame-4249a0fd?mod=mw_rss_topstories",
+      "summary": "“Retirement is a financial status, not an age.”",
+      "image": "https://images.mktw.net/im-83830528"
+    },
+    {
+      "title": "AI Usage Is Soaring But Spending Has Stalled. Here's What It Means",
+      "source": "Decrypt",
+      "category": "crypto",
+      "published": "Sat, 28 Nov 2026 18:01:02 +0000",
+      "link": "https://decrypt.co/384204/ai-usage-soaring-spending-stalled-openrouter",
+      "summary": "Paid AI token usage on OpenRouter has soared this year as prices plunged, but spending has barely grown since October, challenging a key assumption behind the AI infrastructure investment boom.",
+      "image": "https://cdn.decrypt.co/wp-content/uploads/2025/05/ai-decrypt-style-14-gID_7.png"
+    },
+    {
+      "title": "OpenAI’s new countersuit accuses Apple of ‘unlawfully pressuring vendors’",
+      "source": "TechCrunch",
+      "category": "tech",
+      "published": "Sat, 28 Nov 2026 17:46:47 +0000",
+      "link": "https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors/",
+      "summary": "After Apple sued OpenAI this summer, OpenAI has fired back with a countersuit of its own.",
+      "image": "https://techcrunch.com/wp-content/uploads/2026/11/GettyImages-2297209338.jpg?w=1024"
+    },
+    {
+      "title": "It’s Boom Times for Old TV Shows. New TV, Not So Much.",
+      "source": "The New York Times",
+      "category": "mercati",
+      "published": "Sat, 28 Nov 2026 17:40:16 +0000",
+      "link": "https://www.nytimes.com/2026/11/27/business/media/old-tv-shows-mad-men.html",
+      "summary": "Fewer original series, decision fatigue and a desire for comfort have viewers escaping to the past.",
+      "image": "https://static01.nyt.com/images/2026/11/27/business/00biz-library-tv/00biz-library-tv-mediumSquareAt3X.jpg"
+    },
+    {
+      "title": "Sindacati base proclamano sciopero generale il 4 dicembre",
+      "source": "ANSA Economia",
+      "category": "italia",
+      "published": "Sat, 28 Nov 2026 18:35:57 +0100",
+      "link": "https://www.ansa.it/sito/notizie/economia/2026/11/28/sindacati-base-proclamano-sciopero-generale-il-4-dicembre_50c79259-b7c8-4e3f-a828-e138f8c72af4.html",
+      "summary": "Cortei a Milano Bergamo Torino Genova Bologna Trento Firenze Roma Napoli Catania Palermo",
+      "image": "https://www.ansa.it/webimages/img_1280x720/2026/11/28/9026ce22f0db35a3d4fec5bf9af456fc.jpg"
+    },
+    {
+      "title": "Bank of Japan Explores Bringing Stablecoins and Tokenized Finance Into Traditional Banking",
+      "source": "Decrypt",
+      "category": "crypto",
+      "published": "Sat, 28 Nov 2026 17:01:02 +0000",
+      "link": "https://decrypt.co/384221/bank-of-japan-stablecoins-tokenized-finance-banking",
+      "summary": "Japan’s central bank is exploring how blockchain-based money could work with conventional payment systems, as officials weigh the risks of stablecoins and the potential benefits of faster settlement between banks.",
+      "image": "https://cdn.decrypt.co/wp-content/uploads/2025/08/digital-yen-decrypt-style-gID_7.jpg"
+    },
+    {
+      "title": "The Russian billionaire with a secret stake in Tether",
+      "source": "Financial Times",
+      "category": "mercati",
+      "published": "Sat, 28 Nov 2026 17:00:05 GMT",
+      "link": "https://www.ft.com/content/260cdf2f-f878-4b00-9ea3-5253d7697d13?syn-25a6b1a6=1",
+      "summary": "Little-known venture capitalist Vitaly Bezrodnykh was an early investor in the private crypto giant",
+      "image": "https://images.ft.com/v3/image/raw/https%3A%2F%2Fd1e00ek4ebabms.cloudfront.net%2Fproduction%2F6e510614-f573-44c3-a4b7-ca5025e9f389.jpg?source=next-home-page&dpr=2&width=580&fit=scale-down"
+    },
+    {
+      "title": "This new sports app is designed specifically for women’s sports",
+      "source": "TechCrunch",
+      "category": "tech",
+      "published": "Sat, 28 Nov 2026 16:43:39 +0000",
+      "link": "https://techcrunch.com/2026/11/28/this-new-sports-app-is-designed-specifically-for-womens-sports/",
+      "summary": "A new sports app is looking to change the way fans engage with women’s sports — without real-money gambling.",
+      "image": "https://techcrunch.com/wp-content/uploads/2026/11/Womens-sports-rival-app.png?resize=1200,562"
+    },
+    {
+      "title": "Netflix’s Best New Movie Has A 90% Rotten Tomatoes Audience Score",
+      "source": "Forbes",
+      "category": "mercati",
+      "published": "Sat, 28 Nov 2026 11:42:37 -0500",
+      "link": "https://www.forbes.com/sites/paultassi/2026/11/28/netflixs-best-new-movie-has-a-90-rotten-tomatoes-audience-score/",
+      "summary": "Netflix has a big new original war movie out that audiences are loving, but critics are less enthused about it.",
+      "image": "https://imageio.forbes.com/specials-images/imageserve/6b0b03a59eeb933f3b023b21/0x0.jpg"
+    },
+    {
+      "title": "Busiest Weekend For Holiday Shopping",
       "source": "Bloomberg",
       "category": "mercati",
-      "published": "Sat, 28 Nov 2026 06:39:08 GMT",
-      "link": "https://www.bloomberg.com/news/articles/2026-11-28/rbi-steps-up-gold-loan-scrutiny-as-bullion-rout-signals-strain",
-      "summary": "India’s banking regulator is stepping up scrutiny of the nation’s $247 billion gold-loan sector as a sharp drop in bullion prices erodes the collateral that lenders demand from borrowers, according to people familiar with the matter.",
+      "published": "Sat, 28 Nov 2026 16:16:58 GMT",
+      "link": "https://www.bloomberg.com/news/videos/2026-11-28/bloomberg-this-weekend-11-28-2026-video",
+      "summary": "The news doesn’t stop when markets close. Hosts David Gura, Christina Ruffini and Lisa Mateo bring clarity, context and a bit of humor to the weekend’s biggest headlines, LIVE from New York. Joined by Walmart Chief Merchant Julie Barber, “Vodka Politics” Author Mark Lawrence Schr",
       "image": null
     },
     {
-      "title": "Saudi Arabia shifts Vision 2030 spending amid economic and security pressure",
+      "title": "Il crollo del prezzo di Bitcoin: -26,3%, deflussi ETF per 5,78 miliardi",
+      "source": "The Cryptonomist",
+      "category": "crypto",
+      "published": "Sat, 28 Nov 2026 16:01:34 +0000",
+      "link": "https://cryptonomist.ch/2026/11/28/crollo-del-prezzo-di-bitcoin-3/",
+      "summary": "Il crollo del prezzo di Bitcoin è coinciso con deflussi record dagli ETF: calo del 26,3% in un mese e valore sotto i 60.000 dollari.",
+      "image": "https://cryptonomist.ch/wp-content/uploads/2026/11/bitcoin-price-decline-3-1.webp"
+    },
+    {
+      "title": "A.I. Companies Race for Space in New York, a City That Doesn’t Have Much of It",
+      "source": "The New York Times",
+      "category": "mercati",
+      "published": "Sat, 28 Nov 2026 15:43:34 +0000",
+      "link": "https://www.nytimes.com/2026/11/28/business/ai-offices-nyc-perplexity.html",
+      "summary": "The artificial intelligence boom is on track to help lift Manhattan’s office market to its strongest year since 2000. But as the real estate market tightens, A.I. companies have gotten creative.",
+      "image": "https://static01.nyt.com/images/2026/11/28/multimedia/28biz-sqft-ai-newyorkoffice-promo-zfcv/28biz-sqft-ai-newyorkoffice-promo-zfcv-mediumSquareAt3X.jpg"
+    },
+    {
+      "title": "Da Monorchio a Tardelli, al via celebrazioni per 25 anni di passaggio all'euro",
+      "source": "ANSA Economia",
+      "category": "italia",
+      "published": "Sat, 28 Nov 2026 16:39:43 +0100",
+      "link": "https://www.ansa.it/sito/notizie/economia/2026/11/28/da-monorchio-a-tardelli-al-via-celebrazioni-per-25-anni-di-passaggio-alleuro_4197b7e2-c457-4397-8462-671f89aae8df.html",
+      "summary": "Domani a Montecitorio il programma e il racconto di una trasformazione epocale",
+      "image": "https://www.ansa.it/webimages/img_1280x720/2026/11/28/38b020d272e06d181538f88015b0ddef.jpg"
+    },
+    {
+      "title": "CZ says Netflix’s ‘The Altruists’ is ‘basically defamation,’ says he is talking to lawyers",
+      "source": "The Block",
+      "category": "crypto",
+      "published": "Sat, 28 Nov 2026 15:16:48 +0000",
+      "link": "https://www.theblock.co/news/business/2026-11-28-cz-says-netflixs-the-altruists-is-basically-defamation-says-he-is-talking-to-lawyers-447599",
+      "summary": "Zhao said the show may be trying to shift public perception ahead of a possible pardon push for convicted FTX founder Sam Bankman-Fried.",
+      "image": "https://www.tbstat.com/cdn-cgi/image/width=1600,height=900,fit=cover,format=jpeg,quality=80/wp/uploads/2026/11/Tech-Conference-Speaker-on-CELO-Binance-Stage-unmarker.jpg"
+    },
+    {
+      "title": "Nigeria Central Bank Plans 2027 Launch of Repo and Swap Markets",
+      "source": "Bloomberg",
+      "category": "mercati",
+      "published": "Sat, 28 Nov 2026 14:39:36 GMT",
+      "link": "https://www.bloomberg.com/news/articles/2026-11-28/nigeria-central-bank-plans-2027-launch-of-repo-and-swap-markets",
+      "summary": "Nigeria’s central bank is targeting the launch of a repo and overnight index swap market in the first quarter of 2027, as it seeks to strengthen liquidity management and improve the transmission of policy decisions.",
+      "image": null
+    },
+    {
+      "title": "He fought the Education Department — and won back his student loan forgiveness credit. What other borrowers can learn",
       "source": "CNBC",
       "category": "mercati",
-      "published": "Sat, 28 Nov 2026 06:00:01 GMT",
-      "link": "https://www.cnbc.com/2026/11/28/saudi-arabia-vision-2030-spending.html",
-      "summary": "The Kingdom is moving from \"spending and delivery at any cost\" to \"spending and delivery at the right cost,\" Economic Minister Faisal Alibrahim told CNBC.",
-      "image": "https://image.cnbcfm.com/api/v1/image/108560129-1795788133101-gettyimages-2242624345-GERMANY_BGD2025.jpeg?v=1795788271&amp;w=1920&amp;h=1080"
+      "published": "Sat, 28 Nov 2026 14:34:57 GMT",
+      "link": "https://www.cnbc.com/2026/11/28/pslf-payment-count-errors-borrower-restored-credit.html",
+      "summary": "After the Education Department cut his PSLF count, Nicholas Yund fought to restore it, documenting his payments and seeking help from lawmakers.",
+      "image": "https://image.cnbcfm.com/api/v1/image/108366791-1790167959009-Untitled-4.jpg?v=1790167986&amp;w=1920&amp;h=1080"
     },
     {
-      "title": "Africa’s richest man is taking his mega-refinery public in a blockbuster IPO",
+      "title": "The Iran war could shatter rising expectations of surplus oil supply in coming months",
       "source": "CNBC",
       "category": "mercati",
-      "published": "Sat, 28 Nov 2026 06:00:01 GMT",
-      "link": "https://www.cnbc.com/2026/11/28/dangote-refinery-oil-ipo-nigeria-africa-energy.html",
-      "summary": "Dangote Refinery’s IPO could value the company at about $47 billion, in what is expected to be Africa’s biggest stock market listing.",
-      "image": "https://image.cnbcfm.com/api/v1/image/108559960-1795761342779-gettyimages-2299595583-NIGERIA_DANGOTE.jpeg?v=1795761503&amp;w=1920&amp;h=1080"
+      "published": "Sat, 28 Nov 2026 14:34:51 GMT",
+      "link": "https://www.cnbc.com/2026/11/28/oil-price-iran-war-strait-hormuz-surplus.html",
+      "summary": "Oil prices have sold off in November as investors see a recovery in Middle East exports leading to surpluses for the first time since the war began.",
+      "image": "https://image.cnbcfm.com/api/v1/image/108481442-1793289930383-gettyimages-2301997925-koutsokostas-notitle261029_nplpg.jpeg?v=1793290000&amp;w=1920&amp;h=1080"
     },
     {
-      "title": "Walmart Promo Codes: 20% Off for November 2026",
-      "source": "Wired",
-      "category": "tech",
-      "published": "Sat, 28 Nov 2026 06:00:00 +0000",
-      "link": "https://www.wired.com/story/top-walmart-promo-codes/",
-      "summary": "Score $10 off with our Walmart promo codes and coupon, and shop flash deals up to 65% off today.",
-      "image": "https://media.wired.com/photos/66ea077015aa1d8092e99428/master/pass/WIRED-Coupons-6.jpg"
+      "title": "Jump Crypto ritira 43,26 milioni in un’ora nel depegging della stablecoin USD1",
+      "source": "The Cryptonomist",
+      "category": "crypto",
+      "published": "Sat, 28 Nov 2026 14:24:48 +0000",
+      "link": "https://cryptonomist.ch/2026/11/28/depegging-stablecoin-usd1/",
+      "summary": "Jump Crypto ha fatto arbitraggio durante il depegging della stablecoin USD1, ritirando 43,26 milioni di token in un'ora dagli exchange.",
+      "image": "https://cryptonomist.ch/wp-content/uploads/2026/11/usd1-stablecoin-depegging-1.webp"
     },
     {
-      "title": "Govee Discount Codes and Deals: 30% Off",
-      "source": "Wired",
-      "category": "tech",
-      "published": "Sat, 28 Nov 2026 06:00:00 +0000",
-      "link": "https://www.wired.com/story/govee-discount-code/",
-      "summary": "New to Govee? Get a $5 coupon on your first purchase just for signing up.",
-      "image": "https://media.wired.com/photos/66ea076ee8502211cd1d9a42/master/pass/WIRED-Coupons-13.jpg"
-    },
-    {
-      "title": "Iran hitting same ships twice to deter traffic from Strait of Hormuz",
-      "source": "Financial Times",
+      "title": "Sandisk, Bloom, Marvell, AMD, Nvidia, HP, and More Stocks That Explain Today’s Market",
+      "source": "Barron's",
       "category": "mercati",
-      "published": "Sat, 28 Nov 2026 05:00:41 GMT",
-      "link": "https://www.ft.com/content/f9c4da80-cc2c-4b0b-b083-b7acd0337790?syn-25a6b1a6=1",
-      "summary": "At least six vessels have been victims of ‘double tapping’ in the past two months",
-      "image": "https://images.ft.com/v3/image/raw/https%3A%2F%2Fd1e00ek4ebabms.cloudfront.net%2Fproduction%2Fa881301a-884a-4c3e-a768-041d674213eb.jpg?source=next-home-page&dpr=2&width=580&fit=scale-down"
+      "published": "Sat, 28 Nov 2026 14:12:28 GMT",
+      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE14UUVNa2RYOGJ2eHdTeDh6WnpuZFJrU2ViWTVwak00dUxXU1R2RlI1YW9INk12TTBwbnNhS1pWMl9Kc0UxaWFoVU1mY3lLRjd0UWpEanExVHVOM2pWc01qMExaRWM?oc=5",
+      "summary": "Sandisk, Bloom, Marvell, AMD, Nvidia, HP, and More Stocks That Explain Today’s Market &nbsp;&nbsp; Barron's",
+      "image": null
     },
     {
-      "title": "US military repelled drones at RAF base",
-      "source": "Financial Times",
-      "category": "mercati",
-      "published": "Sat, 28 Nov 2026 05:00:41 GMT",
-      "link": "https://www.ft.com/content/57795d58-2b9e-45cb-81e3-6c63aee434a4?syn-25a6b1a6=1",
-      "summary": "New details emerge about incident at RAF Lakenheath in Suffolk earlier this month",
-      "image": "https://images.ft.com/v3/image/raw/https%3A%2F%2Fd1e00ek4ebabms.cloudfront.net%2Fproduction%2F0b087609-aff1-4aa4-b054-92f58c806dd8.jpg?source=next-home-page&dpr=2&width=580&fit=scale-down"
+      "title": "Here’s what happened in crypto today",
+      "source": "Cointelegraph",
+      "category": "crypto",
+      "published": "Sat, 28 Nov 2026 13:55:00 +0000",
+      "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "summary": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
+      "image": "https://s3-images.ctmedia.io/media/article-covers/article-covers-110589-what-happened-in-crypto-today.jpg"
     },
     {
-      "title": "Today’s Wordle #1988 Hints, Clues And Answer For Saturday, November 28",
-      "source": "Forbes",
+      "title": "Justin Sun calls for Trump family-linked WLFI token to be delisted",
+      "source": "Cointelegraph",
+      "category": "crypto",
+      "published": "Sat, 28 Nov 2026 13:28:00 +0000",
+      "link": "https://cointelegraph.com/news/justin-sun-calls-for-trump-family-linked-wlfi-token-to-be-delisted?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "summary": "Sun also urged exchanges to issue warnings, restrict deposits and require disclosure of where funds had gone.",
+      "image": "https://s3-images.ctmedia.io/media/article-covers/2026/11/01M8H5C1A6GBRN04YFGTX7SKRM/justin-sun-vs-trump.jpg"
+    },
+    {
+      "title": "Retiring Early vs. Working Past 65: How Staying on the Job Affects Your Mind",
+      "source": "Barron's",
       "category": "mercati",
-      "published": "Fri, 27 Nov 2026 23:52:14 -0500",
-      "link": "https://www.forbes.com/sites/erikkain/2026/11/27/wordle-hints-clues-answer-saturday-november-28/",
-      "summary": "Looking for help with today's New York Times Wordle? Here are some expert hints, clues and commentary to help you solve today's Wordle and sharpen your guessing game.",
-      "image": "https://imageio.forbes.com/specials-images/imageserve/654ac7d9543b3152d167c85e/0x0.jpg?width=960"
+      "published": "Sat, 28 Nov 2026 10:15:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQcUtJemxOU0N3NFByX1NZV2ZXR3VVQlFsWmlGeDBOWXYwQl9idG1HVEYwUVprSV9tQVZrYUlqaWw4ZXFQbmg4NlhpX3VpZ3NTUWhtY1RhY3BUZHExRGpFSzZmeExoMU5oRmgxSFVtYnREcDZzQ1RwMVBhQUtSLWtZWFZtaw?oc=5",
+      "summary": "Retiring Early vs. Working Past 65: How Staying on the Job Affects Your Mind &nbsp;&nbsp; Barron's",
+      "image": null
     },
     {
       "title": "Bitcoin recovery needs USDT supply growth: CryptoQuant, K33 weighs AI threat to Bitcoin, and more",
@@ -2022,24 +2193,6 @@
       "link": "https://www.theblock.co/newsletters/the-daily/2026-11-27-bitcoin-recovery-usdt-supply-ai-threat-bitcoin-more-crypto-news-447571",
       "summary": "In today's newsletter, CryptoQuant says bitcoin price recovery needs USDT supply growth; K33 assesses AI's growing threat to Bitcoin security; and more.",
       "image": "https://www.tbstat.com/cdn-cgi/image/width=1600,height=900,fit=cover,format=jpeg,quality=80/wp/uploads/2026/11/GettyImages-1258091878.jpg"
-    },
-    {
-      "title": "China Import Logistics Fell 0.6% in January-October, Xinhua Says",
-      "source": "Bloomberg",
-      "category": "mercati",
-      "published": "Sat, 28 Nov 2026 03:01:44 GMT",
-      "link": "https://www.bloomberg.com/news/articles/2026-11-28/china-import-logistics-fell-0-6-in-january-october-xinhua-says",
-      "summary": "China’s import logistics demand contracted further in the first 10 months of the year, extending a slowdown from 9.6% growth in January-February, Xinhua News Agency reported, citing figures from the China Federation of Logistics and Purchasing.",
-      "image": null
-    },
-    {
-      "title": "AI-Made Microdrama ‘La Dama De Las Camelias’ Premieres On ViX",
-      "source": "Forbes",
-      "category": "mercati",
-      "published": "Fri, 27 Nov 2026 21:28:15 -0500",
-      "link": "https://www.forbes.com/sites/veronicavillafane/2026/11/27/ai-made-microdrama-la-dama-de-las-camelias-premieres-on-vix/",
-      "summary": "TelevisaUnivision's ViX MicrO adapts a French classic for turn-of-the-century Mexico, using generative AI.",
-      "image": "https://imageio.forbes.com/specials-images/imageserve/6b0a361a64b59db5dbdc388c/0x0.jpg"
     },
     {
       "title": "Americans Are More Exposed to the Stock Market Than Ever Before",
@@ -2060,129 +2213,21 @@
       "image": "https://images.wsj.net/im-34902810"
     },
     {
-      "title": "NBC Pulls an Ad That Some Described as Antisemitic",
-      "source": "The New York Times",
-      "category": "mercati",
-      "published": "Sat, 28 Nov 2026 00:46:42 +0000",
-      "link": "https://www.nytimes.com/2026/11/27/business/media/nbc-ad-snl.html",
-      "summary": "The commercial appeared during a “Saturday Night Live” holiday special on Wednesday.",
-      "image": "https://static01.nyt.com/images/2026/11/27/multimedia/27biz-nbc-ad-hwfc/27biz-nbc-ad-hwfc-mediumSquareAt3X.jpg"
-    },
-    {
-      "title": "I’m in my 70s and buying a new BMW X1. Should I put my only son on the title?",
-      "source": "MarketWatch",
-      "category": "mercati",
-      "published": "Sat, 28 Nov 2026 00:00:00 GMT",
-      "link": "https://www.marketwatch.com/story/im-in-my-70s-and-buying-a-new-bmw-x1-should-i-put-my-only-son-on-the-title-25731040?mod=mw_rss_topstories",
-      "summary": "“Given my age, I never make a major new purchase without thinking about the future.”",
-      "image": "https://images.mktw.net/im-34995811"
-    },
-    {
-      "title": "I hate that Jensen Huang is back at Nvidia, but I love what it’s done for my 401(k). Am I a hypocrite?",
-      "source": "MarketWatch",
-      "category": "mercati",
-      "published": "Fri, 27 Nov 2026 23:30:00 GMT",
-      "link": "https://www.marketwatch.com/story/i-hate-that-jensen-huang-is-back-at-nvidia-but-i-love-what-its-done-for-my-401-k-am-i-a-hypocrite-f63c0303?mod=mw_rss_topstories",
-      "summary": "Doing nothing and maintaining an even temperament is often the work of gods.",
-      "image": "https://images.mktw.net/im-78896707"
-    },
-    {
-      "title": "US government bars bandwidth provider RETN from American networks",
+      "title": "S&P cuts France outlook to negative on budget, politics",
       "source": "Reuters",
       "category": "mercati",
-      "published": "Fri, 27 Nov 2026 23:11:16 GMT",
-      "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNYTJDdGNxNk9lQ25td3hEVlhGVDJLZktoSmRQMWxkZ1FCbG5oLVZBd2RhTUcwSGVQRnczNXplSnNjUFNfekRwdDJtWEV0bEVNQWdYZUdHUXBreXhhUmlFeXREYkpNTF9PaW80Z0ZNdEJGLWpDS1JVYnloeXBwZmhDRy12T3VrTk84TUxIRVBTUlNpajN1Wk13b3hZeXktRU9XczYtSG1NWWxvc3pYV0VZSlE5S3NqNzZnc0Zn?oc=5",
-      "summary": "US government bars bandwidth provider RETN from American networks &nbsp;&nbsp; Reuters",
+      "published": "Fri, 27 Nov 2026 22:46:09 GMT",
+      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQSHlHVU5tTTJaQ21PUzY4S1VubHVSYk5rMy1rRFJYbWpKTUNLR0ljaGNMTklRLTVGSC1YN3FLeV9BNFRVbmMzM25jckV0MHJ0ME5GMGxheEwtS2lNWWVTc1lGdkloLURKc2FxWEkwZ3plS0ZFV2hqR09DNEpmeGp0QV85alE0c0xINHV1bTZSUko1UklHZk5DYUtsWmptekpxN3JjakVWeFItNjhMYllSMF96QWVzOU1LeW5JcnNNNkhiYXhpSUE?oc=5",
+      "summary": "S&amp;P cuts France outlook to negative on budget, politics &nbsp;&nbsp; Reuters",
       "image": null
     },
     {
-      "title": "How to Live Calmly, Despite Stock Market Whiplash",
-      "source": "The New York Times",
-      "category": "mercati",
-      "published": "Fri, 27 Nov 2026 22:16:28 +0000",
-      "link": "https://www.nytimes.com/2026/11/27/business/nvidia-jensen-huang-trump-markets.html",
-      "summary": "Nvidia has been down, up, and down again, and the market has followed. But there’s no need for long-term, diversified investors to alter their course, our columnist says.",
-      "image": "https://static01.nyt.com/images/2026/11/29/business/27bizsun-strategies/27bizsun-strategies-mediumSquareAt3X.jpg"
-    },
-    {
-      "title": "Here’s what happened in crypto today",
-      "source": "Cointelegraph",
-      "category": "crypto",
-      "published": "Fri, 27 Nov 2026 22:12:51 +0000",
-      "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "summary": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
-      "image": "https://s3-images.ctmedia.io/media/article-covers/article-covers-110589-what-happened-in-crypto-today.jpg"
-    },
-    {
-      "title": "OpenAI Turns the Tables on Apple With Its Own Trade-Secret Theft Claims",
-      "source": "Decrypt",
-      "category": "crypto",
-      "published": "Fri, 27 Nov 2026 21:46:03 +0000",
-      "link": "https://decrypt.co/384222/openai-countersuit-apple-trade-secret-theft-claims",
-      "summary": "The ChatGPT maker’s counterclaims flip the script on a dispute Apple started in July, alleging the iPhone maker took its trade secrets and pressured shared hardware suppliers to freeze it out of the AI-device race.",
-      "image": "https://cdn.decrypt.co/wp-content/uploads/2025/08/Open-AI-decrypt-style-01-gID_7.png"
-    },
-    {
-      "title": "Franklin Templeton makes room for HYPE in crypto index ETF",
-      "source": "Cointelegraph",
-      "category": "crypto",
-      "published": "Fri, 27 Nov 2026 21:15:29 +0000",
-      "link": "https://cointelegraph.com/news/franklin-templeton-hype-crypto-index-etf?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "summary": "The addition comes as US spot investment products tracking Hyperliquid’s native token reach $266.5 million in assets under management.",
-      "image": "https://s3-images.ctmedia.io/media/article-covers/2026/09/01M3AEQ9Y8JV78QH3H8M1G3403/analitycs2021-hype-1.jpg"
-    },
-    {
-      "title": "Could AI Break Bitcoin? Not Yet, Research Firm K33 Says",
-      "source": "Decrypt",
-      "category": "crypto",
-      "published": "Fri, 27 Nov 2026 20:46:02 +0000",
-      "link": "https://decrypt.co/384218/could-ai-break-bitcoin-not-yet-research-firm-k33-says",
-      "summary": "A draft AI-assisted proof of the Riemann Hypothesis renewed worries about the math securing Bitcoin, but K33 says no cryptographic compromise has been demonstrated.",
-      "image": "https://cdn.decrypt.co/wp-content/uploads/2025/05/Bitcoin-decrypt-style-04-gID_7.png"
-    },
-    {
-      "title": "CryptoQuant says bitcoin price recovery needs USDT supply growth",
-      "source": "The Block",
-      "category": "crypto",
-      "published": "Fri, 27 Nov 2026 18:13:45 +0000",
-      "link": "https://www.theblock.co/news/markets/2026-11-27-cryptoquant-bitcoin-price-recovery-usdt-supply-growth-447560",
-      "summary": "Bitcoin needs USDT supply to start growing again for a sustained price recovery, according to CryptoQuant.",
-      "image": "https://www.tbstat.com/cdn-cgi/image/width=1600,height=900,fit=cover,format=jpeg,quality=80/wp/uploads/2026/11/GettyImages-2090417937.jpg"
-    },
-    {
-      "title": "La regolamentazione in Cina vieta spot mirati basati sull’identità digitale su blockchain",
-      "source": "The Cryptonomist",
-      "category": "crypto",
-      "published": "Fri, 27 Nov 2026 18:12:29 +0000",
-      "link": "https://cryptonomist.ch/2026/11/27/regolamentazione-identita-digitale-blockchain-in-cina/",
-      "summary": "Undici dipartimenti cinesi hanno emanato la regolamentazione identità digitale blockchain in Cina, in vigore dal 1° marzo 2027.",
-      "image": "https://cryptonomist.ch/wp-content/uploads/2026/11/china-blockchain-identity-regulations-1.webp"
-    },
-    {
-      "title": "US goods trade deficit deteriorates further as AI helps to lift imports to record high",
+      "title": "Mexico weighs the limits of politically popular wage strategy",
       "source": "Reuters",
       "category": "mercati",
-      "published": "Fri, 27 Nov 2026 16:52:21 GMT",
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPOUhkOFctdmNWVmE4V25NYVFPXy1fbmpLZnJubGRnZDZQVkk1alZaNE1hMjNJMkVxMFY5aFZVclJnTmM5WkhEVjM0OUFlMEVXc2pLX3VGMzBZOVFuZ0JqWHFTWWROTmY5dkFzMDdSTFR4THE2WEt6dmd6ZVVob1kwOFdyUHpvaVZndmExTTEtbG80VVN4?oc=5",
-      "summary": "US goods trade deficit deteriorates further as AI helps to lift imports to record high &nbsp;&nbsp; Reuters",
-      "image": null
-    },
-    {
-      "title": "Anthropic Stock Jumps to Reveal Its True Place in the AI Trade",
-      "source": "Barron's",
-      "category": "mercati",
-      "published": "Fri, 27 Nov 2026 15:32:00 GMT",
-      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9mbEc0WGNCdmFyMHpucHVpbS05ZjVTNWxaRHdvM1BrMXNFaWJJYUlpYTR5VkhQLXloS1kxWmZ2TTVfQnpUbWYweVhjN2dXS20zVHVmS016WWtBZERIU2hnVUthUmxmOXJfTWFWOXM5Q1V2b044?oc=5",
-      "summary": "Anthropic Stock Jumps to Reveal Its True Place in the AI Trade &nbsp;&nbsp; Barron's",
-      "image": null
-    },
-    {
-      "title": "Nvidia Stock Gains. It’s Still Finding Its Floor With Huang 2.0.",
-      "source": "Barron's",
-      "category": "mercati",
-      "published": "Fri, 27 Nov 2026 15:26:00 GMT",
-      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1qVUI0cGtEYUtyUERNQk1nMElsa0dsZzBGOUJoM0Z3SGFpZE1saHJ3QTVBM0N5M29ISzJhc3RhaUw4cmkwa2Q4UHBoV3V1TzA3LTlHU3dpMEF3d0dJd0YxVDIzWXM5eWhUY24xSVkxeEFkR25R?oc=5",
-      "summary": "Nvidia Stock Gains. It’s Still Finding Its Floor With Huang 2.0. &nbsp;&nbsp; Barron's",
+      "published": "Fri, 27 Nov 2026 15:43:34 GMT",
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNeTYwTU82bUJwMkxzaTV4UEFUOGJSaWR4RUphb25wR0hIZ00xSENUdnNHaUFrNHJqQ2VZcXJkVTd2dG1oZjdodHllMWZGSWZnZXVseGZNOW5YWUV4OEVtZVR2YkU2MWdPOEhBbGh0cDZ1RjZKc01SYUdpSURxbWFUVFFmZV9qdmJ3T2ljMmhqLVNoTmRhOTFzMjJpRlFnZ0ltRGZIYnJiaXQ?oc=5",
+      "summary": "Mexico weighs the limits of politically popular wage strategy &nbsp;&nbsp; Reuters",
       "image": null
     },
     {
@@ -2204,15 +2249,6 @@
       "image": null
     },
     {
-      "title": "Prezzo Bitcoin: si ferma l’ondata di paura estrema, ma le risposte arriveranno lunedì",
-      "source": "The Cryptonomist",
-      "category": "crypto",
-      "published": "Fri, 27 Nov 2026 14:52:06 +0000",
-      "link": "https://cryptonomist.ch/2026/11/27/prezzo-bitcoin-paura-estrema-lunedi/",
-      "summary": "Il Prezzo Bitcoin ferma il panico estremo, ma il mercato resta laterale: solo lunedì, con la piena riapertura delle borse USA, si capirà la direzione.",
-      "image": "https://cryptonomist.ch/wp-content/uploads/2026/11/prezzo-bitcoin-paura-estrema-lunedi.webp"
-    },
-    {
       "title": "Blockchain, dalle sperimentazioni all’operatività. Raddoppia l’uso delle stablecoin nelle imprese",
       "source": "FinanzaOnline",
       "category": "italia",
@@ -2229,42 +2265,6 @@
       "link": "https://www.technologyreview.com/2026/11/27/1149960/the-download-the-download-innovators-under-35-nominations-bionic-hand/",
       "summary": "This is today&#8217;s edition of The Download, our weekday newsletter that provides a daily dose of what&#8217;s going on in the world of technology. Our 2027 Innovators Under 35 competition is now open Every year, MIT Technology Review honors 35 of the world&#8217;s brightest yo",
       "image": "https://wp.technologyreview.com/wp-content/uploads/2026/02/MITcarscams.jpg?w=840"
-    },
-    {
-      "title": "Anthropic sotto il prezzo dell’Ipo, i dubbi del mercato sull’AI",
-      "source": "FinanzaOnline",
-      "category": "italia",
-      "published": "Fri, 27 Nov 2026 10:58:44 +0000",
-      "link": "https://www.finanzaonline.com/notizie/anthropic-sotto-il-prezzo-dellipo-i-dubbi-del-mercato-sullai",
-      "summary": "Dopo il debutto da record al Nasdaq, il titolo perde terreno. Per Brett Winton di ARK Invest, gli investitori sottovalutano la crescita della domanda di servizi AI e le potenzialità di ricavi delle infrastrutture di calcolo.",
-      "image": null
-    },
-    {
-      "title": "Borsa: Tokyo, apertura in aumento (+0,39%)",
-      "source": "ANSA Economia",
-      "category": "italia",
-      "published": "Fri, 27 Nov 2026 01:10:12 +0100",
-      "link": "https://www.ansa.it/sito/notizie/economia/2026/11/27/borsa-tokyo-apertura-in-aumento-039_3695bcbd-aa6a-4e1e-a07c-320e3ff6c559.html",
-      "summary": "Tecnologia in accelerazione, yen stabile su dollaro ed euro",
-      "image": null
-    },
-    {
-      "title": "Nvidia hits pause on chip shipments to Southeast Asia",
-      "source": "TechCrunch",
-      "category": "tech",
-      "published": "Thu, 26 Nov 2026 20:03:54 +0000",
-      "link": "https://techcrunch.com/2026/11/26/nvidia-hits-pause-on-chip-shipments-to-southeast-asia/",
-      "summary": "Nvidia has told manufacturing partners to pause server shipments to Malaysia, Singapore, Thailand and Indonesia as the U.S. tightens its push to keep AI chips out of China.",
-      "image": null
-    },
-    {
-      "title": "The Download: Better bionic hands and AI’s natural-gas boom",
-      "source": "MIT Technology Review",
-      "category": "scienza",
-      "published": "Thu, 26 Nov 2026 13:10:00 +0000",
-      "link": "https://www.technologyreview.com/2026/11/26/1149934/the-download-better-bionic-hands-ai-natural-gas-boom/",
-      "summary": "This is today&#8217;s edition of The Download, our weekday newsletter that provides a daily dose of what&#8217;s going on in the world of technology. The next generation of bionic hands is here—and they can feel Avi Davidson lost his left hand as a teenager. Since then, he&#8217;",
-      "image": "https://wp.technologyreview.com/wp-content/uploads/2026/08/vincentkilbride-mit-technology-review-ai-puzzles.jpg?w=840"
     },
     {
       "title": "History’s warning lesson for Anthropic",
@@ -2303,37 +2303,37 @@
       "image": null
     }
   ],
-  "generated_at": "2026-11-28 08:28:19",
+  "generated_at": "2026-11-28 20:53:18",
   "markets_brief": {
     "items": [
       {
-        "title": "RBI Steps Up Gold Loan Scrutiny as Bullion Rout Signals Strain",
-        "source": "Bloomberg",
-        "link": "https://www.bloomberg.com/news/articles/2026-11-28/rbi-steps-up-gold-loan-scrutiny-as-bullion-rout-signals-strain"
+        "title": "My husband spent $80,000 on a boat, yet says my plans for a $100,000 pottery studio are irresponsible. Who’s right?",
+        "source": "MarketWatch",
+        "link": "https://www.marketwatch.com/story/my-husband-spent-80-000-on-a-boat-yet-says-my-plans-for-a-100-000-pottery-studio-are-irresponsible-whos-right-1a69436a?mod=mw_rss_topstories"
       },
       {
-        "title": "Saudi Arabia shifts Vision 2030 spending amid economic and security pressure",
-        "source": "CNBC",
-        "link": "https://www.cnbc.com/2026/11/28/saudi-arabia-vision-2030-spending.html"
+        "title": "Report: Bureau Of Prisons Got Billions But Problems Persist",
+        "source": "Forbes",
+        "link": "https://www.forbes.com/sites/walterpavlo/2026/11/28/report-bureau-of-prisons-got-billions-but-problems-persist/"
       },
       {
-        "title": "Africa’s richest man is taking his mega-refinery public in a blockbuster IPO",
-        "source": "CNBC",
-        "link": "https://www.cnbc.com/2026/11/28/dangote-refinery-oil-ipo-nigeria-africa-energy.html"
-      },
-      {
-        "title": "Iran hitting same ships twice to deter traffic from Strait of Hormuz",
+        "title": "Netanyahu offers Eisenkot first turn as prime minister in grand coalition bid",
         "source": "Financial Times",
-        "link": "https://www.ft.com/content/f9c4da80-cc2c-4b0b-b083-b7acd0337790?syn-25a6b1a6=1"
+        "link": "https://www.ft.com/content/26da81df-9d4c-48d4-b72b-081090948649?syn-25a6b1a6=1"
       },
       {
-        "title": "US military repelled drones at RAF base",
-        "source": "Financial Times",
-        "link": "https://www.ft.com/content/57795d58-2b9e-45cb-81e3-6c63aee434a4?syn-25a6b1a6=1"
+        "title": "A 66-year-old nurse is facing down retirement with just $500 saved. Who’s to blame?",
+        "source": "MarketWatch",
+        "link": "https://www.marketwatch.com/story/a-66-year-old-nurse-faces-retirement-with-just-500-saved-whos-to-blame-4249a0fd?mod=mw_rss_topstories"
+      },
+      {
+        "title": "It’s Boom Times for Old TV Shows. New TV, Not So Much.",
+        "source": "The New York Times",
+        "link": "https://www.nytimes.com/2026/11/27/business/media/old-tv-shows-mad-men.html"
       }
     ],
-    "prose_html": "<p>I segnali di stress nei mercati emergenti si moltiplicano su più fronti. La banca centrale indiana sta intensificando il controllo sui prestiti garantiti da oro mentre i prezzi del bullion scendono, mentre l&#x27;Arabia Saudita sta ricalibrando i piani di spesa di Vision 2030 di fronte a pressioni economiche e di sicurezza. Nel frattempo, le tensioni geopolitiche minacciano i flussi energetici globali: l&#x27;Iran sta colpendo ripetutamente le stesse navi nello Stretto di Hormuz per scoraggiare il traffico marittimo, e le forze militari statunitensi hanno respinto attacchi di droni presso le basi RAF. In questo contesto di instabilità regionale, l&#x27;uomo più ricco dell&#x27;Africa sta procedendo con un&#x27;IPO da record per la sua mega-raffineria, scommettendo sulla domanda energetica di lungo termine nonostante la volatilità nel breve termine.</p>",
-    "prose_html_en": "<p>Emerging-market stress signals are mounting across multiple fronts. India&#x27;s central bank is tightening scrutiny of gold loans as bullion prices fall, while Saudi Arabia is recalibrating Vision 2030 spending plans amid economic and security headwinds. Meanwhile, geopolitical tensions threaten global energy flows: Iran is targeting the same vessels repeatedly in the Strait of Hormuz to discourage shipping traffic, and US military forces repelled drone attacks at RAF bases. Against this backdrop of regional instability, Africa&#x27;s richest man is moving ahead with a blockbuster IPO for his mega-refinery, betting on long-term energy demand despite near-term volatility.</p>"
+    "prose_html": "<p>Questi titoli non costituiscono notizie di mercato o macroeconomiche adatte a una newsletter sui mercati USA. La raccolta include colonne di consigli finanziari personali, una storia politica domestica, uno sviluppo politico internazionale e un trend dell&#x27;industria dell&#x27;intrattenimento—nessuno dei quali rappresenta dati di mercato azionabili, indicatori economici o movimenti dei mercati finanziari che informerebbero decisioni di investimento o trading.</p>",
+    "prose_html_en": "<p>These headlines do not constitute market or macroeconomic news suitable for a US-markets newsletter. The collection includes personal finance advice columns, a domestic political story, an international political development, and an entertainment industry trend—none of which represent actionable market data, economic indicators, or financial market movements that would inform investment or trading decisions.</p>"
   },
   "live_close_movers": {
     "captured_at": "2026-11-27T21:07:03Z",
