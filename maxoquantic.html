@@ -1,0 +1,3241 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maxoquantic Scoring</title>
+<style>
+/* ==========================================================================
+   SCREENER — la pagina che usa tutto il motore.
+   Stile racchiuso in .sk-root: incollabile in un sito esistente senza
+   toccare il resto. Nessuna dipendenza, nessun CDN, nessuna build.
+   ========================================================================== */
+/* --------------------------------------------------------------------------
+   PALETTE E SFONDO: gli stessi di US Markets Daily (templates/style.css di
+   quel progetto), ricopiati qui perche' le due pagine si assomiglino davvero.
+   Quel progetto non e' stato toccato: questa e' una copia dei suoi valori.
+
+   Nota: la sorgente USA `var(--mono)`, `var(--border-strong)` e
+   `var(--accent-glow)` senza definirle da nessuna parte. Sono riprodotte cosi'
+   come sono — una var non definita rende il font ereditato e il bordo del
+   colore del testo — perche' l'obiettivo e' lo stesso RENDERING, non un CSS
+   piu' corretto di quello che si vuole imitare.
+   -------------------------------------------------------------------------- */
+:root{
+  /* La pagina parte CHIARA. Sono gli stessi valori del tema chiaro di US
+     Markets Daily; il fondo scuro resta a un clic, con il pulsante «Tema»,
+     e la scelta viene ricordata dal browser. */
+  --bg:#f5f6f8; --panel:#ffffff; --panel-2:#f0f1f4; --border-c:#e0e2e8;
+  --textc:#0a0934; --mutedc:#6b7280; --accentc:#2f55e8;
+  --greenc:#0f9d46; --redc:#d33a3a; --yellowc:#c98a06;
+}
+@media (prefers-color-scheme: dark){
+  :root:where([data-theme="dark"]){
+    --bg:#0b0d12; --panel:#12151c; --panel-2:#171b24; --border-c:#262b36;
+    --textc:#e8eaed; --mutedc:#8a90a0; --accentc:#5b8def;
+    --greenc:#22c55e; --redc:#ef4444; --yellowc:#f5c542;
+  }
+}
+:root[data-theme="light"]{
+  --bg:#f5f6f8; --panel:#ffffff; --panel-2:#f0f1f4; --border-c:#e0e2e8;
+  --textc:#0a0934; --mutedc:#6b7280; --accentc:#2f55e8;
+  --greenc:#0f9d46; --redc:#d33a3a; --yellowc:#c98a06;
+}
+:root[data-theme="dark"]{
+  --bg:#0b0d12; --panel:#12151c; --panel-2:#171b24; --border-c:#262b36;
+  --textc:#e8eaed; --mutedc:#8a90a0; --accentc:#5b8def;
+  --greenc:#22c55e; --redc:#ef4444; --yellowc:#f5c542;
+}
+
+*{box-sizing:border-box}
+body{ margin:0; padding-bottom:24px;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  background:var(--bg); color:var(--textc); overflow-wrap:break-word; }
+
+/* il campo stellare, la vignettatura e la grana: identici alla sorgente */
+#stars{ position:fixed; inset:0; z-index:0; display:block; pointer-events:none; opacity:.55; }
+.vignette{ position:fixed; inset:0; z-index:1; pointer-events:none;
+  background: radial-gradient(120% 90% at 50% 0%, transparent 0%, transparent 38%, rgba(5,6,10,.5) 68%, rgba(5,6,10,.92) 100%), radial-gradient(55% 40% at 50% 0%, rgba(91,141,239,.08), transparent 70%); }
+.grain{ position:fixed; inset:0; z-index:2; pointer-events:none; opacity:.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+/* Il campo stellare, la vignettatura e la grana sono fatti per un fondo scuro:
+   sul chiaro sporcherebbero e basta. Si accendono solo nel tema scuro. */
+.vignette,.grain,#stars{ opacity:0; }
+:root[data-theme="dark"] .vignette{ opacity:1; }
+:root[data-theme="dark"] .grain{ opacity:.04; }
+:root[data-theme="dark"] #stars{ opacity:.55; }
+
+/* barra in alto, a filo di pagina, come nella sorgente */
+.site-nav{ position:sticky; top:0; z-index:40; display:flex; align-items:center;
+  justify-content:space-between; gap:20px; padding:14px clamp(16px,4vw,48px);
+  margin:0 0 8px; width:100%;
+  background:linear-gradient(to bottom, rgba(255,255,255,.96), rgba(255,255,255,.82));
+  backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border-c); }
+:root[data-theme="dark"] .site-nav{ background:linear-gradient(to bottom, rgba(5,6,10,.92), rgba(5,6,10,.72)); }
+.site-nav .brand{ display:flex; align-items:center; gap:9px; font-family:var(--mono);
+  font-size:.86rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase; }
+.nav-links{ display:flex; gap:22px; align-items:center; }
+.nav-link{ font-family:var(--mono); font-size:.74rem; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--mutedc); text-decoration:none; cursor:pointer;
+  background:none; border:0; padding:0; }
+.nav-link:hover,.nav-link.active{ color:var(--textc); }
+.nav-link.live-link{ display:inline-flex; align-items:center; gap:7px; }
+.live-dot{ width:8px; height:8px; border-radius:50%; background:#ff4d4d;
+  box-shadow:0 0 8px #ff4d4d; animation:v2pulse 1.6s ease-in-out infinite; display:inline-block; }
+/* Senza questa riga il pallino resta acceso anche di sabato: il codice lo marca
+   hidden, ma "display:inline-block" qui sopra e' piu' forte del display:none che
+   il browser applica a [hidden], e vince il CSS. Il rosso diceva "il mercato si
+   muove" a mercato chiuso. */
+.live-dot[hidden]{ display:none; }
+@keyframes v2pulse{ 0%,100%{opacity:1} 50%{opacity:.35} }
+.lang-toggle{ display:flex; gap:6px; flex-wrap:wrap; }
+.lang-chip{ border:1px solid var(--border-c); background:var(--panel); padding:5px 12px;
+  font-size:.76rem; text-transform:uppercase; letter-spacing:.04em; cursor:pointer;
+  color:var(--textc); user-select:none; }
+.lang-chip.active{ background:var(--textc); color:var(--bg); border-color:var(--textc); }
+@media (max-width:780px){
+  .site-nav{ flex-wrap:wrap; row-gap:9px; padding-top:10px; padding-bottom:10px; }
+  .nav-links{ order:3; width:100%; flex-wrap:wrap; gap:8px 16px; justify-content:flex-start; }
+  .nav-link{ font-size:.68rem; letter-spacing:.05em; }
+}
+
+/* --------------------------------------------------------------------------
+   Lo screener eredita quella palette: i suoi nomi interni restano, cosi' tutto
+   il resto del foglio di stile non cambia di una riga.
+   -------------------------------------------------------------------------- */
+.sk-root{
+  position:relative; z-index:3;
+  --surface:var(--panel); --plane:transparent; --raise:var(--panel-2);
+  --ink:var(--textc); --ink2:color-mix(in srgb, var(--textc) 72%, var(--mutedc));
+  --muted:var(--mutedc);
+  --grid:var(--border-c); --axis:var(--border-c); --border:var(--border-c);
+  --accent:var(--accentc);
+  --accent-soft:color-mix(in srgb, var(--accentc) 26%, var(--panel));
+  --accent-deep:color-mix(in srgb, var(--accentc) 70%, var(--textc));
+  --good:var(--greenc); --warn:var(--yellowc); --crit:var(--redc);
+  --up:var(--greenc); --down:var(--redc);
+  --r:10px;
+  font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  color:var(--ink); background:var(--plane); box-sizing:border-box;
+  padding:clamp(12px,2vw,24px); max-width:1400px; margin:0 auto;
+}
+.sk-root *{box-sizing:border-box}
+.sk-root h1{font-size:clamp(19px,2.2vw,25px); margin:0 0 3px; letter-spacing:-.01em}
+.sk-root h2{font-size:15px; margin:0 0 10px; letter-spacing:-.005em}
+.sk-root h3{font-size:13px; margin:0 0 6px}
+.sk-card{background:var(--surface); border:1px solid var(--border); border-radius:var(--r)}
+.sk-note{color:var(--muted); font-size:12px; margin:0}
+.sk-sub{color:var(--ink2); margin:0}
+.sk-root button{font:inherit}
+
+/* ------------------------------------------------------------- testata */
+.sk-top{display:flex; gap:14px; align-items:flex-start; flex-wrap:wrap; margin-bottom:12px}
+.sk-top .t{flex:1 1 340px; min-width:0}
+.sk-badges{display:flex; gap:6px; flex-wrap:wrap; margin-top:6px}
+.sk-badge{font-size:11.5px; color:var(--ink2); background:var(--surface);
+  border:1px solid var(--border); border-radius:99px; padding:2px 9px; white-space:nowrap}
+.sk-badge.hot{border-color:var(--accent); color:var(--accent)}
+.sk-badge.bad{border-color:var(--crit); color:var(--crit)}
+#sk-demo{margin:0 0 10px; padding:9px 13px; border-radius:8px; font-size:13px;
+  background:color-mix(in srgb, var(--crit) 13%, var(--surface));
+  border:1px solid color-mix(in srgb, var(--crit) 35%, transparent)}
+
+/* ------------------------------------------------- schede (le classifiche) */
+/* Yahoo le presenta come screener diversi (Most Actives, Top Gainers, Top
+   Losers...). Qui sono lo stesso universo riordinato, e la pagina lo dice:
+   sono 150 titoli sempre gli stessi, cambia la colonna su cui si ordina. */
+.sk-tabs{display:flex; gap:2px; flex-wrap:wrap; margin-bottom:10px;
+  border-bottom:1px solid var(--grid)}
+.sk-tab{background:transparent; border:0; border-bottom:2px solid transparent;
+  color:var(--ink2); padding:8px 13px; cursor:pointer; font-size:13.5px; border-radius:6px 6px 0 0}
+.sk-tab:hover{color:var(--ink); background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.sk-tab.on{color:var(--accent); border-bottom-color:var(--accent); font-weight:600}
+
+/* ------------------------------------------------------------- filtri */
+.sk-filters{padding:12px 14px; margin-bottom:10px}
+.sk-frow{display:flex; gap:8px; flex-wrap:wrap; align-items:center}
+.sk-root input[type=search],.sk-root input[type=number],.sk-root select{
+  font:inherit; color:var(--ink); background:var(--plane);
+  border:1px solid var(--border); border-radius:8px; padding:6px 9px; min-width:0}
+.sk-root input[type=search]{flex:1 1 220px}
+.sk-root input[type=number]{width:96px; text-align:right; font-variant-numeric:tabular-nums}
+.sk-fld{display:inline-flex; align-items:center; gap:6px; font-size:12.5px; color:var(--ink2)}
+.sk-btn{color:var(--ink2); background:var(--surface); border:1px solid var(--border);
+  border-radius:8px; padding:6px 11px; cursor:pointer}
+.sk-btn:hover{color:var(--accent); border-color:var(--accent)}
+.sk-btn.on{background:var(--accent); border-color:var(--accent); color:#fff}
+.sk-btn.primary{background:var(--accent); border-color:var(--accent); color:#fff; font-weight:600}
+.sk-btn.primary:hover{color:#fff; filter:brightness(1.08)}
+.sk-btn:disabled{opacity:.45; cursor:not-allowed}
+.sk-btn.sm{padding:4px 9px; font-size:12px}
+.sk-chk{display:inline-flex; align-items:center; gap:6px; color:var(--ink2); font-size:12.5px; cursor:pointer}
+.sk-active-filters{margin-top:9px; padding-top:9px; border-top:1px dashed var(--grid);
+  display:flex; gap:6px; flex-wrap:wrap; align-items:center; font-size:12px; color:var(--ink2)}
+.sk-chip{display:inline-flex; align-items:center; gap:5px; background:var(--accent-soft);
+  color:var(--accent-deep); border-radius:99px; padding:2px 4px 2px 9px; font-size:11.5px}
+.sk-chip button{border:0; background:transparent; color:inherit; cursor:pointer;
+  font-size:13px; line-height:1; padding:0 4px}
+
+/* ------------------------------------------------------------- toolbar */
+.sk-tools{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:0 0 8px}
+.sk-views{display:flex; gap:4px; flex-wrap:wrap}
+.sk-count{color:var(--muted); font-size:12px; margin-left:auto}
+
+/* ------------------------------------------------------------- tabella */
+.sk-scroll{overflow:auto; max-height:72vh; border:1px solid var(--border);
+  border-radius:var(--r); background:var(--surface)}
+.sk-table{border-collapse:separate; border-spacing:0; width:100%; font-variant-numeric:tabular-nums}
+.sk-table th,.sk-table td{padding:8px 11px; text-align:right; white-space:nowrap;
+  border-bottom:1px solid var(--grid)}
+.sk-table th{position:sticky; top:0; z-index:3; background:var(--surface);
+  border-bottom:1px solid var(--axis); font-weight:600; font-size:11.5px;
+  color:var(--ink2); cursor:pointer; user-select:none}
+.sk-table th:hover{color:var(--ink)}
+.sk-table th.sorted{color:var(--accent)}
+.sk-table th.l,.sk-table td.l{text-align:left}
+.sk-table tbody tr{cursor:pointer}
+.sk-table tbody tr:hover td{background:color-mix(in srgb, var(--accent) 6%, transparent)}
+.sk-table tbody tr.sel td{background:color-mix(in srgb, var(--accent) 11%, transparent)}
+.sk-table tbody tr.dim td{color:var(--muted)}
+/* prime due colonne bloccate a sinistra, come negli screener veri */
+.sk-table th.p1,.sk-table td.p1{position:sticky; left:0; z-index:2; background:var(--surface)}
+.sk-table th.p2,.sk-table td.p2{position:sticky; left:46px; z-index:2; background:var(--surface)}
+.sk-table th.p1,.sk-table th.p2{z-index:4}
+.sk-table td.p2{font-weight:600}
+.sk-table tbody tr:hover td.p1,.sk-table tbody tr:hover td.p2{
+  background:color-mix(in srgb, var(--accent) 6%, var(--surface))}
+.sk-th-in{display:inline-flex; align-items:center; gap:4px}
+.sk-i{width:15px; height:15px; flex:none; border-radius:50%; border:1px solid var(--axis);
+  background:transparent; color:var(--muted); font-size:10px; line-height:13px;
+  font-weight:700; cursor:pointer; padding:0; font-family:inherit}
+.sk-i:hover,.sk-i[aria-expanded=true]{background:var(--accent); border-color:var(--accent); color:#fff}
+.sk-tick{color:var(--muted); font-weight:400}
+.sk-arr{color:var(--accent); font-size:9px}
+.sk-w{font-size:9.5px; color:var(--accent); border:1px solid var(--accent-soft);
+  border-radius:4px; padding:0 3px; font-weight:700}
+.sk-pos{color:var(--up)} .sk-neg{color:var(--down)}
+/* il ticker si legge come un identificativo, non come testo qualunque:
+   negli screener e' sempre la colonna su cui cade l'occhio per prima */
+.sk-table td.p2{color:var(--accent)}
+/* intervallo 52 settimane: la colonna "52 Week Range" di Yahoo. Un numero
+   solo non direbbe se l'intervallo e' largo o stretto, quindi si disegna. */
+.sk-r52{display:inline-flex; align-items:center; gap:6px; justify-content:flex-end}
+.sk-r52 .lo,.sk-r52 .hi{font-size:11px; color:var(--muted); min-width:38px}
+.sk-r52 .lo{text-align:right} .sk-r52 .hi{text-align:left}
+.sk-r52 .trk{position:relative; width:62px; height:5px; border-radius:3px;
+  background:linear-gradient(90deg,var(--accent-soft),var(--accent))}
+.sk-r52 .mk{position:absolute; top:-3px; width:3px; height:11px; border-radius:2px;
+  background:var(--ink); transform:translateX(-1px)}
+
+.sk-meter{display:inline-flex; align-items:center; gap:7px; justify-content:flex-end}
+.sk-meter .trk{width:56px; height:8px; border-radius:4px; background:var(--accent-soft); overflow:hidden}
+.sk-meter .fil{display:block; height:100%; border-radius:4px; background:var(--accent)}
+.sk-meter .val{min-width:30px; text-align:right; font-weight:600}
+.sk-cov{display:inline-flex; align-items:center; gap:5px; font-size:12px; color:var(--ink2)}
+.sk-dot{width:8px; height:8px; border-radius:50%; flex:none}
+.sk-dot.ok{background:var(--good)} .sk-dot.mid{background:var(--warn)} .sk-dot.low{background:var(--crit)}
+.sk-empty{padding:44px 16px; text-align:center; color:var(--muted)}
+
+/* il box esplicativo sotto l'intestazione */
+tr.sk-boxrow td{padding:0; border-bottom:1px solid var(--axis);
+  background:color-mix(in srgb, var(--accent) 5%, var(--surface))}
+.sk-box{padding:14px 16px; position:relative}
+.sk-table th.sk-hi{background:color-mix(in srgb, var(--accent) 12%, var(--surface)); color:var(--ink)}
+.sk-box-h{display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; margin-bottom:8px}
+.sk-box-g{display:grid; gap:10px 18px; grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  white-space:normal; text-align:left; max-width:1000px}
+.sk-box-g dt{font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin-bottom:2px}
+.sk-box-g dd{margin:0; color:var(--ink2); font-size:13px; line-height:1.45}
+.sk-box-g .warn dt{color:var(--crit)}
+.sk-box-close{position:absolute; top:8px; right:10px}
+
+/* ------------------------------------------------------------- paginazione */
+.sk-pag{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:9px;
+  font-size:12.5px; color:var(--ink2)}
+.sk-pag .sp{flex:1}
+
+/* ------------------------------------------------------------- pannelli */
+.sk-grid{display:grid; gap:14px; grid-template-columns:1fr; margin-top:16px}
+@media (min-width:1080px){ .sk-grid.two{grid-template-columns:1.05fr .95fr} }
+.sk-pane{padding:14px 16px}
+.sk-pane>header{display:flex; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap}
+.sk-pane>header h2{margin:0}
+.sk-pane>header .sp{flex:1}
+
+/* pesi */
+table.sk-pesi{width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums}
+table.sk-pesi th,table.sk-pesi td{padding:5px 7px; border-bottom:1px solid var(--grid); text-align:right}
+table.sk-pesi th{font-size:10.5px; text-transform:uppercase; letter-spacing:.05em;
+  color:var(--muted); font-weight:600}
+table.sk-pesi td:first-child,table.sk-pesi th:first-child{text-align:left}
+table.sk-pesi tr.off td:first-child{color:var(--muted)}
+table.sk-pesi tr.nodata{opacity:.5}
+table.sk-pesi input[type=range]{width:98px; vertical-align:middle; accent-color:var(--accent)}
+table.sk-pesi input[type=number]{width:68px; padding:3px 6px}
+.sk-grp td{background:color-mix(in srgb,var(--accent) 5%,var(--surface)); font-size:10.5px;
+  text-transform:uppercase; letter-spacing:.07em; color:var(--ink2); font-weight:600}
+.sk-dir{display:inline-block; width:14px; color:var(--muted); font-weight:600}
+.sk-msg{padding:9px 12px; border-radius:8px; font-size:12.5px; margin-top:9px; display:none}
+.sk-msg.ok{display:block; background:color-mix(in srgb,var(--good) 14%,var(--surface))}
+.sk-msg.err{display:block; background:color-mix(in srgb,var(--crit) 14%,var(--surface))}
+
+/* dettaglio */
+.sk-brk{width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; margin-top:9px}
+.sk-brk td,.sk-brk th{padding:4px 7px; border-bottom:1px solid var(--grid); font-size:12.5px; text-align:right}
+.sk-brk th{font-size:10.5px; color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:.05em}
+.sk-brk td:first-child,.sk-brk th:first-child{text-align:left}
+.sk-brk .bar{width:64px; height:6px; border-radius:3px; background:var(--accent-soft);
+  display:inline-block; vertical-align:middle}
+.sk-brk .bar>i{display:block; height:100%; border-radius:3px; background:var(--accent)}
+.sk-brk tr.miss td{color:var(--muted)}
+
+/* motore */
+.sk-cmds{display:flex; gap:7px; flex-wrap:wrap}
+.sk-console{margin-top:10px; border:1px solid var(--grid); border-radius:8px; overflow:hidden}
+.sk-console .bar{display:flex; align-items:center; gap:9px; padding:7px 11px;
+  border-bottom:1px solid var(--grid); background:color-mix(in srgb,var(--accent) 4%,var(--surface));
+  font-size:12.5px}
+.sk-console .bar .sp{flex:1}
+.sk-console pre{margin:0; padding:11px 13px; max-height:230px; overflow:auto; white-space:pre-wrap;
+  word-break:break-word; font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace; color:var(--ink2)}
+.spin{width:11px;height:11px;border-radius:50%;border:2px solid var(--accent-soft);
+  border-top-color:var(--accent); animation:sk-g .8s linear infinite; flex:none}
+@keyframes sk-g{to{transform:rotate(360deg)}}
+
+/* ------------------------------------------------- barra dei comandi */
+/* I comandi stanno IN CIMA e sono grandi: sono la cosa che si usa ogni
+   giorno. Ogni pulsante dice cosa fa e quanto ci mette, cosi' non serve
+   sapere che sotto c'e' una riga di comando. */
+.sk-run{margin:0 0 12px; padding:13px 15px}
+.sk-run>header{display:flex; align-items:center; gap:8px; margin-bottom:11px; flex-wrap:wrap}
+.sk-run>header h2{margin:0}
+.sk-run>header .sp{flex:1}
+.sk-acts{display:grid; gap:8px; grid-template-columns:repeat(auto-fill,minmax(212px,1fr))}
+.sk-act{display:flex; flex-direction:column; align-items:flex-start; gap:2px; text-align:left;
+  padding:10px 12px; border:1px solid var(--border); border-radius:9px;
+  background:var(--surface); color:var(--ink); cursor:pointer; min-height:60px}
+.sk-act b{font-size:13.5px; font-weight:600; display:block}
+.sk-act span{font-size:11.5px; color:var(--muted); line-height:1.35; white-space:normal}
+.sk-act:hover:not(:disabled){border-color:var(--accent); background:color-mix(in srgb,var(--accent) 6%,var(--surface))}
+.sk-act.primary{background:var(--accent); border-color:var(--accent); grid-column:span 2}
+.sk-act.primary b{font-size:15px; color:#fff}
+.sk-act.primary span{color:#fff; opacity:.88}
+.sk-act.primary:hover:not(:disabled){background:var(--accent); filter:brightness(1.08)}
+.sk-act:disabled{opacity:.45; cursor:not-allowed}
+@media (max-width:640px){ .sk-act.primary{grid-column:span 1} }
+.sk-run details>summary{cursor:pointer; color:var(--ink2); font-size:12.5px; padding:6px 0}
+.sk-nopanel{margin-top:10px; padding:10px 13px; border-radius:8px; font-size:12.5px;
+  color:var(--ink2); background:color-mix(in srgb,var(--warn) 12%,var(--surface));
+  border:1px solid color-mix(in srgb,var(--warn) 35%,transparent)}
+.sk-panel-acceso{margin-top:10px; padding:12px 14px; border-radius:8px; font-size:13px;
+  color:var(--ink); background:color-mix(in srgb,var(--good) 13%,var(--surface));
+  border:1px solid color-mix(in srgb,var(--good) 40%,transparent)}
+.sk-seduta{display:inline-flex; align-items:center; gap:6px; font-weight:600; color:var(--ink)}
+.sk-badge.ok{border-color:var(--good); color:var(--good)}
+
+/* glossario */
+.sk-gloss{display:grid; gap:11px; grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.sk-gcard{padding:13px 15px}
+.sk-gcard .sk-box-g{grid-template-columns:1fr; gap:7px}
+.sk-grp-t{font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted);
+  margin:20px 0 8px; border-bottom:1px solid var(--grid); padding-bottom:4px}
+details.sk-fold>summary{cursor:pointer; color:var(--ink2); font-size:13px; padding:4px 0}
+</style>
+</head>
+<body>
+
+<!-- Sfondo: le tre superfici sovrapposte di US Markets Daily. -->
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="site-nav" id="siteNav">
+  <div class="brand"><span aria-hidden="true">&#128640;</span> <span id="nav-brand" data-i18n="nav_brand">Maxoquantic Scoring</span></div>
+  <nav class="nav-links" aria-label="Sezioni">
+    <button type="button" class="nav-link live-link active" data-vista="chiusura" id="nav-chiusura"><span class="live-dot" id="punto-chiusura" hidden></span><span id="etichetta-chiusura">Chiusura</span></button>
+    <button type="button" class="nav-link live-link" data-vista="premarket" id="nav-premarket"><span class="live-dot" id="punto-pre" hidden></span><span data-i18n="nav_pre">Pre-mercato</span></button>
+    <button type="button" class="nav-link" data-vista="maxocoerenza" id="nav-coerenza"><span data-i18n="nav_coerenza">Maxocoerenza</span></button>
+    <button type="button" class="nav-link" data-vista="maxoleva" id="nav-leva"><span data-i18n="nav_leva">Maxoleva</span></button>
+  </nav>
+  <div class="lang-toggle" id="langToggle">
+    <div class="lang-chip" data-lang="en">EN</div>
+    <div class="lang-chip active" data-lang="it">IT</div>
+  </div>
+</header>
+
+<!-- ===================== INIZIO PEZZO DA INCOLLARE ===================== -->
+<section class="sk-root" id="sk-root" aria-labelledby="sk-title">
+
+  <div class="sk-top">
+    <div class="t">
+      <h1 id="sk-title" data-i18n="titolo">I titoli più attivi — per denaro scambiato, con punteggio</h1>
+      <p class="sk-sub" id="sk-seduta" data-i18n="caricamento">Caricamento…</p>
+      <p class="sk-note" id="sk-meta" style="margin-top:3px"></p>
+      <div class="sk-badges" id="sk-badges"></div>
+    </div>
+    <div style="display:flex; gap:7px; align-items:center">
+      <button class="sk-btn sm" id="sk-csv" type="button" data-i18n="csv">Scarica CSV</button>
+      <button class="sk-btn sm" id="sk-theme" type="button" data-i18n="tema">Tema</button>
+    </div>
+  </div>
+
+  <p id="sk-demo" hidden></p>
+
+  <!-- ===================== COMANDI =====================
+       Tutti gli script del progetto, come pulsanti. Funzionano quando la
+       pagina e' servita dal pannello: un HTML aperto con doppio clic non puo'
+       eseguire programmi, e per fortuna. -->
+  <div class="sk-card sk-run" id="sk-engine">
+    <header>
+      <h2 data-i18n="comandi">Comandi</h2>
+      <span class="sk-badge" id="sk-engine-state" data-i18n="pannello_no">pannello non collegato</span>
+      <div class="sp"></div>
+      <button class="sk-btn sm" id="sk-stop" type="button" disabled data-i18n="ferma">Ferma</button>
+    </header>
+    <div class="sk-acts" id="sk-cmds"></div>
+    <div class="sk-nopanel" id="sk-nopanel" hidden></div>
+    <details id="sk-cons-fold">
+      <summary id="sk-cons-sum" data-i18n="console_vuota">Console — nessun comando eseguito</summary>
+      <div class="sk-console" style="margin-top:0">
+        <div class="bar"><div class="spin" id="sk-spin" style="display:none"></div>
+          <b id="sk-cons-t" data-i18n="console">Console</b><span class="sk-note" id="sk-cons-s"></span><div class="sp"></div>
+          <button class="sk-btn sm" id="sk-cons-c" type="button" data-i18n="pulisci">Pulisci</button></div>
+        <pre id="sk-out" data-i18n="niente_eseguito">Nessun comando eseguito in questa pagina.</pre>
+      </div>
+    </details>
+  </div>
+
+  <div class="sk-tabs" id="sk-tabs" role="tablist"></div>
+  <p class="sk-note" id="sk-tab-nota" style="margin:-4px 0 10px"></p>
+
+  <!-- FILTRI: sempre visibili e sempre elencati sotto la riga.
+       E' la differenza deliberata con Yahoo, che ne applica tre senza dirlo. -->
+  <div class="sk-card sk-filters">
+    <div class="sk-frow">
+      <input type="search" id="sk-q" data-i18n-ph="cerca" placeholder="Cerca ticker o azienda" aria-label="Cerca">
+      <select id="sk-sector" aria-label="Settore"><option value="" data-i18n="tutti_settori">Tutti i settori</option></select>
+      <select id="sk-mcap" aria-label="Capitalizzazione">
+        <option value="" data-i18n="qualsiasi_cap">Qualsiasi capitalizzazione</option>
+        <option value="100e9" data-i18n="cap_oltre">Oltre 100 mld $</option>
+        <option value="10e9-100e9" data-i18n="cap_10_100">10 – 100 mld $</option>
+        <option value="2e9-10e9" data-i18n="cap_2_10">2 – 10 mld $</option>
+        <option value="0-2e9" data-i18n="cap_sotto">Sotto 2 mld $</option>
+      </select>
+      <label class="sk-fld"><span data-i18n="f_prezzo">Prezzo min</span> <input type="number" id="sk-price" min="0" step="1" placeholder="0"></label>
+      <label class="sk-fld"><span data-i18n="f_dv">Volume $ min (mln)</span> <input type="number" id="sk-dv" min="0" step="10" placeholder="0"></label>
+      <label class="sk-fld"><span data-i18n="f_chg_min">Variazione % da</span>
+        <input type="number" id="sk-chg-min" step="1" placeholder="-∞"></label>
+      <label class="sk-fld"><span data-i18n="f_chg_max">a</span>
+        <input type="number" id="sk-chg-max" step="1" placeholder="+∞"></label>
+      <label class="sk-fld"><span data-i18n="f_relvol">Volume relativo ≥</span>
+        <input type="number" id="sk-relvol" min="0" step="0.5" placeholder="0"></label>
+      <label class="sk-fld"><span data-i18n="f_score">Punteggio min</span> <input type="number" id="sk-score" min="0" max="100" step="5" placeholder="0"></label>
+      <label class="sk-chk"><input type="checkbox" id="sk-rel" checked> <span data-i18n="f_rel">Solo dati affidabili</span></label>
+      <button class="sk-btn sm" id="sk-reset" type="button" data-i18n="azzera">Azzera filtri</button>
+    </div>
+    <div class="sk-active-filters" id="sk-chips"></div>
+  </div>
+
+  <div class="sk-tools">
+    <span class="sk-note" style="margin-right:2px" data-i18n="colonne">Colonne:</span>
+    <div class="sk-views" id="sk-views"></div>
+    <span class="sk-count" id="sk-count"></span>
+  </div>
+
+  <div class="sk-scroll">
+    <table class="sk-table" id="sk-table">
+      <thead><tr id="sk-head"></tr></thead>
+      <tbody id="sk-body"></tbody>
+    </table>
+  </div>
+
+  <div class="sk-pag">
+    <span id="sk-range"></span>
+    <button class="sk-btn sm" id="sk-prev" type="button" data-i18n="prec">‹ Precedenti</button>
+    <button class="sk-btn sm" id="sk-next" type="button" data-i18n="succ">Successivi ›</button>
+    <label class="sk-fld"><span data-i18n="righe">righe</span>
+      <select id="sk-per"><option selected>10</option><option>25</option><option>50</option><option>100</option>
+      <option value="0" data-i18n="tutte">tutte</option></select>
+    </label>
+    <div class="sp"></div>
+    <span class="sk-note" data-i18n-html="suggerimento"></span>
+  </div>
+
+  <div class="sk-grid two">
+    <!-- ------------------------------------------------------- PESI -->
+    <div class="sk-card sk-pane">
+      <header>
+        <h2 data-i18n="pesi_titolo">Pesi del punteggio</h2>
+        <span class="sk-badge" id="sk-w-state">pesi del file</span>
+        <div class="sp"></div>
+        <button class="sk-btn sm" id="sk-w-reset" type="button" data-i18n="rileggi">Rileggi dal file</button>
+        <button class="sk-btn sm primary" id="sk-w-save" type="button" hidden data-i18n="salva">Salva in scoring.yml</button>
+      </header>
+      <p class="sk-note" style="margin-bottom:9px" data-i18n-html="pesi_nota"></p>
+      <div class="sk-frow" style="margin-bottom:9px">
+        <span class="sk-note" data-i18n="preimp">Preimpostazioni:</span>
+        <button class="sk-btn sm" data-preset="file" type="button" data-i18n="p_file">del file</button>
+        <button class="sk-btn sm" data-preset="value" type="button" data-i18n="p_value">Valore</button>
+        <button class="sk-btn sm" data-preset="quality" type="button" data-i18n="p_quality">Qualità</button>
+        <button class="sk-btn sm" data-preset="growth" type="button" data-i18n="p_growth">Crescita</button>
+        <button class="sk-btn sm" data-preset="safety" type="button" data-i18n="p_safety">Solidità</button>
+        <button class="sk-btn sm" data-preset="zero" type="button" data-i18n="p_zero">azzera</button>
+      </div>
+      <div style="max-height:420px; overflow:auto">
+        <table class="sk-pesi"><tbody id="sk-pesi"></tbody></table>
+      </div>
+      <p class="sk-note" style="margin-top:9px" id="sk-w-tot"></p>
+      <div class="sk-msg" id="sk-w-msg"></div>
+    </div>
+
+    <!-- --------------------------------------------------- DETTAGLIO -->
+    <div class="sk-card sk-pane" id="sk-detail-pane">
+      <header><h2 data-i18n="scomposizione">Scomposizione del punteggio</h2></header>
+      <div id="sk-detail"><p class="sk-note" data-i18n="seleziona">Seleziona una riga della tabella.</p></div>
+    </div>
+  </div>
+
+  <!-- ------------------------------------------------------ GLOSSARIO -->
+  <details class="sk-fold" style="margin-top:18px">
+    <summary data-i18n-html="glossario"><b>Glossario delle metriche</b> — cos'è, come si legge, dove sbaglia</summary>
+    <div id="sk-gloss" style="margin-top:10px"></div>
+  </details>
+
+  <p class="sk-note" id="sk-disc" style="margin-top:18px"></p>
+</section>
+<!-- ====================== FINE PEZZO DA INCOLLARE ====================== -->
+
+<!-- ========================= MAXOCOERENZA ============================= -->
+<style>
+  .mq-hero h1 { margin: 0 0 4px }
+  .mq-lead { max-width: 62ch }
+  .mq-passi { display: grid; gap: 7px }
+  .mq-passo { display: grid; grid-template-columns: 11ch 1fr; gap: 12px;
+              align-items: baseline; padding: 8px 0; border-top: 1px solid var(--border-c) }
+  .mq-passo:first-child { border-top: 0 }
+  .mq-pill { font-size: 11px; letter-spacing: .04em; text-transform: uppercase;
+             padding: 3px 8px; border-radius: 999px; text-align: center; white-space: nowrap }
+  .mq-fatto    { background: color-mix(in srgb, var(--greenc) 16%, transparent); color: var(--greenc) }
+  .mq-parziale { background: color-mix(in srgb, var(--yellowc) 16%, transparent); color: var(--yellowc) }
+  .mq-dafare   { background: color-mix(in srgb, var(--redc) 16%, transparent); color: var(--redc) }
+  .mq-passo b { display: block; margin-bottom: 2px }
+  .mq-tema { padding: 11px 0; border-top: 1px solid var(--border-c) }
+  .mq-tema:first-child { border-top: 0 }
+  .mq-riga1 { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap }
+  .mq-nome { font-weight: 650; letter-spacing: .02em }
+  .mq-punti { font-variant-numeric: tabular-nums; font-weight: 700; min-width: 4.5ch }
+  .mq-barra { height: 6px; border-radius: 4px; margin: 7px 0 5px;
+              background: linear-gradient(90deg, var(--accentc), color-mix(in srgb, var(--accentc) 45%, var(--textc))) }
+  .mq-eco { color: var(--yellowc) }
+  .mq-voci { opacity: .78; font-size: 12px }
+  .mq-fatto-riga { padding: 10px 0; border-top: 1px solid var(--border-c) }
+  .mq-solo { display: grid; grid-template-columns: 15ch 1fr; gap: 10px; padding: 4px 0; font-size: 13px }
+  .mq-solo span:first-child { opacity: .7 }
+</style>
+
+<section class="sk-root" id="mq-root" aria-labelledby="mq-title" hidden>
+  <div class="sk-top mq-hero">
+    <div class="t">
+      <h1 id="mq-title">Maxocoerenza</h1>
+      <p class="sk-sub mq-lead" id="mq-lead">
+        In fisica la coerenza è quando più onde indipendenti vanno in fase e il segnale si
+        rinforza; quando perdono la fase resta rumore. Qui è lo stesso: più voci indipendenti
+        fanno una notizia sostenuta, una voce ripetuta cinque volte fa eco.
+      </p>
+      <div class="sk-frow" id="mq-bacini" style="margin:9px 0 6px" role="tablist">
+        <button class="sk-btn sm primary" type="button" data-bacino="mio">Il tuo feed</button>
+        <button class="sk-btn sm" type="button" data-bacino="largo">Le testate</button>
+        <span class="sk-note" id="mq-bacino-nota"></span>
+      </div>
+      <p class="sk-note" id="mq-meta">Caricamento…</p>
+      <div class="sk-badges" id="mq-badges"></div>
+    </div>
+  </div>
+
+  <div class="sk-card">
+    <header><h2>A che punto è il lavoro</h2></header>
+    <div class="mq-passi" id="mq-avanzamento"></div>
+  </div>
+
+  <div class="sk-grid two">
+    <div class="sk-card sk-pane">
+      <header><h2>I temi</h2><span class="sk-badge" id="mq-temi-n"></span></header>
+      <p class="sk-note" style="margin-bottom:6px">
+        Ordinati per voci distinte, non per numero di post. Le quote sommano a più del 100%
+        perché un post può stare in più temi.
+      </p>
+      <div id="mq-temi"></div>
+      <p class="sk-note" id="mq-fuori" style="margin-top:9px"></p>
+    </div>
+
+    <div class="sk-card sk-pane">
+      <header><h2>Lo stesso fatto, più testate</h2><span class="sk-badge" id="mq-fatti-n"></span></header>
+      <p class="sk-note" style="margin-bottom:6px">
+        Qui la ripetizione è conferma: testate diverse che riportano lo stesso fatto.
+      </p>
+      <div id="mq-fatti"></div>
+      <h2 style="font-size:15px;margin:16px 0 4px">Una voce sola, nessun seguito</h2>
+      <div id="mq-soli"></div>
+    </div>
+  </div>
+
+  <p class="sk-note" id="mq-avvertenza" style="margin-top:14px"></p>
+</section>
+<!-- ======================= FINE MAXOCOERENZA ========================== -->
+
+<!-- ============================ MAXOLEVA ============================== -->
+<style>
+  .ml-liste { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px }
+  .ml-azioni { display: flex; flex-wrap: wrap; gap: 6px; align-items: center }
+  .ml-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 }
+  .ml-chip { display: inline-flex; align-items: center; gap: 2px; padding: 3px 3px 3px 10px;
+             border: 1px solid var(--border-c); border-radius: 999px; font-size: 12px;
+             font-variant-numeric: tabular-nums }
+  .ml-chip.manca { border-style: dashed; opacity: .7 }
+  .ml-chip.errore { border-color: var(--redc); color: var(--redc) }
+  .ml-chip button { border: 0; background: none; color: var(--mutedc); cursor: pointer;
+                    font-size: 15px; line-height: 1; padding: 0 6px }
+  .ml-chip button:hover { color: var(--redc) }
+  .ml-add { display: flex; gap: 6px; flex-wrap: wrap; align-items: center }
+  .ml-add input[type=text] { flex: 1 1 240px; min-width: 0; padding: 7px 10px; border-radius: 8px;
+                             border: 1px solid var(--border-c); background: transparent;
+                             color: var(--textc); font: inherit; font-size: 13px }
+  .ml-kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px;
+            margin-bottom: 12px }
+  .ml-kpi div { border: 1px solid var(--border-c); border-radius: 10px; padding: 10px 12px }
+  .ml-kpi span { display: block; font-size: 11px; letter-spacing: .04em; text-transform: uppercase;
+                 color: var(--mutedc); margin-bottom: 3px }
+  .ml-kpi b { font-size: 20px; font-variant-numeric: tabular-nums }
+  .ml-kpi small { display: block; color: var(--mutedc); font-size: 11.5px; margin-top: 2px }
+  .ml-leg { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12px; color: var(--mutedc);
+            margin: 4px 0 6px; min-height: 18px; font-variant-numeric: tabular-nums }
+  .ml-leg i { display: inline-block; width: 14px; height: 3px; border-radius: 2px;
+              vertical-align: middle; margin-right: 5px }
+  .ml-leg i.tr { background: none !important; border-top: 2px dashed currentColor; height: 0 }
+  .ml-svg { width: 100%; height: auto; display: block; touch-action: pan-y }
+  .ml-svg text { fill: var(--mutedc); font-size: 13px; font-family: inherit }
+  .ml-long  { color: var(--greenc); font-weight: 650 }
+  .ml-short { color: var(--redc); font-weight: 650 }
+  .ml-pre { max-height: 170px; overflow: auto; font-size: 11.5px; white-space: pre-wrap;
+            margin: 8px 0 0; color: var(--mutedc); border: 1px solid var(--border-c);
+            border-radius: 8px; padding: 8px 10px }
+  .ml-det-g { display: grid; grid-template-columns: 1fr 1fr; gap: 18px }
+  @media (max-width: 860px) { .ml-det-g { grid-template-columns: 1fr } }
+  .ml-det-g h3 { font-size: 14px; margin: 0 0 2px }
+  .ml-param { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; margin: 10px 0 2px;
+              font-size: 13px }
+  .ml-param input[type=number] { width: 6.5ch; padding: 4px 6px; border-radius: 6px; margin: 0 3px;
+                                 border: 1px solid var(--border-c); background: transparent;
+                                 color: var(--textc); font: inherit; font-variant-numeric: tabular-nums }
+  .ml-param input:disabled { opacity: .45 }
+  .ml-regole { margin: 8px 0 0; padding-left: 18px; font-size: 13px; line-height: 1.5; max-width: 95ch }
+  .ml-regole li { margin-bottom: 7px }
+  .ml-regole a { color: var(--accentc) }
+</style>
+
+<section class="sk-root" id="ml-root" aria-labelledby="ml-title" hidden>
+  <div class="sk-top">
+    <div class="t">
+      <h1 id="ml-title">Maxoleva</h1>
+      <p class="sk-sub mq-lead">
+        La leva è il braccio di Archimede: uno spostamento piccolo da una parte diventa grande
+        dall'altra. Qui il braccio è 5. Ogni sera, alla chiusura della sua borsa, ogni titolo viene
+        comprato o venduto per 100&nbsp;€ a leva 5 e chiuso la sera dopo, dal 1° gennaio 2026 a
+        oggi. Il verso lo sceglie <b>Timestral</b>, il modello di serie storiche di Mistral; accanto,
+        come metro, chi è stato <b>sempre long</b> e chi <b>sempre short</b>.
+      </p>
+      <p class="sk-note" id="ml-meta">Caricamento…</p>
+      <div class="sk-badges" id="ml-badges"></div>
+    </div>
+  </div>
+
+  <div class="sk-card">
+    <header><h2>Le tue watchlist</h2><span class="sk-badge">salvate solo in questo browser</span></header>
+    <div class="ml-liste" id="ml-liste" role="tablist"></div>
+    <div class="ml-azioni">
+      <button class="sk-btn sm" type="button" id="ml-nuova">+ Nuova lista</button>
+      <button class="sk-btn sm" type="button" id="ml-rinomina">Rinomina</button>
+      <button class="sk-btn sm" type="button" id="ml-elimina">Elimina lista</button>
+      <label class="sk-btn sm" style="cursor:pointer">Importa CSV<input type="file" id="ml-csv" accept=".csv,text/csv,text/plain" hidden></label>
+      <button class="sk-btn sm" type="button" id="ml-esporta">Esporta CSV</button>
+    </div>
+    <div class="ml-chips" id="ml-chips"></div>
+    <form class="ml-add" id="ml-form" autocomplete="off">
+      <input type="text" id="ml-input" spellcheck="false"
+             placeholder="Ticker di Yahoo, anche più di uno: AAPL, ENI.MI, 7203.T, BTC-USD">
+      <button class="sk-btn sm" type="submit">Aggiungi</button>
+      <button class="sk-btn sm primary" type="button" id="ml-calcola">Calcola i mancanti</button>
+      <button class="sk-btn sm" type="button" id="ml-forza">Ricalcola tutta la lista</button>
+    </form>
+    <p class="sk-note" id="ml-stato" style="margin-top:9px"></p>
+    <pre class="ml-pre" id="ml-log" hidden></pre>
+  </div>
+
+  <div class="sk-card">
+    <header><h2>Le regole del broker</h2><span class="sk-badge">CFD Revolut · regole ESMA</span></header>
+    <p class="sk-note" style="margin-bottom:8px">
+      Il conto «ideale» guarda solo le chiusure. Un broker vero guarda il prezzo per tutta la seduta:
+      quando la perdita mangia metà del margine chiude lui, al prezzo che trova. Scegli lo scenario;
+      clic su una riga della tabella per cambiarlo anche nel resto della pagina.
+    </p>
+    <div class="ml-liste" id="ml-scen" role="tablist"></div>
+    <p class="sk-note" id="ml-scen-nota"></p>
+    <div class="ml-param">
+      <label>Stop a <input type="number" id="ml-p-stop" min="0.5" max="20" step="0.5"> % contro
+        <span class="sk-note" id="ml-p-stop-eur"></span></label>
+      <label>Limite oltre lo stop <input type="number" id="ml-p-banda" min="0" max="10" step="0.25"> %</label>
+      <label>Cuscinetto per posizione <input type="number" id="ml-p-cusc" min="0" max="2000" step="10"> €</label>
+      <label><input type="checkbox" id="ml-p-costi"> commissioni e costo notturno</label>
+      <label>Tasso di riferimento <input type="number" id="ml-p-tasso" min="0" max="15" step="0.25"> %</label>
+    </div>
+    <p class="sk-note" id="ml-soglie" style="margin:6px 0 10px"></p>
+    <div class="sk-scroll" style="max-height:none"><table class="sk-table" id="ml-conf"><thead></thead><tbody></tbody></table></div>
+    <p class="sk-note" id="ml-conf-nota" style="margin-top:8px"></p>
+    <details class="sk-fold" style="margin-top:10px">
+      <summary>Le regole, una per una, e da dove vengono</summary>
+      <ul class="ml-regole">
+        <li><b>Margine.</b> Revolut chiede il 20% per i CFD su azioni (leva 1:5), il 10% sulle materie
+          prime, il 5% sull'oro. Il margine impegnato cresce e cala con il valore della posizione.
+          <a href="https://help.revolut.com/en-DE/help/wealth/stocks/cfds/cfds-terms-and-definitions/" target="_blank" rel="noopener">Revolut, termini dei CFD</a></li>
+        <li><b>Avvisi e liquidazione forzata.</b> Primo avviso quando il valore del conto scende sotto l'80%
+          del margine impegnato, secondo sotto il 60%; al 50% Revolut chiude d'ufficio, al prezzo di
+          mercato, partendo dalla posizione che perde di più. È una regola europea (ESMA, «margin
+          close-out» al 50%). Con 100 € a leva 5 uno short viene chiuso se il titolo sale del 9,1%
+          (perdi 45 €), un long se scende dell'11,1% (perdi 56 €): le soglie non sono simmetriche
+          perché il margine segue il prezzo. Il tuo esempio, +5% contro uno short: −25 €, ancora aperto.</li>
+        <li><b>Apertura in salto.</b> Se il titolo apre già oltre la soglia, la chiusura avviene al prezzo
+          di apertura e la perdita supera i 45–56 €. Non oltre quanto hai versato: la protezione dal
+          saldo negativo è obbligatoria per i clienti privati.
+          <a href="https://www.esma.europa.eu/press-news/esma-news/esma-adopts-final-product-intervention-measures-cfds-and-binary-options" target="_blank" rel="noopener">ESMA, misure sui CFD</a></li>
+        <li><b>Stop loss.</b> Su Revolut (S/L) diventa un ordine a mercato: «eseguito vicino al livello,
+          il prezzo esatto non è garantito». Dentro la seduta esegue allo stop; su un'apertura in salto
+          esegue all'apertura, peggio dello stop.
+          <a href="https://help.revolut.com/en-DE/help/wealth/stocks/cfds/question-cfds-exit-strategies/" target="_blank" rel="noopener">Revolut, strategie di uscita</a></li>
+        <li><b>Stop limit.</b> Revolut sui CFD offre solo stop loss e take profit; lo stop limit esiste su
+          altri broker. Non esegue mai peggio del limite, ma se il prezzo salta oltre non esegue affatto:
+          resti dentro, e resta solo la liquidazione. Se nella seduta il prezzo torna al limite, esegue lì.</li>
+        <li><b>Costi.</b> 0,25% del valore a ogni apertura e chiusura, solo sui CFD su azioni. Costo
+          notturno: posizione × (tasso di riferimento + 3%) / 365 per i long, (3% − tasso) per gli short;
+          il fine settimana conta tre notti. Una posizione che resta nello stesso verso la sera dopo non
+          paga di nuovo la commissione.
+          <a href="https://help.revolut.com/en-DE/help/wealth/stocks/cfds/fees-for-trading-cfds/" target="_blank" rel="noopener">Revolut, costi dei CFD</a></li>
+        <li><b>Cripto.</b> Per i privati in UE la leva sulle cripto si ferma a 2:1: la leva 5 non è
+          replicabile, e negli scenari del broker le cripto restano fuori dai conti.</li>
+        <li><b>Cosa non c'è.</b> Lo spread tra acquisto e vendita; il fatto che non tutti i titoli
+          della lista esistano come CFD su Revolut (va visto nell'app); le contrattazioni fuori orario.
+          Dai dati giornalieri non si sa in che ordine siano arrivati massimo e minimo: quando nella
+          stessa seduta sono possibili sia l'esecuzione dello stop limit sia la liquidazione, si conta
+          la liquidazione.</li>
+      </ul>
+    </details>
+  </div>
+
+  <div class="sk-card">
+    <header><h2>La lista in sintesi</h2><span class="sk-badge" id="ml-sint-n"></span></header>
+    <div class="ml-kpi" id="ml-kpi"></div>
+    <div class="ml-leg" id="ml-leg-tot"></div>
+    <svg class="ml-svg" id="ml-graf-tot" viewBox="0 0 800 260" role="img"
+         aria-label="Guadagno cumulato della lista con le tre strategie"></svg>
+  </div>
+
+  <div class="sk-card">
+    <header><h2>Titolo per titolo</h2></header>
+    <p class="sk-note" style="margin-bottom:8px">
+      Euro guadagnati o persi puntando 100&nbsp;€ al giorno a leva 5, sempre la stessa cifra, senza
+      reinvestire. Clic su una riga per il dettaglio, clic su un'intestazione per ordinare.
+    </p>
+    <div class="sk-scroll"><table class="sk-table" id="ml-tab"><thead></thead><tbody></tbody></table></div>
+  </div>
+
+  <div class="sk-card" id="ml-det" hidden>
+    <header><h2 id="ml-det-t"></h2><span class="sk-badge" id="ml-det-b"></span></header>
+    <p class="sk-note" id="ml-det-n" style="margin-bottom:10px"></p>
+    <div class="ml-det-g">
+      <div>
+        <h3>Prezzo e linea futura <span class="sk-note" style="font-weight:400">— la fascia contiene 8 casi su 10</span></h3>
+        <div class="ml-leg" id="ml-leg-p"></div>
+        <svg class="ml-svg" id="ml-graf-p" viewBox="0 0 800 300" role="img"
+             aria-label="Prezzo di chiusura e previsione di Timestral"></svg>
+      </div>
+      <div>
+        <h3>Guadagno cumulato</h3>
+        <div class="ml-leg" id="ml-leg-c"></div>
+        <svg class="ml-svg" id="ml-graf-c" viewBox="0 0 800 300" role="img"
+             aria-label="Guadagno cumulato del titolo con le tre strategie"></svg>
+      </div>
+    </div>
+    <h3 style="font-size:14px;margin:16px 0 4px">Le ultime dieci sere</h3>
+    <div class="sk-scroll" style="max-height:none"><table class="sk-table" id="ml-ult"><thead></thead><tbody></tbody></table></div>
+  </div>
+
+  <p class="sk-note" style="margin-top:14px">
+    <b>Non è un consiglio di investimento.</b> Lo scenario «ideale» guarda solo le chiusure; quelli
+    del broker usano anche apertura, minimo e massimo di ogni seduta, con le regole pubblicate da
+    Revolut e dall'ESMA, ma non lo spread né le contrattazioni fuori orario. Timestral prevede la
+    distribuzione dei prezzi futuri: non è stato addestrato a scegliere il verso, e la colonna
+    «azzeccate» dice quanto ci riesce davvero. Ogni decisione usa solo i prezzi fino a quella sera.
+  </p>
+</section>
+<!-- ========================== FINE MAXOLEVA =========================== -->
+
+<script>
+/* Campo stellare: la stessa funzione di US Markets Daily (templates/app.js),
+   ricopiata per avere lo stesso sfondo. Si spegne se il sistema chiede meno
+   animazioni, e si ferma quando la scheda non e' in primo piano. */
+(function stars() {
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var c = document.getElementById("stars"); if (!c || reduce) return;
+  var x = c.getContext("2d"); if (!x) return;
+  var W, H, st, mx = 0, my = 0, t = 0, raf;
+  function rs() { W = c.width = innerWidth; H = c.height = innerHeight; var n = Math.min(180, Math.floor(W * H / 12000));
+    st = Array.from({ length: n }, function () { return { x: Math.random() * W, y: Math.random() * H, z: Math.random() * .8 + .2, r: Math.random() * 1.2 + .2, tw: Math.random() * Math.PI * 2 }; }); }
+  function draw() { t += .012; x.clearRect(0, 0, W, H); for (var i = 0; i < st.length; i++) { var s = st[i]; var px = s.x + mx * 24 * s.z, py = s.y + my * 24 * s.z, a = .28 + Math.sin(t + s.tw) * .22; x.beginPath(); x.arc(px, py, s.r * s.z * 1.3, 0, 7); x.fillStyle = "rgba(200,214,255," + a.toFixed(2) + ")"; x.fill(); } raf = requestAnimationFrame(draw); }
+  rs(); draw(); addEventListener("resize", rs); addEventListener("mousemove", function (e) { mx = e.clientX / W - .5; my = e.clientY / H - .5; });
+  document.addEventListener("visibilitychange", function () { if (document.hidden) { cancelAnimationFrame(raf); } else { draw(); } });
+})();
+
+(function () {
+  "use strict";
+
+  // ============================================================== LINGUA
+  // Stesso schema di US Markets Daily: la scelta si ricorda nel browser e il
+  // cambio ridisegna la pagina. Qui la lingua di partenza e' l'italiano
+  // perche' e' la lingua di chi lo usa tutti i giorni; li' e' l'inglese
+  // perche' e' un sito pubblico.
+  var LANG = localStorage.getItem("skLang") || "it";
+
+  var T = {
+    it: {
+      titolo: "Maxomisura — i titoli più attivi per denaro scambiato, con punteggio",
+      titolo_pre: "Maxonda — prima che New York apra, i prezzi non sono ancora definitivi",
+      caricamento: "Caricamento…", csv: "Scarica CSV", tema: "Tema",
+      comandi: "Comandi", pannello_no: "pannello non collegato",
+      pannello_si: "pannello collegato", ferma: "Ferma",
+      console: "Console", console_vuota: "Console — nessun comando eseguito",
+      pulisci: "Pulisci", niente_eseguito: "Nessun comando eseguito in questa pagina.",
+      cerca: "Cerca ticker o azienda", tutti_settori: "Tutti i settori",
+      qualsiasi_cap: "Qualsiasi capitalizzazione", cap_oltre: "Oltre 100 mld $",
+      cap_10_100: "10 – 100 mld $", cap_2_10: "2 – 10 mld $", cap_sotto: "Sotto 2 mld $",
+      f_prezzo: "Prezzo min", f_dv: "Volume $ min (mln)", f_chg_min: "Variazione % da",
+      f_chg_max: "a", f_relvol: "Volume relativo ≥", f_score: "Punteggio min",
+      f_rel: "Solo dati affidabili", azzera: "Azzera filtri", colonne: "Colonne:",
+      prec: "‹ Precedenti", succ: "Successivi ›", righe: "righe", tutte: "tutte",
+      suggerimento: "Clic su <b>i</b> accanto a un’intestazione per la scheda della metrica · " +
+        "clic su una riga per la scomposizione del punteggio.",
+      pesi_titolo: "Pesi del punteggio", rileggi: "Rileggi dal file",
+      salva: "Salva in scoring.yml", preimp: "Preimpostazioni:",
+      p_file: "del file", p_value: "Valore", p_quality: "Qualità",
+      p_growth: "Crescita", p_safety: "Solidità", p_zero: "azzera",
+      pesi_nota: "Muovi un peso e la classifica qui sopra si ricalcola subito: i percentili sono già " +
+        "nei dati, cambiare i pesi non richiede di riscaricare niente. Finché non salvi, il punteggio " +
+        "mostrato è una <b>simulazione</b>. Il salvataggio riscrive <code>config/scoring.yml</code> ed è " +
+        "disponibile solo quando la pagina è aperta dal pannello.",
+      scomposizione: "Scomposizione del punteggio", seleziona: "Seleziona una riga della tabella.",
+      glossario: "<b>Glossario delle metriche</b> — cos’è, come si legge, dove sbaglia",
+      nav_chiusura: "Maxomisura", nav_seduta: "Maxomisura",
+      nav_pre: "Maxonda", nav_coerenza: "Maxocoerenza", nav_leva: "Maxoleva", nav_brand: "Maxoquantic Scoring",
+      pesi_file: "pesi di config/scoring.yml", pesi_simulati: "punteggio simulato — pesi non salvati",
+      somma: "somma {0} su {1} metriche — non serve che faccia 1: viene normalizzata",
+      senza_pesi: "nessun peso attivo: senza pesi non esiste un punteggio, solo una tabella",
+      filtri_attivi: "Filtri attivi ({0}):", nessun_filtro: "nessuno — stai vedendo tutto l’universo calcolato",
+      togli: "Togli il filtro", risultati: "{0}–{1} di {2} risultati", su_titoli: " (su {0} titoli)",
+      nessun_risultato: "nessun risultato", pagina: "pagina {0} di {1}",
+      tabella_vuota: "Nessun titolo con questi filtri. Togli un filtro qui sopra.",
+      col_punteggio: "Punteggio", col_copertura: "Copertura", col_r52: "Intervallo 52 settimane",
+      pos_ordinamento: "posizione in questo ordinamento · punteggio: {0}° su {1}",
+      pos_intestazione: "Posizione nell’ordinamento attuale. Clic: torna all’ordine per punteggio.",
+      cos_e: "Cos’è", come_si_legge: "Come si legge", attenzione: "Attenzione",
+      peso: "peso", dato_mancante: "dato mancante", metrica: "Metrica", valore: "Valore",
+      percentile: "Percentile", peso_col: "Peso", punti: "Punti",
+      settore_nd: "settore n/d", punteggio_no: "punteggio non calcolabile",
+      punteggio_di: "punteggio {0}/100", copertura_di: "copertura {0}% ({1})",
+      posizione_di: "posizione {0} su {1}", tutte_colonne: "Tutte le colonne",
+      colonne_yahoo: "Le colonne di Yahoo", vista_sintesi: "Sintesi", vista_pre: "Pre-apertura",
+      cov_completa: "completa", cov_parziale: "parziale", cov_insufficiente: "insufficiente",
+      dir_alto: "alto = meglio", dir_basso: "basso = meglio",
+      dir_fascia: "premiata una fascia, non il massimo", dir_contesto: "solo contesto, non entra nel punteggio",
+      chiusura_del: "Prezzi di chiusura del ", in_seduta_del: "Prezzi in seduta del ",
+      ore: "ore", seduta_chiusa: "(seduta chiusa)", seduta_aperta: "(mercato aperto: i prezzi si muovono ancora)",
+      pre_del: "Pre-mercato del ", dato_delle: "· dato delle {0} New York",
+      pre_rispetto: "· variazioni misurate sulla chiusura del {0}",
+      pre_meta: "{0} titoli su {1} hanno un prezzo di pre-apertura · le altre colonne (volumi, punteggio, " +
+        "fondamentali) restano quelle della chiusura · Yahoo non pubblica il volume pre-mercato, quindi " +
+        "quella colonna non esiste: un movimento di pre-apertura non si può pesare.",
+      meta_titoli: "{0} titoli", meta_soglia: " — i più scambiati per denaro, da {0} al giorno in su",
+      meta_analizzati: " analizzati", meta_calcolato: " · calcolato il {0}",
+      b_confronto_settore: "confronto per settore", b_confronto_tutto: "confronto sull’intero universo",
+      b_normalizzazione: "normalizzazione {0}", b_bacino: "bacino {0} candidati ({1})",
+      b_sotto_soglie: "{0} sotto le soglie", b_affidabili: "{0} con dati sufficienti",
+      b_pesi_vuoti: "pesi su metriche vuote: {0}",
+      pannello_acceso: "<b>Il pannello è già acceso.</b> Questa copia della pagina è stata aperta " +
+        "dal file, e da lì i comandi non possono funzionare: è la stessa pagina, ma a un indirizzo " +
+        "diverso, e il browser non lascia parlare le due origini. La versione collegata è qui:",
+      apri_collegata: "Apri la pagina con i comandi attivi",
+      nopanel_pubblica: "<b>Questa pagina si aggiorna da sola.</b> I prezzi vengono riscaricati da " +
+        "un’automazione che gira su GitHub — dopo la chiusura di New York e prima dell’apertura — " +
+        "e la pagina viene ricostruita con i dati dentro: non c’è nessun programma da tenere acceso " +
+        "e funziona anche senza rete una volta caricata. La data e l’ora dei prezzi sono dichiarate " +
+        "qui sopra: sono quelle che contano, non il momento in cui apri la pagina.",
+      nopanel: "I comandi sono spenti perché questa pagina non è servita dal pannello: un file HTML " +
+        "aperto con doppio clic non può eseguire programmi sul computer, e per fortuna. Per accenderli " +
+        "fai doppio clic su <b>pannello.command</b>: si riapre la stessa pagina, con i pulsanti attivi.",
+      chiedi_titolo: "Quale titolo vuoi far spiegare?", chiedi_prova: "Su quali titoli provo l’API?",
+      in_corso: "Console — {0} in corso", completato: "completato",
+      uscito: "uscito con codice {0}", non_avviato: "non avviato: {0}",
+      interrotta: "connessione interrotta: {0}",
+      senza_dati_pre: "Questa scheda si riempie con <b>Aggiorna il pre-mercato</b> qui sopra (oppure " +
+        "<code>python3 run.py premarket</code>). Ha senso dalle 10:00 alle 15:30 italiane, quando a New " +
+        "York le contrattazioni di pre-apertura sono in corso. Dettaglio tecnico: {0}",
+      senza_dati: "Non c’è ancora nessun dato da mostrare. Fai doppio clic su <b>pannello.command</b> e " +
+        "premi <b>Aggiorna i prezzi</b>: il primo aggiornamento impiega 5-7 minuti perché costruisce " +
+        "anche la classifica di liquidità. Dettaglio tecnico: {0}",
+      no_pre_titolo: "Nessun dato di pre-mercato.", no_dati_titolo: "Dati non caricati."
+    },
+    en: {
+      titolo: "Maxomisura — the most active stocks by money traded, with a score",
+      titolo_pre: "Maxonda — before New York opens, prices are not settled yet",
+      caricamento: "Loading…", csv: "Download CSV", tema: "Theme",
+      comandi: "Commands", pannello_no: "panel not connected",
+      pannello_si: "panel connected", ferma: "Stop",
+      console: "Console", console_vuota: "Console — nothing has run yet",
+      pulisci: "Clear", niente_eseguito: "No command has run on this page.",
+      cerca: "Search ticker or company", tutti_settori: "All sectors",
+      qualsiasi_cap: "Any market cap", cap_oltre: "Over $100B",
+      cap_10_100: "$10B – $100B", cap_2_10: "$2B – $10B", cap_sotto: "Under $2B",
+      f_prezzo: "Min price", f_dv: "Min $ volume (M)", f_chg_min: "Change % from",
+      f_chg_max: "to", f_relvol: "Relative volume ≥", f_score: "Min score",
+      f_rel: "Reliable data only", azzera: "Clear filters", colonne: "Columns:",
+      prec: "‹ Previous", succ: "Next ›", righe: "rows", tutte: "all",
+      suggerimento: "Click <b>i</b> next to a header for the metric card · " +
+        "click a row for the score breakdown.",
+      pesi_titolo: "Score weights", rileggi: "Reload from file",
+      salva: "Save to scoring.yml", preimp: "Presets:",
+      p_file: "from file", p_value: "Value", p_quality: "Quality",
+      p_growth: "Growth", p_safety: "Balance sheet", p_zero: "clear",
+      pesi_nota: "Move a weight and the ranking above recomputes at once: the percentiles are already " +
+        "in the data, changing weights downloads nothing. Until you save, the score shown is a " +
+        "<b>simulation</b>. Saving rewrites <code>config/scoring.yml</code> and is only available when " +
+        "the page is served by the panel.",
+      scomposizione: "Score breakdown", seleziona: "Select a row in the table.",
+      glossario: "<b>Metric glossary</b> — what it is, how to read it, where it misleads",
+      nav_chiusura: "Maxomisura", nav_seduta: "Maxomisura",
+      nav_pre: "Maxonda", nav_coerenza: "Maxocoerenza", nav_leva: "Maxoleva", nav_brand: "Maxoquantic Scoring",
+      pesi_file: "weights from config/scoring.yml", pesi_simulati: "simulated score — weights not saved",
+      somma: "sum {0} across {1} metrics — it does not need to add to 1: it is normalised",
+      senza_pesi: "no active weights: without weights there is no score, only a table",
+      filtri_attivi: "Active filters ({0}):", nessun_filtro: "none — you are seeing the whole computed universe",
+      togli: "Remove this filter", risultati: "{0}–{1} of {2} results", su_titoli: " (of {0} stocks)",
+      nessun_risultato: "no results", pagina: "page {0} of {1}",
+      tabella_vuota: "No stock matches these filters. Remove one above.",
+      col_punteggio: "Score", col_copertura: "Coverage", col_r52: "52 week range",
+      pos_ordinamento: "position in this ordering · score rank: {0} of {1}",
+      pos_intestazione: "Position in the current ordering. Click: back to the score ranking.",
+      cos_e: "What it is", come_si_legge: "How to read it", attenzione: "Watch out",
+      peso: "weight", dato_mancante: "missing data", metrica: "Metric", valore: "Value",
+      percentile: "Percentile", peso_col: "Weight", punti: "Points",
+      settore_nd: "sector n/a", punteggio_no: "score not computable",
+      punteggio_di: "score {0}/100", copertura_di: "coverage {0}% ({1})",
+      posizione_di: "rank {0} of {1}", tutte_colonne: "All columns",
+      colonne_yahoo: "Yahoo's columns", vista_sintesi: "Summary", vista_pre: "Pre-open",
+      cov_completa: "complete", cov_parziale: "partial", cov_insufficiente: "insufficient",
+      dir_alto: "higher is better", dir_basso: "lower is better",
+      dir_fascia: "a band is rewarded, not the maximum", dir_contesto: "context only, not part of the score",
+      chiusura_del: "Closing prices of ", in_seduta_del: "Session prices of ",
+      ore: "at", seduta_chiusa: "(session closed)", seduta_aperta: "(market open: prices are still moving)",
+      pre_del: "Pre-market of ", dato_delle: "· data as of {0} New York",
+      pre_rispetto: "· changes measured against the close of {0}",
+      pre_meta: "{0} of {1} stocks have a pre-open price · every other column (volumes, score, " +
+        "fundamentals) is still yesterday's close · Yahoo does not publish pre-market volume, so that " +
+        "column does not exist: a pre-open move cannot be weighed.",
+      meta_titoli: "{0} stocks", meta_soglia: " — the most traded by money, from {0} a day upwards",
+      meta_analizzati: " analysed", meta_calcolato: " · computed on {0}",
+      b_confronto_settore: "compared within sector", b_confronto_tutto: "compared across the whole universe",
+      b_normalizzazione: "{0} normalisation", b_bacino: "pool of {0} candidates ({1})",
+      b_sotto_soglie: "{0} below thresholds", b_affidabili: "{0} with sufficient data",
+      b_pesi_vuoti: "weights on empty metrics: {0}",
+      pannello_acceso: "<b>The panel is already running.</b> This copy of the page was opened from " +
+        "the file, and the commands cannot work from there: it is the same page at a different " +
+        "address, and the browser will not let the two origins talk. The connected version is here:",
+      apri_collegata: "Open the page with the commands live",
+      nopanel_pubblica: "<b>This page updates itself.</b> Prices are re-downloaded by an automation " +
+        "running on GitHub — after the New York close and before the open — and the page is rebuilt " +
+        "with the data inside it: nothing has to stay running, and it works offline once loaded. The " +
+        "date and time of the prices are stated above: those are the ones that matter, not the moment " +
+        "you open the page.",
+      nopanel: "The commands are off because this page is not served by the panel: an HTML file opened " +
+        "with a double click cannot run programs on your computer, and that is a good thing. To turn " +
+        "them on, double-click <b>pannello.command</b>: the same page reopens with the buttons live.",
+      chiedi_titolo: "Which stock should I explain?", chiedi_prova: "Which tickers should I test the API on?",
+      in_corso: "Console — {0} running", completato: "completed",
+      uscito: "exited with code {0}", non_avviato: "not started: {0}",
+      interrotta: "connection lost: {0}",
+      senza_dati_pre: "This tab fills up with <b>Update the pre-market</b> above (or " +
+        "<code>python3 run.py premarket</code>). It makes sense between 4:00 and 9:30 New York time, " +
+        "while pre-open trading is running. Technical detail: {0}",
+      senza_dati: "There is no data yet. Double-click <b>pannello.command</b> and press <b>Update " +
+        "prices</b>: the first run takes 5-7 minutes because it also builds the liquidity ranking. " +
+        "Technical detail: {0}",
+      no_pre_titolo: "No pre-market data.", no_dati_titolo: "No data loaded."
+    }
+  };
+
+  function t(k) {
+    var v = (T[LANG] && T[LANG][k]) !== undefined ? T[LANG][k] : T.it[k];
+    if (v === undefined) return k;
+    for (var i = 1; i < arguments.length; i++) v = v.split("{" + (i - 1) + "}").join(arguments[i]);
+    return v;
+  }
+  // etichetta e box di una metrica, nella lingua scelta (con ripiego italiano)
+  function mLabel(m) { return (LANG === "en" && m && m.en && m.en.label) || (m && m.label) || ""; }
+  function mBox(m) { return (LANG === "en" && m && m.en && m.en.box) || (m && m.box) || {}; }
+  function gLabel(g, i) {
+    if (LANG !== "en" || !D || !D.catalog.groups_en) return g;
+    var k = D.catalog.groups.indexOf(g);
+    return k >= 0 ? D.catalog.groups_en[k] : g;
+  }
+  // Aggiornando anche durante la seduta, l'etichetta «Chiusura» diventerebbe
+  // falsa per sei ore e mezza al giorno. Qui si guarda che ore sono a New
+  // York — non i dati, che potrebbero essere vecchi — e si dice cosa sta
+  // succedendo adesso: il pallino rosso sta sulla sezione che si muove.
+  function statoBorsaNY() {
+    var parti = new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/New_York", weekday: "short", hour: "2-digit",
+      minute: "2-digit", hour12: false
+    }).formatToParts(new Date());
+    var g = function (t) {
+      var x = parti.filter(function (p) { return p.type === t; })[0];
+      return x ? x.value : "";
+    };
+    var giorno = g("weekday"), feriale = giorno !== "Sat" && giorno !== "Sun";
+    var minuti = (parseInt(g("hour"), 10) % 24) * 60 + parseInt(g("minute"), 10);
+    return {
+      aperta: feriale && minuti >= 570 && minuti < 960,        // 9:30 - 16:00
+      preapertura: feriale && minuti >= 240 && minuti < 570    // 4:00 - 9:30
+    };
+  }
+
+  function etichetteBarra() {
+    var b = statoBorsaNY();
+    el("etichetta-chiusura").textContent = t(b.aperta ? "nav_seduta" : "nav_chiusura");
+    el("punto-chiusura").hidden = !b.aperta;
+    el("punto-pre").hidden = !b.preapertura;
+  }
+
+  function testoStatico() {
+    document.querySelectorAll("[data-i18n]").forEach(function (n) {
+      n.textContent = t(n.getAttribute("data-i18n"));
+    });
+    document.querySelectorAll("[data-i18n-html]").forEach(function (n) {
+      n.innerHTML = t(n.getAttribute("data-i18n-html"));
+    });
+    document.querySelectorAll("[data-i18n-ph]").forEach(function (n) {
+      n.placeholder = t(n.getAttribute("data-i18n-ph"));
+    });
+    document.documentElement.lang = LANG;
+    etichetteBarra();
+  }
+
+  // ------------------------------------------------------------------ stato
+  var D = null;              // il payload di data.json
+  var CAT = {};              // catalogo metriche, per chiave
+  var COLS = [];             // colonne attualmente mostrate
+  var VIEWS = [];            // insiemi di colonne, derivati dai gruppi del catalogo
+  var view = "attivi";
+  var W_FILE = {};           // i pesi come stanno in config/scoring.yml
+  var W = {};                // i pesi applicati adesso (anche solo simulati)
+  var SCORED = [];           // metriche per cui esistono i percentili nei dati
+  var rowsView = [];         // righe dopo filtri e ordinamento
+  var sortKey = "__score__", sortDesc = true;
+  var page = 0, per = 50;
+  var sel = null;            // ticker selezionato
+  var PANEL = false;         // true se la pagina e' servita da pannello.py
+  var jobId = null, offset = 0;
+
+  var el = function (i) { return document.getElementById(i); };
+  function esc(s) {
+    return String(s === null || s === undefined ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  // ------------------------------------------------------------------ dati
+  // Due insiemi di dati, due file. Sono separati di proposito: guardare il
+  // pre-mercato non deve cambiare i numeri della chiusura sotto gli occhi di
+  // chi li sta leggendo, e un aggiornamento del pre-mercato non riscrive il
+  // file su cui si basa la pagina pubblica.
+  var FILE = { chiusura: "data.json", premarket: "data-premarket.json" };
+  var VISTA = "chiusura";
+
+  // ==================== PONTE VERSO US MARKETS DAILY — INIZIO ====================
+  // Confine fra i due lavori (vedi LAVORI.md nella radice di FINANCE TOOL).
+  // Questo blocco NON appartiene al Maxoquantic: e' il ponte verso l'area
+  // abbonati di US Markets Daily, dove i punteggi non possono stare in un file
+  // perche' sarebbero pubblici. Chi lavora al Maxoquantic non lo tocca; chi
+  // lavora al sito tocca solo questo e la riga marcata piu' sotto in load().
+  // Finche' il gettone non c'e', qui e' tutto inerte.
+  //
+  // TERZA origine possibile dei dati, oltre al file e alla pagina autonoma: il
+  // Worker degli abbonamenti. Serve quando questa pagina e' dentro US Markets
+  // Daily, dove i punteggi NON esistono come file - sarebbero pubblici - e
+  // arrivano solo a chi ha un accesso valido.
+  //
+  // Il segnale e' la presenza del gettone in localStorage, non l'indirizzo: se
+  // non c'e', qui non cambia assolutamente niente e la pagina continua a
+  // leggere data.json come ha sempre fatto. Il pannello locale non si accorge
+  // di questa aggiunta.
+  var CASSA_ABBONAMENTI = "https://abbonamenti.pim-daverio.workers.dev";
+  // Vera quando questa pagina sta dentro US Markets Daily, dietro l'abbonamento.
+  var DA_ABBONATO = false;
+  function accessoAbbonato() {
+    try {
+      var gettone = localStorage.getItem("maxoquantic.accesso");
+      if (!gettone) return null;
+      var base = CASSA_ABBONAMENTI;
+      if (location.hostname === "127.0.0.1" || location.hostname === "localhost") {
+        base = localStorage.getItem("maxoquantic.cassa") || CASSA_ABBONAMENTI;
+      }
+      DA_ABBONATO = true;
+      return { base: base, gettone: gettone };
+    } catch (e) { return null; }
+  }
+
+  // ===================== PONTE VERSO US MARKETS DAILY — FINE =====================
+
+  // Il .json ha bisogno di un server; se la pagina e' aperta con doppio clic
+  // si ricade sul .js gemello, che assegna window.__SCORE_DATA__.
+  function load(nome) {
+    // Pagina autonoma (quella pubblicata): i due insiemi di dati sono gia'
+    // dentro il file, non c'e' niente da scaricare e funziona anche offline.
+    if (window.__DATI__ && window.__DATI__[nome]) {
+      return Promise.resolve(window.__DATI__[nome]);
+    }
+    if (window.__DATI__) {
+      return Promise.reject(new Error("questa copia della pagina non contiene i dati di «" + nome + "»"));
+    }
+    var acc = accessoAbbonato();   // <-- PONTE: unica riga fuori dal blocco
+    if (acc) {
+      // Il Worker consegna un solo insieme di dati, quello della chiusura. Il
+      // pre-mercato non e' ancora fra cio' che la pipeline gli manda: meglio
+      // dirlo con una frase che mostrare una tabella vuota senza spiegazione.
+      if (nome !== "chiusura") {
+        return Promise.reject(new Error("il pre-mercato non e' ancora fra i dati consegnati agli abbonati"));
+      }
+      return fetch(acc.base + "/dati", {
+        cache: "no-store",
+        headers: { Authorization: "Bearer " + acc.gettone },
+      }).then(function (r) {
+        if (!r.ok) throw new Error(r.status === 401 ? "accesso non attivo" : r.status);
+        return r.json();
+      });
+    }
+
+    var base = FILE[nome] || FILE.chiusura;
+    return fetch(base, { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .catch(function () {
+        return new Promise(function (res, rej) {
+          var el2 = document.createElement("script");
+          el2.src = base.replace(/\.json$/, ".js");
+          el2.onload = function () {
+            var d = window.__SCORE_DATA__;
+            window.__SCORE_DATA__ = null;   // il file gemello riusa la stessa variabile
+            d ? res(d) : rej(new Error("dati vuoti"));
+          };
+          el2.onerror = function () { rej(new Error("nessun dato per «" + nome + "»")); };
+          document.head.appendChild(el2);
+        });
+      });
+  }
+
+  function vaiA(nome) {
+    VISTA = nome;
+    document.querySelectorAll("[data-vista]").forEach(function (b) {
+      b.classList.toggle("active", b.getAttribute("data-vista") === nome);
+    });
+    // Maxocoerenza non e' una vista dei prezzi: e' una sezione a se', con i suoi
+    // dati. Si scambiano i due blocchi e si esce prima di toccare lo screener.
+    // Maxoleva fa lo stesso: un blocco suo, i suoi dati, chiesti al pannello.
+    var coerenza = nome === "maxocoerenza", leva = nome === "maxoleva";
+    var blocco = document.getElementById("mq-root"), bleva = document.getElementById("ml-root");
+    document.getElementById("sk-root").hidden = coerenza || leva;
+    if (blocco) blocco.hidden = !coerenza;
+    if (bleva) bleva.hidden = !leva;
+    if (coerenza) {
+      if (window.mqCarica) window.mqCarica();
+      return Promise.resolve();
+    }
+    if (leva) {
+      if (window.mlCarica) window.mlCarica();
+      return Promise.resolve();
+    }
+    sel = null; page = 0;
+    view = nome === "premarket" ? "pre" : "attivi";
+    scheda = nome === "premarket" ? "pre_rialzi" : "attivi";
+    return load(nome).then(function (d) { boot(d, null); }).catch(function (e) { senzaDati(e); });
+  }
+
+  // ------------------------------------------------------------- formato
+  function fmt(v, m) {
+    if (v === null || v === undefined || v === "") return "–";
+    if (typeof v === "string") return v;
+    var f = m && m.fmt;
+    if (f === "pct") return (v * 100).toFixed(1) + "%";
+    if (f === "mult") return v.toFixed(2) + "×";
+    var a = Math.abs(v);
+    if (f === "money" || f === "int") {
+      if (a >= 1e12) return (v / 1e12).toFixed(2) + " T";
+      if (a >= 1e9) return (v / 1e9).toFixed(2) + " B";
+      if (a >= 1e6) return (v / 1e6).toFixed(1) + " M";
+      if (a >= 1e3) return v.toLocaleString("it-IT", { maximumFractionDigits: 0 });
+      return f === "int" ? String(Math.round(v)) : v.toFixed(2);
+    }
+    return a < 10 ? v.toFixed(2) : v.toLocaleString("it-IT", { maximumFractionDigits: 1 });
+  }
+  function soldi(v) {
+    if (v === null || v === undefined) return "n/d";
+    if (v >= 1e9) return (v / 1e9).toFixed(2) + " mld $";
+    if (v >= 1e6) return (v / 1e6).toFixed(0) + " mln $";
+    return Math.round(v) + " $";
+  }
+  function covClass(c) { return c >= 0.8 ? "ok" : c >= 0.5 ? "mid" : "low"; }
+  function covWord(c) { return t(c >= 0.8 ? "cov_completa" : c >= 0.5 ? "cov_parziale" : "cov_insufficiente"); }
+  function dirWord(d) {
+    return { higher_better: t("dir_alto"), lower_better: t("dir_basso"),
+             target_band: t("dir_fascia"), context: t("dir_contesto") }[d] || "";
+  }
+
+  // ============================================================ PUNTEGGIO
+  // Stessa formula di engine/scoring.py, applicata ai percentili gia' calcolati:
+  //   score    = 100 * somma(w*s) / somma(w dei presenti)
+  //   coverage = somma(w dei presenti) / somma(w totali)
+  // I percentili NON dipendono dai pesi: ricalcolare qui da' esattamente lo
+  // stesso numero di un nuovo `run.py update` con quei pesi, a parita' di
+  // universo e di dati. E' una simulazione fedele, non un'approssimazione.
+  function ricalcola() {
+    var keys = Object.keys(W).filter(function (k) { return W[k] > 0; });
+    var tot = keys.reduce(function (s, k) { return s + W[k]; }, 0);
+    var minCov = (D.meta.min_coverage !== undefined) ? D.meta.min_coverage : 0.5;
+    D.rows.forEach(function (r) {
+      if (!tot) { r._score = null; r._cov = 0; r._rel = false; return; }
+      var num = 0, wsum = 0;
+      keys.forEach(function (k) {
+        var s = r._scores ? r._scores[k] : null;
+        if (s === null || s === undefined) return;
+        num += W[k] * s; wsum += W[k];
+      });
+      r._cov = wsum / tot;
+      r._score = wsum > 0 ? 100 * num / wsum : null;
+      r._rel = !!(r._score !== null && r._cov >= minCov);
+    });
+    // rango con la stessa regola del motore: prima le righe affidabili
+    var ord = D.rows.slice().sort(function (a, b) {
+      if (a._rel !== b._rel) return a._rel ? -1 : 1;
+      return (b._score === null ? -1 : b._score) - (a._score === null ? -1 : a._score);
+    });
+    ord.forEach(function (r, i) { r._rank = i + 1; });
+    statoPesi();
+  }
+
+  function pesiCambiati() {
+    var a = Object.keys(W).filter(function (k) { return W[k] > 0; }).sort();
+    var b = Object.keys(W_FILE).filter(function (k) { return W_FILE[k] > 0; }).sort();
+    if (a.join() !== b.join()) return true;
+    return a.some(function (k) { return Math.abs(W[k] - W_FILE[k]) > 1e-9; });
+  }
+  function statoPesi() {
+    var b = el("sk-w-state");
+    if (pesiCambiati()) {
+      b.textContent = t("pesi_simulati"); b.className = "sk-badge bad";
+    } else {
+      b.textContent = t("pesi_file"); b.className = "sk-badge";
+    }
+    var keys = Object.keys(W).filter(function (k) { return W[k] > 0; });
+    var tot = keys.reduce(function (s, k) { return s + W[k]; }, 0);
+    el("sk-w-tot").textContent = keys.length
+      ? t("somma", tot.toFixed(2), keys.length) : t("senza_pesi");
+  }
+
+  // =============================================================== SCHEDE
+  // Le classifiche di Yahoo (Most Actives, Top Gainers, Top Losers, Trending)
+  // sono screener separati, ognuno con i suoi filtri nascosti. Qui l'universo
+  // e' UNO SOLO - i 150 piu' scambiati per denaro - e la scheda cambia
+  // soltanto la colonna di ordinamento. La nota sotto le schede lo dichiara,
+  // perche' "i maggiori rialzi" di 150 titoli non sono i maggiori rialzi del
+  // mercato, e la differenza conta.
+  var SCHEDE = [
+    { id: "attivi", key: "dollar_volume", desc: true,
+      it: ["Più attivi",
+           "Ordinati per denaro scambiato nella seduta (prezzo × volume), non per numero di azioni: " +
+           "è la correzione dell’errore su cui è costruita la lista «Most Actives» di Yahoo."],
+      en: ["Most active",
+           "Sorted by money traded in the session (price × volume), not by share count: this is the " +
+           "correction of the mistake Yahoo's «Most Actives» list is built on."] },
+    { id: "rialzi", key: "change_pct", desc: true,
+      it: ["Maggiori rialzi",
+           "I rialzi maggiori fra questi 150 titoli, non del mercato intero: l’universo resta quello dei più scambiati."],
+      en: ["Top gainers",
+           "The biggest gains among these 150 stocks, not across the whole market: the universe is still the most traded."] },
+    { id: "ribassi", key: "change_pct", desc: false,
+      it: ["Maggiori ribassi", "I ribassi maggiori fra questi 150 titoli, non del mercato intero."],
+      en: ["Top losers", "The biggest falls among these 150 stocks, not across the whole market."] },
+    { id: "anomali", key: "rel_volume", desc: true,
+      it: ["Volume anomalo",
+           "Volume di oggi diviso la media a 3 mesi. È la misura di attività vera: 30× su un titolo piccolo " +
+           "è un’anomalia, 1× è una giornata qualunque. Yahoo ha la colonna ma non ci ordina sopra."],
+      en: ["Unusual volume",
+           "Today's volume divided by the 3-month average. This is the real activity measure: 30× on a small " +
+           "stock is an anomaly, 1× is an ordinary day. Yahoo has the column but does not sort on it."] },
+    { id: "punteggio", key: "__score__", desc: true,
+      it: ["Punteggio più alto",
+           "L’ordinamento del motore: media pesata dei percentili dentro il settore, con la copertura dati accanto."],
+      en: ["Highest score",
+           "The engine's own ranking: weighted average of percentiles within the sector, with data coverage beside it."] },
+    { id: "capitalizzazione", key: "market_cap", desc: true,
+      it: ["Più grandi", "Per capitalizzazione di mercato."],
+      en: ["Largest", "By market capitalisation."] },
+    // Le due schede del pre-mercato: compaiono solo quando i dati le hanno.
+    { id: "pre_rialzi", key: "premarket_change_pct", desc: true, solo: "premarket",
+      it: ["Rialzi pre-apertura",
+           "Chi apre più in alto di dove ha chiuso ieri. Attenzione: Yahoo non pubblica il volume " +
+           "pre-mercato, quindi non si può sapere se il movimento sia sostenuto da scambi veri o da poche operazioni."],
+      en: ["Pre-open gainers",
+           "Which stocks are opening above yesterday's close. Careful: Yahoo does not publish pre-market " +
+           "volume, so there is no way to tell whether the move is backed by real trading or a handful of orders."] },
+    { id: "pre_ribassi", key: "premarket_change_pct", desc: false, solo: "premarket",
+      it: ["Ribassi pre-apertura",
+           "Chi apre più in basso della chiusura di ieri. Vale la stessa avvertenza: senza volume, " +
+           "un movimento di pre-mercato non si può pesare."],
+      en: ["Pre-open losers",
+           "Which stocks are opening below yesterday's close. Same caveat: without volume, a pre-market " +
+           "move cannot be weighed."] }
+  ];
+  function sLabel(x) { return (x[LANG] || x.it)[0]; }
+  function sNota(x) { return (x[LANG] || x.it)[1]; }
+
+  var scheda = "attivi";
+
+  function schedeVisibili() {
+    return SCHEDE.filter(function (t) {
+      if (t.solo && t.solo !== VISTA) return false;
+      if (VISTA === "premarket" && t.id === "attivi") return true;
+      return true;
+    });
+  }
+  function disegnaSchede() {
+    el("sk-tabs").innerHTML = schedeVisibili().map(function (x) {
+      return '<button class="sk-tab' + (x.id === scheda ? " on" : "") + '" type="button" role="tab" data-tab="' +
+        x.id + '">' + esc(sLabel(x)) + "</button>";
+    }).join("");
+    el("sk-tabs").querySelectorAll("[data-tab]").forEach(function (b) {
+      b.addEventListener("click", function () { applicaScheda(b.getAttribute("data-tab")); });
+    });
+    var att = SCHEDE.filter(function (x) { return x.id === scheda; })[0];
+    el("sk-tab-nota").textContent = att ? sNota(att) : "";
+  }
+  function applicaScheda(id) {
+    var sc = SCHEDE.filter(function (x) { return x.id === id; })[0];
+    if (!sc) return;
+    scheda = id;
+    if (!(sc.key in CAT) && sc.key !== "__score__" && D.columns.indexOf(sc.key) < 0) {
+      // la colonna non e' nei dati: si tiene l'ordinamento attuale invece di
+      // ordinare su una colonna che non esiste
+      disegnaSchede(); disegna(); return;
+    }
+    sortKey = sc.key; sortDesc = sc.desc; page = 0;
+    disegnaSchede(); testata(); disegna();
+  }
+
+  // ============================================================== COLONNE
+  function costruisciViste() {
+    var disponibili = D.columns.filter(function (k) { return k !== "score" && k !== "coverage"; });
+    var ident = ["symbol", "name", "sector"];
+    var perGruppo = {};
+    disponibili.forEach(function (k) {
+      if (ident.indexOf(k) >= 0) return;
+      // minimo e massimo hanno gia' la loro colonna disegnata: nei gruppi
+      // resterebbero due colonne di numeri che dicono la stessa cosa
+      if (k === "week52_low" || k === "week52_high") return;
+      if (k === "premarket_price" || k === "premarket_change_pct") return;
+      var g = (CAT[k] || {}).group || "Altro";
+      (perGruppo[g] = perGruppo[g] || []).push(k);
+    });
+    // La prima vista e' volutamente quella di Most Actives di Yahoo, colonne
+    // e ordine compresi: chi arriva da li' ritrova quello che conosce. Le due
+    // colonne in piu' — denaro scambiato e volume relativo — sono la
+    // differenza del motore, e stanno accanto a quelle di Yahoo per poterle
+    // confrontare a colpo d'occhio.
+    function presenti(lista) {
+      return lista.filter(function (k) { return disponibili.indexOf(k) >= 0; });
+    }
+    VIEWS = [];
+    // Nella scheda del pre-mercato la prima colonna utile e' il prezzo di
+    // pre-apertura accanto alla chiusura da cui si discosta: le due vanno
+    // lette insieme, altrimenti la percentuale non ha riferimento.
+    if (D.columns.indexOf("premarket_price") >= 0) {
+      VIEWS.push({ id: "pre", label: t("vista_pre"),
+        cols: presenti(["premarket_price", "premarket_change_pct", "price", "change_pct",
+                        "volume", "market_cap", "pe_trailing", "dollar_volume"]) });
+    }
+    VIEWS = VIEWS.concat([
+      { id: "attivi", label: t("colonne_yahoo"),
+        cols: presenti(["price", "change_abs", "change_pct", "volume", "avg_volume_3m",
+                        "market_cap", "pe_trailing"])
+                .concat(D.columns.indexOf("week52_position") >= 0 ? ["__r52__"] : [])
+                .concat(presenti(["week52_change", "dollar_volume", "rel_volume"])) },
+      { id: "sintesi", label: t("vista_sintesi"),
+        cols: ["sector"].concat(presenti(["price", "market_cap", "dollar_volume", "rel_volume"])) }
+    ]);
+    if (VIEWS.length && VIEWS[0].id === "pre") view = "pre";
+    (D.catalog.groups || []).forEach(function (g) {
+      if (!perGruppo[g] || !perGruppo[g].length) return;
+      VIEWS.push({ id: "g:" + g, label: gLabel(g), cols: perGruppo[g] });
+    });
+    VIEWS.push({ id: "tutte", label: t("tutte_colonne"),
+                 cols: ["sector"].concat(disponibili.filter(function (k) { return ident.indexOf(k) < 0; })) });
+    el("sk-views").innerHTML = VIEWS.map(function (v) {
+      return '<button class="sk-btn sm" data-view="' + esc(v.id) + '">' + esc(v.label) + "</button>";
+    }).join("");
+    el("sk-views").querySelectorAll("[data-view]").forEach(function (b) {
+      b.addEventListener("click", function () { view = b.getAttribute("data-view"); applicaVista(); });
+    });
+  }
+  function applicaVista() {
+    var v = VIEWS.filter(function (x) { return x.id === view; })[0] || VIEWS[0];
+    COLS = ["symbol", "name", "__score__", "__cov__"].concat(v.cols);
+    el("sk-views").querySelectorAll("[data-view]").forEach(function (b) {
+      b.classList.toggle("on", b.getAttribute("data-view") === view);
+    });
+    testata(); disegna();
+  }
+
+  function testata() {
+    var h = '<th class="l p1" data-k="__rank__" title="' + esc(t("pos_intestazione")) + '">#</th>';
+    COLS.forEach(function (k) {
+      var m = CAT[k] || {}, lab, unit = "", cls = "";
+      if (k === "__score__") { lab = t("col_punteggio"); unit = "/100"; }
+      else if (k === "__cov__") { lab = t("col_copertura"); }
+      else if (k === "__r52__") { lab = t("col_r52"); }
+      else { lab = mLabel(m) || k; unit = m.unit || ""; }
+      if (k === "symbol") cls = "l p2";
+      else if (k === "name" || (m.direction === "context" && !m.unit)) cls = "l";
+      var peso = W[k] > 0 ? ' <span class="sk-w" title="peso nel punteggio">' + W[k] + "</span>" : "";
+      h += '<th class="' + cls + (k === sortKey ? " sorted" : "") + '" data-k="' + esc(k) +
+        '" title="' + esc(lab + (m.direction ? " — " + dirWord(m.direction) : "")) + '">' +
+        '<span class="sk-th-in">' + esc(lab) +
+        (unit && String(lab).indexOf(unit) < 0 ? ' <span class="sk-tick">' + esc(unit) + "</span>" : "") +
+        peso + (k === sortKey ? ' <span class="sk-arr">' + (sortDesc ? "▼" : "▲") + "</span>" : "") +
+        '<button class="sk-i" type="button" data-box="' +
+        esc(k === "__score__" ? "score" : k === "__cov__" ? "coverage"
+            : k === "__r52__" ? "week52_position" : k) +
+        '" aria-expanded="false" aria-label="Cosa indica ' + esc(lab) + '">i</button>' +
+        "</span></th>";
+    });
+    var tr = el("sk-head");
+    tr.innerHTML = h;
+    tr.querySelectorAll("th[data-k]").forEach(function (th) {
+      th.addEventListener("click", function () { ordina(th.getAttribute("data-k")); });
+    });
+    tr.querySelectorAll("[data-box]").forEach(function (b) {
+      b.addEventListener("click", function (e) { e.stopPropagation(); box(b); });
+    });
+  }
+
+  function ordina(k) {
+    if (k === sortKey) sortDesc = !sortDesc;
+    else { sortKey = k; sortDesc = (CAT[k] || {}).direction !== "lower_better"; }
+    // ordinando a mano si esce dalle schede: nessuna deve restare accesa
+    // mostrando una classifica che non e' piu' quella.
+    var att = SCHEDE.filter(function (x) { return x.id === scheda; })[0];
+    if (att && (att.key !== sortKey || att.desc !== sortDesc)) { scheda = null; disegnaSchede(); }
+    page = 0; testata(); disegna();
+  }
+
+  // ------------------------------------------------- box sotto l'intestazione
+  var boxAperto = null;
+  function box(btn) {
+    var key = btn.getAttribute("data-box");
+    document.querySelectorAll(".sk-boxrow").forEach(function (n) { n.remove(); });
+    el("sk-head").querySelectorAll("th").forEach(function (t) { t.classList.remove("sk-hi"); });
+    el("sk-head").querySelectorAll(".sk-i").forEach(function (b) { b.setAttribute("aria-expanded", "false"); });
+    if (boxAperto === key) { boxAperto = null; return; }
+    boxAperto = key;
+    btn.setAttribute("aria-expanded", "true");
+    btn.closest("th").classList.add("sk-hi");
+    var m = CAT[key] || {}, b = mBox(m), w = W[key];
+    var tr = document.createElement("tr");
+    tr.className = "sk-boxrow";
+    tr.innerHTML = '<td colspan="' + (COLS.length + 1) + '"><div class="sk-box">' +
+      '<button class="sk-btn sm sk-box-close" type="button" aria-label="Chiudi">✕</button>' +
+      '<div class="sk-box-h"><strong>' + esc(mLabel(m) || key) + "</strong>" +
+      (m.group ? '<span class="sk-badge">' + esc(gLabel(m.group)) + "</span>" : "") +
+      (m.direction ? '<span class="sk-badge">' + esc(dirWord(m.direction)) + "</span>" : "") +
+      (w > 0 ? '<span class="sk-badge hot">' + t("peso") + " " + w + "</span>" : "") + "</div>" +
+      '<dl class="sk-box-g"><div><dt>' + t("cos_e") + "</dt><dd>" + esc(b.cos_e) + "</dd></div>" +
+      "<div><dt>" + t("come_si_legge") + "</dt><dd>" + esc(b.come_si_legge) + "</dd></div>" +
+      '<div class="warn"><dt>' + t("attenzione") + "</dt><dd>" + esc(b.trappola) + "</dd></div></dl>" +
+      (m.notes ? '<p class="sk-note" style="margin-top:9px;white-space:normal;text-align:left">' +
+                 esc(m.notes) + "</p>" : "") +
+      "</div></td>";
+    var body = el("sk-body");
+    body.insertBefore(tr, body.firstChild);
+    tr.querySelector(".sk-box-close").addEventListener("click", function () { box(btn); });
+  }
+
+  // ================================================================ FILTRI
+  function filtri() {
+    return {
+      q: el("sk-q").value.trim().toLowerCase(),
+      sector: el("sk-sector").value,
+      mcap: el("sk-mcap").value,
+      price: parseFloat(el("sk-price").value),
+      dv: parseFloat(el("sk-dv").value),
+      chgMin: parseFloat(el("sk-chg-min").value),
+      chgMax: parseFloat(el("sk-chg-max").value),
+      relvol: parseFloat(el("sk-relvol").value),
+      score: parseFloat(el("sk-score").value),
+      rel: el("sk-rel").checked
+    };
+  }
+  function applicaFiltri() {
+    var f = filtri();
+    var banda = f.mcap ? f.mcap.split("-").map(Number) : null;
+    return D.rows.filter(function (r) {
+      if (f.rel && !r._rel) return false;
+      if (f.sector && r.sector !== f.sector) return false;
+      if (f.q && ((r.symbol || "") + " " + (r.name || "")).toLowerCase().indexOf(f.q) < 0) return false;
+      if (banda) {
+        var mc = r.market_cap;
+        if (mc === null || mc === undefined) return false;
+        if (banda.length === 1 && mc < banda[0]) return false;
+        if (banda.length === 2 && (mc < banda[0] || mc >= banda[1])) return false;
+      }
+      if (!isNaN(f.price) && !(r.price >= f.price)) return false;
+      if (!isNaN(f.dv) && !(r.dollar_volume >= f.dv * 1e6)) return false;
+      // la variazione della seduta e' salvata in frazione (0.032 = +3,2%),
+      // il campo si compila in punti percentuali: qui si convertono
+      if (!isNaN(f.chgMin) && !(r.change_pct * 100 >= f.chgMin)) return false;
+      if (!isNaN(f.chgMax) && !(r.change_pct * 100 <= f.chgMax)) return false;
+      if (!isNaN(f.relvol) && !(r.rel_volume >= f.relvol)) return false;
+      if (!isNaN(f.score) && !(r._score >= f.score)) return false;
+      return true;
+    });
+  }
+  function chips() {
+    var f = filtri(), c = [];
+    var en = LANG === "en";
+    if (f.q) c.push([(en ? "text «" : "testo «") + f.q + "»", "sk-q"]);
+    if (f.sector) c.push([(en ? "sector " : "settore ") + f.sector, "sk-sector"]);
+    if (f.mcap) c.push([el("sk-mcap").selectedOptions[0].textContent, "sk-mcap"]);
+    if (!isNaN(f.price)) c.push([(en ? "price ≥ $" + f.price : "prezzo ≥ " + f.price + " $"), "sk-price"]);
+    if (!isNaN(f.dv)) c.push([(en ? "volume ≥ $" + f.dv + "M" : "volume ≥ " + f.dv + " mln $"), "sk-dv"]);
+    if (!isNaN(f.chgMin)) c.push([(en ? "change ≥ " + f.chgMin + "% in the session"
+                                      : "variazione ≥ " + f.chgMin + "% nella seduta"), "sk-chg-min"]);
+    if (!isNaN(f.chgMax)) c.push([(en ? "change ≤ " + f.chgMax + "% in the session"
+                                      : "variazione ≤ " + f.chgMax + "% nella seduta"), "sk-chg-max"]);
+    if (!isNaN(f.relvol)) c.push([(en ? "volume ≥ " + f.relvol + "× the 3-month average"
+                                      : "volume ≥ " + f.relvol + "× la media a 3 mesi"), "sk-relvol"]);
+    if (!isNaN(f.score)) c.push([(en ? "score ≥ " : "punteggio ≥ ") + f.score, "sk-score"]);
+    if (f.rel) c.push([(en ? "reliable data only (coverage ≥ " : "solo dati affidabili (copertura ≥ ") +
+      Math.round((D.meta.min_coverage !== undefined ? D.meta.min_coverage : .5) * 100) + "%)", "sk-rel"]);
+    el("sk-chips").innerHTML = "<b>" + t("filtri_attivi", c.length) + "</b>&nbsp;" + (c.length
+      ? c.map(function (x) {
+          return '<span class="sk-chip">' + esc(x[0]) +
+            '<button type="button" data-off="' + x[1] + '" aria-label="' + esc(t("togli")) + '">✕</button></span>';
+        }).join("")
+      : '<span class="sk-note">' + t("nessun_filtro") + "</span>");
+    el("sk-chips").querySelectorAll("[data-off]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var t = el(b.getAttribute("data-off"));
+        if (t.type === "checkbox") t.checked = false; else t.value = "";
+        page = 0; disegna();
+      });
+    });
+  }
+
+  // =============================================================== TABELLA
+  function valore(r, k) {
+    if (k === "__rank__") return r._rank;
+    if (k === "__score__") return r._score;
+    if (k === "__cov__") return r._cov;
+    if (k === "__r52__") return r.week52_position;   // si ordina sulla posizione
+    return r[k];
+  }
+  function disegna() {
+    chips();
+    rowsView = applicaFiltri();
+    rowsView.sort(function (a, b) {
+      var x = valore(a, sortKey), y = valore(b, sortKey);
+      if (x === null || x === undefined) return 1;
+      if (y === null || y === undefined) return -1;
+      if (typeof x === "string") return sortDesc ? String(y).localeCompare(x) : x.localeCompare(String(y));
+      return sortDesc ? y - x : x - y;
+    });
+
+    per = parseInt(el("sk-per").value, 10) || 0;
+    var tot = rowsView.length;
+    var np = per ? Math.max(1, Math.ceil(tot / per)) : 1;
+    if (page >= np) page = np - 1;
+    if (page < 0) page = 0;
+    var da = per ? page * per : 0, a = per ? Math.min(tot, da + per) : tot;
+
+    var h = "";
+    rowsView.slice(da, a).forEach(function (r, i) {
+      h += '<tr data-sym="' + esc(r.symbol) + '" class="' + (r._rel ? "" : "dim ") +
+           (r.symbol === sel ? "sel" : "") + '">';
+      // La posizione nella lista che si sta guardando, non il rango di
+      // punteggio: ordinando per denaro scambiato, vedere "18" sulla prima
+      // riga e' solo un modo di sembrare rotti. Il rango del punteggio resta
+      // nella scomposizione della riga.
+      h += '<td class="l p1" title="' + esc(t("pos_ordinamento", r._rank, D.rows.length)) +
+           '">' + (da + i + 1) + "</td>";
+      COLS.forEach(function (k) {
+        if (k === "__score__") {
+          h += "<td>" + (r._score === null ? "–" :
+            '<span class="sk-meter"><span class="trk"><i class="fil" style="width:' +
+            Math.max(2, Math.min(100, r._score)) + '%"></i></span><span class="val">' +
+            r._score.toFixed(0) + "</span></span>") + "</td>";
+          return;
+        }
+        if (k === "__cov__") {
+          h += '<td><span class="sk-cov" title="copertura ' + covWord(r._cov) + '"><span class="sk-dot ' +
+               covClass(r._cov) + '"></span>' + Math.round(r._cov * 100) + "%</span></td>";
+          return;
+        }
+        if (k === "__r52__") {
+          var lo = r.week52_low, hi = r.week52_high, pos = r.week52_position;
+          h += "<td>" + (pos === null || pos === undefined ? "–" :
+            '<span class="sk-r52" title="minimo ' + fmt(lo) + " $ · massimo " + fmt(hi) +
+            " $ · il prezzo di oggi sta al " + Math.round(pos * 100) + '% dell’intervallo">' +
+            '<span class="lo">' + esc(fmt(lo)) + '</span><span class="trk">' +
+            '<i class="mk" style="left:' + Math.max(0, Math.min(100, pos * 100)) + '%"></i>' +
+            '</span><span class="hi">' + esc(fmt(hi)) + "</span></span>") + "</td>";
+          return;
+        }
+        var m = CAT[k] || {}, v = r[k], cls = "";
+        if (k === "symbol") cls = "l p2";
+        else if (k === "name" || (m.direction === "context" && !m.unit)) cls = "l";
+        var testo = esc(fmt(v, m));
+        if ((k === "change_pct" || k === "week52_change" || k === "premarket_change_pct")
+            && typeof v === "number")
+          testo = '<span class="' + (v >= 0 ? "sk-pos" : "sk-neg") + '">' +
+            (v >= 0 ? "▲ +" : "▼ ") + testo + "</span>";
+        if (k === "change_abs" && typeof v === "number")
+          testo = '<span class="' + (v >= 0 ? "sk-pos" : "sk-neg") + '">' + (v >= 0 ? "+" : "") + testo + "</span>";
+        h += '<td class="' + cls + '">' + testo + "</td>";
+      });
+      h += "</tr>";
+    });
+    el("sk-body").innerHTML = h || '<tr><td class="sk-empty" colspan="' + (COLS.length + 1) +
+      '">' + t("tabella_vuota") + "</td></tr>";
+    el("sk-body").querySelectorAll("tr[data-sym]").forEach(function (tr) {
+      tr.addEventListener("click", function () { dettaglio(tr.getAttribute("data-sym")); });
+    });
+
+    el("sk-count").textContent = tot
+      ? t("risultati", da + 1, a, tot) + (tot < D.rows.length ? t("su_titoli", D.rows.length) : "")
+      : t("nessun_risultato");
+    el("sk-range").textContent = tot ? t("pagina", page + 1, np) : "—";
+    el("sk-prev").disabled = page <= 0;
+    el("sk-next").disabled = page >= np - 1;
+    boxAperto = null;
+  }
+
+  // ============================================================= DETTAGLIO
+  function dettaglio(sym) {
+    sel = sym;
+    var r = D.rows.filter(function (x) { return x.symbol === sym; })[0];
+    if (!r) return;
+    var keys = Object.keys(W).filter(function (k) { return W[k] > 0; })
+                 .sort(function (a, b) { return W[b] - W[a]; });
+    var tot = keys.reduce(function (s, k) {
+      var v = r._scores ? r._scores[k] : null;
+      return s + ((v === null || v === undefined) ? 0 : W[k]);
+    }, 0) || 1;
+
+    var h = "<h3>" + esc(r.symbol) + " — " + esc(r.name || "") + "</h3>" +
+      '<p class="sk-note">' + esc(r.sector || t("settore_nd")) + " · " +
+      (r._score === null ? t("punteggio_no") : t("punteggio_di", r._score.toFixed(2))) +
+      " · " + t("copertura_di", Math.round(r._cov * 100), covWord(r._cov)) +
+      " · " + t("posizione_di", r._rank, D.rows.length) + "</p>" +
+      '<table class="sk-brk"><thead><tr><th>' + t("metrica") + "</th><th>" + t("valore") +
+      "</th><th>" + t("percentile") + "</th><th>" + t("peso_col") + "</th><th>" + t("punti") +
+      "</th></tr></thead><tbody>";
+    keys.forEach(function (k) {
+      var m = CAT[k] || { label: k }, s = r._scores ? r._scores[k] : null;
+      if (s === null || s === undefined) {
+        h += '<tr class="miss"><td>' + esc(mLabel(m) || k) + "</td><td>" + t("dato_mancante") +
+             "</td><td>–</td><td>" + W[k] + "</td><td>0.00</td></tr>";
+      } else {
+        h += "<tr><td>" + esc(mLabel(m) || k) + "</td><td>" + esc(fmt(r[k], m)) + "</td>" +
+             '<td><span class="bar"><i style="width:' + (s * 100).toFixed(0) + '%"></i></span> ' +
+             (s * 100).toFixed(0) + "%</td><td>" + W[k] + "</td><td>" +
+             (100 * W[k] * s / tot).toFixed(2) + "</td></tr>";
+      }
+    });
+    h += "</tbody></table><p class=\"sk-note\" style=\"margin-top:9px\">Percentile calcolato " +
+      (D.meta.peer_group === "sector"
+        ? "dentro il settore " + esc(r.sector || "—") + " (sotto " + D.meta.min_peers +
+          " titoli si ricade sull’universo intero)"
+        : "sull’intero universo") +
+      ". Il peso di una metrica mancante viene redistribuito sulle presenti: per questo la somma " +
+      "dei punti fa il punteggio, e la copertura scende." +
+      (PANEL ? " Stessa scomposizione da riga di comando: <code>python run.py explain " +
+               esc(r.symbol) + "</code>." : "") + "</p>";
+    el("sk-detail").innerHTML = h;
+    disegna();
+  }
+
+  // ================================================================== PESI
+  // Preimpostazioni: quattro modi diversi di guardare le stesse aziende.
+  // Non sono raccomandazioni, sono punti di partenza da cui muovere i cursori.
+  var PRESET = {
+    value:   { ev_ebitda: .20, pe_forward: .15, pe_trailing: .10, fcf_yield: .20, ps: .05,
+               pb: .05, roa: .10, net_margin: .10, debt_to_equity: .05 },
+    quality: { roa: .18, roe: .12, roic: .12, gross_margin: .16, net_margin: .16,
+               fcf_yield: .12, debt_to_equity: .08, current_ratio: .06 },
+    growth:  { revenue_growth: .28, earnings_growth: .22, gross_margin: .12, net_margin: .08,
+               fcf_yield: .10, ev_ebitda: .10, pe_forward: .10 },
+    safety:  { debt_to_equity: .24, current_ratio: .18, fcf_yield: .16, net_margin: .12,
+               roa: .12, gross_margin: .10, ev_ebitda: .08 }
+  };
+
+  function disegnaPesi() {
+    var gruppi = {}, h = "<tr><th>" + t("metrica") + "</th><th>" + t("peso_col") +
+      "</th><th></th><th>" + (LANG === "en" ? "Share" : "Quota") + "</th></tr>";
+    (D.catalog.metrics || []).forEach(function (m) {
+      if (m.direction === "context" || m.key === "score" || m.key === "coverage") return;
+      (gruppi[m.group] = gruppi[m.group] || []).push(m);
+    });
+    (D.catalog.groups || []).forEach(function (g) {
+      if (!gruppi[g]) return;
+      h += '<tr class="sk-grp"><td colspan="4">' + esc(gLabel(g)) + "</td></tr>";
+      gruppi[g].forEach(function (m) {
+        var p = W[m.key] || 0;
+        var hasData = SCORED.indexOf(m.key) >= 0;
+        var d = { higher_better: "▲", lower_better: "▼", target_band: "≈" }[m.direction] || "";
+        h += '<tr data-k="' + esc(m.key) + '" class="' + (p ? "" : "off ") + (hasData ? "" : "nodata") + '">' +
+          '<td><span class="sk-dir" title="' + esc(dirWord(m.direction)) + '">' + d + "</span>" +
+          esc(mLabel(m)) + (hasData ? "" : ' <span class="sk-note">(' +
+            (LANG === "en" ? "no data" : "nessun dato") + ")</span>") + "</td>" +
+          '<td><input type="number" step="0.01" min="0" max="1" value="' + p + '"' +
+          (hasData ? "" : " disabled") + "></td>" +
+          '<td><input type="range" min="0" max="0.4" step="0.01" value="' + Math.min(0.4, p) + '"' +
+          (hasData ? "" : " disabled") + "></td>" +
+          '<td class="q">–</td></tr>';
+      });
+    });
+    el("sk-pesi").innerHTML = h;
+    el("sk-pesi").querySelectorAll("tr[data-k]").forEach(function (tr) {
+      var num = tr.querySelector("input[type=number]"), rng = tr.querySelector("input[type=range]");
+      function cambia(v, daSlider) {
+        var k = tr.getAttribute("data-k"), f = parseFloat(v);
+        W[k] = (isNaN(f) || f <= 0) ? 0 : f;
+        if (daSlider) num.value = W[k]; else rng.value = Math.min(0.4, W[k]);
+        tr.classList.toggle("off", !W[k]);
+        ricalcola(); quote(); testata(); disegna();
+        if (sel) dettaglio(sel);
+      }
+      num.addEventListener("input", function () { cambia(num.value, false); });
+      rng.addEventListener("input", function () { cambia(rng.value, true); });
+    });
+    quote();
+  }
+  function quote() {
+    var tot = Object.keys(W).reduce(function (s, k) { return s + (W[k] > 0 ? W[k] : 0); }, 0);
+    el("sk-pesi").querySelectorAll("tr[data-k]").forEach(function (tr) {
+      var k = tr.getAttribute("data-k");
+      tr.querySelector(".q").textContent = (W[k] > 0 && tot) ? (100 * W[k] / tot).toFixed(1) + "%" : "–";
+    });
+  }
+  function applicaPesi(nuovi) {
+    W = {};
+    Object.keys(nuovi).forEach(function (k) {
+      if (nuovi[k] > 0 && SCORED.indexOf(k) >= 0) W[k] = nuovi[k];
+    });
+    ricalcola(); disegnaPesi(); testata(); disegna();
+    if (sel) dettaglio(sel);
+  }
+  function msgPesi(t, ok) {
+    var m = el("sk-w-msg"); m.textContent = t; m.className = "sk-msg " + (ok ? "ok" : "err");
+  }
+
+  // ============================================== IL PANNELLO (pannello.bat)
+  // Se la pagina e' servita da pannello.py, la stessa origine espone /api/*:
+  // da qui si salvano i pesi e si lanciano i comandi del motore. Aperta in
+  // qualunque altro modo, la pagina resta una pagina: legge e basta.
+  function api(url, opt) {
+    return fetch(url, opt).then(function (r) {
+      return r.json().then(function (j) {
+        if (!r.ok || j.errore) throw new Error(j.errore || ("HTTP " + r.status));
+        return j;
+      });
+    });
+  }
+  // Ogni pulsante e' una coppia (comando del pannello + argomenti gia'
+  // pronti). Le etichette sono quelle di chi usa la pagina, non i nomi dei
+  // sottocomandi: "Aggiorna i prezzi" invece di "update".
+  var AZIONI = [
+    { id: "update", cmd: "update", args: {}, primaria: true,
+      it: ["Aggiorna i prezzi",
+           "L’ultima chiusura delle stesse società, e i punteggi rifatti. ~40 secondi, immediato se i prezzi sono stati scaricati da meno di 6 ore."],
+      en: ["Update prices",
+           "The latest close of the same companies, with the scores recomputed. ~40 seconds, instant if prices were downloaded less than 6 hours ago."] },
+    { id: "update_fresh", cmd: "update", args: { refresh_quotes: true },
+      it: ["Riscarica i prezzi adesso", "Come sopra ma ignora i prezzi in cache: da usare appena chiude la borsa. ~40 secondi."],
+      en: ["Re-download prices now", "As above but ignoring cached prices: use it right after the closing bell. ~40 seconds."] },
+    { id: "premarket", cmd: "premarket", args: {},
+      it: ["Aggiorna il pre-mercato", "Prezzi delle contrattazioni prima dell’apertura, per la scheda Pre-mercato. ~1 minuto."],
+      en: ["Update the pre-market", "Prices from trading before the opening bell, for the Pre-market tab. ~1 minute."] },
+    { id: "update_refresh", cmd: "update", args: { refresh: true },
+      it: ["Aggiorna e ricalcola quali società", "Come sopra, ma rifà prima la classifica dei più scambiati. 2-4 minuti."],
+      en: ["Update and rebuild the list", "As above, but it first rebuilds the ranking of the most traded. 2-4 minutes."] },
+    { id: "universe", cmd: "universe", args: {},
+      it: ["Solo la classifica di liquidità", "Ricostruisce chi sono i più scambiati, senza toccare i punteggi. 2-4 minuti."],
+      en: ["Liquidity ranking only", "Rebuilds which stocks are the most traded, without touching the scores. 2-4 minutes."] },
+    { id: "explain", cmd: "explain", args: {}, chiedi: "ticker",
+      it: ["Spiega un titolo", "Scompone il punteggio metrica per metrica. Immediato."],
+      en: ["Explain a stock", "Breaks the score down metric by metric. Instant."] },
+    { id: "doctor", cmd: "doctor", args: {}, chiedi: "prova",
+      it: ["Verifica i campi dell’API", "Dice cosa Yahoo risponde davvero oggi. Da lanciare se i dati sembrano sbagliati."],
+      en: ["Check the API fields", "Says what Yahoo actually returns today. Run it when the data looks wrong."] },
+    { id: "cache_quote", cmd: "cache", args: { kind: "quote" },
+      it: ["Scarta i prezzi in cache", "Forza il riscarico delle quote al prossimo aggiornamento. Immediato."],
+      en: ["Drop cached prices", "Forces quotes to be downloaded again on the next update. Instant."] },
+    { id: "cache_all", cmd: "cache", args: {},
+      conferma: { it: "Svuota TUTTA la cache: il prossimo aggiornamento riscarica anche i fondamentali e impiega 5-7 minuti. Procedo?",
+                  en: "This empties the WHOLE cache: the next update re-downloads the fundamentals too and takes 5-7 minutes. Go ahead?" },
+      it: ["Svuota tutta la cache", "Anche fondamentali e universo. Il run successivo sarà lungo."],
+      en: ["Empty the whole cache", "Fundamentals and universe included. The next run will be slow."] },
+    { id: "fields", cmd: "fields", args: {},
+      it: ["Elenco delle metriche", "Il catalogo completo, con la direzione di ciascuna. Immediato."],
+      en: ["List the metrics", "The full catalogue, with each metric's direction. Instant."] },
+    { id: "test", cmd: "test", args: {},
+      it: ["Esegui i test", "La suite completa, offline. Utile dopo aver cambiato qualcosa."],
+      en: ["Run the tests", "The full suite, offline. Useful after changing something."] }
+  ];
+  function aTit(a) { return (a[LANG] || a.it)[0]; }
+  function aNota(a) { return (a[LANG] || a.it)[1]; }
+
+  function disegnaAzioni(attivi) {
+    el("sk-cmds").innerHTML = AZIONI.map(function (a) {
+      return '<button class="sk-act' + (a.primaria ? " primary" : "") + '" type="button" data-cmd="' +
+        a.id + '"' + (attivi ? "" : " disabled") + '><b>' + esc(aTit(a)) + "</b><span>" +
+        esc(aNota(a)) + "</span></button>";
+    }).join("");
+    if (!attivi) return;
+    el("sk-cmds").querySelectorAll("[data-cmd]").forEach(function (b) {
+      b.addEventListener("click", function () { esegui(b.getAttribute("data-cmd")); });
+    });
+  }
+
+  function collegaPannello() {
+    // Dentro il sito il pannello non esiste, e la sua scheda non deve nemmeno
+    // comparire: quei pulsanti sono gli script dello sviluppo, girano solo
+    // sulla macchina di chi lavora al motore, e l'avviso che li accompagna
+    // suggerirebbe a un abbonato di aprire un 127.0.0.1 che sul suo computer
+    // non porta da nessuna parte.
+    //
+    // Si NASCONDE, non si rimuove. Rimuoverla sembra piu' pulito e invece
+    // rompe: mezza dozzina di funzioni qui sotto cercano i suoi figli per id,
+    // e la prima che non li trova interrompe la catena che carica i dati —
+    // e' successo, la pagina restava a «Caricamento…». Nascosta, tutto quel
+    // codice continua a funzionare a vuoto senza accorgersi di niente, e i
+    // comandi restano comunque inerti: senza pannello non c'e' /api a cui
+    // parlare.
+    if (accessoAbbonato()) {
+      var card = el("sk-engine");
+      if (card) card.hidden = true;
+      PANEL = false;
+      return Promise.resolve();
+    }
+    // La pagina autonoma (dati incorporati) non ha nessun pannello dietro:
+    // interrogarlo produrrebbe solo due errori rossi in console su ogni sito
+    // che la ospita. Si dichiara subito lo stato, senza bussare a nessuno.
+    if (window.__DATI__) {
+      PANEL = false;
+      // Undici pulsanti spenti su una pagina pubblica sono solo ingombro:
+      // restano la spiegazione e la console via, il resto sparisce.
+      el("sk-cmds").innerHTML = "";
+      el("sk-cons-fold").hidden = true;
+      el("sk-stop").hidden = true;
+      el("sk-engine-state").hidden = true;
+      el("sk-engine").querySelector("h2").hidden = true;
+      var nn = el("sk-nopanel");
+      nn.innerHTML = t("nopanel_pubblica");
+      nn.hidden = false;
+      return Promise.resolve();
+    }
+    return api("/api/stato").then(function () {
+      PANEL = true;
+      el("sk-w-save").hidden = false;
+      el("sk-engine-state").textContent = t("pannello_si");
+      el("sk-engine-state").className = "sk-badge ok";
+      el("sk-nopanel").hidden = true;
+      disegnaAzioni(true);
+    }).catch(function () {
+      PANEL = false;
+      disegnaAzioni(false);
+      var n = el("sk-nopanel");
+      n.innerHTML = t("nopanel");
+      n.hidden = false;
+      cercaPannello(n);        // magari e' acceso, solo a un altro indirizzo
+    });
+  }
+
+  // Se questa pagina e' stata aperta con doppio clic (file://) i comandi non
+  // possono funzionare: e' la STESSA pagina, ma a un indirizzo diverso da
+  // quello del pannello, e il browser non lascia parlare le due origini.
+  // Invece di lasciare dei pulsanti spenti e una spiegazione, qui si prova a
+  // caricare uno scriptino dal pannello: se risponde, il pannello e' acceso e
+  // si offre il collegamento giusto da cliccare.
+  function cercaPannello(n) {
+    // Vale per qualunque origine che non sia il pannello stesso: il doppio
+    // clic sul file, ma anche una pagina servita da un altro server locale.
+    // Da una pagina in https (GitHub Pages) il browser blocca la richiesta a
+    // 127.0.0.1 e non succede nulla: resta il riquadro giallo, che li' e' la
+    // spiegazione giusta.
+    var porte = [8765, 8766], trovato = false;
+    porte.forEach(function (porta) {
+      var sc = document.createElement("script");
+      sc.src = "http://127.0.0.1:" + porta + "/api/vivo.js";
+      sc.onload = function () {
+        if (trovato || !window.__PANNELLO_ATTIVO__) return;
+        trovato = true;
+        var url = "http://127.0.0.1:" + porta + "/";
+        n.className = "sk-panel-acceso";
+        n.innerHTML = t("pannello_acceso") +
+          ' <a class="sk-btn primary" style="text-decoration:none; display:inline-block; margin-top:8px" href="' +
+          url + '">' + t("apri_collegata") + " → " + url + "</a>";
+      };
+      document.head.appendChild(sc);
+    });
+  }
+
+  function esegui(id) {
+    var a = AZIONI.filter(function (x) { return x.id === id; })[0];
+    if (!a) return;
+    var args = JSON.parse(JSON.stringify(a.args || {}));
+    if (a.chiedi === "ticker") {
+      var e = prompt(t("chiedi_titolo"), sel || (D && D.rows[0] ? D.rows[0].symbol : "AAPL"));
+      if (!e) return;
+      args.tickers = e;
+    }
+    if (a.chiedi === "prova") {
+      var pr = prompt(t("chiedi_prova"), "AAPL MSFT NVDA");
+      if (!pr) return;
+      args.tickers = pr;
+    }
+    if (a.conferma && !confirm(a.conferma[LANG] || a.conferma.it)) return;
+
+    el("sk-out").textContent = ""; offset = 0;
+    el("sk-cons-fold").open = true;
+    el("sk-cons-t").textContent = aTit(a);
+    el("sk-cons-sum").textContent = t("in_corso", aTit(a));
+    el("sk-cons-s").textContent = "";
+    el("sk-spin").style.display = "block";
+    document.querySelectorAll("[data-cmd]").forEach(function (b) { b.disabled = true; });
+    el("sk-stop").disabled = false;
+    api("/api/avvia", { method: "POST", headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ cmd: a.cmd, args: args }) })
+      .then(function (j) { jobId = j.id; sfoglia(); })
+      .catch(function (err) { fine(t("non_avviato", err.message)); });
+  }
+  function sfoglia() {
+    if (!jobId) return;
+    api("/api/log?id=" + encodeURIComponent(jobId) + "&da=" + offset).then(function (j) {
+      if (j.testo) {
+        var pre = el("sk-out");
+        var giu = pre.scrollTop + pre.clientHeight >= pre.scrollHeight - 30;
+        pre.textContent += j.testo;
+        if (giu) pre.scrollTop = pre.scrollHeight;
+      }
+      offset = j.da;
+      if (j.finito) {
+        fine(j.rc === 0 ? t("completato") : t("uscito", j.rc));
+        if (j.rc === 0) ricarica();
+      } else setTimeout(sfoglia, 600);
+    }).catch(function (e) { fine(t("interrotta", e.message)); });
+  }
+  function fine(nota) {
+    jobId = null;
+    el("sk-spin").style.display = "none";
+    el("sk-cons-s").textContent = nota;
+    el("sk-cons-sum").textContent = "Console — " + el("sk-cons-t").textContent + ": " + nota;
+    document.querySelectorAll("[data-cmd]").forEach(function (b) { b.disabled = !PANEL; });
+    el("sk-stop").disabled = true;
+  }
+  function ricarica() {
+    // Dopo un update i dati sono cambiati: si ricarica il payload tenendo i
+    // pesi che l'utente sta simulando in questo momento.
+    var simulati = pesiCambiati() ? JSON.parse(JSON.stringify(W)) : null;
+    window.__SCORE_DATA__ = null;
+    load(VISTA).then(function (d) { boot(d, simulati); }).catch(function (e) { senzaDati(e); });
+  }
+
+  // ================================================================== CSV
+  function csv() {
+    var extra = COLS.filter(function (k) {
+      return k.indexOf("__") !== 0 && ["symbol", "name", "sector"].indexOf(k) < 0;
+    });
+    var cols = ["rank", "symbol", "name", "sector", "score", "coverage"].concat(extra);
+    var righe = [cols.join(";")];
+    rowsView.forEach(function (r) {
+      righe.push(cols.map(function (k) {
+        var v = k === "rank" ? r._rank
+              : k === "score" ? (r._score === null ? "" : r._score.toFixed(2))
+              : k === "coverage" ? (r._cov * 100).toFixed(0)
+              : r[k];
+        if (v === null || v === undefined) return "";
+        return typeof v === "string" ? '"' + v.replace(/"/g, '""') + '"' : String(v).replace(".", ",");
+      }).join(";"));
+    });
+    var intestazione = "# " + rowsView.length + " righe su " + D.rows.length + " · generato " +
+      D.generated_at + " · pesi " + JSON.stringify(W) +
+      (pesiCambiati() ? " (SIMULATI, non salvati in scoring.yml)" : " (da scoring.yml)");
+    var blob = new Blob(["﻿" + intestazione + "\n" + righe.join("\n")],
+                        { type: "text/csv;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "screener-" + String(D.generated_at || "").slice(0, 10) + ".csv";
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+  }
+
+  // ============================================================= GLOSSARIO
+  function glossario() {
+    var byGroup = {}, h = "";
+    D.catalog.metrics.forEach(function (m) { (byGroup[m.group] = byGroup[m.group] || []).push(m); });
+    D.catalog.groups.forEach(function (g) {
+      if (!byGroup[g]) return;
+      h += '<p class="sk-grp-t">' + esc(gLabel(g)) + '</p><div class="sk-gloss">';
+      byGroup[g].forEach(function (m) {
+        var lab = mLabel(m), b = mBox(m);
+        h += '<div class="sk-card sk-gcard"><div class="sk-box-h"><strong>' + esc(lab) + "</strong>" +
+          (m.unit && String(lab).indexOf(m.unit) < 0
+            ? '<span class="sk-badge">' + esc(m.unit) + "</span>" : "") +
+          (W[m.key] > 0 ? '<span class="sk-badge hot">' + t("peso") + " " + W[m.key] + "</span>" : "") + "</div>" +
+          '<dl class="sk-box-g"><div><dt>' + t("cos_e") + "</dt><dd>" + esc(b.cos_e) + "</dd></div>" +
+          "<div><dt>" + t("come_si_legge") + "</dt><dd>" + esc(b.come_si_legge) + "</dd></div>" +
+          '<div class="warn"><dt>' + t("attenzione") + "</dt><dd>" + esc(b.trappola) + "</dd></div></dl></div>";
+      });
+      h += "</div>";
+    });
+    el("sk-gloss").innerHTML = h;
+  }
+
+  // ================================================================= AVVIO
+  function boot(data, pesiSimulati) {
+    D = data;
+    CAT = {};
+    D.catalog.metrics.forEach(function (m) { CAT[m.key] = m; });
+    SCORED = D.meta.scored_keys || Object.keys(D.meta.weights || {});
+    W_FILE = JSON.parse(JSON.stringify(D.meta.weights || {}));
+    W = JSON.parse(JSON.stringify(pesiSimulati || W_FILE));
+
+    // Un dato finto non deve poter sembrare vero: se non viene da una fonte di
+    // mercato, la pagina lo dichiara in cima, prima di qualunque numero.
+    var b = el("sk-demo");
+    if (!D.meta.provider || D.meta.provider === "local") {
+      b.innerHTML = "<b>Attenzione: questi non sono dati di mercato.</b> Provengono dal provider «" +
+        esc(D.meta.provider || "sconosciuto") + "»" +
+        (D.meta.config ? " (" + esc(D.meta.config) + ")" : "") +
+        ", cioè dal fixture di esempio. Per i titoli reali: «Aggiorna i titoli» dal pannello, " +
+        "oppure <code>python run.py update</code>.";
+      b.hidden = false;
+    } else {
+      b.hidden = true;
+    }
+
+    var d = new Date(D.generated_at);
+    var u = D.meta.universe || {};
+
+    // A QUALE SEDUTA si riferiscono i prezzi. E' la prima cosa che si legge:
+    // un aggiornamento lanciato stamattina mostra la chiusura di ieri a New
+    // York, e la data del file non lo direbbe.
+    var ses = D.meta.sessione;
+    var pm = D.meta.premarket;
+    if (pm) {
+      // Nel pre-mercato la data che conta e' quella di OGGI, e va detto
+      // rispetto a cosa si misura la percentuale: la chiusura precedente.
+      var q = pm.quando || {};
+      var gp = q.data ? new Date(q.data + "T12:00:00") : null;
+      var gc = ses && ses.data ? new Date(ses.data + "T12:00:00") : null;
+      var fdata = function (g, iso) {
+        return (!g || isNaN(g)) ? (iso || "?") :
+          g.toLocaleDateString(LANG === "en" ? "en-GB" : "it-IT",
+                               { day: "numeric", month: "long", year: "numeric" });
+      };
+      el("sk-seduta").innerHTML = '<span class="sk-seduta">' + t("pre_del") +
+        esc(fdata(gp, q.data)) + "</span>" +
+        (q.ora ? ' <span class="sk-note">' + esc(t("dato_delle", q.ora)) + "</span>" : "") +
+        ' <span class="sk-note">' + esc(t("pre_rispetto", fdata(gc, ses && ses.data))) + "</span>";
+      el("sk-meta").textContent = t("pre_meta", pm.righe_con_dato, pm.righe);
+    } else if (ses && ses.data) {
+      var g = new Date(ses.data + "T12:00:00");
+      var quando = isNaN(g) ? ses.data : g.toLocaleDateString(LANG === "en" ? "en-GB" : "it-IT",
+        { day: "numeric", month: "long", year: "numeric" });
+      el("sk-seduta").innerHTML = '<span class="sk-seduta">' +
+        t(ses.chiusa ? "chiusura_del" : "in_seduta_del") + esc(quando) + "</span>" +
+        ' <span class="sk-note">· ' + t("ore") + " " + esc(ses.ora) + " " +
+        esc(String(ses.fuso).split("/").pop().replace(/_/g, " ")) + " " +
+        t(ses.chiusa ? "seduta_chiusa" : "seduta_aperta") + "</span>";
+    } else if (!pm) {
+      el("sk-seduta").innerHTML = '<span class="sk-seduta">Seduta non dichiarata</span>' +
+        ' <span class="sk-note">· i prezzi sono quelli dell’ultimo aggiornamento, ' +
+        "ma il motore non ha potuto stabilire a quale giornata di borsa appartengono</span>";
+    }
+
+    if (!pm) el("sk-meta").textContent = t("meta_titoli", D.meta.n) +
+      (u.taglio_dollar_volume ? t("meta_soglia", soldi(u.taglio_dollar_volume)) : t("meta_analizzati")) +
+      t("meta_calcolato", isNaN(d) ? D.generated_at : d.toLocaleString(LANG === "en" ? "en-GB" : "it-IT"));
+
+    // La testata dichiara l'universo: da dove viene e quanto e' stato scartato.
+    var bad = ['<span class="sk-badge">' +
+      t(D.meta.peer_group === "sector" ? "b_confronto_settore" : "b_confronto_tutto") + "</span>",
+      '<span class="sk-badge">' + esc(t("b_normalizzazione", D.meta.method || "percentile")) + "</span>"];
+    if (u.bacino) bad.push('<span class="sk-badge">' +
+      esc(t("b_bacino", u.bacino, u.fonte_bacino || "?")) + "</span>");
+    if (u.sotto_le_soglie) bad.push('<span class="sk-badge">' +
+      esc(t("b_sotto_soglie", u.sotto_le_soglie)) + "</span>");
+    if (D.meta.n_reliable !== undefined) bad.push('<span class="sk-badge">' +
+      esc(t("b_affidabili", D.meta.n_reliable)) + "</span>");
+    if ((D.meta.empty_weights || []).length) bad.push('<span class="sk-badge bad">' +
+      esc(t("b_pesi_vuoti", D.meta.empty_weights.join(", "))) + "</span>");
+    el("sk-badges").innerHTML = bad.join("");
+    el("sk-disc").textContent = D.disclaimer || "";
+
+    var secs = [];
+    D.rows.forEach(function (r) { if (r.sector && secs.indexOf(r.sector) < 0) secs.push(r.sector); });
+    var cur = el("sk-sector").value;
+    el("sk-sector").innerHTML = '<option value="">Tutti i settori</option>' +
+      secs.sort().map(function (s) { return '<option value="' + esc(s) + '">' + esc(s) + "</option>"; }).join("");
+    el("sk-sector").value = cur;
+
+    el("sk-title").textContent = t(D.meta.premarket ? "titolo_pre" : "titolo");
+    // La scheda porta il nome del prodotto, non il titolo della vista aperta:
+    // con piu' sezioni (Chiusura, Pre-mercato, Maxocoerenza) il titolo della
+    // vista dice solo dove sei adesso, non che cosa e' questa pagina.
+    document.title = "Maxoquantic Scoring";
+    ricalcola();
+    costruisciViste();
+    disegnaPesi();
+    applicaVista();
+    if (scheda) applicaScheda(scheda); else disegnaSchede();
+    glossario();
+    if (sel) dettaglio(sel);
+  }
+
+  // ---------------------------------------------------------------- eventi
+  ["sk-q", "sk-sector", "sk-mcap", "sk-price", "sk-dv", "sk-chg-min", "sk-chg-max",
+   "sk-relvol", "sk-score", "sk-rel", "sk-per"]
+    .forEach(function (id) { el(id).addEventListener("input", function () { page = 0; disegna(); }); });
+  el("sk-reset").addEventListener("click", function () {
+    ["sk-q", "sk-sector", "sk-mcap", "sk-price", "sk-dv", "sk-chg-min", "sk-chg-max",
+     "sk-relvol", "sk-score"].forEach(function (i) { el(i).value = ""; });
+    el("sk-rel").checked = false;
+    page = 0; disegna();
+  });
+  el("sk-prev").addEventListener("click", function () { page--; disegna(); });
+  el("sk-next").addEventListener("click", function () { page++; disegna(); });
+  el("sk-csv").addEventListener("click", csv);
+  // Il tema si ricorda: chiaro di partenza, scuro a un clic. Prima la scelta
+  // si perdeva a ogni ricarica, il che rendeva il pulsante quasi inutile.
+  function applicaTema(nome) {
+    if (nome === "dark") document.documentElement.setAttribute("data-theme", "dark");
+    else document.documentElement.setAttribute("data-theme", "light");
+    localStorage.setItem("skTema", nome);
+  }
+  applicaTema(localStorage.getItem("skTema") === "dark" ? "dark" : "light");
+  el("sk-theme").addEventListener("click", function () {
+    applicaTema(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+  });
+  document.querySelectorAll("[data-preset]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var p = b.getAttribute("data-preset");
+      applicaPesi(p === "file" ? W_FILE : p === "zero" ? {} : PRESET[p] || {});
+      msgPesi(p === "file" ? "Ripristinati i pesi di config/scoring.yml."
+        : "Preimpostazione applicata: resta una simulazione finché non salvi.", true);
+    });
+  });
+  el("sk-w-reset").addEventListener("click", function () {
+    if (PANEL) {
+      api("/api/pesi").then(function (j) {
+        W_FILE = j.pesi || {};
+        applicaPesi(W_FILE);
+        msgPesi("Riletti da config/scoring.yml.", true);
+      }).catch(function (e) { msgPesi("Non letti: " + e.message, false); });
+    } else {
+      applicaPesi(W_FILE);
+    }
+  });
+  el("sk-w-save").addEventListener("click", function () {
+    var pesi = {};
+    Object.keys(W).forEach(function (k) { if (W[k] > 0) pesi[k] = W[k]; });
+    api("/api/pesi", { method: "POST", headers: { "Content-Type": "application/json" },
+                       body: JSON.stringify({ pesi: pesi }) })
+      .then(function (j) {
+        var d = j.diario, parti = [];
+        ["modificati", "aggiunti", "disattivati"].forEach(function (k) {
+          if (d[k] && d[k].length) parti.push(k + ": " + d[k].join(", "));
+        });
+        W_FILE = JSON.parse(JSON.stringify(pesi));
+        statoPesi();
+        msgPesi("Salvato in config/scoring.yml. " + (parti.join(" · ") || "nessuna modifica.") +
+          " Il punteggio qui sopra è già quello nuovo; «Aggiorna i titoli» lo riscrive anche in data.json.", true);
+      })
+      .catch(function (e) { msgPesi("Non salvato: " + e.message, false); });
+  });
+  el("sk-stop").addEventListener("click", function () {
+    if (jobId) api("/api/ferma", { method: "POST", headers: { "Content-Type": "application/json" },
+                                   body: JSON.stringify({ id: jobId }) });
+  });
+  el("sk-cons-c").addEventListener("click", function () {
+    el("sk-out").textContent = "";
+    el("sk-cons-t").textContent = "Console";
+    el("sk-cons-s").textContent = "";
+  });
+
+  function senzaDati(e) {
+    var pm = VISTA === "premarket";
+    el("sk-seduta").textContent = t(pm ? "no_pre_titolo" : "no_dati_titolo");
+    el("sk-meta").textContent = "";
+    el("sk-body").innerHTML = "";
+    el("sk-disc").innerHTML = t(pm ? "senza_dati_pre" : "senza_dati", esc(e.message));
+  }
+
+  document.querySelectorAll("[data-vista]").forEach(function (b) {
+    b.addEventListener("click", function () { vaiA(b.getAttribute("data-vista")); });
+  });
+
+  // Il selettore di lingua: stessa meccanica di US Markets Daily — si scrive
+  // la scelta nel browser e si ridisegna. Qui il ridisegno passa da boot(),
+  // che rifa' testata, colonne, schede, pesi e glossario nella nuova lingua;
+  // i pesi che si stanno simulando in quel momento non si perdono.
+  function applicaLingua(nuova) {
+    LANG = nuova;
+    localStorage.setItem("skLang", LANG);
+    document.querySelectorAll("#langToggle .lang-chip").forEach(function (c) {
+      c.classList.toggle("active", c.getAttribute("data-lang") === LANG);
+    });
+    testoStatico();
+    // testoStatico() rimette la targhetta al suo valore di partenza ("non
+    // collegato"): qui si ridichiara lo stato vero, altrimenti cambiare lingua
+    // farebbe sembrare scollegato un pannello che sta funzionando.
+    el("sk-engine-state").textContent = t(PANEL ? "pannello_si" : "pannello_no");
+    el("sk-engine-state").className = "sk-badge" + (PANEL ? " ok" : "");
+    if (!window.__DATI__ && !DA_ABBONATO) disegnaAzioni(PANEL);   // i pulsanti cambiano lingua anche loro
+    if (!PANEL) {
+      var n = el("sk-nopanel");
+      if (!n.hidden) n.innerHTML = t(window.__DATI__ ? "nopanel_pubblica" : "nopanel");
+    }
+    if (D) {
+      var simulati = pesiCambiati() ? JSON.parse(JSON.stringify(W)) : null;
+      boot(D, simulati);
+    }
+  }
+  document.querySelectorAll("#langToggle .lang-chip").forEach(function (c) {
+    c.addEventListener("click", function () { applicaLingua(c.getAttribute("data-lang")); });
+  });
+  document.querySelectorAll("#langToggle .lang-chip").forEach(function (c) {
+    c.classList.toggle("active", c.getAttribute("data-lang") === LANG);
+  });
+  testoStatico();
+
+  collegaPannello().then(function () { return vaiA("chiusura"); });
+  // La borsa puo' aprire o chiudere mentre la pagina resta aperta: ogni
+  // minuto le etichette si riallineano da sole.
+  setInterval(etichetteBarra, 60000);
+})();
+</script>
+
+<!-- ==================== MAXOCOERENZA — disegno ======================== -->
+<script>
+(function () {
+  "use strict";
+  var dati = null, chiesto = false, attivo = "mio";
+
+  function esc(s) {
+    return String(s === null || s === undefined ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function num(n) { return (n || 0).toLocaleString("it-IT"); }
+  function el(id) { return document.getElementById(id); }
+
+  // Stessa scelta dello screener: prima notizie.json, che vuole un server; se la
+  // pagina e' aperta con doppio clic il browser blocca fetch e si ricade sul .js.
+  function carica() {
+    return fetch("notizie.json", { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .catch(function () {
+        return new Promise(function (res, rej) {
+          if (window.__NOTIZIE__) return res(window.__NOTIZIE__);
+          var s = document.createElement("script");
+          s.src = "notizie.js";
+          s.onload = function () {
+            window.__NOTIZIE__ ? res(window.__NOTIZIE__) : rej(new Error("notizie.js vuoto"));
+          };
+          s.onerror = function () { rej(new Error("nessun dato: manca notizie.json")); };
+          document.head.appendChild(s);
+        });
+      });
+  }
+
+  function pillola(stato) {
+    var c = stato === "fatto" ? "mq-fatto" : (stato === "parziale" ? "mq-parziale" : "mq-dafare");
+    return '<span class="mq-pill ' + c + '">' + esc(stato) + "</span>";
+  }
+
+  function disegnaAvanzamento(passi) {
+    el("mq-avanzamento").innerHTML = (passi || []).map(function (p) {
+      return '<div class="mq-passo">' + pillola(p.stato) +
+             "<div><b>" + esc(p.passo) + "</b>" +
+             '<span class="sk-note">' + esc(p.nota) + "</span></div></div>";
+    }).join("");
+  }
+
+  function disegnaTemi(temi) {
+    var max = temi.length ? temi[0].punteggio : 100;
+    el("mq-temi-n").textContent = temi.length + (temi.length === 1 ? " tema" : " temi");
+    el("mq-temi").innerHTML = temi.map(function (t) {
+      var eco = t.eco ? ' · <span class="mq-eco">' + t.eco + " ripetizion" +
+                        (t.eco === 1 ? "e" : "i") + "</span>" : "";
+      var soloUna = t.voci === 1
+        ? ' <span class="mq-eco">— una voce sola: è ripetizione, non conferma</span>' : "";
+      return '<div class="mq-tema">' +
+        '<div class="mq-riga1"><span class="mq-punti">' + t.punteggio.toFixed(1) + "</span>" +
+        '<span class="mq-nome">' + esc(t.titolo) + "</span>" +
+        '<span class="sk-note">' + t.quota + "% del feed</span></div>" +
+        '<div class="mq-barra" style="width:' + Math.max(4, 100 * t.punteggio / max) + '%"></div>' +
+        '<div class="sk-note"><b>' + t.voci + " voci</b> su " + t.post + " post" + eco +
+        " · " + num(t.viste) + " letture · " + esc(t.dalle) + "–" + esc(t.alle) + soloUna + "</div>" +
+        '<div class="mq-voci">' + t.autori.slice(0, 9).map(function (a) { return "@" + esc(a); }).join(", ") +
+        (t.autori.length > 9 ? " …" : "") + "</div></div>";
+    }).join("");
+  }
+
+  function disegnaFatti(fatti, soli) {
+    el("mq-fatti-n").textContent = fatti.length + (fatti.length === 1 ? " fatto" : " fatti");
+    el("mq-fatti").innerHTML = fatti.length ? fatti.map(function (f) {
+      return '<div class="mq-fatto-riga">' +
+        '<div class="mq-riga1"><span class="mq-punti">' + f.punteggio.toFixed(1) + "</span>" +
+        "<span>" + esc(f.titolo) + "</span></div>" +
+        '<div class="sk-note"><b>' + f.voci + " voci</b> su " + f.post + " post · " +
+        num(f.viste) + " letture · " + f.ore + "h</div>" +
+        '<div class="mq-voci">' + f.autori.map(function (a) { return "@" + esc(a); }).join(", ") +
+        " · tiene insieme: " + esc((f.termini || []).join(", ")) + "</div></div>";
+    }).join("") : '<p class="sk-note">Nessun fatto raccontato da più di una testata.</p>';
+
+    el("mq-soli").innerHTML = (soli || []).map(function (s) {
+      return '<div class="mq-solo"><span>@' + esc(s.autori[0]) + "</span><span>" +
+             esc(s.titolo) + "</span></div>";
+    }).join("");
+  }
+
+  // I due bacini non si fondono mai in un numero solo: sarebbe un punteggio che
+  // nasconde due universi diversi. Si scambiano, e l'etichetta dice sempre quale
+  // stai guardando.
+  function disegnaBacino(nome) {
+    attivo = nome;
+    var b = (dati.bacini || {})[nome];
+    document.querySelectorAll("#mq-bacini [data-bacino]").forEach(function (x) {
+      x.classList.toggle("primary", x.getAttribute("data-bacino") === nome);
+    });
+    el("mq-bacino-nota").textContent = nome === "mio"
+      ? "gli account che segui tu"
+      : "testate e agenzie dichiarate in testate.json";
+
+    if (!b) {
+      el("mq-meta").textContent = nome === "largo"
+        ? "Bacino largo mai raccolto: «python3 raccogli.py raccogli --bacino largo»."
+        : "Nessuna raccolta: la sezione è vuota finché non se ne fa una.";
+      el("mq-badges").innerHTML = "";
+      el("mq-temi").innerHTML = ""; el("mq-fatti").innerHTML = ""; el("mq-soli").innerHTML = "";
+      el("mq-temi-n").textContent = ""; el("mq-fatti-n").textContent = ""; el("mq-fuori").textContent = "";
+      return;
+    }
+
+    var f = b.finestra || {};
+    el("mq-meta").textContent = b.n_post + " post di " + b.n_account + " account, da " +
+      (f.piuVecchio || "").slice(0, 16).replace("T", " ") + " a " +
+      (f.piuRecente || "").slice(0, 16).replace("T", " ") + " UTC";
+
+    var badge = ['<span class="sk-badge">' + esc(b.etichetta) + "</span>"];
+    if (b.copertura) {
+      badge.push('<span class="sk-badge' + (b.copertura.indexOf("COMPLETA") === 0 ? " ok" : " bad") +
+                 '">' + esc(b.copertura.split(".")[0]) + "</span>");
+    }
+    badge.push('<span class="sk-badge">' + dati.giorni_storico + " giorn" +
+               (dati.giorni_storico === 1 ? "o" : "i") + " di storico</span>");
+    if (dati.giorni_storico < 5) {
+      badge.push('<span class="sk-badge bad">senza linea di base: misura il volume assoluto</span>');
+    }
+    if ((b.senza_risposta || []).length) {
+      badge.push('<span class="sk-badge bad">' + b.senza_risposta.length +
+                 " handle senza risposta</span>");
+    }
+    el("mq-badges").innerHTML = badge.join("");
+
+    disegnaTemi(b.temi || []);
+    disegnaFatti(b.fatti || [], b.soli || []);
+    el("mq-fuori").textContent = b.senza_tema
+      ? b.senza_tema + " post non rientrano in nessun tema: allarga temi.json, o accetta che sia coda."
+      : "";
+  }
+
+  function disegna(d) {
+    dati = d;
+    disegnaAvanzamento(d.avanzamento);
+    el("mq-avvertenza").textContent = d.avvertenza || "";
+    document.querySelectorAll("#mq-bacini [data-bacino]").forEach(function (x) {
+      x.addEventListener("click", function () { disegnaBacino(x.getAttribute("data-bacino")); });
+    });
+    disegnaBacino((d.bacini && d.bacini.mio) ? "mio" : "largo");
+  }
+
+  window.mqCarica = function () {
+    if (chiesto) return;            // una volta sola per apertura di pagina
+    chiesto = true;
+    carica().then(disegna).catch(function (e) {
+      el("mq-meta").textContent = "Dati non disponibili: " + e.message +
+        " — genera la sezione con «python3 pagina_notizie.py» dentro feed_x.";
+    });
+  };
+})();
+</script>
+<!-- ===================== MAXOLEVA — watchlist e disegno ================ -->
+<script>
+(function () {
+  "use strict";
+  // Le watchlist stanno SOLO nel localStorage di questo browser: nessun file,
+  // nessun server le conosce. Chi apre la pagina per la prima volta trova una
+  // lista vuota; il pannello riceve soltanto i ticker da calcolare.
+  var CHIAVE = "maxoleva.watchlist", CHIAVE_REGOLE = "maxoleva.regole";
+  var TICK = /^[A-Z0-9^][A-Z0-9.\-=]{0,14}$/;
+  var MAX_TICKER = 300;
+  var ST = null, RIS = {}, MANCANTI = [], PANNELLO = null, avviato = false;
+  var jobId = null, offset = 0, scelto = null, ordine = { k: "ts", verso: -1 };
+  var COL = { ts: "var(--accentc)", long: "var(--greenc)", short: "var(--redc)" };
+
+  // ------------------------------------------------ le regole del broker
+  // Dalle pagine di aiuto dei CFD di Revolut (lette l'11/11/2026) e dalle misure
+  // ESMA sui CFD per i clienti privati. Il racconto per esteso sta nella pagina,
+  // sotto «Le regole, una per una».
+  var REGOLE = {
+    margine: { azioni: 0.20, materie: 0.10, oro: 0.05 },
+    chiusura: 0.50,        // liquidazione forzata al 50% del margine impegnato
+    commissione: 0.0025,   // 0,25% del valore a ogni apertura e chiusura, solo azioni
+    ricarico: 0.03         // 3% annuo sopra il tasso di riferimento
+  };
+  var SCENARI = [
+    { id: "ideale",  nome: "Ideale",
+      nota: "Solo le chiusure, nessun costo, perdita fermata a −100 €: il conto senza broker." },
+    { id: "revolut", nome: "Revolut, senza stop",
+      nota: "Liquidazione forzata al 50% del margine, anche dentro la seduta, e al prezzo di apertura se il titolo ci arriva in salto." },
+    { id: "stop",    nome: "Revolut + stop loss",
+      nota: "Lo stop diventa un ordine a mercato: esegue allo stop dentro la seduta, all'apertura se il prezzo ci salta oltre." },
+    { id: "limite",  nome: "Revolut + stop limit",
+      nota: "Non esegue mai peggio del limite; se il prezzo salta oltre resta ineseguito, e la posizione resta aperta. Revolut sui CFD non lo offre: è il confronto con altri broker." }
+  ];
+  var P = { scen: "revolut", stop: 0.05, banda: 0.01, cusc: 0, costi: true, tasso: 0.035 };
+
+  function el(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s === null || s === undefined ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function eur(v) {
+    if (v === null || v === undefined || isNaN(v)) return "—";
+    var a = String(Math.round(Math.abs(v))).replace(/\B(?=(\d{3})+(?!\d))/g, ".");   // "1.446", non "1446"
+    return (v > 0.5 ? "+" : v < -0.5 ? "−" : "") + a + " €";
+  }
+  function pct(v, cifre) {
+    if (v === null || v === undefined || isNaN(v)) return "—";
+    return (v * 100).toFixed(cifre === undefined ? 1 : cifre).replace(".", ",") + "%";
+  }
+  function segno(v) { return v > 0 ? "sk-pos" : v < 0 ? "sk-neg" : ""; }
+  function gm(s) { return s ? s.slice(8, 10) + "/" + s.slice(5, 7) : ""; }
+  function gma(s) { return s ? gm(s) + "/" + s.slice(0, 4) : ""; }
+  function scen(id) { return SCENARI.filter(function (s) { return s.id === id; })[0] || SCENARI[1]; }
+
+  // ------------------------------------------------------------ le liste
+  function vuoto() {
+    return { versione: 1, liste: [{ nome: "La mia lista", ticker: [] }], attiva: "La mia lista" };
+  }
+  function leggi() {
+    try {
+      var j = JSON.parse(localStorage.getItem(CHIAVE) || "null");
+      if (j && j.liste && j.liste.length) return j;
+    } catch (e) { /* storage spento o rovinato: si riparte vuoti */ }
+    return vuoto();
+  }
+  function salva() {
+    try { localStorage.setItem(CHIAVE, JSON.stringify(ST)); }
+    catch (e) { stato("Questo browser non lascia salvare: le liste spariranno chiudendo la pagina.", true); }
+  }
+  function leggiRegole() {
+    try {
+      var j = JSON.parse(localStorage.getItem(CHIAVE_REGOLE) || "null");
+      if (j) Object.keys(P).forEach(function (k) { if (typeof j[k] === typeof P[k]) P[k] = j[k]; });
+    } catch (e) { /* si resta sui valori di partenza */ }
+  }
+  function salvaRegole() { try { localStorage.setItem(CHIAVE_REGOLE, JSON.stringify(P)); } catch (e) { /* pazienza */ } }
+  function lista() {
+    return ST.liste.filter(function (l) { return l.nome === ST.attiva; })[0] || ST.liste[0];
+  }
+  function pulisci(testo) {
+    var buoni = [], cattivi = [];
+    String(testo || "").toUpperCase().split(/[\s,;]+/).forEach(function (t) {
+      if (!t) return;
+      (TICK.test(t) ? buoni : cattivi).push(t);
+    });
+    return { buoni: buoni, cattivi: cattivi };
+  }
+  function stato(msg, male) {
+    var s = el("ml-stato");
+    s.textContent = msg || "";
+    s.style.color = male ? "var(--redc)" : "";
+  }
+
+  function disegnaListe() {
+    el("ml-liste").innerHTML = ST.liste.map(function (l, i) {
+      return '<button class="sk-btn sm' + (l.nome === lista().nome ? " primary" : "") +
+        '" type="button" role="tab" data-i="' + i + '">' + esc(l.nome) +
+        ' <span style="opacity:.7">' + l.ticker.length + "</span></button>";
+    }).join("");
+    el("ml-liste").querySelectorAll("[data-i]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        ST.attiva = ST.liste[+b.getAttribute("data-i")].nome;
+        scelto = null; salva(); aggiorna();
+      });
+    });
+  }
+
+  function disegnaChips() {
+    var l = lista();
+    if (!l.ticker.length) {
+      el("ml-chips").innerHTML = '<span class="sk-note">Lista vuota. Scrivi qui sotto i ticker ' +
+        "come li scrive Yahoo Finance (per Milano «.MI», per Tokyo «.T», le cripto «-USD»), " +
+        "oppure importa un CSV con una colonna «Ticker».</span>";
+      return;
+    }
+    el("ml-chips").innerHTML = l.ticker.map(function (t) {
+      var r = RIS[t], c = !r ? " manca" : (r.errore ? " errore" : "");
+      var tit = !r ? "ancora da calcolare" : (r.errore ? r.errore : (r.nome || t));
+      return '<span class="ml-chip' + c + '" title="' + esc(tit) + '">' + esc(t) +
+        '<button type="button" aria-label="Togli ' + esc(t) + '" data-t="' + esc(t) + '">×</button></span>';
+    }).join("");
+    el("ml-chips").querySelectorAll("[data-t]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var t = b.getAttribute("data-t");
+        l.ticker = l.ticker.filter(function (x) { return x !== t; });
+        if (scelto === t) scelto = null;
+        salva(); aggiorna(true);
+      });
+    });
+  }
+
+  function aggiungi(testo) {
+    var p = pulisci(testo), l = lista(), nuovi = 0;
+    p.buoni.forEach(function (t) {
+      if (l.ticker.indexOf(t) < 0 && l.ticker.length < MAX_TICKER) { l.ticker.push(t); nuovi++; }
+    });
+    salva(); aggiorna();
+    var msg = nuovi ? nuovi + (nuovi === 1 ? " ticker aggiunto." : " ticker aggiunti.") : "Niente di nuovo da aggiungere.";
+    if (p.cattivi.length) msg += " Non validi, scartati: " + p.cattivi.join(", ") + ".";
+    stato(msg, !!p.cattivi.length);
+  }
+
+  function nomeLibero(base) {
+    var n = base, i = 2;
+    while (ST.liste.some(function (l) { return l.nome === n; })) n = base + " " + (i++);
+    return n;
+  }
+
+  // Un CSV con una colonna Ticker (o Symbol). Se c'e' anche una colonna che
+  // dice la lista ("Watchlist suggerita", "Watchlist", "Lista") i titoli
+  // finiscono nelle liste con quel nome; altrimenti nella lista aperta.
+  function importa(testo) {
+    var righe = testo.replace(/^﻿/, "").split(/\r?\n/).filter(function (r) { return r.trim(); });
+    if (!righe.length) return stato("Il file è vuoto.", true);
+    var sep = (righe[0].split(";").length >= righe[0].split(",").length) ? ";" : ",";
+    var testa = righe[0].split(sep).map(function (h) { return h.trim().replace(/^"|"$/g, "").toLowerCase(); });
+    var it = testa.indexOf("ticker"); if (it < 0) it = testa.indexOf("symbol");
+    var il = ["watchlist suggerita", "watchlist", "lista", "list"].map(function (k) { return testa.indexOf(k); })
+               .filter(function (i) { return i >= 0; })[0];
+    if (it < 0) return stato("Nel CSV manca una colonna «Ticker» (o «Symbol»).", true);
+    var visti = {}, aggiunti = 0, scartati = [], toccate = {};
+    righe.slice(1).forEach(function (r) {
+      var c = r.split(sep).map(function (x) { return x.trim().replace(/^"|"$/g, ""); });
+      var t = (c[it] || "").toUpperCase();
+      if (!t || visti[t]) return;
+      if (!TICK.test(t)) { scartati.push(t); return; }
+      visti[t] = true;
+      var nome = (il !== undefined && c[il]) ? c[il] : lista().nome;
+      var l = ST.liste.filter(function (x) { return x.nome === nome; })[0];
+      if (!l) { l = { nome: nome, ticker: [] }; ST.liste.push(l); }
+      toccate[nome] = true;
+      if (l.ticker.indexOf(t) < 0 && l.ticker.length < MAX_TICKER) { l.ticker.push(t); aggiunti++; }
+    });
+    // la lista vuota di partenza, se e' rimasta vuota, non serve piu'
+    ST.liste = ST.liste.filter(function (l) { return l.ticker.length || toccate[l.nome] || ST.liste.length === 1; });
+    if (!ST.liste.some(function (l) { return l.nome === ST.attiva; })) ST.attiva = ST.liste[0].nome;
+    salva(); aggiorna();
+    stato(aggiunti + " ticker importati in " + Object.keys(toccate).length + " liste." +
+          (scartati.length ? " Scartati: " + scartati.join(", ") + "." : ""), !!scartati.length);
+  }
+
+  function esporta() {
+    var righe = ["Watchlist;Ticker;Nome"];
+    ST.liste.forEach(function (l) {
+      l.ticker.forEach(function (t) {
+        righe.push([l.nome, t, (RIS[t] && RIS[t].nome) || ""].map(function (x) {
+          return /[;"\n]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x;
+        }).join(";"));
+      });
+    });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(["﻿" + righe.join("\n")], { type: "text/csv" }));
+    a.download = "maxoleva_watchlist.csv";
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+
+  // ------------------------------------------------------- il pannello
+  function chiedi(tickers) {
+    if (!tickers.length) return Promise.resolve();
+    return fetch("/api/maxoleva?t=" + encodeURIComponent(tickers.join(",")), { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (j) {
+        PANNELLO = true;
+        Object.keys(j.risultati || {}).forEach(function (t) { RIS[t] = j.risultati[t]; });
+        MANCANTI = j.mancanti || [];
+        if (!j.pronto) stato("Il pannello è acceso ma manca l'ambiente di Maxoleva (maxoleva/.venv).", true);
+      })
+      .catch(function () { PANNELLO = false; });
+  }
+
+  function bottoni() {
+    var occupato = !!jobId;
+    el("ml-calcola").disabled = !PANNELLO || occupato;
+    el("ml-forza").disabled = !PANNELLO || occupato;
+  }
+
+  function calcola(forza) {
+    var l = lista();
+    var quali = forza ? l.ticker.slice()
+                      : l.ticker.filter(function (t) { return MANCANTI.indexOf(t) >= 0 || !RIS[t]; });
+    if (!quali.length) return stato("Niente da calcolare: i titoli di questa lista sono già tutti pronti.");
+    var min = Math.max(1, Math.round(quali.length / 7 + 0.5));
+    if (forza && quali.length > 20 &&
+        !confirm("Ricalcolo " + quali.length + " titoli: circa " + min + " minuti, e nel frattempo " +
+                 "gli altri comandi del pannello aspettano. Procedo?")) return;
+    jobId = "…"; bottoni();
+    stato("Avvio il calcolo di " + quali.length + " titoli (circa " + min + " minut" + (min === 1 ? "o" : "i") + ")…");
+    el("ml-log").textContent = ""; el("ml-log").hidden = false; offset = 0;
+    fetch("/api/avvia", { method: "POST", headers: { "Content-Type": "application/json" },
+                          body: JSON.stringify({ cmd: "maxoleva", args: { tickers: quali, forza: !!forza } }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (j.errore) throw new Error(j.errore);
+        jobId = j.id; segui();
+      })
+      .catch(function (e) { jobId = null; bottoni(); stato("Non partito: " + e.message, true); });
+  }
+
+  function segui() {
+    fetch("/api/log?id=" + encodeURIComponent(jobId) + "&da=" + offset, { cache: "no-store" })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (j.errore) throw new Error(j.errore);
+        if (j.testo) {
+          var pre = el("ml-log");
+          pre.textContent = (pre.textContent + j.testo).split("\n").slice(-60).join("\n");
+          pre.scrollTop = pre.scrollHeight;
+          var ult = j.testo.trim().split("\n").pop();
+          if (ult) stato(ult);
+        }
+        offset = j.da;
+        if (!j.finito) return setTimeout(segui, 1500);
+        jobId = null; bottoni();
+        stato(j.rc === 0 ? "Calcolo finito." : "Il calcolo si è fermato (codice " + j.rc + "): il registro qui sotto dice perché.", j.rc !== 0);
+        aggiorna(true);
+      })
+      .catch(function (e) { jobId = null; bottoni(); stato("Ho perso il calcolo: " + e.message, true); });
+  }
+
+  // ------------------------------------------------------------- conti
+  function leva(r) { return (r && r.leva) || 5; }
+  function puntata(r) { return (r && r.puntata) || 100; }
+  function classe(t) {
+    if (/-USD$/.test(t)) return "cripto";
+    if (t === "GC=F") return "oro";
+    if (/=F$/.test(t)) return "materie";
+    return "azioni";
+  }
+  function pronti() {
+    return lista().ticker.map(function (t) { return RIS[t]; })
+      .filter(function (r) { return r && !r.errore && r.riepilogo && r.riepilogo.sedute; });
+  }
+  function segnale(r) {
+    var p = r.futuro && r.futuro.p_su_1;
+    return (p === null || p === undefined) ? null : { p: p, long: p >= 0.5, data: r.futuro.date[0] };
+  }
+  function mediana20(r) {
+    var f = r.futuro, u = r.ultimo && r.ultimo.chiusura;
+    if (!f || !f.mediana || !f.mediana.length || !u) return null;
+    return f.mediana[f.mediana.length - 1] / u - 1;
+  }
+
+  // Quanto il titolo deve andare CONTRO la posizione perche' il broker la chiuda.
+  // Valore del conto = versato + guadagno; margine impegnato = m x valore attuale
+  // della posizione. Si chiude quando il primo scende al 50% del secondo.
+  //   long : D + E x = 0,5 m E (1 + x)   ->  x = (0,5 m E - D) / (E (1 - 0,5 m))
+  //   short: D - E x = 0,5 m E (1 + x)   ->  x = (D - 0,5 m E) / (E (1 + 0,5 m))
+  // Restituito come movimento contrario, sempre positivo.
+  function sogliaContro(v, D, E, m) {
+    var h = REGOLE.chiusura * m;
+    return v > 0 ? (D - h * E) / (E * (1 - h)) : (D - h * E) / (E * (1 + h));
+  }
+
+  // Una seduta: la posizione aperta alla chiusura di ieri, verso v. Tutto in
+  // «contro»: di quanto il prezzo e' andato contro la posizione (positivo = male).
+  function seduta(S, k, v, sc, m, D, E) {
+    var r = S.r[k];
+    var o = S.o ? S.o[k] : 0, h = S.h ? S.h[k] : Math.max(0, r), l = S.l ? S.l[k] : Math.min(0, r);
+    var cO = -v * o, cMax = v > 0 ? -l : h, cMin = v > 0 ? -h : l, cC = -v * r;
+    function fine(c, esito, slip) {
+      return { x: -v * c, esito: esito, pnl: Math.max(-D, -E * c), slip: slip || 0 };
+    }
+    if (sc === "ideale") {
+      return { x: r, esito: -E * cC <= -D ? "azzerata" : "chiusura", pnl: Math.max(-D, -E * cC), slip: 0 };
+    }
+    var liq = sogliaContro(v, D, E, m);
+    var st = (sc === "stop" || sc === "limite") ? P.stop : Infinity;
+    var lim = sc === "limite" ? P.stop + P.banda : Infinity;
+
+    // 1. l'apertura: il prezzo arriva gia' oltre lo stop o la soglia
+    if (cO >= st) {
+      if (sc === "stop") return fine(cO, "stop in apertura", E * (cO - st));
+      if (cO <= lim) return fine(cO, "stop limit", E * (cO - st));
+      // stop limit scavalcato: ordine fermo al limite, posizione ancora aperta
+      if (cO >= liq) return fine(cO, "liquidata in apertura");
+      if (cMax >= liq) return fine(liq, "liquidata, limite saltato");
+      if (cMin <= lim) return fine(lim, "limite eseguito dopo", E * (lim - st));
+      return fine(cC, "limite saltato, chiusa alla sera");
+    }
+    if (cO >= liq) return fine(cO, "liquidata in apertura");
+    // 2. dentro la seduta: scatta per primo il livello piu' vicino
+    if (cMax >= Math.min(st, liq)) {
+      return st <= liq ? fine(st, sc === "stop" ? "stop" : "stop limit") : fine(liq, "liquidata");
+    }
+    // 3. arriva alla chiusura
+    return fine(cC, "chiusura");
+  }
+
+  // Una strategia su un titolo, seduta per seduta, con i costi di Revolut.
+  function strategia(r, dirs, sc) {
+    var S = r.sim, n = S.date.length, cl = classe(r.ticker);
+    var out = { pnl: [], esiti: [], tot: 0, vinte: 0, liq: 0, stop: 0, salto: 0, slip: 0, costi: 0, peggio: 0, escluso: false };
+    if (sc !== "ideale" && cl === "cripto") { out.escluso = true; return out; }
+    var m = REGOLE.margine[cl] || 0.2, E = leva(r) * puntata(r);
+    var D = puntata(r) + (sc === "ideale" ? 0 : P.cusc);
+    var costi = sc !== "ideale" && P.costi;
+    for (var k = 0; k < n; k++) {
+      var v = dirs[k], s = seduta(S, k, v, sc, m, D, E), c = 0;
+      if (costi) {
+        var continua = k > 0 && dirs[k - 1] === v && out.esiti[k - 1] === "chiusura";
+        var chiude = s.esito !== "chiusura" || k === n - 1 || dirs[k + 1] !== v;
+        if (cl === "azioni") {
+          if (!continua) c += REGOLE.commissione * E;
+          if (chiude) c += REGOLE.commissione * E * (1 + s.x);
+        }
+        var notti = k > 0 ? Math.max(1, Math.round((Date.parse(S.date[k]) - Date.parse(S.date[k - 1])) / 864e5)) : 1;
+        var tasso = v > 0 ? P.tasso + REGOLE.ricarico : REGOLE.ricarico - P.tasso;
+        c += E * tasso / 365 * notti;
+      }
+      var p = s.pnl - c;
+      out.pnl.push(p); out.esiti.push(s.esito);
+      out.tot += p; out.costi += c; out.slip += s.slip;
+      if (p > 0) out.vinte++;
+      if (p < out.peggio) out.peggio = p;
+      if (s.esito.indexOf("liquidata") === 0 || s.esito === "azzerata") out.liq++;
+      if (/^(stop|limite eseguito)/.test(s.esito)) out.stop++;
+      if (/apertura|saltato|dopo/.test(s.esito)) out.salto++;
+    }
+    out.vinte = n ? out.vinte / n : 0;
+    return out;
+  }
+
+  // Il denaro in piu' da tenere sul conto, per ogni posizione, perche' con le
+  // decisioni di Timestral e senza stop nessuna sera finisca in liquidazione:
+  // il peggior movimento contro della seduta, messo nella formula della soglia.
+  function cuscinetto(r) {
+    var cl = classe(r.ticker);
+    if (cl === "cripto") return null;
+    var S = r.sim, m = REGOLE.margine[cl] || 0.2, E = leva(r) * puntata(r), h = REGOLE.chiusura * m, serve = 0;
+    for (var k = 0; k < S.date.length; k++) {
+      var v = S.d[k], c = v > 0 ? -(S.l ? S.l[k] : Math.min(0, S.r[k])) : (S.h ? S.h[k] : Math.max(0, S.r[k]));
+      var D = E * c + h * E * (1 - v * c);   // il versato che tiene il conto esattamente sulla soglia
+      if (D > serve) serve = D;
+    }
+    return Math.max(0, Math.ceil(serve - puntata(r)));
+  }
+
+  var CONTI = {};
+  function chiaveConti() { return JSON.stringify(P); }
+  function conti(r, sc) {
+    sc = sc || P.scen;
+    var key = r.ticker + "|" + r.calcolato + "|" + sc + "|" + chiaveConti();
+    if (CONTI[key]) return CONTI[key];
+    var n = r.sim.date.length;
+    var uno = [], meno = [];
+    for (var i = 0; i < n; i++) { uno.push(1); meno.push(-1); }
+    var c = {
+      ts: strategia(r, r.sim.d, sc), long: strategia(r, uno, sc), short: strategia(r, meno, sc),
+      azz: r.riepilogo.azzeccate, sedute: n
+    };
+    CONTI[key] = c;
+    return c;
+  }
+
+  // --------------------------------------------------------- un grafico
+  // SVG fatto a mano, colori presi dai token della pagina: segue il tema.
+  // x = elenco di date; ogni serie ha y allineata a x (null = niente punto).
+  function grafico(svg, leg, x, serie, opz) {
+    opz = opz || {};
+    var W = +svg.viewBox.baseVal.width, H = +svg.viewBox.baseVal.height;
+    var L = 88, R = 14, T = 10, B = 26, pw = W - L - R, ph = H - T - B, n = x.length;
+    var tutti = [];
+    serie.forEach(function (s) { s.y.forEach(function (v) { if (v !== null && !isNaN(v)) tutti.push(v); }); });
+    if (opz.banda) [opz.banda.lo, opz.banda.hi].forEach(function (a) { a.forEach(function (v) { if (v !== null) tutti.push(v); }); });
+    if (!n || !tutti.length) { svg.innerHTML = ""; leg.innerHTML = ""; return; }
+    var lo = Math.min.apply(null, tutti), hi = Math.max.apply(null, tutti);
+    if (opz.zero) { lo = Math.min(lo, 0); hi = Math.max(hi, 0); }
+    if (hi === lo) { hi += 1; lo -= 1; }
+    var pad = (hi - lo) * 0.06; lo -= pad; hi += pad;
+    function X(i) { return L + (n === 1 ? pw / 2 : pw * i / (n - 1)); }
+    function Y(v) { return T + ph * (1 - (v - lo) / (hi - lo)); }
+    var f = opz.fmt || function (v) { return v.toFixed(2); };
+    var o = [];
+    for (var g = 0; g <= 4; g++) {
+      var v = lo + (hi - lo) * g / 4, y = Y(v);
+      o.push('<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) +
+             '" style="stroke:var(--border-c);stroke-width:1"/>');
+      o.push('<text x="' + (L - 6) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end">' + esc(f(v)) + "</text>");
+    }
+    if (opz.zero && lo < 0 && hi > 0) {
+      o.push('<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(0).toFixed(1) + '" y2="' + Y(0).toFixed(1) +
+             '" style="stroke:var(--mutedc);stroke-width:1;opacity:.6"/>');
+    }
+    var passi = Math.max(1, Math.round(n / 6));
+    for (var i = 0; i < n; i += passi) {
+      o.push('<text x="' + X(i).toFixed(1) + '" y="' + (H - 7) + '" text-anchor="middle">' + gm(x[i]) + "</text>");
+    }
+    if (opz.taglio !== undefined && opz.taglio < n) {
+      o.push('<line x1="' + X(opz.taglio).toFixed(1) + '" x2="' + X(opz.taglio).toFixed(1) + '" y1="' + T +
+             '" y2="' + (T + ph) + '" style="stroke:var(--mutedc);stroke-dasharray:3 4;opacity:.7"/>');
+    }
+    if (opz.banda) {
+      var su = [], giu = [];
+      for (var k = 0; k < n; k++) {
+        if (opz.banda.lo[k] === null || opz.banda.hi[k] === null) continue;
+        su.push(X(k).toFixed(1) + "," + Y(opz.banda.hi[k]).toFixed(1));
+        giu.unshift(X(k).toFixed(1) + "," + Y(opz.banda.lo[k]).toFixed(1));
+      }
+      if (su.length > 1) {
+        o.push('<polygon points="' + su.concat(giu).join(" ") + '" style="fill:' + opz.banda.col +
+               ';opacity:.16;stroke:none"/>');
+      }
+    }
+    serie.forEach(function (s) {
+      var d = "", su = false;
+      s.y.forEach(function (v, k) {
+        if (v === null || isNaN(v)) { su = false; return; }
+        d += (su ? "L" : "M") + X(k).toFixed(1) + " " + Y(v).toFixed(1);
+        su = true;
+      });
+      o.push('<path d="' + d + '" style="fill:none;stroke:' + s.col + ';stroke-width:' + (s.spesso || 1.8) +
+             (s.tratt ? ";stroke-dasharray:5 4" : "") + ';stroke-linejoin:round"/>');
+    });
+    o.push('<line class="ml-cur" y1="' + T + '" y2="' + (T + ph) + '" style="stroke:var(--textc);opacity:0;stroke-width:1"/>');
+    o.push('<rect x="' + L + '" y="' + T + '" width="' + pw + '" height="' + ph + '" style="fill:transparent"/>');
+    svg.innerHTML = o.join("");
+
+    function legenda(k) {
+      var testa = k === null ? "" : '<span style="color:var(--textc)">' + gma(x[k]) + "</span>";
+      leg.innerHTML = testa + serie.map(function (s) {
+        var v = null;
+        if (k === null) { for (var j = n - 1; j >= 0; j--) if (s.y[j] !== null && !isNaN(s.y[j])) { v = s.y[j]; break; } }
+        else v = s.y[k];
+        return '<span><i class="' + (s.tratt ? "tr" : "") + '" style="background:' + s.col + ";color:" + s.col +
+               '"></i>' + esc(s.nome) + (v === null || isNaN(v) ? "" : " " + esc(f(v))) + "</span>";
+      }).join("");
+    }
+    legenda(null);
+    var cur = svg.querySelector(".ml-cur");
+    svg.onmousemove = function (e) {
+      var b = svg.getBoundingClientRect(), mx = (e.clientX - b.left) * W / b.width;
+      var k = Math.max(0, Math.min(n - 1, Math.round((mx - L) / pw * (n - 1))));
+      cur.setAttribute("x1", X(k)); cur.setAttribute("x2", X(k)); cur.style.opacity = ".35";
+      legenda(k);
+    };
+    svg.onmouseleave = function () { cur.style.opacity = "0"; legenda(null); };
+  }
+
+  // Somma, data per data, il guadagno delle tre strategie su piu' titoli.
+  // Le borse non hanno le stesse sere (le cripto non chiudono mai): si prende
+  // l'unione delle date e ognuno contribuisce solo le sere in cui ha giocato.
+  function cumulate(righe, sc) {
+    var per = {};
+    righe.forEach(function (r) {
+      var c = conti(r, sc);
+      if (c.ts.escluso) return;
+      r.sim.date.forEach(function (d, i) {
+        var a = per[d] || (per[d] = [0, 0, 0]);
+        a[0] += c.ts.pnl[i]; a[1] += c.long.pnl[i]; a[2] += c.short.pnl[i];
+      });
+    });
+    var date = Object.keys(per).sort(), s = [0, 0, 0], out = { x: date, ts: [], long: [], short: [] };
+    date.forEach(function (d) {
+      s[0] += per[d][0]; s[1] += per[d][1]; s[2] += per[d][2];
+      out.ts.push(s[0]); out.long.push(s[1]); out.short.push(s[2]);
+    });
+    return out;
+  }
+  function tre(cu) {
+    return [{ nome: "Timestral", col: COL.ts, y: cu.ts, spesso: 2.2 },
+            { nome: "Sempre long", col: COL.long, y: cu.long },
+            { nome: "Sempre short", col: COL.short, y: cu.short }];
+  }
+  function somma(righe, sc) {
+    var s = { n: 0, esclusi: 0, ts: 0, long: 0, short: 0, liq: 0, stop: 0, salto: 0, slip: 0, costi: 0,
+              peggio: 0, sed: 0, azz: 0, cusc: 0, cuscMax: 0 };
+    righe.forEach(function (r) {
+      var c = conti(r, sc);
+      if (c.ts.escluso) { s.esclusi++; return; }
+      s.n++;
+      s.ts += c.ts.tot; s.long += c.long.tot; s.short += c.short.tot;
+      s.liq += c.ts.liq; s.stop += c.ts.stop; s.salto += c.ts.salto; s.slip += c.ts.slip; s.costi += c.ts.costi;
+      s.peggio = Math.min(s.peggio, c.ts.peggio);
+      s.sed += c.sedute; s.azz += c.azz * c.sedute;
+      var b = cuscinetto(r);
+      if (b !== null) { s.cusc += b; s.cuscMax = Math.max(s.cuscMax, b); }
+    });
+    return s;
+  }
+
+  // ------------------------------------------------ il riquadro delle regole
+  function disegnaRegole(righe) {
+    var sc = scen(P.scen);
+    el("ml-scen").innerHTML = SCENARI.map(function (s) {
+      return '<button class="sk-btn sm' + (s.id === sc.id ? " primary" : "") + '" type="button" data-s="' +
+        s.id + '">' + esc(s.nome) + "</button>";
+    }).join("");
+    el("ml-scen").querySelectorAll("[data-s]").forEach(function (b) {
+      b.addEventListener("click", function () { P.scen = b.getAttribute("data-s"); salvaRegole(); disegnaRisultati(); });
+    });
+    el("ml-scen-nota").textContent = sc.nota;
+    el("ml-p-stop").value = +(P.stop * 100).toFixed(2);
+    el("ml-p-banda").value = +(P.banda * 100).toFixed(2);
+    el("ml-p-cusc").value = P.cusc;
+    el("ml-p-costi").checked = P.costi;
+    el("ml-p-tasso").value = +(P.tasso * 100).toFixed(2);
+    el("ml-p-stop-eur").textContent = "= −" + Math.round(P.stop * 500) + " € su 100 € a leva 5";
+    el("ml-p-stop").disabled = el("ml-p-banda").disabled = !(sc.id === "stop" || sc.id === "limite");
+    if (sc.id === "stop") el("ml-p-banda").disabled = true;
+
+    var D = 100 + P.cusc, E = 500, m = REGOLE.margine.azioni;
+    var sS = sogliaContro(-1, D, E, m), sL = sogliaContro(1, D, E, m);
+    el("ml-soglie").innerHTML = "Su un'azione, con " + D + " € sul conto per posizione: lo short viene chiuso d'ufficio " +
+      "se il titolo sale del <b>" + pct(sS) + "</b> (perdi " + eur(E * sS).replace("+", "") + "), il long se scende del <b>" + pct(sL) +
+      "</b> (perdi " + eur(E * sL).replace("+", "") + ")." +
+      ((sc.id === "stop" || sc.id === "limite") && P.stop >= Math.min(sS, sL)
+        ? ' <span style="color:var(--redc)">Lo stop è oltre la soglia di liquidazione: arriva prima il broker.</span>' : "");
+
+    var tab = el("ml-conf");
+    tab.querySelector("thead").innerHTML = '<tr><th class="l">Scenario</th><th>Timestral</th><th>Sempre long</th>' +
+      "<th>Sempre short</th><th>Liquidazioni</th><th>Stop scattati</th><th>In salto</th><th>Slittamento</th>" +
+      "<th>Costi</th><th>Peggior sera</th></tr>";
+    tab.querySelector("tbody").innerHTML = SCENARI.map(function (s) {
+      var t = somma(righe, s.id), con = s.id === "stop" || s.id === "limite";
+      return '<tr data-s="' + s.id + '"' + (s.id === sc.id ? ' class="sel"' : "") + '><td class="l"><b>' + esc(s.nome) + "</b></td>" +
+        '<td class="' + segno(t.ts) + '"><b>' + eur(t.ts) + "</b></td>" +
+        '<td class="' + segno(t.long) + '">' + eur(t.long) + "</td>" +
+        '<td class="' + segno(t.short) + '">' + eur(t.short) + "</td>" +
+        "<td>" + t.liq + "</td><td>" + (con ? t.stop : "—") + "</td><td>" + (s.id === "ideale" ? "—" : t.salto) + "</td>" +
+        '<td class="sk-neg">' + (con && t.slip ? eur(-t.slip) : "—") + "</td>" +
+        '<td class="sk-neg">' + (t.costi ? eur(-t.costi) : "—") + "</td>" +
+        '<td class="sk-neg">' + eur(t.peggio) + "</td></tr>";
+    }).join("");
+    tab.querySelectorAll("tbody tr[data-s]").forEach(function (tr) {
+      tr.addEventListener("click", function () { P.scen = tr.getAttribute("data-s"); salvaRegole(); disegnaRisultati(); });
+    });
+    var t = somma(righe, "revolut");
+    el("ml-conf-nota").innerHTML = "Liquidazioni, stop, slittamento, costi e peggior sera sono della strategia Timestral. " +
+      "«Slittamento» è quanto gli stop hanno eseguito peggio del livello fissato; «in salto» conta le sere in cui " +
+      "l'apertura era già oltre lo stop o la soglia. " +
+      (t.esclusi ? t.esclusi + " cripto fuori dai conti del broker (leva massima 2:1 in UE). " : "") +
+      "Per non essere mai liquidati senza stop, con le decisioni di Timestral, servono in tutto <b>" + eur(t.cusc).replace("+", "") +
+      "</b> di cuscinetto oltre ai 100 € di ogni posizione (il titolo più esigente ne vuole " + eur(t.cuscMax).replace("+", "") +
+      "): è la colonna «Cuscinetto» della tabella sotto.";
+  }
+
+  // -------------------------------------------------------- la sintesi
+  function disegnaSintesi(righe) {
+    var l = lista(), sc = scen(P.scen);
+    el("ml-sint-n").textContent = righe.length + " di " + l.ticker.length + " titoli · " + sc.nome;
+    if (!righe.length) {
+      el("ml-kpi").innerHTML = ""; el("ml-leg-tot").innerHTML = ""; el("ml-graf-tot").innerHTML = "";
+      return;
+    }
+    var s = somma(righe, sc.id), su = 0, giu = 0;
+    righe.forEach(function (r) { var sg = segnale(r); if (sg) { if (sg.long) su++; else giu++; } });
+    var giorno = righe.map(segnale).filter(Boolean).map(function (x) { return x.data; }).sort().pop();
+    function k(tit, v, nota, cl) {
+      return "<div><span>" + tit + '</span><b class="' + (cl || "") + '">' + v + "</b>" +
+             (nota ? "<small>" + nota + "</small>" : "") + "</div>";
+    }
+    var notaTs = s.liq + " liquidazion" + (s.liq === 1 ? "e" : "i") +
+      ((sc.id === "stop" || sc.id === "limite") ? " · " + s.stop + " stop" : "") +
+      (s.costi ? " · costi " + eur(-s.costi) : "");
+    el("ml-kpi").innerHTML =
+      k("Timestral", eur(s.ts), notaTs, segno(s.ts)) +
+      k("Sempre long", eur(s.long), "", segno(s.long)) +
+      k("Sempre short", eur(s.short), "", segno(s.short)) +
+      k("Versi azzeccati", pct(s.azz / s.sed), s.sed.toLocaleString("it-IT") + " sere-titolo") +
+      k("Per la prossima sera", su + " long · " + giu + " short", giorno ? "chiusura del " + gma(giorno) : "");
+    var cu = cumulate(righe, sc.id);
+    grafico(el("ml-graf-tot"), el("ml-leg-tot"), cu.x, tre(cu), { zero: true, fmt: eur });
+  }
+
+  // ---------------------------------------------------------- la tabella
+  var COLONNE = [
+    { k: "t", tit: "Ticker", l: true }, { k: "nome", tit: "Nome", l: true },
+    { k: "sed", tit: "Sere" }, { k: "azz", tit: "Azzeccate" },
+    { k: "ts", tit: "Timestral" }, { k: "long", tit: "Sempre long" }, { k: "short", tit: "Sempre short" },
+    { k: "liq", tit: "Liquid." }, { k: "stop", tit: "Stop" }, { k: "cusc", tit: "Cuscinetto" },
+    { k: "seg", tit: "Prossima sera" }, { k: "m20", tit: "Mediana a 20 sedute" }
+  ];
+  function valore(r, k) {
+    var c = conti(r), esc_ = c.ts.escluso ? -1e9 : 0;
+    switch (k) {
+      case "t": return r.ticker; case "nome": return (r.nome || "").toLowerCase();
+      case "sed": return c.sedute; case "azz": return c.azz;
+      case "ts": return esc_ || c.ts.tot; case "long": return esc_ || c.long.tot; case "short": return esc_ || c.short.tot;
+      case "liq": return c.ts.liq; case "stop": return c.ts.stop;
+      case "cusc": var b = cuscinetto(r); return b === null ? -1 : b;
+      case "seg": var s = segnale(r); return s ? s.p : -1;
+      case "m20": var m = mediana20(r); return m === null ? -9 : m;
+    }
+  }
+  function disegnaTabella(righe) {
+    var tab = el("ml-tab"), sc = P.scen, conStop = sc === "stop" || sc === "limite";
+    var colonne = COLONNE.filter(function (c) { return c.k !== "stop" || conStop; });
+    tab.querySelector("thead").innerHTML = "<tr>" + colonne.map(function (c) {
+      return '<th data-k="' + c.k + '" class="' + (c.l ? "l " : "") + (ordine.k === c.k ? "sorted" : "") + '">' +
+        c.tit + (ordine.k === c.k ? (ordine.verso < 0 ? " ↓" : " ↑") : "") + "</th>";
+    }).join("") + "</tr>";
+    tab.querySelectorAll("th").forEach(function (th) {
+      th.addEventListener("click", function () {
+        var k = th.getAttribute("data-k");
+        ordine = { k: k, verso: ordine.k === k ? -ordine.verso : (k === "t" || k === "nome" ? 1 : -1) };
+        disegnaTabella(righe);
+      });
+    });
+    var ord = righe.slice().sort(function (a, b) {
+      var x = valore(a, ordine.k), y = valore(b, ordine.k);
+      return (x < y ? -1 : x > y ? 1 : 0) * ordine.verso;
+    });
+    var lt = lista().ticker, altri = lt.filter(function (t) { return !RIS[t] || RIS[t].errore || !(RIS[t].riepilogo || {}).sedute; });
+    tab.querySelector("tbody").innerHTML = ord.map(function (r) {
+      var c = conti(r), s = segnale(r), m = mediana20(r), b = cuscinetto(r);
+      var soldi = c.ts.escluso
+        ? '<td colspan="' + (conStop ? 5 : 4) + '" class="l sk-note">cripto: leva 5 non replicabile in UE (massimo 2:1)</td>'
+        : '<td class="' + segno(c.ts.tot) + '"><b>' + eur(c.ts.tot) + "</b></td>" +
+          '<td class="' + segno(c.long.tot) + '">' + eur(c.long.tot) + "</td>" +
+          '<td class="' + segno(c.short.tot) + '">' + eur(c.short.tot) + "</td>" +
+          "<td>" + (c.ts.liq || "") + "</td>" + (conStop ? "<td>" + (c.ts.stop || "") + "</td>" : "");
+      return '<tr data-t="' + esc(r.ticker) + '"' + (r.ticker === scelto ? ' class="sel"' : "") + ">" +
+        '<td class="l"><b>' + esc(r.ticker) + "</b></td>" +
+        '<td class="l" style="max-width:22ch;overflow:hidden;text-overflow:ellipsis">' + esc(r.nome || "") + "</td>" +
+        "<td>" + c.sedute + "</td>" +
+        '<td class="' + (c.azz > 0.5 ? "sk-pos" : c.azz < 0.5 ? "sk-neg" : "") + '">' + pct(c.azz) + "</td>" +
+        soldi +
+        "<td>" + (b === null ? "—" : eur(b).replace("+", "")) + "</td>" +
+        "<td>" + (s ? '<span class="' + (s.long ? "ml-long" : "ml-short") + '">' + (s.long ? "LONG" : "SHORT") +
+                 "</span> " + pct(s.long ? s.p : 1 - s.p, 0) : "—") + "</td>" +
+        '<td class="' + segno(m) + '">' + (m === null ? "—" : (m > 0 ? "+" : "") + pct(m)) + "</td></tr>";
+    }).join("") + altri.map(function (t) {
+      var r = RIS[t];
+      return '<tr class="dim"><td class="l"><b>' + esc(t) + '</b></td><td class="l" colspan="' + (colonne.length - 1) + '">' +
+        (r && r.errore ? esc(r.errore) : "da calcolare") + "</td></tr>";
+    }).join("");
+    tab.querySelectorAll("tbody tr[data-t]").forEach(function (tr) {
+      tr.addEventListener("click", function () { scelto = tr.getAttribute("data-t"); disegnaTabella(righe); dettaglio(); });
+    });
+  }
+
+  // ---------------------------------------------------------- il dettaglio
+  function dettaglio() {
+    var r = scelto && RIS[scelto];
+    if (!r || r.errore || !r.sim) { el("ml-det").hidden = true; return; }
+    el("ml-det").hidden = false;
+    var sc = scen(P.scen), c = conti(r, sc.id), q = r.riepilogo, s = segnale(r), val = r.valuta || "";
+    el("ml-det-t").textContent = r.ticker + " — " + (r.nome || "");
+    el("ml-det-b").textContent = [r.borsa, val, sc.nome].filter(Boolean).join(" · ");
+    var b = cuscinetto(r);
+    el("ml-det-n").innerHTML = "Ultima chiusura " + esc(String(r.ultimo.chiusura)) + " " + esc(val) +
+      " il " + gma(r.ultimo.data) + ". Calcolato il " + gma(r.calcolato.slice(0, 10)) + " alle " + r.calcolato.slice(11, 16) +
+      " con " + esc(r.modello.split("/").pop()) + ". " +
+      (s ? "Per la chiusura del " + gma(s.data) + " Timestral dice <b class=\"" + (s.long ? "ml-long\">LONG" : "ml-short\">SHORT") +
+           "</b>: probabilità di rialzo " + pct(s.p, 0) + ". " : "") +
+      (c.ts.escluso ? "Cripto: con le regole del broker non si simula, la leva 5 non è concessa ai privati in UE. "
+        : "Con lo scenario «" + esc(sc.nome) + "»: " + c.ts.liq + " liquidazioni" +
+          ((sc.id === "stop" || sc.id === "limite") ? ", " + c.ts.stop + " stop" : "") +
+          (c.ts.costi ? ", costi " + eur(-c.ts.costi) : "") + ", peggior sera " + eur(c.ts.peggio) + ". " +
+          (b !== null ? "Cuscinetto per non essere mai liquidati senza stop: " + eur(b).replace("+", "") + ". " : "")) +
+      "Interesse composto, solo chiusure, reinvestendo tutto ogni sera da 100 €: Timestral " +
+      eur(q.timestral.composto - 100) + ", sempre long " + eur(q.long.composto - 100) +
+      ", sempre short " + eur(q.short.composto - 100) + ".";
+
+    // prezzo + linea futura: la previsione parte dall'ultima chiusura vera
+    var PZ = r.prezzi, F = r.futuro, n0 = PZ.date.length, x = PZ.date.concat(F.date);
+    var prezzo = PZ.c.concat(F.date.map(function () { return null; }));
+    var ultimo = PZ.c[n0 - 1];
+    function futuro(a) { return PZ.c.map(function (_, i) { return i === n0 - 1 ? ultimo : null; }).concat(a); }
+    var cifre = ultimo >= 1000 ? 0 : ultimo >= 10 ? 2 : 4;
+    grafico(el("ml-graf-p"), el("ml-leg-p"), x,
+      [{ nome: "Chiusura", col: "var(--textc)", y: prezzo, spesso: 1.5 },
+       { nome: "Mediana Timestral", col: COL.ts, y: futuro(F.mediana), tratt: true, spesso: 2 }],
+      { banda: { lo: futuro(F.q10), hi: futuro(F.q90), col: COL.ts }, taglio: n0 - 1,
+        fmt: function (v) { return v.toLocaleString("it-IT", { maximumFractionDigits: cifre }); } });
+
+    var cu = cumulate([r], c.ts.escluso ? "ideale" : sc.id);
+    grafico(el("ml-graf-c"), el("ml-leg-c"), cu.x, tre(cu), { zero: true, fmt: eur });
+
+    var cc = c.ts.escluso ? conti(r, "ideale") : c;
+    var S = r.sim, ult = [];
+    for (var i = S.date.length - 1; i >= 0 && ult.length < 10; i--) ult.push(i);
+    var tab = el("ml-ult");
+    tab.querySelector("thead").innerHTML = '<tr><th class="l">Chiusura del</th><th class="l">Verso deciso la sera prima</th>' +
+      "<th>Prob. rialzo</th><th>Apertura</th><th>Minimo</th><th>Massimo</th><th>Chiusura</th>" +
+      '<th class="l">Esito Timestral</th><th>Timestral</th><th>Long</th><th>Short</th></tr>';
+    function mv(v) { return v === undefined ? "—" : '<span class="' + segno(v) + '">' + (v > 0 ? "+" : "") + pct(v, 2) + "</span>"; }
+    tab.querySelector("tbody").innerHTML = ult.map(function (i) {
+      var a = cc.ts.pnl[i], b2 = cc.long.pnl[i], c2 = cc.short.pnl[i];
+      return '<tr><td class="l">' + gma(S.date[i]) + '</td><td class="l"><span class="' +
+        (S.d[i] > 0 ? "ml-long\">LONG" : "ml-short\">SHORT") + "</span>" +
+        (Math.sign(S.r[i]) === S.d[i] ? " ✓" : "") + "</td><td>" + pct(S.p[i], 0) + "</td>" +
+        "<td>" + mv(S.o && S.o[i]) + "</td><td>" + mv(S.l && S.l[i]) + "</td><td>" + mv(S.h && S.h[i]) + "</td>" +
+        "<td>" + mv(S.r[i]) + '</td><td class="l">' + esc(cc.ts.esiti[i]) + "</td>" +
+        '<td class="' + segno(a) + '">' + eur(a) + '</td><td class="' + segno(b2) + '">' + eur(b2) +
+        '</td><td class="' + segno(c2) + '">' + eur(c2) + "</td></tr>";
+    }).join("");
+  }
+
+  // -------------------------------------------------------------- insieme
+  function disegnaRisultati() {
+    disegnaChips();
+    var righe = pronti(), l = lista();
+    var calc = righe.map(function (r) { return r.calcolato; }).sort();
+    var oggi = new Date().toISOString().slice(0, 10);
+    var vecchi = righe.filter(function (r) { return r.calcolato.slice(0, 10) < oggi; }).length;
+    var senzaIntraday = righe.filter(function (r) { return !r.sim.o; }).length;
+    var mancano = l.ticker.filter(function (t) { return !RIS[t]; }).length;
+
+    if (PANNELLO === false) {
+      el("ml-meta").innerHTML = "Maxoleva calcola sul computer dove gira il pannello: qui il pannello non risponde. " +
+        "Aprilo con «python3 pannello.py» e usa l'indirizzo che stampa. Le watchlist restano comunque salvate in questo browser.";
+    } else if (!l.ticker.length) {
+      el("ml-meta").textContent = "Aggiungi qualche ticker alla lista: i risultati compaiono qui.";
+    } else {
+      el("ml-meta").textContent = righe.length + " titoli pronti" + (mancano ? ", " + mancano + " da calcolare" : "") +
+        (calc.length ? " · ultimo calcolo " + gma(calc[calc.length - 1].slice(0, 10)) + " " + calc[calc.length - 1].slice(11, 16) : "");
+    }
+    var b = ['<span class="sk-badge">leva 5 · 100 € a sera</span>',
+             '<span class="sk-badge">dal 1° gennaio 2026</span>',
+             '<span class="sk-badge">Timestral-209M · Mistral</span>'];
+    if (vecchi) b.push('<span class="sk-badge bad">' + vecchi + " calcolati prima di oggi: «Ricalcola tutta la lista» li porta all'ultima chiusura</span>");
+    if (senzaIntraday) b.push('<span class="sk-badge bad">' + senzaIntraday + " senza minimi e massimi: per loro le regole del broker vedono solo le chiusure</span>");
+    el("ml-badges").innerHTML = b.join("");
+
+    disegnaRegole(righe);
+    disegnaSintesi(righe);
+    disegnaTabella(righe);
+    if (!scelto && righe.length) scelto = righe.slice().sort(function (a, c) {
+      return c.riepilogo.timestral.totale - a.riepilogo.timestral.totale; })[0].ticker;
+    dettaglio();
+    bottoni();
+  }
+
+  function aggiorna(rifai) {
+    disegnaListe();
+    disegnaChips();
+    var l = lista();
+    var serve = rifai ? l.ticker.slice() : l.ticker.filter(function (t) { return !RIS[t]; });
+    return chiedi(serve).then(disegnaRisultati);
+  }
+
+  function collega() {
+    el("ml-form").addEventListener("submit", function (e) {
+      e.preventDefault(); aggiungi(el("ml-input").value); el("ml-input").value = "";
+    });
+    el("ml-calcola").addEventListener("click", function () { calcola(false); });
+    el("ml-forza").addEventListener("click", function () { calcola(true); });
+    el("ml-nuova").addEventListener("click", function () {
+      var n = prompt("Nome della nuova lista:", nomeLibero("Nuova lista"));
+      if (!n || !n.trim()) return;
+      n = nomeLibero(n.trim());
+      ST.liste.push({ nome: n, ticker: [] }); ST.attiva = n; scelto = null; salva(); aggiorna();
+    });
+    el("ml-rinomina").addEventListener("click", function () {
+      var l = lista(), n = prompt("Nuovo nome per «" + l.nome + "»:", l.nome);
+      if (!n || !n.trim() || n.trim() === l.nome) return;
+      l.nome = nomeLibero(n.trim()); ST.attiva = l.nome; salva(); disegnaListe();
+    });
+    el("ml-elimina").addEventListener("click", function () {
+      var l = lista();
+      if (!confirm("Elimino la lista «" + l.nome + "» (" + l.ticker.length + " ticker)? I calcoli restano sul pannello.")) return;
+      ST.liste = ST.liste.filter(function (x) { return x !== l; });
+      if (!ST.liste.length) ST = vuoto();
+      ST.attiva = ST.liste[0].nome; scelto = null; salva(); aggiorna();
+    });
+    el("ml-csv").addEventListener("change", function (e) {
+      var f = e.target.files && e.target.files[0]; if (!f) return;
+      var rd = new FileReader();
+      rd.onload = function () { importa(String(rd.result)); };
+      rd.readAsText(f, "utf-8");
+      e.target.value = "";
+    });
+    el("ml-esporta").addEventListener("click", esporta);
+
+    // i parametri del broker: ogni cambio ridisegna, niente da ricalcolare sul pannello
+    function numero(id, chiave, scala, min, max) {
+      el(id).addEventListener("change", function () {
+        var v = parseFloat(String(el(id).value).replace(",", "."));
+        if (isNaN(v)) v = P[chiave] * scala;
+        P[chiave] = Math.min(max, Math.max(min, v)) / scala;
+        salvaRegole(); disegnaRisultati();
+      });
+    }
+    numero("ml-p-stop", "stop", 100, 0.5, 20);
+    numero("ml-p-banda", "banda", 100, 0, 10);
+    numero("ml-p-cusc", "cusc", 1, 0, 2000);
+    numero("ml-p-tasso", "tasso", 100, 0, 15);
+    el("ml-p-costi").addEventListener("change", function () { P.costi = el("ml-p-costi").checked; salvaRegole(); disegnaRisultati(); });
+  }
+
+  // Sul sito pubblico (https) Maxoleva non ha un motore dietro: la scheda non
+  // si mostra nemmeno. Vive solo nel pannello locale.
+  if (location.protocol === "https:" || window.__DATI__) {
+    var nb = document.getElementById("nav-leva");
+    if (nb) nb.hidden = true;
+  }
+
+  window.mlCarica = function () {
+    if (!avviato) { avviato = true; ST = leggi(); leggiRegole(); collega(); }
+    aggiorna();
+  };
+})();
+</script>
+</body>
+</html>
