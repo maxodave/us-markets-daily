@@ -1,30 +1,30 @@
 {
-  "updated": "2026-11-30T14:20:32Z",
-  "market_open": false,
+  "updated": "2026-11-30T14:30:39Z",
+  "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": 1.6,
-      "last": 7297.49
+      "pct": 0.53,
+      "last": 7335.96
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": 2.6,
-      "last": 26726.39
+      "pct": 0.74,
+      "last": 26925.4
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": 1.18,
-      "last": 50774.94
+      "pct": 0.44,
+      "last": 50999.13
     },
     {
       "key": "ftsemib",
       "label": "FTSE MIB",
-      "pct": 0.18,
-      "last": 49316.99
+      "pct": 0.28,
+      "last": 49368.74
     }
   ],
   "movers": {
@@ -32,106 +32,106 @@
       {
         "symbol": "AEHL",
         "name": "Antelope Enterprise Holdings Limited",
-        "pct": 80.67
+        "pct": 63.18
       },
       {
         "symbol": "RETO",
         "name": "ReTo Eco-Solutions, Inc. - Class A Shares",
-        "pct": 43.46
+        "pct": 7.66
       },
       {
-        "symbol": "XP",
-        "name": "XP Inc.",
-        "pct": 18.07
+        "symbol": "STX",
+        "name": "Seagate Technology Holdings PLC",
+        "pct": 6.38
       },
       {
-        "symbol": "VERA",
-        "name": "Vera Therapeutics, Inc.",
-        "pct": 16.14
+        "symbol": "WDC",
+        "name": "Western Digital Corporation",
+        "pct": 5.91
       },
       {
         "symbol": "COHR",
         "name": "Coherent Corp.",
-        "pct": 14.07
-      },
-      {
-        "symbol": "AXTI",
-        "name": "AXT Inc",
-        "pct": 13.73
-      },
-      {
-        "symbol": "EXK",
-        "name": "Endeavour Silver Corporation",
-        "pct": 11.89
+        "pct": 5.34
       },
       {
         "symbol": "ANT",
         "name": "Anthropic, PBC",
-        "pct": 10.98
+        "pct": 5.26
       },
       {
-        "symbol": "AAOI",
-        "name": "Applied Optoelectronics, Inc.",
-        "pct": 10.48
+        "symbol": "IESC",
+        "name": "IES Holdings, Inc.",
+        "pct": 5.24
       },
       {
-        "symbol": "EGO",
-        "name": "Eldorado Gold Corporation",
-        "pct": 10.05
+        "symbol": "SLS",
+        "name": "SELLAS Life Sciences Group, Inc.",
+        "pct": 5.2
+      },
+      {
+        "symbol": "AXTI",
+        "name": "AXT Inc",
+        "pct": 4.98
+      },
+      {
+        "symbol": "CIEN",
+        "name": "Ciena Corporation",
+        "pct": 4.88
       }
     ],
     "losers": [
       {
-        "symbol": "VXX",
-        "name": "iPath Series B S&P 500 VIX Short-Term Future",
-        "pct": -7.93
+        "symbol": "KNTK",
+        "name": "Kinetik Holdings Inc.",
+        "pct": -5.87
       },
       {
-        "symbol": "VRTX",
-        "name": "Vertex Pharmaceuticals Incorporated",
-        "pct": -5.24
+        "symbol": "DY",
+        "name": "Dycom Industries, Inc.",
+        "pct": -5.18
       },
       {
-        "symbol": "SFM",
-        "name": "Sprouts Farmers Market, Inc.",
-        "pct": -3.66
+        "symbol": "MSTR",
+        "name": "Strategy Inc",
+        "pct": -4.79
       },
       {
-        "symbol": "ERO",
-        "name": "Ero Copper Corp.",
+        "symbol": "LOGI",
+        "name": "Logitech International S.A. - Registered Sha",
+        "pct": -4.54
+      },
+      {
+        "symbol": "COO",
+        "name": "The Cooper Companies, Inc.",
+        "pct": -3.71
+      },
+      {
+        "symbol": "LVS",
+        "name": "Las Vegas Sands Corp.",
+        "pct": -3.65
+      },
+      {
+        "symbol": "BBWI",
+        "name": "Bath & Body Works, Inc.",
         "pct": -3.44
       },
       {
-        "symbol": "BSP",
-        "name": "Bending Spoons S.p.A.",
-        "pct": -2.72
+        "symbol": "SHOP",
+        "name": "Shopify Inc. - Class A Subordinate Voting Sh",
+        "pct": -3.01
       },
       {
-        "symbol": "IONS",
-        "name": "Ionis Pharmaceuticals, Inc.",
-        "pct": -2.67
+        "symbol": "HPQ",
+        "name": "HP Inc.",
+        "pct": -2.97
       },
       {
-        "symbol": "PODD",
-        "name": "Insulet Corporation",
-        "pct": -2.65
-      },
-      {
-        "symbol": "SJM",
-        "name": "The J.M. Smucker Company",
-        "pct": -2.46
-      },
-      {
-        "symbol": "DLTR",
-        "name": "Dollar Tree, Inc.",
-        "pct": -2.42
-      },
-      {
-        "symbol": "GME",
-        "name": "GameStop Corporation",
-        "pct": -2.34
+        "symbol": "AGNC",
+        "name": "AGNC Investment Corp.",
+        "pct": -2.74
       }
     ],
-    "universe": 836
+    "universe": 806
   }
 }
