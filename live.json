@@ -1,24 +1,24 @@
 {
-  "updated": "2026-12-01T20:53:10Z",
-  "market_open": true,
+  "updated": "2026-12-01T21:03:55Z",
+  "market_open": false,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": 0.96,
-      "last": 7408.85
+      "pct": 0.9,
+      "last": 7404.44
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": 1.84,
-      "last": 27549.88
+      "pct": 1.74,
+      "last": 27523.77
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": 0.28,
-      "last": 50940.91
+      "pct": 0.27,
+      "last": 50935.33
     },
     {
       "key": "ftsemib",
@@ -32,104 +32,104 @@
       {
         "symbol": "BNAI",
         "name": "Brand Engagement Network Inc.",
-        "pct": 38.96
+        "pct": 53.68
       },
       {
         "symbol": "SLGL",
         "name": "Sol-Gel Technologies Ltd.",
-        "pct": 37.32
+        "pct": 36.71
       },
       {
         "symbol": "SHAZ",
         "name": "SharonAI Holdings, Inc.",
-        "pct": 18.99
+        "pct": 20.21
       },
       {
         "symbol": "BE",
         "name": "Bloom Energy Corporation",
-        "pct": 18.91
+        "pct": 18.08
       },
       {
         "symbol": "FRVO",
         "name": "Fervo Energy Company",
-        "pct": 17.45
+        "pct": 17.7
       },
       {
         "symbol": "CBRS",
         "name": "Cerebras Systems Inc.",
-        "pct": 16.76
-      },
-      {
-        "symbol": "HUT",
-        "name": "Hut 8 Corp.",
-        "pct": 16.27
+        "pct": 17.29
       },
       {
         "symbol": "AEHR",
         "name": "Aehr Test Systems",
-        "pct": 15.97
+        "pct": 16.55
       },
       {
-        "symbol": "SLS",
-        "name": "SELLAS Life Sciences Group, Inc.",
-        "pct": 15.14
+        "symbol": "HUT",
+        "name": "Hut 8 Corp.",
+        "pct": 15.21
       },
       {
         "symbol": "SMMT",
         "name": "Summit Therapeutics Inc.",
-        "pct": 14.76
+        "pct": 15.04
+      },
+      {
+        "symbol": "SLS",
+        "name": "SELLAS Life Sciences Group, Inc.",
+        "pct": 14.35
       }
     ],
     "losers": [
       {
         "symbol": "PCVX",
         "name": "Vaxcyte, Inc.",
-        "pct": -23.48
-      },
-      {
-        "symbol": "RBRK",
-        "name": "Rubrik, Inc.",
-        "pct": -13.03
-      },
-      {
-        "symbol": "CNR",
-        "name": "Core Natural Resources, Inc.",
-        "pct": -10.94
+        "pct": -23.12
       },
       {
         "symbol": "AEHL",
         "name": "Antelope Enterprise Holdings Limited",
-        "pct": -8.92
+        "pct": -14.46
+      },
+      {
+        "symbol": "RBRK",
+        "name": "Rubrik, Inc.",
+        "pct": -13.54
+      },
+      {
+        "symbol": "CNR",
+        "name": "Core Natural Resources, Inc.",
+        "pct": -11.06
       },
       {
         "symbol": "VXX",
         "name": "iPath Series B S&P 500 VIX Short-Term Future",
-        "pct": -7.66
+        "pct": -7.83
       },
       {
         "symbol": "RDNT",
         "name": "RadNet, Inc.",
-        "pct": -7.2
+        "pct": -7.57
       },
       {
         "symbol": "OSCR",
         "name": "Oscar Health, Inc.",
-        "pct": -7.0
-      },
-      {
-        "symbol": "BIP",
-        "name": "Brookfield Infrastructure Partners Inc. Clas",
-        "pct": -6.66
-      },
-      {
-        "symbol": "RETO",
-        "name": "ReTo Eco-Solutions, Inc. - Class A Shares",
-        "pct": -6.24
+        "pct": -7.43
       },
       {
         "symbol": "GLOB",
         "name": "Globant S.A.",
-        "pct": -6.22
+        "pct": -6.95
+      },
+      {
+        "symbol": "PII",
+        "name": "Polaris Inc.",
+        "pct": -6.9
+      },
+      {
+        "symbol": "BIP",
+        "name": "Brookfield Infrastructure Partners Inc. Clas",
+        "pct": -6.12
       }
     ],
     "universe": 1411
