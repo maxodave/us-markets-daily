@@ -136,15 +136,39 @@ name: Quotazioni LIVE
 # Nel weekend non gira: sab/dom non ci sono avvii (1-5 = lun-ven), e comunque il
 # cancello in ingresso chiuderebbe. La striscia mostra "MARKETS CLOSED" perche'
 # lo stato lo calcola il browser in ora di New York.
+#
+# 6) 1 DICEMBRE 2026: I 54 SLOT OGNI 10 MINUTI NON PARTONO.
+#    A borsa aperta da ore GitHub non aveva consegnato neanche uno degli slot
+#    `*/10 13-21`. L'ultimo live.json era di lunedi' 16:35 UTC, e i
+#    workflow_dispatch (l'account maxodave, il timer sul Mac) si erano fermati
+#    li'. Il passo di dieci minuti non puo' dipendere da cinquantaquattro
+#    consegne: lo scheduler le scarta, ed e' gia' successo.
+#
+#    ORA IL PASSO STA DENTRO UN SOLO JOB. Due cron (14:10 e 19:10 UTC, lun-ven)
+#    aprono un ciclo che aggiorna ogni 10 minuti fino alle 16:25 di New York.
+#    Un job dura al massimo 330': il cron delle 19:10 prende il testimone quando
+#    il primo esaurisce il tempo, senza bisogno del token di catena. Un cron
+#    orario resta come giro singolo di riserva. Un push di .github/live.kick
+#    su main fa la stessa cosa del cron lungo: e' l'interruttore quando lo
+#    scheduler tace. Il GITHUB_TOKEN interno al job non puo' riaccenderlo.
 on:
   schedule:
-    # Ogni dieci minuti dalle 13:00 alle 21:xx UTC, giorni feriali. Copre la
-    # seduta in entrambi i regimi orari (09:00-16:25 di New York = 13:00-20:25
-    # UTC d'estate, 14:00-21:25 d'inverno). Il passo e' dieci minuti perche' ora
-    # OGNI consegna vale un solo aggiornamento: non c'e' piu' un ciclo che copre
-    # le ore fra una consegna e l'altra. Sei build/ora al massimo, piu' il tetto
-    # nello step che tiene il conto per davvero.
-    - cron: "*/10 13-21 * * 1-5"
+    # Ciclo lungo: copre la seduta in entrambi i regimi (14:10 UTC = 09:10 ET
+    # d'inverno e 10:10 d'estate; 19:10 UTC = 14:10 ET d'inverno e 15:10
+    # d'estate). Il secondo parte mentre il primo sta ancora chiudendo i 330'
+    # e resta in coda: quando il primo esce, questo arriva fino alla campana.
+    - cron: "10 14 * * 1-5"
+    - cron: "10 19 * * 1-5"
+    # Riserva: un giro solo, una volta all'ora. Se il ciclo non viene consegnato
+    # la striscia non resta ferma tutto il giorno.
+    - cron: "40 14-20 * * 1-5"
+  # Push di .github/live.kick su main: stesso ciclo dei due cron lunghi.
+  # Non si mette il workflow intero nei paths, altrimenti ogni modifica a
+  # questo file riaprirebbe una seduta.
+  push:
+    branches: [main]
+    paths:
+      - ".github/live.kick"
   workflow_dispatch:
     inputs:
       mode:
@@ -168,12 +192,11 @@ concurrency:
 jobs:
   quotes:
     runs-on: ubuntu-latest
-    # DUE TETTI, non uno. Una corsa da schedule non puo' durare piu' di dieci
-    # minuti: e' la garanzia che la malattia del punto 5 non possa tornare da
-    # sola, nemmeno se un giorno qualcuno rimettesse "loop" come default o se un
-    # giro restasse appeso. Le corse a mano possono ancora ciclare (350', sotto
-    # il limite GitHub di 360'), perche' quella e' una scelta presa li' per li'.
-    timeout-minutes: ${{ github.event_name == 'schedule' && 10 || 350 }}
+    # Il giro orario di riserva resta corto (10'). Il ciclo di seduta, il kick
+    # e l'avvio a mano possono occupare il runner fino a 350' (limite GitHub
+    # 360'): e' un job solo, non cinquantaquattro, ed e' quello che tiene il
+    # passo di dieci minuti.
+    timeout-minutes: ${{ (github.event.schedule == '10 14 * * 1-5' || github.event.schedule == '10 19 * * 1-5' || github.event_name == 'push' || github.event_name == 'workflow_dispatch') && 350 || 10 }}
     env:
       TZ: Europe/Rome
       # Facoltativo (vedi testata). Se il secret non esiste arriva vuoto e la
@@ -185,6 +208,19 @@ jobs:
       - name: Cancello in ingresso (siamo dentro la seduta di New York?)
         id: gate
         run: |
+          # loop = aggiorna ogni 10 minuti fino alla chiusura.
+          # once = un giro e basta (cron orario, o dispatch esplicito).
+          MODE="${{ inputs.mode }}"
+          if [ "${{ github.event_name }}" = "push" ]; then
+            MODE=loop
+          fi
+          case "${{ github.event.schedule }}" in
+            "10 14 * * 1-5"|"10 19 * * 1-5") MODE=loop ;;
+          esac
+          if [ -z "$MODE" ]; then MODE=once; fi
+          echo "mode=$MODE" >> "$GITHUB_OUTPUT"
+          echo "Modalita': $MODE (evento ${{ github.event_name }}, schedule '${{ github.event.schedule }}')."
+
           # Tutto in ora di NEW YORK: gestisce da se' il cambio dell'ora legale.
           DOW=$(TZ=America/New_York date +%u)             # 1=lun .. 7=dom
           NOW=$(( 10#$(TZ=America/New_York date +%H) * 60 + 10#$(TZ=America/New_York date +%M) ))
@@ -213,7 +249,7 @@ jobs:
           # giro da quaranta secondi: e' esattamente il consumo che ha fatto
           # crollare le consegne. Si esce, e il giro lo fa lo slot dopo — che
           # con il passo di dieci minuti e' a dieci minuti di distanza.
-          if [ "$NOW" -lt "$OPEN" ] && [ "${{ inputs.mode || 'once' }}" = "once" ]; then
+          if [ "$NOW" -lt "$OPEN" ] && [ "$MODE" = "once" ]; then
             echo "Consegnato prima delle 09:00 ET in modalita' once: esco, tocca allo slot successivo."
             echo "run=no" >> "$GITHUB_OUTPUT"; exit 0
           fi
@@ -244,11 +280,9 @@ jobs:
         env:
           START: ${{ steps.gate.outputs.start }}
           END: ${{ steps.gate.outputs.end }}
-          # "once" = un solo giro e chiudi, ~2 minuti di runner. E' il DEFAULT, e
-          # quindi cio' che fanno gli schedule: vedi il punto 5 in testa al file.
-          # "loop" resta, ma solo a mano da Actions, per i casi in cui serve
-          # coprire ore in fretta sapendo che si paga in consegne.
-          MODE: ${{ inputs.mode || 'once' }}
+          # Deciso dal cancello: i due cron di seduta e il kick su .github/live.kick
+          # ciclano; il cron orario e un dispatch "once" fanno un giro solo.
+          MODE: ${{ steps.gate.outputs.mode }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -311,12 +345,10 @@ jobs:
             sleep "$WAIT"
           fi
 
-          # Lunghezza del segmento. Qui ci si arriva solo a mano, da Actions: gli
-          # schedule fanno "once" (punto 5). Chi sceglie "loop" sa che sta
-          # comprando ore di copertura adesso e pagandole in consegne nei giorni
-          # dopo — e' il motivo per cui non e' piu' il default. Il segmento resta
-          # corto per limitare il danno: 150', o 75' se la catena e' accesa.
-          if [ -n "${LIVE_CHAIN_TOKEN:-}" ]; then SEG=$(( 75 * 60 )); else SEG=$(( 150 * 60 )); fi
+          # Fino alla chiusura, ma non oltre 330': il timeout del job e' 350' e
+          # serve un margine per l'ultimo giro. Il cron delle 19:10 (o la catena,
+          # se il secret c'e') copre quello che resta dopo i 330'.
+          SEG=$(( 330 * 60 ))
           STOP=$(( $(date -u +%s) + SEG ))
           [ "$STOP" -gt "$END" ] && STOP="$END"
           echo "Segmento fino alle $(date -u -d "@$STOP" '+%H:%M UTC') (finestra fino alle $(date -u -d "@$END" '+%H:%M UTC'))."
