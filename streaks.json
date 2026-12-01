@@ -1,16 +1,17 @@
 {
-  "updated": "2026-11-30T02:58:32Z",
-  "session_date": "2026-11-27",
+  "updated": "2026-12-01T10:11:49Z",
+  "session_date": "2026-11-30",
   "universe": 558,
   "up": {
-    "count": 458,
+    "count": 228,
     "by_length": {
-      "1": 116,
-      "2": 121,
-      "3": 52,
-      "4": 134,
-      "5": 33,
-      "6": 2
+      "1": 43,
+      "2": 75,
+      "3": 53,
+      "4": 27,
+      "5": 27,
+      "6": 2,
+      "8+": 1
     },
     "top": [
       {
@@ -19,99 +20,8 @@
         "indices": [
           "ftsemib"
         ],
-        "days": 6,
-        "cum_pct": 4.32
-      },
-      {
-        "symbol": "EG",
-        "name": "Everest Group",
-        "indices": [
-          "sp500"
-        ],
-        "days": 6,
-        "cum_pct": 3.8
-      },
-      {
-        "symbol": "CSGP",
-        "name": "CoStar Group",
-        "indices": [
-          "sp500"
-        ],
-        "days": 5,
-        "cum_pct": 21.67
-      },
-      {
-        "symbol": "CTSH",
-        "name": "Cognizant",
-        "indices": [
-          "sp500"
-        ],
-        "days": 5,
-        "cum_pct": 12.63
-      },
-      {
-        "symbol": "TRI",
-        "name": "Thomson Reuters",
-        "indices": [
-          "nasdaq100"
-        ],
-        "days": 5,
-        "cum_pct": 11.12
-      },
-      {
-        "symbol": "IBM",
-        "name": "IBM",
-        "indices": [
-          "sp500",
-          "dow"
-        ],
-        "days": 5,
-        "cum_pct": 10.81
-      },
-      {
-        "symbol": "ACN",
-        "name": "Accenture",
-        "indices": [
-          "sp500"
-        ],
-        "days": 5,
-        "cum_pct": 10.64
-      },
-      {
-        "symbol": "NEXI.MI",
-        "name": "Nexi",
-        "indices": [
-          "ftsemib"
-        ],
-        "days": 5,
-        "cum_pct": 9.56
-      },
-      {
-        "symbol": "DOC",
-        "name": "Healthpeak Properties",
-        "indices": [
-          "sp500"
-        ],
-        "days": 5,
-        "cum_pct": 9.22
-      },
-      {
-        "symbol": "HCA",
-        "name": "HCA Healthcare",
-        "indices": [
-          "sp500"
-        ],
-        "days": 5,
-        "cum_pct": 8.83
-      },
-      {
-        "symbol": "IT",
-        "name": "Gartner",
-        "indices": [
-          "sp500"
-        ],
-        "days": 5,
-        "cum_pct": 8.28
+        "days": 8,
+        "cum_pct": 4.71
       },
       {
         "symbol": "LOW",
@@ -119,46 +29,139 @@
         "indices": [
           "sp500"
         ],
-        "days": 5,
-        "cum_pct": 7.9
+        "days": 6,
+        "cum_pct": 8.0
       },
       {
-        "symbol": "CPRT",
-        "name": "Copart",
+        "symbol": "VRSN",
+        "name": "Verisign",
+        "indices": [
+          "sp500"
+        ],
+        "days": 6,
+        "cum_pct": 5.49
+      },
+      {
+        "symbol": "AXON",
+        "name": "Axon Enterprise",
         "indices": [
           "sp500",
           "nasdaq100"
         ],
         "days": 5,
-        "cum_pct": 7.58
+        "cum_pct": 25.87
       },
       {
-        "symbol": "HD",
-        "name": "Home Depot (The)",
+        "symbol": "FTNT",
+        "name": "Fortinet",
+        "indices": [
+          "sp500",
+          "nasdaq100"
+        ],
+        "days": 5,
+        "cum_pct": 15.94
+      },
+      {
+        "symbol": "EL",
+        "name": "Estée Lauder Companies (The)",
+        "indices": [
+          "sp500"
+        ],
+        "days": 5,
+        "cum_pct": 15.56
+      },
+      {
+        "symbol": "MELI",
+        "name": "Mercado Libre",
+        "indices": [
+          "nasdaq100"
+        ],
+        "days": 5,
+        "cum_pct": 13.8
+      },
+      {
+        "symbol": "RDDT",
+        "name": "Reddit",
+        "indices": [
+          "sp500"
+        ],
+        "days": 5,
+        "cum_pct": 12.04
+      },
+      {
+        "symbol": "ARES",
+        "name": "Ares Management",
+        "indices": [
+          "sp500"
+        ],
+        "days": 5,
+        "cum_pct": 11.82
+      },
+      {
+        "symbol": "APO",
+        "name": "Apollo Global Management",
+        "indices": [
+          "sp500"
+        ],
+        "days": 5,
+        "cum_pct": 11.17
+      },
+      {
+        "symbol": "TKO",
+        "name": "TKO Group Holdings",
+        "indices": [
+          "sp500"
+        ],
+        "days": 5,
+        "cum_pct": 11.04
+      },
+      {
+        "symbol": "PYPL",
+        "name": "PayPal",
+        "indices": [
+          "sp500",
+          "nasdaq100"
+        ],
+        "days": 5,
+        "cum_pct": 11.02
+      },
+      {
+        "symbol": "BA",
+        "name": "Boeing",
         "indices": [
           "sp500",
           "dow"
         ],
         "days": 5,
-        "cum_pct": 7.57
+        "cum_pct": 9.71
       },
       {
-        "symbol": "INVH",
-        "name": "Invitation Homes",
+        "symbol": "DIS",
+        "name": "Walt Disney Company (The)",
+        "indices": [
+          "sp500",
+          "dow"
+        ],
+        "days": 5,
+        "cum_pct": 8.99
+      },
+      {
+        "symbol": "KKR",
+        "name": "KKR & Co.",
         "indices": [
           "sp500"
         ],
         "days": 5,
-        "cum_pct": 6.75
+        "cum_pct": 8.91
       }
     ]
   },
   "down": {
-    "count": 98,
+    "count": 329,
     "by_length": {
-      "1": 77,
-      "2": 16,
-      "3": 3,
+      "1": 252,
+      "2": 65,
+      "3": 10,
       "4": 1,
       "6": 1
     },
@@ -174,85 +177,13 @@
         "cum_pct": -22.76
       },
       {
-        "symbol": "SJM",
-        "name": "J.M. Smucker Company (The)",
-        "indices": [
-          "sp500"
-        ],
-        "days": -4,
-        "cum_pct": -5.1
-      },
-      {
-        "symbol": "WST",
-        "name": "West Pharmaceutical Services",
-        "indices": [
-          "sp500"
-        ],
-        "days": -3,
-        "cum_pct": -8.3
-      },
-      {
         "symbol": "MDT",
         "name": "Medtronic",
         "indices": [
           "sp500"
         ],
-        "days": -3,
-        "cum_pct": -5.27
-      },
-      {
-        "symbol": "HAS",
-        "name": "Hasbro",
-        "indices": [
-          "sp500"
-        ],
-        "days": -3,
-        "cum_pct": -3.91
-      },
-      {
-        "symbol": "DLTR",
-        "name": "Dollar Tree",
-        "indices": [
-          "sp500"
-        ],
-        "days": -2,
-        "cum_pct": -3.96
-      },
-      {
-        "symbol": "CBOE",
-        "name": "Cboe Global Markets",
-        "indices": [
-          "sp500"
-        ],
-        "days": -2,
-        "cum_pct": -3.14
-      },
-      {
-        "symbol": "ABBV",
-        "name": "AbbVie",
-        "indices": [
-          "sp500"
-        ],
-        "days": -2,
-        "cum_pct": -2.8
-      },
-      {
-        "symbol": "HRL",
-        "name": "Hormel Foods",
-        "indices": [
-          "sp500"
-        ],
-        "days": -2,
-        "cum_pct": -2.36
-      },
-      {
-        "symbol": "TGT",
-        "name": "Target Corporation",
-        "indices": [
-          "sp500"
-        ],
-        "days": -2,
-        "cum_pct": -2.32
+        "days": -4,
+        "cum_pct": -5.94
       },
       {
         "symbol": "BF.B",
@@ -260,26 +191,27 @@
         "indices": [
           "sp500"
         ],
-        "days": -2,
-        "cum_pct": -2.04
+        "days": -3,
+        "cum_pct": -5.29
       },
       {
-        "symbol": "TMO",
-        "name": "Thermo Fisher Scientific",
+        "symbol": "DLTR",
+        "name": "Dollar Tree",
         "indices": [
           "sp500"
         ],
-        "days": -2,
-        "cum_pct": -1.81
+        "days": -3,
+        "cum_pct": -4.75
       },
       {
-        "symbol": "BMY",
-        "name": "Bristol Myers Squibb",
+        "symbol": "KDP",
+        "name": "Keurig Dr Pepper",
         "indices": [
-          "sp500"
+          "sp500",
+          "nasdaq100"
         ],
-        "days": -2,
-        "cum_pct": -1.45
+        "days": -3,
+        "cum_pct": -4.72
       },
       {
         "symbol": "KR",
@@ -287,21 +219,95 @@
         "indices": [
           "sp500"
         ],
-        "days": -2,
-        "cum_pct": -1.08
+        "days": -3,
+        "cum_pct": -4.36
       },
       {
-        "symbol": "IQV",
-        "name": "IQVIA",
+        "symbol": "HRL",
+        "name": "Hormel Foods",
+        "indices": [
+          "sp500"
+        ],
+        "days": -3,
+        "cum_pct": -4.3
+      },
+      {
+        "symbol": "VEEV",
+        "name": "Veeva Systems",
+        "indices": [
+          "sp500"
+        ],
+        "days": -3,
+        "cum_pct": -3.21
+      },
+      {
+        "symbol": "ABBV",
+        "name": "AbbVie",
+        "indices": [
+          "sp500"
+        ],
+        "days": -3,
+        "cum_pct": -3.06
+      },
+      {
+        "symbol": "TGT",
+        "name": "Target Corporation",
+        "indices": [
+          "sp500"
+        ],
+        "days": -3,
+        "cum_pct": -2.88
+      },
+      {
+        "symbol": "KO",
+        "name": "Coca-Cola Company (The)",
+        "indices": [
+          "sp500",
+          "dow"
+        ],
+        "days": -3,
+        "cum_pct": -1.72
+      },
+      {
+        "symbol": "PLD",
+        "name": "Prologis",
+        "indices": [
+          "sp500"
+        ],
+        "days": -3,
+        "cum_pct": -0.5
+      },
+      {
+        "symbol": "VRTX",
+        "name": "Vertex Pharmaceuticals",
+        "indices": [
+          "sp500",
+          "nasdaq100"
+        ],
+        "days": -2,
+        "cum_pct": -8.22
+      },
+      {
+        "symbol": "EBAY",
+        "name": "eBay Inc.",
         "indices": [
           "sp500"
         ],
         "days": -2,
-        "cum_pct": -1.04
+        "cum_pct": -5.32
+      },
+      {
+        "symbol": "STLAM.MI",
+        "name": "Stellantis",
+        "indices": [
+          "ftsemib"
+        ],
+        "days": -2,
+        "cum_pct": -5.26
       }
     ]
   },
   "flat": {
-    "count": 2
+    "count": 1
   }
 }
