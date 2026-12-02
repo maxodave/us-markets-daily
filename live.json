@@ -1,137 +1,137 @@
 {
-  "updated": "2026-12-01T21:14:40Z",
-  "market_open": false,
+  "updated": "2026-12-02T14:36:49Z",
+  "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": 0.9,
-      "last": 7404.2
+      "pct": -0.21,
+      "last": 7389.82
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": 1.74,
-      "last": 27523.77
+      "pct": -0.76,
+      "last": 27310.39
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": 0.27,
-      "last": 50935.33
+      "pct": 0.33,
+      "last": 51113.5
     },
     {
       "key": "ftsemib",
       "label": "FTSE MIB",
-      "pct": 1.42,
-      "last": 49936.41
+      "pct": 0.52,
+      "last": 50259.28
     }
   ],
   "movers": {
     "gainers": [
       {
-        "symbol": "BNAI",
-        "name": "Brand Engagement Network Inc.",
-        "pct": 53.68
-      },
-      {
-        "symbol": "SLGL",
-        "name": "Sol-Gel Technologies Ltd.",
-        "pct": 36.71
-      },
-      {
-        "symbol": "SHAZ",
-        "name": "SharonAI Holdings, Inc.",
-        "pct": 20.21
-      },
-      {
-        "symbol": "BE",
-        "name": "Bloom Energy Corporation",
-        "pct": 18.08
-      },
-      {
-        "symbol": "FRVO",
-        "name": "Fervo Energy Company",
-        "pct": 17.7
-      },
-      {
-        "symbol": "CBRS",
-        "name": "Cerebras Systems Inc.",
-        "pct": 17.29
-      },
-      {
-        "symbol": "AEHR",
-        "name": "Aehr Test Systems",
-        "pct": 16.55
-      },
-      {
-        "symbol": "HUT",
-        "name": "Hut 8 Corp.",
-        "pct": 15.21
+        "symbol": "GTLB",
+        "name": "GitLab Inc.",
+        "pct": 14.59
       },
       {
         "symbol": "SMMT",
         "name": "Summit Therapeutics Inc.",
-        "pct": 15.04
+        "pct": 10.35
       },
       {
-        "symbol": "SLS",
-        "name": "SELLAS Life Sciences Group, Inc.",
-        "pct": 14.35
+        "symbol": "NWL",
+        "name": "Newell Brands Inc.",
+        "pct": 10.15
+      },
+      {
+        "symbol": "LFTO",
+        "name": "Liftoff Mobile, Inc.",
+        "pct": 8.14
+      },
+      {
+        "symbol": "HQY",
+        "name": "HealthEquity, Inc.",
+        "pct": 8.12
+      },
+      {
+        "symbol": "DCI",
+        "name": "Donaldson Company, Inc.",
+        "pct": 7.07
+      },
+      {
+        "symbol": "SHC",
+        "name": "Sotera Health Company",
+        "pct": 6.13
+      },
+      {
+        "symbol": "BOX",
+        "name": "Box, Inc.",
+        "pct": 6.09
+      },
+      {
+        "symbol": "RKT",
+        "name": "Rocket Companies, Inc.",
+        "pct": 4.94
+      },
+      {
+        "symbol": "CACI",
+        "name": "CACI International, Inc.",
+        "pct": 4.13
       }
     ],
     "losers": [
       {
-        "symbol": "PCVX",
-        "name": "Vaxcyte, Inc.",
-        "pct": -23.12
+        "symbol": "MDB",
+        "name": "MongoDB, Inc.",
+        "pct": -15.8
       },
       {
-        "symbol": "AEHL",
-        "name": "Antelope Enterprise Holdings Limited",
-        "pct": -14.46
+        "symbol": "DNTH",
+        "name": "Dianthus Therapeutics, Inc.",
+        "pct": -10.91
       },
       {
-        "symbol": "RBRK",
-        "name": "Rubrik, Inc.",
-        "pct": -13.54
+        "symbol": "M",
+        "name": "Macy's Inc",
+        "pct": -9.64
       },
       {
-        "symbol": "CNR",
-        "name": "Core Natural Resources, Inc.",
-        "pct": -11.05
+        "symbol": "RETO",
+        "name": "ReTo Eco-Solutions, Inc. - Class A Shares",
+        "pct": -9.2
       },
       {
-        "symbol": "VXX",
-        "name": "iPath Series B S&P 500 VIX Short-Term Future",
-        "pct": -7.83
+        "symbol": "ALAB",
+        "name": "Astera Labs, Inc.",
+        "pct": -9.12
       },
       {
-        "symbol": "RDNT",
-        "name": "RadNet, Inc.",
-        "pct": -7.57
+        "symbol": "SLGL",
+        "name": "Sol-Gel Technologies Ltd.",
+        "pct": -7.1
       },
       {
-        "symbol": "OSCR",
-        "name": "Oscar Health, Inc.",
-        "pct": -7.46
+        "symbol": "CRDO",
+        "name": "Credo Technology Group Holding Ltd",
+        "pct": -7.04
       },
       {
-        "symbol": "GLOB",
-        "name": "Globant S.A.",
-        "pct": -6.97
+        "symbol": "UNF",
+        "name": "Unifirst Corporation",
+        "pct": -6.41
       },
       {
-        "symbol": "PII",
-        "name": "Polaris Inc.",
-        "pct": -6.92
+        "symbol": "NTAP",
+        "name": "NetApp, Inc.",
+        "pct": -6.23
       },
       {
-        "symbol": "BIP",
-        "name": "Brookfield Infrastructure Partners Inc. Clas",
-        "pct": -6.12
+        "symbol": "OKTA",
+        "name": "Okta, Inc.",
+        "pct": -6.19
       }
     ],
-    "universe": 1411
+    "universe": 1400
   }
 }
