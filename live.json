@@ -1,24 +1,24 @@
 {
-  "updated": "2026-12-02T19:21:43Z",
+  "updated": "2026-12-02T19:32:28Z",
   "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": 0.18,
-      "last": 7418.31
+      "pct": 0.13,
+      "last": 7414.88
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": -0.22,
-      "last": 27460.61
+      "pct": -0.29,
+      "last": 27440.19
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": 0.79,
-      "last": 51351.11
+      "pct": 0.76,
+      "last": 51333.93
     },
     {
       "key": "ftsemib",
@@ -30,106 +30,106 @@
   "movers": {
     "gainers": [
       {
+        "symbol": "RETO",
+        "name": "ReTo Eco-Solutions, Inc. - Class A Shares",
+        "pct": 41.02
+      },
+      {
         "symbol": "CBIO",
         "name": "Crescent Biopharma, Inc.",
-        "pct": 24.75
+        "pct": 23.68
       },
       {
         "symbol": "NWL",
         "name": "Newell Brands Inc.",
-        "pct": 19.88
+        "pct": 19.97
       },
       {
         "symbol": "SMMT",
         "name": "Summit Therapeutics Inc.",
-        "pct": 16.35
+        "pct": 15.76
       },
       {
         "symbol": "USAR",
         "name": "USA Rare Earth, Inc.",
-        "pct": 12.69
+        "pct": 13.03
       },
       {
         "symbol": "MWH",
         "name": "SOLV Energy, Inc.",
-        "pct": 12.54
+        "pct": 11.62
       },
       {
         "symbol": "WGS",
         "name": "GeneDx Holdings Corp.",
-        "pct": 11.73
+        "pct": 11.19
       },
       {
         "symbol": "BOX",
         "name": "Box, Inc.",
-        "pct": 9.88
+        "pct": 9.55
       },
       {
         "symbol": "LFTO",
         "name": "Liftoff Mobile, Inc.",
-        "pct": 9.64
-      },
-      {
-        "symbol": "GTLB",
-        "name": "GitLab Inc.",
-        "pct": 9.4
+        "pct": 9.47
       },
       {
         "symbol": "INFQ",
         "name": "Infleqtion, Inc.",
-        "pct": 9.18
+        "pct": 9.37
       }
     ],
     "losers": [
       {
         "symbol": "MDB",
         "name": "MongoDB, Inc.",
-        "pct": -16.97
+        "pct": -17.42
       },
       {
         "symbol": "M",
         "name": "Macy's Inc",
-        "pct": -15.07
+        "pct": -14.99
       },
       {
         "symbol": "SWKS",
         "name": "Skyworks Solutions, Inc.",
-        "pct": -11.06
+        "pct": -11.35
       },
       {
         "symbol": "ARE",
         "name": "Alexandria Real Estate Equities, Inc.",
-        "pct": -10.78
+        "pct": -10.96
       },
       {
         "symbol": "SLGL",
         "name": "Sol-Gel Technologies Ltd.",
-        "pct": -9.28
-      },
-      {
-        "symbol": "ALAB",
-        "name": "Astera Labs, Inc.",
-        "pct": -8.47
+        "pct": -9.15
       },
       {
         "symbol": "SHLS",
         "name": "Shoals Technologies Group, Inc.",
-        "pct": -8.42
+        "pct": -8.55
       },
       {
-        "symbol": "BNAI",
-        "name": "Brand Engagement Network Inc.",
-        "pct": -8.1
-      },
-      {
-        "symbol": "DNTH",
-        "name": "Dianthus Therapeutics, Inc.",
-        "pct": -7.49
+        "symbol": "ALAB",
+        "name": "Astera Labs, Inc.",
+        "pct": -7.93
       },
       {
         "symbol": "NTAP",
         "name": "NetApp, Inc.",
-        "pct": -7.06
+        "pct": -7.71
+      },
+      {
+        "symbol": "DNTH",
+        "name": "Dianthus Therapeutics, Inc.",
+        "pct": -7.21
+      },
+      {
+        "symbol": "ASST",
+        "name": "Strive, Inc.",
+        "pct": -6.39
       }
     ],
     "universe": 1409
