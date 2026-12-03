@@ -127,64 +127,60 @@ name: Quotazioni LIVE
 # che chiede live.json con un parametro anti-cache (vedi templates/app.js): senza
 # quello la CDN serviva per altri 10 minuti la copia vecchia.
 #
-# CATENA FACOLTATIVA (secret LIVE_CHAIN_TOKEN). Se esiste, alla fine di ogni
-# segmento "loop" il job accende da se' il successivo via API. Utile, ma non
-# risolve l'ACCENSIONE del mattino: tiene vivo un ciclo, non lo accende. Il
-# GITHUB_TOKEN automatico non puo' servire a questo: GitHub gli vieta di far
-# partire altri workflow, per evitare i loop.
+# CATENA E live.kick. Servivano a prolungare il ciclo di ore (punti 4 e 6).
+# Tolti il 3 dicembre 2026 insieme al ciclo: un job che ne accende un altro
+# tiene occupato lo stesso runner che lo scheduler sta gia' lesinando. Il
+# GITHUB_TOKEN, comunque, non puo' far partire altri workflow.
 #
 # Nel weekend non gira: sab/dom non ci sono avvii (1-5 = lun-ven), e comunque il
 # cancello in ingresso chiuderebbe. La striscia mostra "MARKETS CLOSED" perche'
 # lo stato lo calcola il browser in ora di New York.
 #
-# 6) 1 DICEMBRE 2026: I 54 SLOT OGNI 10 MINUTI NON PARTONO.
-#    A borsa aperta da ore GitHub non aveva consegnato neanche uno degli slot
-#    `*/10 13-21`. L'ultimo live.json era di lunedi' 16:35 UTC, e i
-#    workflow_dispatch (l'account maxodave, il timer sul Mac) si erano fermati
-#    li'. Il passo di dieci minuti non puo' dipendere da cinquantaquattro
-#    consegne: lo scheduler le scarta, ed e' gia' successo.
+# 6) 1 DICEMBRE 2026: I 54 SLOT OGNI 10 MINUTI NON PARTONO, E LA CURA RIFA'
+#    LA MALATTIA. A borsa aperta GitHub non aveva consegnato neanche uno degli
+#    slot `*/10 13-21`. Si e' messo il passo dentro un solo job: due cron
+#    (14:10 e 19:10 UTC), un cron orario di riserva, e un push di
+#    .github/live.kick, con un ciclo fino a 330 minuti. Il 1 dicembre il runner
+#    e' rimasto preso circa 4 ore, il 2 dicembre circa 5 ore e mezza. Da li' le
+#    consegne sono cadute a zero (nessun workflow fra la sera del 2 e il
+#    pomeriggio del 3). E' lo stesso meccanismo del punto 5: non era il numero
+#    degli slot, era il runner tenuto per ore.
 #
-#    ORA IL PASSO STA DENTRO UN SOLO JOB. Due cron (14:10 e 19:10 UTC, lun-ven)
-#    aprono un ciclo che aggiorna ogni 10 minuti fino alle 16:25 di New York.
-#    Un job dura al massimo 330': il cron delle 19:10 prende il testimone quando
-#    il primo esaurisce il tempo, senza bisogno del token di catena. Un cron
-#    orario resta come giro singolo di riserva. Un push di .github/live.kick
-#    su main fa la stessa cosa del cron lungo: e' l'interruttore quando lo
-#    scheduler tace. Il GITHUB_TOKEN interno al job non puo' riaccenderlo.
+# 7) 3 DICEMBRE 2026: SI TORNA AI GIRI CORTI. Ogni avvio — schedule o mano —
+#    fa un solo giro, circa due minuti, e libera il runner. Il passo torna a
+#    dieci minuti (`*/10 13-21` lun-ven), che e' il massimo ragionevole: ogni
+#    commit fa ripubblicare il sito e Pages sta intorno alle dieci build
+#    all'ora (vedi il tetto nello step). Il cancello 08:00-16:25 ET non cambia.
+#    La voce "loop" del dispatch resta nel file solo perche' il timer sul Mac
+#    puo' ancora mandarla: viene ignorata. Il timeout e' dieci minuti per
+#    qualunque avvio, cosi' un click non puo' rioccupare il runner per ore.
 on:
   schedule:
-    # Ciclo lungo: copre la seduta in entrambi i regimi (14:10 UTC = 09:10 ET
-    # d'inverno e 10:10 d'estate; 19:10 UTC = 14:10 ET d'inverno e 15:10
-    # d'estate). Il secondo parte mentre il primo sta ancora chiudendo i 330'
-    # e resta in coda: quando il primo esce, questo arriva fino alla campana.
-    - cron: "10 14 * * 1-5"
-    - cron: "10 19 * * 1-5"
-    # Riserva: un giro solo, una volta all'ora. Se il ciclo non viene consegnato
-    # la striscia non resta ferma tutto il giorno.
-    - cron: "40 14-20 * * 1-5"
-  # Push di .github/live.kick su main: stesso ciclo dei due cron lunghi.
-  # Non si mette il workflow intero nei paths, altrimenti ogni modifica a
-  # questo file riaprirebbe una seduta.
-  push:
-    branches: [main]
-    paths:
-      - ".github/live.kick"
+    # Ogni dieci minuti dalle 13:00 alle 21:50 UTC, lun-ven. Copre la seduta
+    # in entrambi i regimi (09:00-16:25 di New York = 13:00-20:25 UTC d'estate,
+    # 14:00-21:25 d'inverno). Ogni consegna vale un solo aggiornamento: non
+    # c'e' un ciclo che copra i buchi fra una e l'altra. Gli slot fuori dal
+    # cancello escono in pochi secondi, senza checkout e senza commit.
+    - cron: "*/10 13-21 * * 1-5"
   workflow_dispatch:
     inputs:
       mode:
-        description: "loop = cicla fino a fine seduta (default, per gli schedule) · once = un solo giro e chiudi"
+        description: "once = un solo giro (~2 minuti). loop e' ignorato: un ciclo di ore fa scartare gli schedule."
         required: false
-        default: loop
+        default: once
         type: choice
-        options: [loop, once]
+        options: [once, loop]
 
 permissions:
   contents: write
 
-# Un solo job LIVE alla volta: gli avvii ridondanti si mettono in coda dietro a
-# quello che sta gia' ciclando, non si accavallano (niente push in conflitto).
-# Ora il gruppo si libera in fretta anche in caso di guaio, perche' un job che
-# parte fuori orario non entra nel ciclo (vedi il cancello in ingresso).
+# Un solo job LIVE alla volta: gli avvii in piu' aspettano, non si accavallano.
+# Il gruppo NON e' quello dell'edizione. GitHub tiene in coda un solo run per
+# gruppo e cancella quello che gia' aspettava quando ne arriva un altro: se
+# l'edizione condividesse questo gruppo, il cron LIVE successivo la
+# cancellerebbe mentre aspetta. I due job possono quindi spingere nello stesso
+# momento. Il push qui sotto riprova; l'edizione fa lo stesso (daily.yml) e,
+# a differenza di un giro LIVE, non puo' permettersi di perdere il commit.
 concurrency:
   group: live-quotes
   cancel-in-progress: false
@@ -192,44 +188,36 @@ concurrency:
 jobs:
   quotes:
     runs-on: ubuntu-latest
-    # Il giro orario di riserva resta corto (10'). Il ciclo di seduta, il kick
-    # e l'avvio a mano possono occupare il runner fino a 350' (limite GitHub
-    # 360'): e' un job solo, non cinquantaquattro, ed e' quello che tiene il
-    # passo di dieci minuti.
-    timeout-minutes: ${{ (github.event.schedule == '10 14 * * 1-5' || github.event.schedule == '10 19 * * 1-5' || github.event_name == 'push' || github.event_name == 'workflow_dispatch') && 350 || 10 }}
+    # Dieci minuti per tutti, schedule o mano. E' il tetto del punto 5, esteso
+    # il 3 dicembre 2026 anche al lancio manuale: un click su "loop" non deve
+    # poter tenere il runner per ore. Un giro vero dura circa due minuti.
+    timeout-minutes: 10
     env:
       TZ: Europe/Rome
-      # Facoltativo (vedi testata). Se il secret non esiste arriva vuoto e la
-      # catena resta spenta: il job fa un segmento lungo, come prima.
-      LIVE_CHAIN_TOKEN: ${{ secrets.LIVE_CHAIN_TOKEN }}
     steps:
       # Il cancello in ingresso viene PRIMA di checkout e pip: un avvio fuori
       # orario deve costare secondi, non minuti di runner.
       - name: Cancello in ingresso (siamo dentro la seduta di New York?)
         id: gate
+        env:
+          # Vuoto quando l'avvio non e' un workflow_dispatch. "loop" puo'
+          # ancora arrivare dal timer sul Mac: si ignora, vedi il punto 7.
+          ASKED_MODE: ${{ inputs.mode }}
         run: |
-          # loop = aggiorna ogni 10 minuti fino alla chiusura.
-          # once = un giro e basta (cron orario, o dispatch esplicito).
-          MODE="${{ inputs.mode }}"
-          if [ "${{ github.event_name }}" = "push" ]; then
-            MODE=loop
+          if [ "${ASKED_MODE:-}" = "loop" ]; then
+            echo "Richiesta 'loop' ignorata: un ciclo di ore fa scartare gli schedule. Un solo giro."
           fi
-          case "${{ github.event.schedule }}" in
-            "10 14 * * 1-5"|"10 19 * * 1-5") MODE=loop ;;
-          esac
-          if [ -z "$MODE" ]; then MODE=once; fi
-          echo "mode=$MODE" >> "$GITHUB_OUTPUT"
-          echo "Modalita': $MODE (evento ${{ github.event_name }}, schedule '${{ github.event.schedule }}')."
 
           # Tutto in ora di NEW YORK: gestisce da se' il cambio dell'ora legale.
           DOW=$(TZ=America/New_York date +%u)             # 1=lun .. 7=dom
           NOW=$(( 10#$(TZ=America/New_York date +%H) * 60 + 10#$(TZ=America/New_York date +%M) ))
-          # EARLY (08:00) e' la soglia di INGRESSO, OPEN (09:00) quella di lavoro:
-          # un job consegnato fra le due non viene buttato, ASPETTA. Serve perche'
-          # d'inverno gli slot delle 13:0x UTC cadono alle 08:0x di New York, e
-          # prima venivano rifiutati: si sprecava proprio la consegna piu' vicina
-          # all'apertura. Un'ora di attesa al massimo, su un repo pubblico e' gratis.
-          EARLY=$((  8 * 60 ))       # 08:00 ET — si entra e si aspetta
+          # EARLY (08:00) e' il bordo della finestra, OPEN (09:00) l'inizio del
+          # lavoro. Fra le due non si aspetta: l'attesa terrebbe il runner fermo
+          # fino a un'ora, ed e' il consumo che ha fatto crollare le consegne.
+          # Lo slot dieci minuti dopo fa il giro. D'inverno le 13:0x UTC cadono
+          # alle 08:0x di New York ed escono subito; il primo giro utile e' alle
+          # 14:00 UTC, cioe' le 09:00 ET.
+          EARLY=$((  8 * 60 ))       # 08:00 ET — bordo finestra, si esce
           OPEN=$((   9 * 60 ))       # 09:00 ET — mezz'ora prima della campana
           CLOSE=$(( 16 * 60 + 25 ))  # 16:25 ET — dopo la campana, per i valori di chiusura
           echo "Ora di New York: $(TZ=America/New_York date '+%a %H:%M %Z')."
@@ -239,34 +227,31 @@ jobs:
             echo "run=no" >> "$GITHUB_OUTPUT"; exit 0
           fi
           if [ "$NOW" -lt "$EARLY" ] || [ "$NOW" -ge "$CLOSE" ]; then
-            echo "Fuori dalla finestra 08:00-16:25 ET: esco senza ciclare."
+            echo "Fuori dalla finestra 08:00-16:25 ET: esco senza fare il giro."
             echo "(E' il caso che il 28/08/2026 aveva fatto ciclare un job tutta la notte.)"
             echo "run=no" >> "$GITHUB_OUTPUT"; exit 0
           fi
 
-          # L'attesa dell'apertura ha senso solo per chi poi cicla. In "once"
-          # aspettare vorrebbe dire tenere un runner fermo fino a un'ora per un
-          # giro da quaranta secondi: e' esattamente il consumo che ha fatto
-          # crollare le consegne. Si esce, e il giro lo fa lo slot dopo — che
-          # con il passo di dieci minuti e' a dieci minuti di distanza.
-          if [ "$NOW" -lt "$OPEN" ] && [ "$MODE" = "once" ]; then
-            echo "Consegnato prima delle 09:00 ET in modalita' once: esco, tocca allo slot successivo."
+          # Non si aspetta le 09:00. Aspettare terrebbe un runner fermo fino a
+          # un'ora per un giro da quaranta secondi: e' il consumo che ha fatto
+          # crollare le consegne. Si esce, e il giro lo fa lo slot dopo — a
+          # dieci minuti di distanza.
+          if [ "$NOW" -lt "$OPEN" ]; then
+            echo "Prima delle 09:00 ET: esco, tocca allo slot successivo."
             echo "run=no" >> "$GITHUB_OUTPUT"; exit 0
           fi
 
-          # Inizio e fine finestra in epoch, ricalcolati dall'ora di New York di OGGI.
-          START=$(TZ=America/New_York date -d 'today 09:00' +%s)
-          END=$(TZ=America/New_York date -d 'today 16:25' +%s)
           echo "run=yes" >> "$GITHUB_OUTPUT"
-          echo "start=$START" >> "$GITHUB_OUTPUT"
-          echo "end=$END" >> "$GITHUB_OUTPUT"
-          if [ "$NOW" -lt "$OPEN" ]; then
-            echo "Consegnato in anticipo: aspetto le $(TZ=America/New_York date -d "@$START" '+%H:%M %Z') e poi ciclo."
-          fi
-          echo "Ciclo fino alle $(TZ=America/New_York date -d "@$END" '+%H:%M %Z')."
+          echo "Un solo giro, dentro la finestra 09:00-16:25 ET."
 
       - uses: actions/checkout@v4
         if: steps.gate.outputs.run == 'yes'
+        with:
+          # Non tutta la storia: gli scatti pesano. Due commit bastano perche',
+          # dopo il nostro, HEAD~1 esista. Il push riapplica solo quel commit
+          # sopra il main remoto (rebase --onto), anche se l'edizione ha
+          # spinto nel frattempo.
+          fetch-depth: 2
       - uses: actions/setup-python@v5
         if: steps.gate.outputs.run == 'yes'
         with:
@@ -275,14 +260,8 @@ jobs:
       - run: pip install -r requirements.txt
         if: steps.gate.outputs.run == 'yes'
 
-      - name: Quotazioni — un giro solo, oppure il ciclo fino a fine finestra
+      - name: Quotazioni — un giro solo
         if: steps.gate.outputs.run == 'yes'
-        env:
-          START: ${{ steps.gate.outputs.start }}
-          END: ${{ steps.gate.outputs.end }}
-          # Deciso dal cancello: i due cron di seduta e il kick su .github/live.kick
-          # ciclano; il cron orario e un dispatch "once" fanno un giro solo.
-          MODE: ${{ steps.gate.outputs.mode }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -291,88 +270,60 @@ jobs:
           # (fetch_live_quotes.py non riscrive il file a borsa chiusa con dati
           # identici, quindi qui non si generano commit e build di Pages a vuoto).
           # TETTO DELLE PUBBLICAZIONI. Ogni push fa ricostruire il sito, e Pages ha
-          # un limite indicativo di dieci build all'ora. In condizioni normali il
-          # passo di dieci minuti ne fa sei e lascia spazio al job dell'edizione,
-          # ma le consegne arretrate arrivano a grappolo: cinque slot scartati
-          # che piovono insieme sono cinque build in pochi minuti. Qui si contano
-          # le pubblicazioni dell'ultima ora sul ramo vero (quindi anche quelle
-          # dell'edizione) e oltre il tetto si salta il commit: i dati non vanno
-          # persi, li riscrive il giro dopo.
+          # un limite indicativo di dieci build all'ora. Il passo di dieci minuti
+          # ne fa sei e lascia spazio al job dell'edizione, ma le consegne
+          # arretrate arrivano a grappolo. Qui si contano le pubblicazioni
+          # dell'ultima ora sul ramo vero (quindi anche quelle dell'edizione) e
+          # oltre il tetto si salta il commit: i dati non vanno persi, li
+          # riscrive il giro dopo.
           TETTO_ORA=8
+          # Il checkout e' shallow (due commit): senza questo, il conteggio
+          # vedrebbe solo quelli e il tetto non scatterebbe mai. Si allunga la
+          # storia di due ore, quanto basta a contare l'ultima ora.
           pubblicazioni_ultima_ora() {
-            git fetch -q origin main 2>/dev/null || true
+            git fetch -q --shallow-since="2 hours ago" origin main 2>/dev/null \
+              || git fetch -q origin main 2>/dev/null || true
             git log --since="60 minutes ago" --oneline origin/main 2>/dev/null | wc -l | tr -d ' '
           }
 
-          giro() {
-            python pipeline/fetch_live_quotes.py . || { echo "fetch fallito"; return 0; }
-            git add live.json
-            if git diff --cached --quiet; then
-              echo "Quotazioni invariate: nessun commit."
-              return 0
-            fi
-            FATTE=$(pubblicazioni_ultima_ora)
-            if [ "${FATTE:-0}" -ge "$TETTO_ORA" ]; then
-              echo "Gia' $FATTE pubblicazioni nell'ultima ora (tetto $TETTO_ORA): salto il commit per non saturare Pages."
-              git reset -q HEAD live.json || true
-              return 0
-            fi
-            git commit -q -m "Live quotes $(date -u '+%Y-%m-%d %H:%M UTC')"
-            # Un altro job puo' aver spinto nel frattempo: riallinea prima di push,
-            # e se il push fallisce non fermare niente — il giro dopo recupera.
-            git pull -q --rebase --autostash || true
-            git push -q || echo "push fallito, riprovo al giro dopo"
+          # Il checkout e' shallow. Se l'edizione ha spinto mentre questo giro
+          # quotava, un push secco viene rifiutato (non-fast-forward). Si prende
+          # il main remoto e si riapplica solo il commit appena fatto: non serve
+          # la storia in mezzo, e live.json non e' fra i file dell'edizione.
+          pubblica() {
+            local tentativo
+            for tentativo in 1 2 3 4 5 6; do
+              if ! git fetch origin main; then
+                echo "Fetch fallito (tentativo ${tentativo})."
+                sleep $((tentativo * 3))
+                continue
+              fi
+              if ! git rebase --onto FETCH_HEAD HEAD~1; then
+                echo "Rebase non riuscito (tentativo ${tentativo})."
+                git rebase --abort >/dev/null 2>&1 || true
+                return 1
+              fi
+              if git push origin HEAD:main; then
+                echo "Pubblicato su main (tentativo ${tentativo})."
+                return 0
+              fi
+              echo "Push rifiutato (tentativo ${tentativo}): main si e' mosso, riprovo."
+              sleep $((tentativo * 3))
+            done
+            return 1
           }
 
-          if [ "$MODE" = "once" ]; then
-            # Nessuna attesa dell'apertura: chi dispaccia in questa modalita' ha
-            # gia' verificato che serve ORA. Un giro dura ~40 secondi, e questa e'
-            # la modalita' che NON tiene occupato un runner per ore — il motivo per
-            # cui esiste sta in testa al file, punto 5.
-            echo "Modalita' once: un solo giro."
-            giro
-            echo "Fatto."
+          python pipeline/fetch_live_quotes.py . || { echo "fetch fallito"; exit 0; }
+          git add live.json
+          if git diff --cached --quiet; then
+            echo "Quotazioni invariate: nessun commit."
             exit 0
           fi
-
-          # --- da qui in giu' solo la modalita' loop ---------------------------
-          # Attesa dell'apertura, se la consegna e' arrivata in anticipo (vedi
-          # EARLY nel cancello). Al massimo un'ora.
-          WAIT=$(( ${START:-0} - $(date -u +%s) ))
-          [ "$WAIT" -gt 3600 ] && WAIT=3600
-          if [ "$WAIT" -gt 0 ]; then
-            echo "Aspetto ${WAIT}s l'apertura della finestra."
-            sleep "$WAIT"
+          FATTE=$(pubblicazioni_ultima_ora)
+          if [ "${FATTE:-0}" -ge "$TETTO_ORA" ]; then
+            echo "Gia' $FATTE pubblicazioni nell'ultima ora (tetto $TETTO_ORA): salto il commit per non saturare Pages."
+            exit 0
           fi
-
-          # Fino alla chiusura, ma non oltre 330': il timeout del job e' 350' e
-          # serve un margine per l'ultimo giro. Il cron delle 19:10 (o la catena,
-          # se il secret c'e') copre quello che resta dopo i 330'.
-          SEG=$(( 330 * 60 ))
-          STOP=$(( $(date -u +%s) + SEG ))
-          [ "$STOP" -gt "$END" ] && STOP="$END"
-          echo "Segmento fino alle $(date -u -d "@$STOP" '+%H:%M UTC') (finestra fino alle $(date -u -d "@$END" '+%H:%M UTC'))."
-
-          # PASSO DI 10 MINUTI (era 15). Il tetto non e' Yahoo (un giro dura ~40
-          # secondi, senza chiavi ne' quote) ma GitHub Pages, che ripubblica il
-          # sito a ogni commit con un limite indicativo di 10 build all'ora: a 10
-          # minuti sono 6 build/ora e restano quattro slot per il job
-          # dell'edizione. Se Pages iniziasse a rifiutare, si torna a 12 o 15.
-          PASSO=600
-          while [ "$(date -u +%s)" -lt "$STOP" ]; do
-            giro
-            [ "$(( $(date -u +%s) + PASSO ))" -ge "$STOP" ] && break
-            sleep "$PASSO"
-          done
-
-          # Passaggio del testimone, se il segreto c'e' e la seduta non e' finita.
-          if [ -n "${LIVE_CHAIN_TOKEN:-}" ] && [ "$(( $(date -u +%s) + 600 ))" -lt "$END" ]; then
-            echo "Accendo il segmento successivo (catena)."
-            curl -sS -o /dev/null -w 'HTTP %{http_code}\n' -X POST \
-              -H "Authorization: Bearer ${LIVE_CHAIN_TOKEN}" \
-              -H "Accept: application/vnd.github+json" \
-              -H "X-GitHub-Api-Version: 2022-11-28" \
-              "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/workflows/live.yml/dispatches" \
-              -d '{"ref":"main"}' || echo "dispatch fallito: restano gli schedule come rete."
-          fi
-          echo "Segmento concluso."
+          git commit -q -m "Live quotes $(date -u '+%Y-%m-%d %H:%M UTC')"
+          pubblica || echo "Push non riuscito: il prossimo giro recupera le quotazioni."
+          echo "Fatto."
