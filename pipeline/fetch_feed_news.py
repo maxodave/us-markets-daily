@@ -22,7 +22,7 @@ Uso:
 import json
 import re
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 
 import feedparser
@@ -30,6 +30,9 @@ import requests
 
 OUT_FILE = "feed_news.json"
 MAX_PER_FEED = 12
+# Stesso limite di build_edition.FEED_MAX_AGE: oltre i due giorni l'articolo non
+# entra. Senza data non si tiene (e' cosi' che restava dentro una notizia del 2017).
+MAX_AGE = timedelta(days=2)
 IMG_FETCH_LIMIT = 60
 IMG_WORKERS = 8
 HTTP_TIMEOUT = 15
@@ -112,9 +115,17 @@ def fetch_og_image(url: str) -> str | None:
 
 def parse_dt(entry):
     try:
-        return parsedate_to_datetime(entry.get("published", ""))
+        dt = parsedate_to_datetime(entry.get("published", ""))
     except Exception:
         return None
+    if dt is None:
+        return None
+    return dt.replace(tzinfo=timezone.utc) if dt.tzinfo is None else dt.astimezone(timezone.utc)
+
+
+def is_recent(entry, now: datetime) -> bool:
+    dt = parse_dt(entry)
+    return dt is not None and dt >= now - MAX_AGE
 
 
 def clean_summary(entry) -> str:
@@ -132,6 +143,7 @@ def collect() -> list[dict]:
     seen_links: set[str] = set()
     seen_titles: set[str] = set()
     items: list[dict] = []
+    now = datetime.now(timezone.utc)
     for source, url, category in FEEDS:
         try:
             d = feedparser.parse(url)
@@ -145,6 +157,8 @@ def collect() -> list[dict]:
         for e in d.entries[:MAX_PER_FEED]:
             link = e.get("link")
             if not link or link in seen_links:
+                continue
+            if not is_recent(e, now):
                 continue
             nt = norm_title(e.get("title") or "")
             if not nt or nt in seen_titles:

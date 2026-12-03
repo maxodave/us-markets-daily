@@ -32,14 +32,17 @@ seduta in market_summary.json, viene usato come paragrafo di apertura in aggiunt
 al resoconto automatico.
 
 DUE TIPI DI EDIZIONE. Il campo "edition_kind" dice quale:
-  - "session"       — c'e' una seduta nuova da raccontare (da martedi' a sabato);
-  - "weekend_recap" — non c'e' (domenica, lunedi', giorno dopo una festivita').
-Nel secondo caso l'edizione NON ripete le percentuali e i mover della seduta gia'
-pubblicata: diventa un riassunto delle notizie del giorno appena passato piu' i
-mercati che nel fine settimana restano aperti. Tutta la logica sta in
-weekend_edition.py; qui c'e' solo il bivio. Il blocco "auto_report" viene scritto
-comunque, perche' e' l'archivio dei dati della seduta e diverse parti del progetto
-lo leggono, ma nessuna vista del recap lo mostra.
+  - "session"       — c'e' una seduta nuova da raccontare;
+  - "weekend_recap" — sabato o domenica, e la seduta e' gia' stata raccontata.
+Nel secondo caso l'edizione NON ripete le percentuali e i mover: diventa un
+riassunto delle notizie del giorno. Tutta la logica sta in weekend_edition.py;
+qui c'e' solo il bivio. Il blocco "auto_report" viene scritto comunque, perche'
+e' l'archivio dei dati della seduta e diverse parti del progetto lo leggono, ma
+nessuna vista del recap lo mostra.
+
+Se la stessa seduta e' gia' in un altro file e oggi non e' un riassunto del
+weekend, non si crea un secondo resoconto. Si aggiornano solo le notizie
+sull'edizione che il sito sta gia' mostrando.
 
 Le edizioni non vengono mai sovrascritte a meno di --force: l'archivio e' la
 cronologia del sito.
@@ -109,6 +112,10 @@ INDEX_LABELS = {
 # Notizie da mostrare nel feed visuale dell'edizione
 FEED_CATEGORIES = ("mercati", "italia", "crypto", "tech", "scienza")
 MAX_FEED_ITEMS = 40
+# Piu' vecchio di cosi' non entra nel feed. Due giorni coprono il venerdi' visto
+# il lunedi' e coincidono con la finestra larga del riassunto del weekend.
+# Senza un limite il feed teneva una notizia CNN del 2017 e un articolo di luglio.
+FEED_MAX_AGE = timedelta(days=2)
 # 10 per lato: l'edizione mostra i 10 top gainer e i 10 top loser della seduta, e
 # il blocco "notizie dietro i mover" ne deriva fino a 20 schede (una per titolo).
 # fetch_news.py ne interroga gia' 12 per lato (MOVERS_ONLY_N), quindi c'e' margine.
@@ -288,8 +295,21 @@ def build_paragraphs(
     return paragraphs
 
 
+def article_is_fresh(item: dict, now: datetime | None = None) -> bool:
+    """Vero se la notizia ha una data e non e' piu' vecchia di FEED_MAX_AGE.
+
+    Senza data si scarta: non si puo' sapere se e' di oggi o del 2017, e in
+    passato e' entrata nel feed proprio una notizia senza un orario utile.
+    """
+    published = weekend_edition.parse_published(item.get("published") or "")
+    if published is None:
+        return False
+    now = now or datetime.now(timezone.utc)
+    return published >= now - FEED_MAX_AGE
+
+
 def load_feed_raw() -> list[dict]:
-    """Tutte le notizie del feed, senza tagli.
+    """Tutte le notizie recenti del feed, senza il taglio a 40.
 
     Separata da load_feed_items() perche' l'edizione del fine settimana deve
     poter filtrare sull'orario di pubblicazione: partire dai 40 gia' selezionati
@@ -300,7 +320,10 @@ def load_feed_raw() -> list[dict]:
             feed = json.load(f)
     except FileNotFoundError:
         return []
-    return [i for i in feed.get("items", []) if i.get("category") in FEED_CATEGORIES]
+    return [
+        i for i in feed.get("items", [])
+        if i.get("category") in FEED_CATEGORIES and article_is_fresh(i)
+    ]
 
 
 def load_feed_items(items: list[dict] | None = None) -> list[dict]:
@@ -345,6 +368,97 @@ def load_feed_items(items: list[dict] | None = None) -> list[dict]:
     for it in selected:
         it.pop("_rank", None)
     return selected
+
+
+def iter_editions(editions_dir: str):
+    """(data, percorso, contenuto) delle edizioni, dalla piu' vecchia."""
+    try:
+        names = sorted(n for n in os.listdir(editions_dir) if n.endswith(".json"))
+    except FileNotFoundError:
+        return
+    for name in names:
+        path = os.path.join(editions_dir, name)
+        try:
+            with open(path, encoding="utf-8") as f:
+                edition = json.load(f)
+        except (OSError, ValueError):
+            continue
+        if isinstance(edition, dict):
+            yield name[: -len(".json")], path, edition
+
+
+def is_session_report(edition: dict) -> bool:
+    """Un resoconto di seduta. I riassunti del weekend sono un altro giorno di notizie."""
+    return edition.get("edition_kind") != "weekend_recap"
+
+
+def earlier_session_report(editions_dir: str, session_date: str | None,
+                           edition_date: str) -> str | None:
+    """Data del file che ha gia' raccontato questa seduta, se non e' il file di oggi.
+
+    Il file di oggi si puo' rigenerare (--force): non e' un doppione, e' la stessa
+    edizione. Un altro giorno con la stessa seduta si'.
+    """
+    if not session_date:
+        return None
+    for date, _path, edition in iter_editions(editions_dir):
+        if date == edition_date:
+            continue
+        if edition.get("session_date") == session_date and is_session_report(edition):
+            return date
+    return None
+
+
+def duplicate_session_files(editions_dir: str) -> list[str]:
+    """I resoconti di seduta ripetuti: di ogni seduta si tiene il primo file."""
+    groups: dict[str, list[str]] = {}
+    for _date, path, edition in iter_editions(editions_dir):
+        if not is_session_report(edition):
+            continue
+        key = edition.get("session_date") or ""
+        groups.setdefault(key, []).append(path)
+    extras: list[str] = []
+    for paths in groups.values():
+        extras.extend(paths[1:])
+    return extras
+
+
+def edition_mode(session_date: str | None, edition_date: str, editions_dir: str) -> str:
+    """'full' = si scrive l'edizione. 'news' = la seduta c'e' gia', solo le notizie."""
+    prev = weekend_edition.previous_edition(editions_dir, edition_date)
+    is_weekend_day = datetime.strptime(edition_date, "%Y-%m-%d").weekday() >= 5
+    if is_weekend_day and weekend_edition.is_recap_edition(session_date or "", prev):
+        return "full"
+    if earlier_session_report(editions_dir, session_date, edition_date):
+        return "news"
+    return "full"
+
+
+def refresh_published_news(editions_dir: str) -> None:
+    """Aggiorna il feed dell'edizione in pagina, senza un nuovo resoconto."""
+    found = list(iter_editions(editions_dir))
+    if not found:
+        print("Nessuna edizione su cui aggiornare le notizie.")
+        return
+    _date, path, edition = found[-1]
+    raw = load_feed_raw()
+    fresh = load_feed_items(raw)
+    if not fresh:
+        print("Nessuna notizia recente: lascio il feed gia' pubblicato.")
+        return
+    edition["feed"] = fresh
+    brief = edition.get("markets_brief")
+    if not isinstance(brief, dict):
+        brief = {}
+    brief["items"] = top_markets_items(raw, None)
+    edition["markets_brief"] = brief
+    edition["feed_refreshed_at"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(edition, f, indent=2, ensure_ascii=False)
+    print(
+        f"Notizie aggiornate su {path} ({len(edition['feed'])} articoli). "
+        f"La seduta e' gia' pubblicata: niente secondo resoconto."
+    )
 
 
 def feed_fetched_at() -> datetime | None:
@@ -592,6 +706,17 @@ def headline_for(session_date: str, stats: dict, gainers: list[dict], lang: str,
 
 
 def main():
+    if "--mode-only" in sys.argv:
+        try:
+            with open(DATA_FILE, encoding="utf-8") as f:
+                data = json.load(f)
+            session_date = data.get("generated_at")
+        except (OSError, ValueError):
+            session_date = None
+        edition_date = datetime.now().strftime("%Y-%m-%d")
+        print(f"mode={edition_mode(session_date, edition_date, EDITIONS_DIR)}")
+        return
+
     force = "--force" in sys.argv
 
     with open(DATA_FILE) as f:
@@ -645,6 +770,13 @@ def main():
 
     is_weekend_day = datetime.strptime(edition_date, "%Y-%m-%d").weekday() >= 5  # 5=sabato, 6=domenica
     is_recap = is_weekend_day and weekend_edition.is_recap_edition(session_date, prev)
+
+    # Stessa seduta, altro giorno, e non e' il riassunto del weekend: il lunedi'
+    # mattina (o un cron in ritardo) non deve riscrivere il resoconto di venerdi'.
+    # Si aggiornano le notizie sull'edizione gia' in pagina.
+    if not is_recap and earlier_session_report(EDITIONS_DIR, session_date, edition_date):
+        refresh_published_news(EDITIONS_DIR)
+        return
 
     # Un recap non deve MAI ereditare il commento della seduta: quel testo parla
     # dei mover di venerdi', che qui non compaiono. Il suo commento e' un altro

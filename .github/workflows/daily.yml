@@ -18,16 +18,17 @@ name: Edizione giornaliera
 # tardi cadrebbe dopo la mezzanotte italiana d'estate e daterebbe l'edizione
 # al giorno dopo. L'orario resta questo.
 #
-# Nel FINE SETTIMANA (sabato e domenica) non c'e' una seduta nuova, ma le notizie
-# continuano ad arrivare: si rigenera ogni 6 ore (00/06/12/18 UTC) cosi' il digest
-# "Mercati" e la riga laterale "Top Mercati" restano freschi — sabato con le
-# notizie del sabato, domenica con le ultime della domenica. Questi run saltano il
-# fetch pesante delle notizie per singolo titolo (vedi lo step gated sotto): a
-# Wall Street chiusa non c'e' nulla di nuovo da spiegare per i mover.
+# Le NOTIZIE si aggiornano ogni 6 ore, tutti i giorni (00/06/12/18 UTC: in ora
+# solare di Roma sono le 01:00, 07:00, 13:00 e 19:00). Nel weekend, come prima,
+# si rigenera il riassunto del giorno. Nei feriali, se la seduta e' gia' stata
+# pubblicata, il giro aggiorna solo il feed e non scrive un secondo resoconto:
+# e' il caso del lunedi' mattina, che prima ricopiava la seduta di venerdi'.
+# Il giro delle 21:30 resta l'edizione di chiusura. Se a quell'ora la seduta e'
+# nuova, esce il resoconto intero.
 on:
   schedule:
     - cron: "30 21 * * *"
-    - cron: "0 */6 * * 6,0"
+    - cron: "0 */6 * * *"
   workflow_dispatch:
 
 # Il workflow scrive nel repo in cui vive, quindi basta il GITHUB_TOKEN
@@ -71,10 +72,8 @@ jobs:
 
       - run: pip install -r requirements.txt
 
-      # Giorno della settimana in UTC (1=lun .. 7=dom): decide se questo e' un run
-      # feriale (seduta nuova) o del fine settimana (solo notizie). Il run delle
-      # 22:00 UTC di venerdi' e' un run FERIALE (weekday=5) e raccoglie la seduta di
-      # venerdi'; sabato e domenica (6,7) saltano il fetch pesante.
+      # Giorno della settimana in UTC (1=lun .. 7=dom). Sabato e domenica (6, 7)
+      # saltano il fetch pesante dei mover: non c'e' una seduta nuova da spiegare.
       - name: Giorno della settimana (UTC)
         id: cal
         run: echo "weekday=$(date -u +%u)" >> "$GITHUB_OUTPUT"
@@ -82,25 +81,30 @@ jobs:
       - name: Dati di mercato S&P 500
         run: python pipeline/fetch_data.py
 
+      # full = si scrive l'edizione (seduta nuova, oppure riassunto del weekend).
+      # news = la seduta e' gia' in archivio: si aggiorna solo il feed.
+      - name: Edizione intera o solo notizie
+        id: mode
+        run: python pipeline/build_edition.py --mode-only >> "$GITHUB_OUTPUT"
+
       # Universo dei mover LIVE: tutto il mercato USA (NYSE + Nasdaq + NYSE
       # American) filtrato per liquidita'. Serve al job live.yml, che ogni 15 min
       # quota SOLO queste ~850 societa' (un minuto) invece delle 5.500 del listino
-      # (cinque minuti, insostenibile a quella frequenza). Si rifa' una volta al
-      # giorno perche' la liquidita' cambia lentamente. Nel fine settimana si
+      # (cinque minuti, insostenibile a quella frequenza). Si rifa' quando esce
+      # un'edizione di seduta, non a ogni giro di notizie. Nel fine settimana si
       # salta: i volumi sarebbero ancora quelli di venerdi'. Non fatale — se
       # fallisce, live.yml continua con l'universo del giorno prima.
       - name: Universo LIVE (mercato USA liquido)
-        if: steps.cal.outputs.weekday != '6' && steps.cal.outputs.weekday != '7'
+        if: steps.mode.outputs.mode == 'full' && steps.cal.outputs.weekday != '6' && steps.cal.outputs.weekday != '7'
         run: python pipeline/build_live_universe.py .
         continue-on-error: true
 
       # Solo i titoli agli estremi della seduta: sono i soli che finiscono
       # nell'edizione, e ~1000 richieste a Google News da un IP di datacenter
-      # verrebbero probabilmente limitate. Nel fine settimana (weekday 6/7) si
-      # salta: Wall Street e' chiusa, non ci sono nuovi mover da spiegare e
-      # l'edizione diventa un riassunto di notizie (vedi weekend_edition.py).
+      # verrebbero probabilmente limitate. Si salta nel fine settimana e quando
+      # la seduta e' gia' pubblicata (giro solo-notizie).
       - name: Notizie dei mover
-        if: steps.cal.outputs.weekday != '6' && steps.cal.outputs.weekday != '7'
+        if: steps.mode.outputs.mode == 'full' && steps.cal.outputs.weekday != '6' && steps.cal.outputs.weekday != '7'
         run: python pipeline/fetch_news.py --movers-only
 
       - name: Feed notizie con immagini
@@ -110,6 +114,7 @@ jobs:
       # fallisce non e' fatale: generate_commentary.py scrive senza contesto
       # macro (o salta il commento) se general_news_pool.json non c'e'.
       - name: Notizie macro del giorno
+        if: steps.mode.outputs.mode == 'full'
         run: python pipeline/fetch_general_news.py
         continue-on-error: true
 
@@ -127,6 +132,7 @@ jobs:
       # con codice 0: il passo successivo semplicemente non trova un commento
       # da aggiungere, e il sito esce comunque con il resoconto automatico.
       - name: Commento discorsivo (facoltativo)
+        if: steps.mode.outputs.mode == 'full'
         run: python pipeline/generate_commentary.py
 
       # Seconda passata: se il passo sopra ha scritto market_summary_it.json,
@@ -134,6 +140,7 @@ jobs:
       # scritto, produce lo stesso identico file di prima: rilanciare
       # build_edition.py e' innocuo, non e' un doppio conteggio.
       - name: Edizione del giorno (con commento, se presente)
+        if: steps.mode.outputs.mode == 'full'
         run: python pipeline/build_edition.py --force
 
       # Serie in corso per societa' (da quanti giorni di fila ogni titolo sale o
@@ -141,6 +148,7 @@ jobs:
       # inserisce streaks.json al momento della build. Non fatale: se salta, la
       # vista dice che le serie non ci sono ancora e il resto esce comunque.
       - name: Serie in corso (Day by day)
+        if: steps.mode.outputs.mode == 'full'
         run: python pipeline/fetch_streaks.py .
         continue-on-error: true
 
@@ -215,6 +223,7 @@ jobs:
       # giorno e' un difetto piccolo, un'edizione non pubblicata no.
       # ---------------------------------------------------------------------
       - name: Scatto della giornata (diario)
+        if: steps.mode.outputs.mode == 'full'
         continue-on-error: true
         run: |
           set -x
