@@ -1,30 +1,30 @@
 {
-  "updated": "2026-12-03T16:49:18Z",
+  "updated": "2026-12-03T16:59:44Z",
   "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": 0.08,
-      "last": 7408.54
+      "pct": 0.03,
+      "last": 7404.73
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": 1.23,
-      "last": 27703.11
+      "pct": 1.08,
+      "last": 27663.43
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": -0.31,
-      "last": 51107.26
+      "pct": -0.4,
+      "last": 51059.41
     },
     {
       "key": "ftsemib",
       "label": "FTSE MIB",
-      "pct": -0.64,
-      "last": 50092.23
+      "pct": -0.63,
+      "last": 50093.85
     }
   ],
   "movers": {
@@ -32,104 +32,104 @@
       {
         "symbol": "RETO",
         "name": "ReTo Eco-Solutions, Inc. - Class A Shares",
-        "pct": 76.06
+        "pct": 98.32
       },
       {
         "symbol": "NTSK",
         "name": "Netskope, Inc.",
-        "pct": 28.99
+        "pct": 29.25
       },
       {
         "symbol": "QNT",
         "name": "Quantinuum Inc.",
-        "pct": 24.23
-      },
-      {
-        "symbol": "LSCC",
-        "name": "Lattice Semiconductor Corporation",
-        "pct": 19.07
-      },
-      {
-        "symbol": "IONQ",
-        "name": "IonQ, Inc.",
-        "pct": 18.65
+        "pct": 24.03
       },
       {
         "symbol": "FFIV",
         "name": "F5, Inc.",
-        "pct": 18.37
+        "pct": 18.58
       },
       {
-        "symbol": "RGTI",
-        "name": "Rigetti Computing, Inc.",
-        "pct": 16.7
+        "symbol": "IONQ",
+        "name": "IonQ, Inc.",
+        "pct": 18.41
+      },
+      {
+        "symbol": "NET",
+        "name": "Cloudflare, Inc.",
+        "pct": 17.28
       },
       {
         "symbol": "PANW",
         "name": "Palo Alto Networks, Inc.",
-        "pct": 16.22
+        "pct": 17.19
       },
       {
-        "symbol": "SAIC",
-        "name": "Science Applications International Corporati",
-        "pct": 15.75
+        "symbol": "LSCC",
+        "name": "Lattice Semiconductor Corporation",
+        "pct": 16.47
+      },
+      {
+        "symbol": "RGTI",
+        "name": "Rigetti Computing, Inc.",
+        "pct": 16.14
       },
       {
         "symbol": "RBRK",
         "name": "Rubrik, Inc.",
-        "pct": 15.71
+        "pct": 16.11
       }
     ],
     "losers": [
       {
         "symbol": "BNAI",
         "name": "Brand Engagement Network Inc.",
-        "pct": -33.72
+        "pct": -34.53
       },
       {
         "symbol": "AI",
         "name": "C3.ai, Inc.",
-        "pct": -26.89
+        "pct": -27.26
       },
       {
         "symbol": "VSXY",
         "name": "Victorias Secret & Co.",
-        "pct": -23.34
+        "pct": -22.66
       },
       {
         "symbol": "HRL",
         "name": "Hormel Foods Corporation",
-        "pct": -14.73
+        "pct": -14.34
       },
       {
         "symbol": "DXCM",
         "name": "DexCom, Inc.",
-        "pct": -14.11
+        "pct": -14.0
       },
       {
         "symbol": "MSTR",
         "name": "Strategy Inc",
-        "pct": -12.44
+        "pct": -12.89
       },
       {
         "symbol": "ASST",
         "name": "Strive, Inc.",
-        "pct": -11.68
+        "pct": -12.23
       },
       {
         "symbol": "CGON",
         "name": "CG Oncology, Inc.",
-        "pct": -10.4
-      },
-      {
-        "symbol": "CRM",
-        "name": "Salesforce, Inc.",
-        "pct": -8.07
+        "pct": -9.96
       },
       {
         "symbol": "CRCL",
         "name": "Circle Internet Group, Inc.",
-        "pct": -7.96
+        "pct": -8.48
+      },
+      {
+        "symbol": "COIN",
+        "name": "Coinbase Global, Inc.",
+        "pct": -8.15
       }
     ],
     "universe": 1409
