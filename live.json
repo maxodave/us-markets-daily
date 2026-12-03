@@ -1,24 +1,24 @@
 {
-  "updated": "2026-12-03T17:52:02Z",
+  "updated": "2026-12-03T18:02:28Z",
   "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": 0.15,
-      "last": 7413.39
+      "pct": 0.14,
+      "last": 7412.7
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": 1.28,
-      "last": 27716.94
+      "pct": 1.12,
+      "last": 27674.06
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": -0.36,
-      "last": 51083.44
+      "pct": -0.28,
+      "last": 51124.62
     },
     {
       "key": "ftsemib",
@@ -30,106 +30,106 @@
   "movers": {
     "gainers": [
       {
-        "symbol": "RETO",
-        "name": "ReTo Eco-Solutions, Inc. - Class A Shares",
-        "pct": 38.75
-      },
-      {
         "symbol": "NTSK",
         "name": "Netskope, Inc.",
-        "pct": 28.09
+        "pct": 27.68
       },
       {
         "symbol": "QNT",
         "name": "Quantinuum Inc.",
-        "pct": 24.84
-      },
-      {
-        "symbol": "FFIV",
-        "name": "F5, Inc.",
-        "pct": 19.48
+        "pct": 24.41
       },
       {
         "symbol": "LSCC",
         "name": "Lattice Semiconductor Corporation",
-        "pct": 18.92
+        "pct": 18.74
+      },
+      {
+        "symbol": "FFIV",
+        "name": "F5, Inc.",
+        "pct": 18.56
       },
       {
         "symbol": "IONQ",
         "name": "IonQ, Inc.",
-        "pct": 18.7
-      },
-      {
-        "symbol": "NET",
-        "name": "Cloudflare, Inc.",
-        "pct": 17.4
-      },
-      {
-        "symbol": "PANW",
-        "name": "Palo Alto Networks, Inc.",
-        "pct": 16.78
-      },
-      {
-        "symbol": "ZS",
-        "name": "Zscaler, Inc.",
-        "pct": 16.38
+        "pct": 18.06
       },
       {
         "symbol": "BIIB",
         "name": "Biogen Inc.",
-        "pct": 16.19
+        "pct": 16.77
+      },
+      {
+        "symbol": "PANW",
+        "name": "Palo Alto Networks, Inc.",
+        "pct": 16.72
+      },
+      {
+        "symbol": "ZS",
+        "name": "Zscaler, Inc.",
+        "pct": 16.22
+      },
+      {
+        "symbol": "NET",
+        "name": "Cloudflare, Inc.",
+        "pct": 16.06
+      },
+      {
+        "symbol": "RBRK",
+        "name": "Rubrik, Inc.",
+        "pct": 16.03
       }
     ],
     "losers": [
       {
         "symbol": "BNAI",
         "name": "Brand Engagement Network Inc.",
-        "pct": -34.17
+        "pct": -35.14
       },
       {
         "symbol": "AI",
         "name": "C3.ai, Inc.",
-        "pct": -29.67
+        "pct": -30.22
       },
       {
         "symbol": "VSXY",
         "name": "Victorias Secret & Co.",
-        "pct": -24.59
-      },
-      {
-        "symbol": "DXCM",
-        "name": "DexCom, Inc.",
-        "pct": -14.01
+        "pct": -25.06
       },
       {
         "symbol": "MSTR",
         "name": "Strategy Inc",
-        "pct": -13.6
+        "pct": -14.9
       },
       {
         "symbol": "ASST",
         "name": "Strive, Inc.",
-        "pct": -13.25
+        "pct": -14.07
+      },
+      {
+        "symbol": "DXCM",
+        "name": "DexCom, Inc.",
+        "pct": -13.99
       },
       {
         "symbol": "HRL",
         "name": "Hormel Foods Corporation",
-        "pct": -12.91
-      },
-      {
-        "symbol": "COIN",
-        "name": "Coinbase Global, Inc.",
-        "pct": -8.48
+        "pct": -11.89
       },
       {
         "symbol": "CGON",
         "name": "CG Oncology, Inc.",
-        "pct": -8.45
+        "pct": -9.47
       },
       {
-        "symbol": "CBIO",
-        "name": "Crescent Biopharma, Inc.",
-        "pct": -7.72
+        "symbol": "COIN",
+        "name": "Coinbase Global, Inc.",
+        "pct": -8.8
+      },
+      {
+        "symbol": "CRCL",
+        "name": "Circle Internet Group, Inc.",
+        "pct": -8.06
       }
     ],
     "universe": 1409
