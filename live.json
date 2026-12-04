@@ -1,137 +1,137 @@
 {
-  "updated": "2026-12-03T21:20:50Z",
-  "market_open": false,
+  "updated": "2026-12-04T20:31:27Z",
+  "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": 0.05,
-      "last": 7405.98
+      "pct": -1.72,
+      "last": 7278.67
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": 0.89,
-      "last": 27610.99
+      "pct": -2.85,
+      "last": 26833.09
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": -0.21,
-      "last": 51156.87
+      "pct": -0.89,
+      "last": 50703.76
     },
     {
       "key": "ftsemib",
       "label": "FTSE MIB",
-      "pct": -0.63,
-      "last": 50093.85
+      "pct": -0.4,
+      "last": 49893.28
     }
   ],
   "movers": {
     "gainers": [
       {
-        "symbol": "NTSK",
-        "name": "Netskope, Inc.",
-        "pct": 30.76
+        "symbol": "S",
+        "name": "SentinelOne, Inc.",
+        "pct": 20.66
       },
       {
-        "symbol": "QNT",
-        "name": "Quantinuum Inc.",
-        "pct": 27.64
+        "symbol": "DOCU",
+        "name": "DocuSign, Inc.",
+        "pct": 14.52
       },
       {
-        "symbol": "IONQ",
-        "name": "IonQ, Inc.",
-        "pct": 20.32
+        "symbol": "TTAN",
+        "name": "ServiceTitan, Inc.",
+        "pct": 9.73
       },
       {
-        "symbol": "BIIB",
-        "name": "Biogen Inc.",
-        "pct": 18.71
+        "symbol": "VSXY",
+        "name": "Victorias Secret & Co.",
+        "pct": 9.67
       },
       {
-        "symbol": "FFIV",
-        "name": "F5, Inc.",
-        "pct": 18.14
+        "symbol": "FTNT",
+        "name": "Fortinet, Inc.",
+        "pct": 7.82
       },
       {
-        "symbol": "LSCC",
-        "name": "Lattice Semiconductor Corporation",
-        "pct": 18.09
+        "symbol": "AKAM",
+        "name": "Akamai Technologies, Inc.",
+        "pct": 7.73
       },
       {
-        "symbol": "SAIL",
-        "name": "SailPoint, Inc.",
-        "pct": 17.65
+        "symbol": "VXX",
+        "name": "iPath Series B S&P 500 VIX Short-Term Future",
+        "pct": 7.24
       },
       {
-        "symbol": "RBRK",
-        "name": "Rubrik, Inc.",
-        "pct": 16.4
+        "symbol": "VOR",
+        "name": "Vor Biopharma Inc.",
+        "pct": 6.35
       },
       {
-        "symbol": "RGTI",
-        "name": "Rigetti Computing, Inc.",
-        "pct": 16.12
+        "symbol": "ULTA",
+        "name": "Ulta Beauty, Inc.",
+        "pct": 6.1
       },
       {
-        "symbol": "QLYS",
-        "name": "Qualys, Inc.",
-        "pct": 15.37
+        "symbol": "BBW",
+        "name": "Build-A-Bear Workshop, Inc.",
+        "pct": 6.1
       }
     ],
     "losers": [
       {
         "symbol": "RETO",
         "name": "ReTo Eco-Solutions, Inc. - Class A Shares",
-        "pct": -66.54
+        "pct": -96.01
       },
       {
-        "symbol": "BNAI",
-        "name": "Brand Engagement Network Inc.",
-        "pct": -36.01
+        "symbol": "UMAC",
+        "name": "Unusual Machines, Inc.",
+        "pct": -16.45
       },
       {
-        "symbol": "AI",
-        "name": "C3.ai, Inc.",
-        "pct": -34.46
+        "symbol": "CBRS",
+        "name": "Cerebras Systems Inc.",
+        "pct": -16.31
       },
       {
-        "symbol": "VSXY",
-        "name": "Victorias Secret & Co.",
-        "pct": -28.32
+        "symbol": "WULF",
+        "name": "TeraWulf Inc.",
+        "pct": -14.96
+      },
+      {
+        "symbol": "SHAZ",
+        "name": "SharonAI Holdings, Inc.",
+        "pct": -14.49
       },
       {
         "symbol": "ASST",
         "name": "Strive, Inc.",
-        "pct": -19.88
+        "pct": -13.98
       },
       {
-        "symbol": "DXCM",
-        "name": "DexCom, Inc.",
-        "pct": -15.92
+        "symbol": "OKLO",
+        "name": "Oklo Inc.",
+        "pct": -13.12
       },
       {
-        "symbol": "MSTR",
-        "name": "Strategy Inc",
-        "pct": -15.49
+        "symbol": "CRWV",
+        "name": "CoreWeave, Inc.",
+        "pct": -12.84
       },
       {
-        "symbol": "CBIO",
-        "name": "Crescent Biopharma, Inc.",
-        "pct": -12.12
+        "symbol": "IREN",
+        "name": "IREN Limited",
+        "pct": -11.93
       },
       {
-        "symbol": "HRL",
-        "name": "Hormel Foods Corporation",
-        "pct": -11.6
-      },
-      {
-        "symbol": "SLGL",
-        "name": "Sol-Gel Technologies Ltd.",
-        "pct": -11.56
+        "symbol": "GLXY",
+        "name": "Galaxy Digital Inc.",
+        "pct": -11.84
       }
     ],
-    "universe": 1409
+    "universe": 1307
   }
 }
