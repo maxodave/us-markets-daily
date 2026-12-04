@@ -11,6 +11,13 @@ name: Edizione giornaliera
 # (Prima girava alle 22:00 UTC = mezzanotte italiana d'estate: aggiornava tardi e
 # datava l'edizione al giorno DOPO solo d'estate — un'incoerenza stagionale.)
 #
+# Ricontrollato il 3 dicembre 2026. 21:30 UTC, ora solare, sono le 22:30 in
+# Italia e le 16:30 a New York: mezz'ora dopo la campana, cinque minuti dopo
+# la finestra LIVE (16:25 ET), e ancora lo stesso giorno italiano. D'estate
+# sono le 23:30 in Italia (ancora oggi) e le 17:30 a New York. Un orario piu'
+# tardi cadrebbe dopo la mezzanotte italiana d'estate e daterebbe l'edizione
+# al giorno dopo. L'orario resta questo.
+#
 # Nel FINE SETTIMANA (sabato e domenica) non c'e' una seduta nuova, ma le notizie
 # continuano ad arrivare: si rigenera ogni 6 ore (00/06/12/18 UTC) cosi' il digest
 # "Mercati" e la riga laterale "Top Mercati" restano freschi — sabato con le
@@ -28,7 +35,12 @@ on:
 permissions:
   contents: write
 
-# Un solo run per volta: due job che riscrivono index.html si sovrapporrebbero.
+# Un solo run di edizione per volta. Il gruppo e' diverso da quello di LIVE
+# di proposito: GitHub tiene in coda un solo run per gruppo e cancella quello
+# che gia' aspettava, quindi un cron LIVE cancellerebbe l'edizione in attesa.
+# I due job possono spingere insieme. Il passo "Pubblica" qui sotto riprova il
+# push, cosi' un commit di quotazioni arrivato durante il build non fa perdere
+# l'edizione (run 46930261189, 2 dicembre 2026).
 concurrency:
   group: daily-edition
   cancel-in-progress: false
@@ -46,6 +58,11 @@ jobs:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Non tutta la storia: gli scatti pesano. Due commit bastano perche',
+          # dopo il nostro, HEAD~1 esista. Il push riapplica solo quel commit
+          # sopra il main remoto, anche se LIVE ha spinto nel frattempo.
+          fetch-depth: 2
 
       - uses: actions/setup-python@v5
         with:
@@ -132,16 +149,49 @@ jobs:
 
       # Se un passo qui sopra fallisce il job si ferma e non committa: il sito
       # resta all'edizione precedente invece di pubblicarne una incompleta.
+      #
+      # Il push riprova. LIVE pubblica live.json sullo stesso main mentre questo
+      # build gira (gruppi di concurrency diversi): il 2 dicembre 2026 il push
+      # secco e' stato rifiutato e l'edizione, gia' committata, si e' persa
+      # (run 46930261189). Il checkout e' shallow, quindi si riapplica solo il
+      # commit appena fatto sopra il main remoto, senza la storia in mezzo.
       - name: Pubblica se qualcosa e' cambiato
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          pubblica() {
+            local tentativo
+            git rev-parse --verify HEAD~1 >/dev/null
+            for tentativo in 1 2 3 4 5 6; do
+              if ! git fetch origin main; then
+                echo "Fetch fallito (tentativo ${tentativo})."
+                sleep $((tentativo * 3))
+                continue
+              fi
+              if ! git rebase --onto FETCH_HEAD HEAD~1; then
+                echo "Rebase non riuscito (tentativo ${tentativo})."
+                git rebase --abort >/dev/null 2>&1 || true
+                echo "::error::Il commit non si applica su main. Edizione non pubblicata."
+                return 1
+              fi
+              if git push origin HEAD:main; then
+                echo "Pubblicato su main (tentativo ${tentativo})."
+                return 0
+              fi
+              echo "Push rifiutato (tentativo ${tentativo}): main si e' mosso, riprovo."
+              sleep $((tentativo * 3))
+            done
+            echo "::error::Edizione non pubblicata dopo 6 tentativi."
+            return 1
+          }
+
           git add index.html editions universe.json universe_live.json streaks.json
           if git diff --cached --quiet; then
             echo "Nessuna modifica rispetto all'ultima pubblicazione."
           else
             git commit -m "Edizione del $(date '+%Y-%m-%d %H:%M %Z')"
-            git push
+            pubblica
           fi
 
       # ---------------------------------------------------------------------
@@ -232,6 +282,33 @@ jobs:
             echo "Nessuna modifica."
           else
             git commit -m "Scatto del $GIORNO"
-            git pull -q --rebase --autostash || true
-            git push
+            # Stessa rete del passo precedente: durante l'attesa di Pages, LIVE
+            # puo' aver spinto live.json. Lo scatto non deve perdersi in silenzio,
+            # ma un diario senza la foto di un giorno resta un difetto piccolo
+            # (continue-on-error sullo step).
+            pubblica() {
+              local tentativo
+              git rev-parse --verify HEAD~1 >/dev/null
+              for tentativo in 1 2 3 4 5 6; do
+                if ! git fetch origin main; then
+                  echo "Fetch fallito (tentativo ${tentativo})."
+                  sleep $((tentativo * 3))
+                  continue
+                fi
+                if ! git rebase --onto FETCH_HEAD HEAD~1; then
+                  echo "Rebase non riuscito (tentativo ${tentativo})."
+                  git rebase --abort >/dev/null 2>&1 || true
+                  return 1
+                fi
+                if git push origin HEAD:main; then
+                  echo "Pubblicato su main (tentativo ${tentativo})."
+                  return 0
+                fi
+                echo "Push rifiutato (tentativo ${tentativo}): main si e' mosso, riprovo."
+                sleep $((tentativo * 3))
+              done
+              echo "Scatto non pubblicato dopo 6 tentativi."
+              return 1
+            }
+            pubblica
           fi
