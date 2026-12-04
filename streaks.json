@@ -1,56 +1,20 @@
 {
-  "updated": "2026-12-01T10:11:49Z",
-  "session_date": "2026-11-30",
-  "universe": 558,
+  "updated": "2026-12-04T10:52:15Z",
+  "session_date": "2026-12-03",
+  "universe": 556,
   "up": {
-    "count": 228,
+    "count": 283,
     "by_length": {
-      "1": 43,
-      "2": 75,
-      "3": 53,
-      "4": 27,
-      "5": 27,
-      "6": 2,
-      "8+": 1
+      "1": 125,
+      "2": 80,
+      "3": 36,
+      "4": 7,
+      "5": 17,
+      "6": 11,
+      "7": 1,
+      "8+": 6
     },
     "top": [
-      {
-        "symbol": "HER.MI",
-        "name": "Hera",
-        "indices": [
-          "ftsemib"
-        ],
-        "days": 8,
-        "cum_pct": 4.71
-      },
-      {
-        "symbol": "LOW",
-        "name": "Lowe's",
-        "indices": [
-          "sp500"
-        ],
-        "days": 6,
-        "cum_pct": 8.0
-      },
-      {
-        "symbol": "VRSN",
-        "name": "Verisign",
-        "indices": [
-          "sp500"
-        ],
-        "days": 6,
-        "cum_pct": 5.49
-      },
-      {
-        "symbol": "AXON",
-        "name": "Axon Enterprise",
-        "indices": [
-          "sp500",
-          "nasdaq100"
-        ],
-        "days": 5,
-        "cum_pct": 25.87
-      },
       {
         "symbol": "FTNT",
         "name": "Fortinet",
@@ -58,53 +22,17 @@
           "sp500",
           "nasdaq100"
         ],
-        "days": 5,
-        "cum_pct": 15.94
+        "days": 8,
+        "cum_pct": 32.13
       },
       {
-        "symbol": "EL",
-        "name": "Estée Lauder Companies (The)",
+        "symbol": "WMB",
+        "name": "Williams Companies",
         "indices": [
           "sp500"
         ],
-        "days": 5,
-        "cum_pct": 15.56
-      },
-      {
-        "symbol": "MELI",
-        "name": "Mercado Libre",
-        "indices": [
-          "nasdaq100"
-        ],
-        "days": 5,
-        "cum_pct": 13.8
-      },
-      {
-        "symbol": "RDDT",
-        "name": "Reddit",
-        "indices": [
-          "sp500"
-        ],
-        "days": 5,
-        "cum_pct": 12.04
-      },
-      {
-        "symbol": "ARES",
-        "name": "Ares Management",
-        "indices": [
-          "sp500"
-        ],
-        "days": 5,
-        "cum_pct": 11.82
-      },
-      {
-        "symbol": "APO",
-        "name": "Apollo Global Management",
-        "indices": [
-          "sp500"
-        ],
-        "days": 5,
-        "cum_pct": 11.17
+        "days": 8,
+        "cum_pct": 14.8
       },
       {
         "symbol": "TKO",
@@ -112,202 +40,271 @@
         "indices": [
           "sp500"
         ],
-        "days": 5,
-        "cum_pct": 11.04
+        "days": 8,
+        "cum_pct": 14.59
       },
       {
-        "symbol": "PYPL",
-        "name": "PayPal",
-        "indices": [
-          "sp500",
-          "nasdaq100"
-        ],
-        "days": 5,
-        "cum_pct": 11.02
-      },
-      {
-        "symbol": "BA",
-        "name": "Boeing",
-        "indices": [
-          "sp500",
-          "dow"
-        ],
-        "days": 5,
-        "cum_pct": 9.71
-      },
-      {
-        "symbol": "DIS",
-        "name": "Walt Disney Company (The)",
-        "indices": [
-          "sp500",
-          "dow"
-        ],
-        "days": 5,
-        "cum_pct": 8.99
-      },
-      {
-        "symbol": "KKR",
-        "name": "KKR & Co.",
+        "symbol": "UPS",
+        "name": "United Parcel Service",
         "indices": [
           "sp500"
         ],
-        "days": 5,
-        "cum_pct": 8.91
+        "days": 8,
+        "cum_pct": 12.15
+      },
+      {
+        "symbol": "RTX",
+        "name": "RTX Corporation",
+        "indices": [
+          "sp500"
+        ],
+        "days": 8,
+        "cum_pct": 8.06
+      },
+      {
+        "symbol": "GWW",
+        "name": "W. W. Grainger",
+        "indices": [
+          "sp500"
+        ],
+        "days": 8,
+        "cum_pct": 6.75
+      },
+      {
+        "symbol": "LDO.MI",
+        "name": "Leonardo",
+        "indices": [
+          "ftsemib"
+        ],
+        "days": 7,
+        "cum_pct": 14.46
+      },
+      {
+        "symbol": "RKLB",
+        "name": "Rocket Lab",
+        "indices": [
+          "nasdaq100"
+        ],
+        "days": 6,
+        "cum_pct": 30.77
+      },
+      {
+        "symbol": "P",
+        "name": "Everpure",
+        "indices": [
+          "sp500"
+        ],
+        "days": 6,
+        "cum_pct": 29.41
+      },
+      {
+        "symbol": "DELL",
+        "name": "Dell Technologies",
+        "indices": [
+          "sp500"
+        ],
+        "days": 6,
+        "cum_pct": 27.4
+      },
+      {
+        "symbol": "FDXF",
+        "name": "FedEx Freight",
+        "indices": [
+          "sp500"
+        ],
+        "days": 6,
+        "cum_pct": 15.76
+      },
+      {
+        "symbol": "FIX",
+        "name": "Comfort Systems USA",
+        "indices": [
+          "sp500"
+        ],
+        "days": 6,
+        "cum_pct": 14.05
+      },
+      {
+        "symbol": "NRG",
+        "name": "NRG Energy",
+        "indices": [
+          "sp500"
+        ],
+        "days": 6,
+        "cum_pct": 13.2
+      },
+      {
+        "symbol": "TDY",
+        "name": "Teledyne Technologies",
+        "indices": [
+          "sp500"
+        ],
+        "days": 6,
+        "cum_pct": 9.89
+      },
+      {
+        "symbol": "HWM",
+        "name": "Howmet Aerospace",
+        "indices": [
+          "sp500"
+        ],
+        "days": 6,
+        "cum_pct": 9.73
       }
     ]
   },
   "down": {
-    "count": 329,
+    "count": 268,
     "by_length": {
-      "1": 252,
-      "2": 65,
-      "3": 10,
-      "4": 1,
+      "1": 184,
+      "2": 52,
+      "3": 4,
+      "4": 22,
+      "5": 5,
       "6": 1
     },
     "top": [
-      {
-        "symbol": "SNDK",
-        "name": "Sandisk",
-        "indices": [
-          "sp500",
-          "nasdaq100"
-        ],
-        "days": -6,
-        "cum_pct": -22.76
-      },
-      {
-        "symbol": "MDT",
-        "name": "Medtronic",
-        "indices": [
-          "sp500"
-        ],
-        "days": -4,
-        "cum_pct": -5.94
-      },
-      {
-        "symbol": "BF.B",
-        "name": "Brown–Forman",
-        "indices": [
-          "sp500"
-        ],
-        "days": -3,
-        "cum_pct": -5.29
-      },
-      {
-        "symbol": "DLTR",
-        "name": "Dollar Tree",
-        "indices": [
-          "sp500"
-        ],
-        "days": -3,
-        "cum_pct": -4.75
-      },
-      {
-        "symbol": "KDP",
-        "name": "Keurig Dr Pepper",
-        "indices": [
-          "sp500",
-          "nasdaq100"
-        ],
-        "days": -3,
-        "cum_pct": -4.72
-      },
-      {
-        "symbol": "KR",
-        "name": "Kroger",
-        "indices": [
-          "sp500"
-        ],
-        "days": -3,
-        "cum_pct": -4.36
-      },
       {
         "symbol": "HRL",
         "name": "Hormel Foods",
         "indices": [
           "sp500"
         ],
-        "days": -3,
-        "cum_pct": -4.3
+        "days": -6,
+        "cum_pct": -16.16
       },
       {
-        "symbol": "VEEV",
-        "name": "Veeva Systems",
+        "symbol": "LEN",
+        "name": "Lennar",
         "indices": [
           "sp500"
         ],
-        "days": -3,
-        "cum_pct": -3.21
+        "days": -5,
+        "cum_pct": -9.07
       },
       {
-        "symbol": "ABBV",
-        "name": "AbbVie",
+        "symbol": "PODD",
+        "name": "Insulet Corporation",
         "indices": [
           "sp500"
         ],
-        "days": -3,
-        "cum_pct": -3.06
+        "days": -5,
+        "cum_pct": -7.39
       },
       {
-        "symbol": "TGT",
-        "name": "Target Corporation",
+        "symbol": "AZO",
+        "name": "AutoZone",
         "indices": [
           "sp500"
         ],
-        "days": -3,
-        "cum_pct": -2.88
+        "days": -5,
+        "cum_pct": -7.28
       },
       {
-        "symbol": "KO",
-        "name": "Coca-Cola Company (The)",
-        "indices": [
-          "sp500",
-          "dow"
-        ],
-        "days": -3,
-        "cum_pct": -1.72
-      },
-      {
-        "symbol": "PLD",
-        "name": "Prologis",
+        "symbol": "DHI",
+        "name": "D. R. Horton",
         "indices": [
           "sp500"
         ],
-        "days": -3,
-        "cum_pct": -0.5
+        "days": -5,
+        "cum_pct": -6.23
       },
       {
-        "symbol": "VRTX",
-        "name": "Vertex Pharmaceuticals",
+        "symbol": "FBK.MI",
+        "name": "FinecoBank",
+        "indices": [
+          "ftsemib"
+        ],
+        "days": -5,
+        "cum_pct": -2.76
+      },
+      {
+        "symbol": "CPRT",
+        "name": "Copart",
         "indices": [
           "sp500",
           "nasdaq100"
         ],
-        "days": -2,
-        "cum_pct": -8.22
+        "days": -4,
+        "cum_pct": -16.36
       },
       {
-        "symbol": "EBAY",
-        "name": "eBay Inc.",
+        "symbol": "LVS",
+        "name": "Las Vegas Sands",
         "indices": [
           "sp500"
         ],
-        "days": -2,
-        "cum_pct": -5.32
+        "days": -4,
+        "cum_pct": -13.51
       },
       {
-        "symbol": "STLAM.MI",
-        "name": "Stellantis",
+        "symbol": "FISV",
+        "name": "Fiserv",
         "indices": [
-          "ftsemib"
+          "sp500"
         ],
-        "days": -2,
-        "cum_pct": -5.26
+        "days": -4,
+        "cum_pct": -10.33
+      },
+      {
+        "symbol": "WYNN",
+        "name": "Wynn Resorts",
+        "indices": [
+          "sp500"
+        ],
+        "days": -4,
+        "cum_pct": -8.38
+      },
+      {
+        "symbol": "ROST",
+        "name": "Ross Stores",
+        "indices": [
+          "sp500",
+          "nasdaq100"
+        ],
+        "days": -4,
+        "cum_pct": -7.76
+      },
+      {
+        "symbol": "ADBE",
+        "name": "Adobe Inc.",
+        "indices": [
+          "sp500",
+          "nasdaq100"
+        ],
+        "days": -4,
+        "cum_pct": -7.23
+      },
+      {
+        "symbol": "DECK",
+        "name": "Deckers Brands",
+        "indices": [
+          "sp500"
+        ],
+        "days": -4,
+        "cum_pct": -6.86
+      },
+      {
+        "symbol": "ALGN",
+        "name": "Align Technology",
+        "indices": [
+          "sp500"
+        ],
+        "days": -4,
+        "cum_pct": -6.67
+      },
+      {
+        "symbol": "NVR",
+        "name": "NVR, Inc.",
+        "indices": [
+          "sp500"
+        ],
+        "days": -4,
+        "cum_pct": -6.43
       }
     ]
   },
   "flat": {
-    "count": 1
+    "count": 5
   }
 }
