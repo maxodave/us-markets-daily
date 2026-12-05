@@ -1314,125 +1314,47 @@
     },
     "ftsemib": {
       "stats": {
-        "n_up": 11,
-        "n_down": 28,
-        "n_flat": 1,
+        "n_up": 16,
+        "n_down": 24,
+        "n_flat": 0,
         "n_total": 40,
-        "avg_pct": -0.46,
+        "avg_pct": -0.26,
         "best_sectors": [
           {
-            "sector": "Industrial Goods and Services",
-            "avg_pct": 1.45
+            "sector": "Utilities",
+            "avg_pct": 0.43
           },
           {
-            "sector": "Utilities",
-            "avg_pct": -0.39
+            "sector": "Automobiles and Parts",
+            "avg_pct": 0.29
           },
           {
             "sector": "Energy",
-            "avg_pct": -0.59
+            "avg_pct": -0.61
           }
         ],
         "worst_sectors": [
           {
-            "sector": "Automobiles and Parts",
-            "avg_pct": -2.14
+            "sector": "Industrial Goods and Services",
+            "avg_pct": -1.83
           },
           {
             "sector": "Banks",
-            "avg_pct": -1.73
+            "avg_pct": -1.03
           },
           {
             "sector": "Financial Services",
-            "avg_pct": -1.45
+            "avg_pct": -0.84
           }
         ]
       },
       "gainers": [
         {
-          "symbol": "STMMI.MI",
-          "name": "STMicroelectronics",
-          "sector": "Technology",
-          "pct_change": 5.5,
-          "last_close": 41.26,
-          "indices": [
-            "ftsemib"
-          ],
-          "reason": null,
-          "news": [],
-          "news_historical": []
-        },
-        {
-          "symbol": "TPRO.MI",
-          "name": "Technoprobe",
-          "sector": "Technology",
-          "pct_change": 4.92,
-          "last_close": 20.26,
-          "indices": [
-            "ftsemib"
-          ],
-          "reason": null,
-          "news": [],
-          "news_historical": []
-        },
-        {
-          "symbol": "PRY.MI",
-          "name": "Prysmian",
-          "sector": "Industrial Goods and Services",
-          "pct_change": 3.49,
-          "last_close": 111.2,
-          "indices": [
-            "ftsemib"
-          ],
-          "reason": null,
-          "news": [],
-          "news_historical": []
-        },
-        {
-          "symbol": "LDO.MI",
-          "name": "Leonardo",
-          "sector": "Industrial Goods and Services",
-          "pct_change": 3.36,
-          "last_close": 55.37,
-          "indices": [
-            "ftsemib"
-          ],
-          "reason": null,
-          "news": [],
-          "news_historical": []
-        },
-        {
           "symbol": "FCT.MI",
           "name": "Fincantieri",
           "sector": "Shipbuilding",
-          "pct_change": 2.11,
-          "last_close": 12.56,
-          "indices": [
-            "ftsemib"
-          ],
-          "reason": null,
-          "news": [],
-          "news_historical": []
-        },
-        {
-          "symbol": "AVIO.MI",
-          "name": "Avio",
-          "sector": "Aerospace",
-          "pct_change": 0.88,
-          "last_close": 39.95,
-          "indices": [
-            "ftsemib"
-          ],
-          "reason": null,
-          "news": [],
-          "news_historical": []
-        },
-        {
-          "symbol": "BC.MI",
-          "name": "Brunello Cucinelli",
-          "sector": "Consumer Products and Services",
-          "pct_change": 0.3,
-          "last_close": 85.76,
+          "pct_change": 4.18,
+          "last_close": 13.09,
           "indices": [
             "ftsemib"
           ],
@@ -1444,8 +1366,8 @@
           "symbol": "LTMC.MI",
           "name": "Lottomatica Group",
           "sector": "Gambling",
-          "pct_change": 0.26,
-          "last_close": 27.06,
+          "pct_change": 3.25,
+          "last_close": 27.94,
           "indices": [
             "ftsemib"
           ],
@@ -1454,39 +1376,11 @@
           "news_historical": []
         },
         {
-          "symbol": "SRG.MI",
-          "name": "Snam",
-          "sector": "Energy",
-          "pct_change": 0.23,
-          "last_close": 6.22,
-          "indices": [
-            "ftsemib"
-          ],
-          "reason": null,
-          "news": [],
-          "news_historical": []
-        },
-        {
-          "symbol": "PIRC.MI",
-          "name": "Pirelli & C.",
+          "symbol": "RACE.MI",
+          "name": "Ferrari",
           "sector": "Automobiles and Parts",
-          "pct_change": 0.16,
-          "last_close": 6.3,
-          "indices": [
-            "ftsemib"
-          ],
-          "reason": null,
-          "news": [],
-          "news_historical": []
-        }
-      ],
-      "losers": [
-        {
-          "symbol": "STLAM.MI",
-          "name": "Stellantis",
-          "sector": "Automobiles and Parts",
-          "pct_change": -6.04,
-          "last_close": 3.2,
+          "pct_change": 2.07,
+          "last_close": 375.4,
           "indices": [
             "ftsemib"
           ],
@@ -1495,11 +1389,11 @@
           "news_historical": []
         },
         {
-          "symbol": "BGN.MI",
-          "name": "Banca Generali",
-          "sector": "Banks",
-          "pct_change": -2.98,
-          "last_close": 56.9,
+          "symbol": "INW.MI",
+          "name": "INWIT",
+          "sector": "Telecommunications",
+          "pct_change": 1.62,
+          "last_close": 7.55,
           "indices": [
             "ftsemib"
           ],
@@ -1508,11 +1402,11 @@
           "news_historical": []
         },
         {
-          "symbol": "NEXI.MI",
-          "name": "Nexi",
-          "sector": "Industrial Goods and Services",
-          "pct_change": -2.49,
-          "last_close": 4.47,
+          "symbol": "CPR.MI",
+          "name": "Campari",
+          "sector": "Food, Beverage and Tobacco",
+          "pct_change": 1.61,
+          "last_close": 7.18,
           "indices": [
             "ftsemib"
           ],
@@ -1521,11 +1415,24 @@
           "news_historical": []
         },
         {
-          "symbol": "UCG.MI",
-          "name": "UniCredit",
-          "sector": "Banks",
-          "pct_change": -2.48,
-          "last_close": 78.25,
+          "symbol": "IG.MI",
+          "name": "Italgas",
+          "sector": "Utilities",
+          "pct_change": 0.97,
+          "last_close": 9.33,
+          "indices": [
+            "ftsemib"
+          ],
+          "reason": null,
+          "news": [],
+          "news_historical": []
+        },
+        {
+          "symbol": "TIT.MI",
+          "name": "Telecom Italia",
+          "sector": "Telecommunications",
+          "pct_change": 0.86,
+          "last_close": 5.5,
           "indices": [
             "ftsemib"
           ],
@@ -1537,8 +1444,8 @@
           "symbol": "UNI.MI",
           "name": "Unipol",
           "sector": "Insurance",
-          "pct_change": -2.32,
-          "last_close": 25.7,
+          "pct_change": 0.78,
+          "last_close": 25.9,
           "indices": [
             "ftsemib"
           ],
@@ -1547,24 +1454,11 @@
           "news_historical": []
         },
         {
-          "symbol": "BMED.MI",
-          "name": "Banca Mediolanum",
-          "sector": "Financial Services",
-          "pct_change": -2.18,
-          "last_close": 21.53,
-          "indices": [
-            "ftsemib"
-          ],
-          "reason": null,
-          "news": [],
-          "news_historical": []
-        },
-        {
-          "symbol": "BAMI.MI",
-          "name": "Banco BPM",
-          "sector": "Banks",
-          "pct_change": -2.0,
-          "last_close": 13.7,
+          "symbol": "ENEL.MI",
+          "name": "Enel",
+          "sector": "Utilities",
+          "pct_change": 0.74,
+          "last_close": 9.95,
           "indices": [
             "ftsemib"
           ],
@@ -1576,8 +1470,23 @@
           "symbol": "G.MI",
           "name": "Generali",
           "sector": "Insurance",
-          "pct_change": -1.76,
-          "last_close": 44.12,
+          "pct_change": 0.68,
+          "last_close": 44.42,
+          "indices": [
+            "ftsemib"
+          ],
+          "reason": null,
+          "news": [],
+          "news_historical": []
+        }
+      ],
+      "losers": [
+        {
+          "symbol": "TPRO.MI",
+          "name": "Technoprobe",
+          "sector": "Technology",
+          "pct_change": -3.95,
+          "last_close": 19.46,
           "indices": [
             "ftsemib"
           ],
@@ -1586,11 +1495,37 @@
           "news_historical": []
         },
         {
-          "symbol": "AMP.MI",
-          "name": "Amplifon",
-          "sector": "Health Care",
-          "pct_change": -1.71,
-          "last_close": 12.04,
+          "symbol": "PRY.MI",
+          "name": "Prysmian",
+          "sector": "Industrial Goods and Services",
+          "pct_change": -3.91,
+          "last_close": 106.85,
+          "indices": [
+            "ftsemib"
+          ],
+          "reason": null,
+          "news": [],
+          "news_historical": []
+        },
+        {
+          "symbol": "STMMI.MI",
+          "name": "STMicroelectronics",
+          "sector": "Technology",
+          "pct_change": -3.64,
+          "last_close": 39.76,
+          "indices": [
+            "ftsemib"
+          ],
+          "reason": null,
+          "news": [],
+          "news_historical": []
+        },
+        {
+          "symbol": "NEXI.MI",
+          "name": "Nexi",
+          "sector": "Industrial Goods and Services",
+          "pct_change": -2.06,
+          "last_close": 4.37,
           "indices": [
             "ftsemib"
           ],
@@ -1602,8 +1537,73 @@
           "symbol": "SPM.MI",
           "name": "Saipem",
           "sector": "Energy",
-          "pct_change": -1.67,
-          "last_close": 5.07,
+          "pct_change": -1.7,
+          "last_close": 4.98,
+          "indices": [
+            "ftsemib"
+          ],
+          "reason": null,
+          "news": [],
+          "news_historical": []
+        },
+        {
+          "symbol": "BAMI.MI",
+          "name": "Banco BPM",
+          "sector": "Banks",
+          "pct_change": -1.53,
+          "last_close": 13.49,
+          "indices": [
+            "ftsemib"
+          ],
+          "reason": null,
+          "news": [],
+          "news_historical": []
+        },
+        {
+          "symbol": "BGN.MI",
+          "name": "Banca Generali",
+          "sector": "Banks",
+          "pct_change": -1.49,
+          "last_close": 56.05,
+          "indices": [
+            "ftsemib"
+          ],
+          "reason": null,
+          "news": [],
+          "news_historical": []
+        },
+        {
+          "symbol": "MB.MI",
+          "name": "Mediobanca",
+          "sector": "Banks",
+          "pct_change": -1.45,
+          "last_close": 25.74,
+          "indices": [
+            "ftsemib"
+          ],
+          "reason": null,
+          "news": [],
+          "news_historical": []
+        },
+        {
+          "symbol": "AZM.MI",
+          "name": "Azimut",
+          "sector": "Financial Services",
+          "pct_change": -1.21,
+          "last_close": 36.73,
+          "indices": [
+            "ftsemib"
+          ],
+          "reason": null,
+          "news": [],
+          "news_historical": []
+        },
+        {
+          "symbol": "BMED.MI",
+          "name": "Banca Mediolanum",
+          "sector": "Financial Services",
+          "pct_change": -1.07,
+          "last_close": 21.3,
           "indices": [
             "ftsemib"
           ],
@@ -1614,14 +1614,14 @@
       ],
       "paragraphs": {
         "en": [
-          "In the December 4, 2026 session the FTSE MIB closed with 11 stocks higher, 28 lower and 1 unchanged, out of 40 tracked. The average move was -0.46%.",
-          "Best-performing sectors by average move: Industrial Goods and Services (+1.45%); Utilities (-0.39%); Energy (-0.59%). Weakest: Automobiles and Parts (-2.14%); Banks (-1.73%); Financial Services (-1.45%).",
-          "Leading the session: STMicroelectronics (STMMI.MI, +5.50%); Technoprobe (TPRO.MI, +4.92%); Prysmian (PRY.MI, +3.49%). At the bottom: Stellantis (STLAM.MI, -6.04%); Banca Generali (BGN.MI, -2.98%); Nexi (NEXI.MI, -2.49%)."
+          "In the December 4, 2026 session the FTSE MIB closed with 16 stocks higher, 24 lower, out of 40 tracked. The average move was -0.26%.",
+          "Best-performing sectors by average move: Utilities (+0.43%); Automobiles and Parts (+0.29%); Energy (-0.61%). Weakest: Industrial Goods and Services (-1.83%); Banks (-1.03%); Financial Services (-0.84%).",
+          "Leading the session: Fincantieri (FCT.MI, +4.18%); Lottomatica Group (LTMC.MI, +3.25%); Ferrari (RACE.MI, +2.07%). At the bottom: Technoprobe (TPRO.MI, -3.95%); Prysmian (PRY.MI, -3.91%); STMicroelectronics (STMMI.MI, -3.64%)."
         ],
         "it": [
-          "Nella seduta del 4 dicembre 2026 il FTSE MIB ha chiuso con 11 societa' in rialzo, 28 in ribasso e 1 invariate, su 40 titoli monitorati. La variazione media dell'indice e' stata di -0,46%.",
-          "Settori con la variazione media migliore: Industrial Goods and Services (+1,45%); Utilities (-0,39%); Energy (-0,59%). Settori piu' debolli: Automobiles and Parts (-2,14%); Banks (-1,73%); Financial Services (-1,45%).",
-          "In cima alla seduta: STMicroelectronics (STMMI.MI, +5,50%); Technoprobe (TPRO.MI, +4,92%); Prysmian (PRY.MI, +3,49%). In fondo: Stellantis (STLAM.MI, -6,04%); Banca Generali (BGN.MI, -2,98%); Nexi (NEXI.MI, -2,49%)."
+          "Nella seduta del 4 dicembre 2026 il FTSE MIB ha chiuso con 16 societa' in rialzo, 24 in ribasso, su 40 titoli monitorati. La variazione media dell'indice e' stata di -0,26%.",
+          "Settori con la variazione media migliore: Utilities (+0,43%); Automobiles and Parts (+0,29%); Energy (-0,61%). Settori piu' debolli: Industrial Goods and Services (-1,83%); Banks (-1,03%); Financial Services (-0,84%).",
+          "In cima alla seduta: Fincantieri (FCT.MI, +4,18%); Lottomatica Group (LTMC.MI, +3,25%); Ferrari (RACE.MI, +2,07%). In fondo: Technoprobe (TPRO.MI, -3,95%); Prysmian (PRY.MI, -3,91%); STMicroelectronics (STMMI.MI, -3,64%)."
         ]
       }
     },
@@ -1945,126 +1945,279 @@
       }
     }
   },
-  "manual_commentary_html": "<p>I titoli statunitensi hanno registrato un calo il 4 dicembre 2026, con la debolezza del settore tecnologico e i dati economici deludenti che hanno pesato sul sentiment. Secondo Bloomberg.com, il calo del mercato è stato guidato da nuove preoccupazioni sull&#x27;IA scatenate da Nvidia, mentre Reuters ha riferito che Wall Street ha registrato un calo netto mentre Nvidia ha scatenato nuove preoccupazioni sull&#x27;IA. WSJ ha riferito che i titoli statunitensi sono scesi poiché i ricavi di OpenAI e la controversia su Nvidia hanno pesato sui mercati, e Financial Times ha notato che il titolo di Nvidia è crollato mentre nuove preoccupazioni sull&#x27;IA hanno spaventato gli investitori. Inoltre, Bloomberg.com ha citato i dati deludenti sui salari come fattore del calo del mercato, con WSJ che ha riferito che i futures sull&#x27;oro hanno guadagnato su dati sui salari statunitensi inferiori alle attese e che i rendimenti dei Treasury statunitensi e delle obbligazioni europee hanno esteso i cali dopo il mancato dato sui salari. L&#x27;S&amp;P 500 ha visto 277 titoli in rialzo e 223 in calo, mentre il Nasdaq-100 ha sottoperformato significativamente con solo 38 rialzisti contro 63 ribassi, riflettendo l&#x27;acuta sofferenza del settore tecnologico.</p><p>I titoli tecnologici hanno subito la maggior pressione di vendita, con il settore che ha registrato un calo medio del 5,81 percento. I principali nomi dei semiconduttori e del software hanno guidato i ribassi: Nvidia è scesa del 7,81 percento, Broadcom è crollata del 7,82 percento, Advanced Micro Devices è scesa dell&#x27;8,01 percento e Monolithic Power Systems è scesa dell&#x27;8,12 percento. Oracle Corporation ha perso il 9,44 percento e Coherent Corp. è scesa del 9,53 percento. La sottoperformance del Nasdaq-100 è stata particolarmente acuta, con MicroStrategy in calo del 9,24 percento, Arm Holdings in calo del 10,15 percento, Nebius Group in calo dell&#x27;11,49 percento e CoreWeave in calo del 12,23 percento. Le fonti monitorate non hanno segnalato catalizzatori aziendali specifici per questi cali.</p><p>I settori difensivi e alcuni nomi industriali selezionati hanno trovato supporto durante la seduta. L&#x27;Healthcare ha guidato i rialzisti con un avanzamento medio dell&#x27;1,44 percento, i Beni di Consumo Primario sono saliti dell&#x27;1,05 percento e il Real Estate ha guadagnato lo 0,9 percento. Tra i singoli rialzisti, Fortinet è avanzato dell&#x27;8,31 percento e Akamai Technologies è salito del 7,28 percento, sebbene le fonti monitorate non abbiano segnalato catalizzatori specifici per questi movimenti. Ulta Beauty ha guadagnato il 5,88 percento, Ford Motor Company è salita del 5,83 percento e Cooper Companies è avanzata del 5,68 percento. SBA Communications ha guadagnato il 4,58 percento, Nucor è salito del 4,28 percento, Hormel Foods è avanzato del 4,05 percento, Kroger ha guadagnato il 3,76 percento e Crown Castle è salito del 3,74 percento, senza notizie specifiche sull&#x27;azienda citate per nessuno di questi movimenti.</p>",
-  "manual_commentary_html_en": "<p>U.S. stocks declined on December 4, 2026, as technology sector weakness and disappointing economic data weighed on sentiment. According to Bloomberg.com, the market slide was driven by fresh AI concerns sparked by Nvidia, while Reuters reported that Wall Street recorded a sharp drop as Nvidia sparked fresh AI worries. WSJ reported that U.S. stocks slid as OpenAI revenue and Nvidia controversy weighed on markets, and Financial Times noted that Nvidia stock tumbled as new AI concerns spooked investors. Additionally, Bloomberg.com cited weak payrolls data as a factor in the market decline, with WSJ reporting that gold futures picked up on weaker-than-expected U.S. payrolls and that U.S. Treasury and European bond yields extended falls after the payrolls miss. The S&amp;P 500 saw 277 stocks advance and 223 decline, while the Nasdaq-100 significantly underperformed with only 38 gainers against 63 losers, reflecting the technology sector&#x27;s acute distress.</p><p>Technology stocks bore the brunt of selling pressure, with the sector averaging a decline of 5.81 percent. Major semiconductor and software names led the losses: Nvidia fell 7.81 percent, Broadcom dropped 7.82 percent, Advanced Micro Devices declined 8.01 percent, and Monolithic Power Systems fell 8.12 percent. Oracle Corporation lost 9.44 percent and Coherent Corp. fell 9.53 percent. The Nasdaq-100 underperformance was particularly acute, with MicroStrategy down 9.24 percent, Arm Holdings down 10.15 percent, Nebius Group down 11.49 percent, and CoreWeave down 12.23 percent. Tracked outlets reported no specific company catalysts for these declines.</p><p>Defensive sectors and select industrial names found support during the session. Health Care led gainers with an average advance of 1.44 percent, Consumer Staples rose 1.05 percent, and Real Estate gained 0.9 percent. Among individual gainers, Fortinet advanced 8.31 percent and Akamai Technologies rose 7.28 percent, though tracked outlets reported no specific catalysts for these moves. Ulta Beauty gained 5.88 percent, Ford Motor Company rose 5.83 percent, and Cooper Companies advanced 5.68 percent. SBA Communications gained 4.58 percent, Nucor rose 4.28 percent, Hormel Foods advanced 4.05 percent, Kroger gained 3.76 percent, and Crown Castle rose 3.74 percent, with no company-specific news cited for any of these moves.</p>",
+  "manual_commentary_html": "<p>I mercati azionari statunitensi hanno chiuso in calo il 4 dicembre 2026, con i titoli tecnologici che hanno subito perdite diffuse in mezzo a un rinnovato controllo del settore. Secondo i resoconti del WSJ, Nvidia ha rinviato il suo rapporto trimestrale a causa di debolezze significative nei controlli interni, e i funzionari di Washington stanno premendo per cambiamenti nell&#x27;azienda. Il mercato più ampio ha visto 280 titoli in rialzo e 235 in calo nell&#x27;universo tracciato, con l&#x27;S&amp;P 500 in calo dello 0,21 per cento in media. Il Nasdaq-100 ha significativamente sottoperformato, scendendo dell&#x27;1,9 per cento in media, mentre il Dow Jones è sceso dello 0,74 per cento, riflettendo pressioni divergenti tra gli indici.</p><p>I titoli tecnologici hanno guidato le perdite della seduta, con il settore in calo del 5,81 per cento in media. Nvidia è scesa del 7,81 per cento, Broadcom è diminuita del 7,82 per cento, Advanced Micro Devices ha perso l&#x27;8,01 per cento e Monolithic Power Systems ha perso l&#x27;8,12 per cento. Oracle Corporation è scesa del 9,44 per cento, mentre i semiconduttori e i giocatori dell&#x27;infrastruttura, inclusi Coherent Corp., in calo del 9,53 per cento, MicroStrategy, in calo del 9,24 per cento, Arm Holdings, in calo del 10,15 per cento, Nebius Group, in calo dell&#x27;11,49 per cento, e CoreWeave, in calo del 12,23 per cento, hanno tutti registrato cali significativi. I media tracciati non hanno segnalato catalizzatori aziendali specifici per la maggior parte di questi movimenti.</p><p>Health Care, Consumer Staples e Real Estate sono emersi come i settori più forti della seduta, guadagnando in media 1,44, 1,05 e 0,9 per cento rispettivamente. Fortinet è salita dell&#x27;8,31 per cento e Akamai Technologies ha guadagnato il 7,28 per cento, sebbene nessun catalizzatore specifico sia stato segnalato per nessuno dei due movimenti. Ulta Beauty è avanzata del 5,88 per cento, mentre Ford Motor Company ha guadagnato il 5,83 per cento e Cooper Companies è salita del 5,68 per cento. I giocatori difensivi e ciclici, inclusi SBA Communications, in rialzo del 4,58 per cento, Nucor, in rialzo del 4,28 per cento, Hormel Foods, in rialzo del 4,05 per cento, Kroger, in rialzo del 3,76 per cento, e Crown Castle, in rialzo del 3,74 per cento, hanno tutti registrato guadagni senza notizie specifiche dell&#x27;azienda che guidassero i movimenti.</p>",
+  "manual_commentary_html_en": "<p>U.S. equities declined on December 4, 2026, as technology stocks suffered broad losses amid renewed scrutiny of the sector&#x27;s leadership. According to WSJ reporting, Nvidia delayed its quarterly report due to material weaknesses in internal controls, and Washington officials are pressing for changes at the company. The broader market saw 280 stocks advance and 235 decline across the tracked universe, with the S&amp;P 500 down 0.21 percent on average. The Nasdaq-100 significantly underperformed, falling 1.9 percent on average, while the Dow Jones declined 0.74 percent, reflecting divergent pressure across indices.</p><p>Technology stocks led the session&#x27;s losses, with the sector down 5.81 percent on average. Nvidia fell 7.81 percent, Broadcom declined 7.82 percent, Advanced Micro Devices dropped 8.01 percent, and Monolithic Power Systems lost 8.12 percent. Oracle Corporation fell 9.44 percent, while semiconductor and infrastructure plays including Coherent Corp., down 9.53 percent, MicroStrategy, down 9.24 percent, Arm Holdings, down 10.15 percent, Nebius Group, down 11.49 percent, and CoreWeave, down 12.23 percent, all posted significant declines. Tracked outlets reported no specific company catalysts for most of these moves.</p><p>Health Care, Consumer Staples, and Real Estate emerged as the session&#x27;s strongest sectors, gaining 1.44, 1.05, and 0.9 percent on average respectively. Fortinet rose 8.31 percent and Akamai Technologies gained 7.28 percent, though no specific catalysts were reported for either move. Ulta Beauty advanced 5.88 percent, while Ford Motor Company gained 5.83 percent and Cooper Companies rose 5.68 percent. Defensive and cyclical plays including SBA Communications, up 4.58 percent, Nucor, up 4.28 percent, Hormel Foods, up 4.05 percent, Kroger, up 3.76 percent, and Crown Castle, up 3.74 percent, all posted gains without reported company-specific news driving the moves.</p>",
   "manual_highlights": [],
   "feed": [
     {
-      "title": "China has the world’s highest carbon emissions. It’s also the world's biggest exporter of green technology — by miles",
-      "source": "CNBC",
-      "category": "mercati",
-      "published": "Sat, 05 Dec 2026 06:00:01 GMT",
-      "link": "https://www.cnbc.com/2026/12/05/china-clean-tech-exports-carbon-emissions.html",
-      "summary": "China’s vast carbon emissions and its enormous push into green technology paint a complex picture.",
-      "image": "https://image.cnbcfm.com/api/v1/image/108564453-1796384896229-gettyimages-2206416206-AFP_37WF6NR.jpeg?v=1796384980&amp;w=1920&amp;h=1080"
+      "title": "Verso l'intesa Ue sull'euro digitale, resta il nodo dell'accesso per i sanzionati",
+      "source": "ANSA Economia",
+      "category": "italia",
+      "published": "Sat, 5 Dec 2026 21:09:01 +0100",
+      "link": "https://www.ansa.it/sito/notizie/economia/2026/12/05/verso-lintesa-ue-sulleuro-digitale-resta-il-nodo-dellaccesso-per-i-sanzionati_a073ffc1-3818-4404-976b-194be67263e6.html",
+      "summary": "Atteso il negoziato finale mercoledì 9 dicembre. Spunta l'ipotesi della clausola di revisione",
+      "image": "https://www.ansa.it/webimages/img_1280x720/2026/6/5/b56a2a583c00d0f099afcaabe83bf577.jpg"
     },
     {
-      "title": "'Granny core' is the hobby economy's hottest new trend as 'funflation' bites",
-      "source": "CNBC",
-      "category": "mercati",
-      "published": "Sat, 05 Dec 2026 06:00:01 GMT",
-      "link": "https://www.cnbc.com/2026/12/05/funflation-hobby-granny-core-gen-z.html",
-      "summary": "Some consumers are opting in to \"granny core\" hobbies as a trade-off for more expensive leisure activities like traveling or eating at restaurants.",
-      "image": "https://image.cnbcfm.com/api/v1/image/108562264-1796207479624-gettyimages-2255217250-jh_ct-genztathome_0007.jpeg?v=1796207486&amp;w=1920&amp;h=1080"
+      "title": "Migliaia in piazza a Roma per 'La Terra chiamò - Insieme per il clima'",
+      "source": "ANSA Economia",
+      "category": "italia",
+      "published": "Sat, 5 Dec 2026 21:05:08 +0100",
+      "link": "https://www.ansa.it/sito/notizie/economia/2026/12/05/migliaia-in-piazza-a-roma-per-la-terra-chiamo-insieme-per-il-clima_59c749b1-9de7-4708-a92a-ba83498c2fdd.html",
+      "summary": "Organizzatori: 'Siamo in 20mila'. Le associazioni chiedono cambio di passo alla politica",
+      "image": "https://www.ansa.it/webimages/img_1280x720/2026/12/5/740619d6205a5d11326b64b67a07ada2.jpg"
     },
     {
-      "title": "Oil Firm With Indian Roots Is Quietly Building a Nigerian Empire",
+      "title": "US military executes Fort Hood murderer by firing squad",
+      "source": "Financial Times",
+      "category": "mercati",
+      "published": "Sat, 05 Dec 2026 20:04:42 GMT",
+      "link": "https://www.ft.com/content/fe164c14-9148-4130-9ea6-9719554296f6?syn-25a6b1a6=1",
+      "summary": "Death sentence of former Army Major Nidal Malik Hasan was carried out on the same base where he killed 13 people and injured 32 in 2009",
+      "image": "https://images.ft.com/v3/image/raw/https%3A%2F%2Fd1e00ek4ebabms.cloudfront.net%2Fproduction%2F794d2b2c-7025-4c0b-b772-70d93a3c628c.jpg?source=next-home-page&dpr=2&width=580&fit=scale-down"
+    },
+    {
+      "title": "Big Tech’s Borrowing Slowdown Offers Relief to US Bond Investors",
       "source": "Bloomberg",
       "category": "mercati",
-      "published": "Sat, 05 Dec 2026 06:00:00 GMT",
-      "link": "https://www.bloomberg.com/news/articles/2026-12-05/oil-firm-with-indian-roots-is-quietly-building-a-nigerian-empire",
-      "summary": "A Nigerian oil company, founded by two brothers once at the center of one of India’s biggest corporate scandals, is rapidly expanding its reach across Africa’s top crude producer.",
+      "published": "Sat, 05 Dec 2026 20:00:00 GMT",
+      "link": "https://www.bloomberg.com/news/articles/2026-12-05/in-ai-tug-of-war-us-bond-investors-gain-ground-credit-weekly",
+      "summary": "After a headlong rush to fuel the artificial intelligence race, Big Tech may finally ease off of the biggest corporate bond market.",
       "image": null
     },
     {
-      "title": "Hungryroot Coupon Codes: 30% Off This December 2026",
-      "source": "Wired",
-      "category": "tech",
-      "published": "Sat, 05 Dec 2026 06:00:00 +0000",
-      "link": "https://www.wired.com/story/hungryroot-promo-code/",
-      "summary": "Get up to 30% off your first order and free gifts using a Hungryroot promo code today. Discover our best coupons and discounts to let you save on your healthy groceries as a new or returning customer.",
-      "image": "https://media.wired.com/photos/67b63b972c751893c256c1e6/master/pass/WIRED-Coupons-R2_16.png"
-    },
-    {
-      "title": "NFL Week 13 Sunday Night Football Best Player Props—Steelers Vs. Texans",
-      "source": "Forbes",
+      "title": "I have a $700,000 investment account. My adviser wants me to sell my mutual funds and start tax-loss harvesting. Is that wise?",
+      "source": "MarketWatch",
       "category": "mercati",
-      "published": "Sat, 05 Dec 2026 00:59:33 -0500",
-      "link": "https://www.forbes.com/sites/joshshepardson/2026/12/05/nfl-week-13-sunday-night-football-best-player-props-steelers-vs-texans/",
-      "summary": "Find out which two receiving yards overs are the most appealing player props from Week 13 Sunday Night Football, featuring the Pittsburgh Steelers and the Houston Texans.",
-      "image": "https://imageio.forbes.com/specials-images/imageserve/6b13a6a55521f26ef36cfbd7/0x0.jpg?width=960&precrop=2074%2C1186%2Cx0%2Cy101"
+      "published": "Sat, 05 Dec 2026 20:00:00 GMT",
+      "link": "https://www.marketwatch.com/story/i-have-a-700-000-investment-account-my-adviser-wants-me-to-sell-my-mutual-funds-and-start-tax-loss-harvesting-is-that-wise-16ee8191?mod=mw_rss_topstories",
+      "summary": "“I’ve read that this strategy is not always as successful as it sounds.”",
+      "image": "https://images.mktw.net/im-90868481"
     },
     {
-      "title": "Sympathy and Indignation in China After Huang’s Grilling in Congress",
+      "title": "Skydance Has a New Co-C.E.O. Some Call Him the Terminator.",
       "source": "The New York Times",
       "category": "mercati",
-      "published": "Sat, 05 Dec 2026 05:24:34 +0000",
-      "link": "https://www.nytimes.com/2026/12/05/world/asia/sympathy-china-huang-congress.html",
-      "summary": "Some Chinese commentators saw a racial dimension during the hearings, while analysts saw a hardening bipartisan consensus for tougher controls on advanced chip exports.",
-      "image": "https://static01.nyt.com/images/2026/12/05/multimedia/05int-china-nvidia-reax-bvjm/05int-china-nvidia-reax-bvjm-mediumSquareAt3X.jpg"
+      "published": "Sat, 05 Dec 2026 19:59:07 +0000",
+      "link": "https://www.nytimes.com/2026/12/05/business/media/ynon-kreiz-skydance.html",
+      "summary": "When David Ellison needed someone to clean up his messy merger, he turned to Ynon Kreiz, a no-nonsense executive known for cost-cutting.",
+      "image": "https://static01.nyt.com/images/2026/12/01/multimedia/BIZ-SKYDANCE-1-01-gpkm/BIZ-SKYDANCE-1-01-gpkm-mediumSquareAt3X.jpg"
     },
     {
-      "title": "Cash-Strapped SpiceJet to Suspend Flights for Six Days",
-      "source": "Bloomberg",
+      "title": "Former Army Maj. Nidal Hasan executed by firing squad at Fort Hood, where he killed 13 people",
+      "source": "CNBC",
       "category": "mercati",
-      "published": "Sat, 05 Dec 2026 05:05:02 GMT",
-      "link": "https://www.bloomberg.com/news/articles/2026-12-05/cash-strapped-spicejet-to-suspend-flights-for-six-days",
-      "summary": "SpiceJet Ltd. is suspending scheduled flights for six days starting Saturday as the cash-strapped Indian carrier seeks to stabilize its operations and shore up finances.",
+      "published": "Sat, 05 Dec 2026 19:53:50 GMT",
+      "link": "https://www.cnbc.com/2026/12/05/nidal-hasan-executed-firing-squad-fort-hood.html",
+      "summary": "The U.S. Army executed Nidal Hasan by firing squad at 2 p.m. EST on Saturday at Fort Hood, Texas. The Supreme Court denied his bid to delay the execution.",
+      "image": "https://image.cnbcfm.com/api/v1/image/108372953-1791245442647-2012-07-24T110000Z_96427114_TM3E87P1D1001_RTRMADP_3_FBI-REPORT-FORTHOOD.JPG?v=1792076287&amp;w=1920&amp;h=1080"
+    },
+    {
+      "title": "OpenAI and Anthropic accelerate plans to overhaul encryption systems",
+      "source": "Financial Times",
+      "category": "mercati",
+      "published": "Sat, 05 Dec 2026 19:33:59 GMT",
+      "link": "https://www.ft.com/content/f98a5a08-f757-44ad-935b-27ea0b0a43ac?syn-25a6b1a6=1",
+      "summary": "Switch to post-quantum cryptography by ‘first half of 2027’ comes after creators of ChatGPT and Claude warned of weaknesses in existing systems",
+      "image": "https://images.ft.com/v3/image/raw/https%3A%2F%2Fd1e00ek4ebabms.cloudfront.net%2Fproduction%2F69def071-0fd9-4dce-9ee7-1360bbc9c895.jpg?source=next-home-page&dpr=2&width=580&fit=scale-down"
+    },
+    {
+      "title": "$414 million of the earliest bitcoin ever mined started moving for the first time this week",
+      "source": "The Block",
+      "category": "crypto",
+      "published": "Sat, 05 Dec 2026 19:26:21 +0000",
+      "link": "https://www.theblock.co/news/ecosystems/2026-12-05-414-million-of-the-earliest-bitcoin-ever-mined-started-moving-for-the-first-time-this-week-450781",
+      "summary": "Experts have attributed most of the transfers to a single early miner and not Bitcoin's mysterious creator Satoshi Nakamoto.",
+      "image": "https://www.tbstat.com/cdn-cgi/image/width=1600,height=900,fit=cover,format=jpeg,quality=80/wp/uploads/2026/12/valentin-Mg1ITBnXIag-unsplash.jpg"
+    },
+    {
+      "title": "Uncrustables Announced a Possible Shortage. Cue Panic.",
+      "source": "The New York Times",
+      "category": "mercati",
+      "published": "Sat, 05 Dec 2026 19:15:45 +0000",
+      "link": "https://www.nytimes.com/2026/12/05/business/uncrustables-smuckers-shortage.html",
+      "summary": "Smucker’s, which makes the peanut butter and jelly snacks, stoked worry among parents, athletes and others when it said it was struggling to keep up with demand.",
+      "image": "https://static01.nyt.com/images/2026/12/04/multimedia/04xp-crustables-kjcv/04xp-crustables-kjcv-mediumSquareAt3X.jpg"
+    },
+    {
+      "title": "Did Belle Burden Miss That There’s Much Discontent In Happy Marriages?",
+      "source": "Forbes",
+      "category": "mercati",
+      "published": "Sat, 05 Dec 2026 14:00:27 -0500",
+      "link": "https://www.forbes.com/sites/johntamny/2026/12/05/did-belle-burden-miss-that-theres-much-discontent-in-happy-marriages/",
+      "summary": "To not express discontent about one's marriage is arguably an expression of enormous amounts of discontent.",
+      "image": "https://imageio.forbes.com/specials-images/imageserve/6b1436dfee8446af94457e09/0x0.jpg"
+    },
+    {
+      "title": "My husband covers his dad’s housing costs while his sister lives there rent-free. Can we evict her when their father dies?",
+      "source": "MarketWatch",
+      "category": "mercati",
+      "published": "Sat, 05 Dec 2026 19:00:00 GMT",
+      "link": "https://www.marketwatch.com/story/my-husband-60-maintains-his-dads-house-his-sister-lives-there-for-free-can-we-evict-her-when-their-father-dies-e8c33053?mod=mw_rss_topstories",
+      "summary": "“His sister, 50, still lives at home and has never paid for rent, utilities or groceries.”",
+      "image": "https://images.mktw.net/im-59772288"
+    },
+    {
+      "title": "YouTube says it’s cutting off ‘fully AI’ tracks from subscription payouts",
+      "source": "TechCrunch",
+      "category": "tech",
+      "published": "Sat, 05 Dec 2026 18:51:03 +0000",
+      "link": "https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/",
+      "summary": "YouTube stopped short of removing or fully demonetizing AI-generated music.",
+      "image": "https://techcrunch.com/wp-content/uploads/2024/07/youtube-music-icon.jpg?resize=1200,800"
+    },
+    {
+      "title": "NYT ‘Connections’ #1274 Hints And Answers For Sunday, December 6",
+      "source": "Forbes",
+      "category": "mercati",
+      "published": "Sat, 05 Dec 2026 12:22:47 -0500",
+      "link": "https://www.forbes.com/sites/erikkain/2026/12/05/nyt-connections-1274-hints-and-answers-for-sunday-december-6/",
+      "summary": "Looking for today's NYT Connections hints? Some help and the answers for today's game are right here to help keep your streak alive.",
+      "image": "https://imageio.forbes.com/specials-images/imageserve/6897b0fa9d5fa5836ab3a53d/0x0.jpg?width=960"
+    },
+    {
+      "title": "Ripple CEO Says 2028 'No Longer Soon Enough' for Quantum-Safe XRP",
+      "source": "Decrypt",
+      "category": "crypto",
+      "published": "Sat, 05 Dec 2026 17:01:02 +0000",
+      "link": "https://decrypt.co/384641/ripple-ceo-2028-no-longer-soon-enough-quantum-safe-xrp",
+      "summary": "Ripple is speeding up its plan to protect the XRP Ledger from future quantum computers, making it a top priority for 2027.",
+      "image": "https://cdn.decrypt.co/wp-content/uploads/2025/07/brad-garlinghouse-xrp-ripple-decrypt-style-2-scaled-gID_7.jpg"
+    },
+    {
+      "title": "XGIMI Elfin Flip 4K projector review: Impressive  picture quality in a compact package",
+      "source": "TechCrunch",
+      "category": "tech",
+      "published": "Sat, 05 Dec 2026 17:00:00 +0000",
+      "link": "https://techcrunch.com/2026/12/05/xgimi-elfin-flip-4k-projector-review-impressive-picture-quality-in-a-compact-package/",
+      "summary": "The Elfin Flip 4K is cheaper than most 4K triple-laser projectors, which I think makes it a great option for those just getting started with laser projectors.",
+      "image": "https://techcrunch.com/wp-content/uploads/2026/12/Screenshot-2026-12-04-at-3.13.39-PM.png?resize=1200,902"
+    },
+    {
+      "title": "Trump just signed a law to speed up energy projects. What it means for consumers and businesses",
+      "source": "CNBC",
+      "category": "mercati",
+      "published": "Sat, 05 Dec 2026 16:58:33 GMT",
+      "link": "https://www.cnbc.com/2026/12/05/baaja-permitting-law-energy-data-centers.html",
+      "summary": "A new measure signed into law by President Donald Trump could speed up the federal permitting timeline. These groups are likely to benefit from it.",
+      "image": "https://image.cnbcfm.com/api/v1/image/108564970-1796416248594-gettyimages-2308125660-1r1_4332_npawjxit.jpeg?v=1796416295&amp;w=1920&amp;h=1080"
+    },
+    {
+      "title": "Kraken parent Payward wins conditional OCC approval for national trust bank",
+      "source": "The Block",
+      "category": "crypto",
+      "published": "Sat, 05 Dec 2026 16:46:36 +0000",
+      "link": "https://www.theblock.co/news/business/2026-12-05-kraken-parent-payward-wins-conditional-occ-approval-for-national-trust-bank-450777",
+      "summary": "The Bank Policy Institute, a nonpartisan research firm that represents leading banks, opposed Payward's application in a June comment letter.",
+      "image": "https://www.tbstat.com/cdn-cgi/image/width=1600,height=900,fit=cover,format=jpeg,quality=80/wp/uploads/2026/12/GettyImages-2291185106.jpg"
+    },
+    {
+      "title": "Bitcoin Plunges to Nearly Three-Year Low as AI and Quantum Warnings Spark Encryption Fears",
+      "source": "Barron's",
+      "category": "mercati",
+      "published": "Sat, 05 Dec 2026 16:29:00 GMT",
+      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5TQmxkamdxTklSSHRCQjZ4TkR0S0xkSnluU0tMOERvblZ4aHpVVS03OXRua1lIWXJURzNMZmVsWWp4bFlfa25YUkd2NVQ1cXZ2dExfYTR1Q2t4RkwzNnJPVmxnN0o5QTY3TVFaSG94WlNCTUZy?oc=5",
+      "summary": "Bitcoin Plunges to Nearly Three-Year Low as AI and Quantum Warnings Spark Encryption Fears &nbsp;&nbsp; Barron's",
       "image": null
     },
     {
-      "title": "The rise of the populist right is not a mystery",
-      "source": "Financial Times",
+      "title": "Pointed! Bloomberg’s Weekly News Quiz For Risk-Takers",
+      "source": "Bloomberg",
       "category": "mercati",
-      "published": "Sat, 05 Dec 2026 05:01:15 GMT",
-      "link": "https://www.ft.com/content/dd5b4b67-8d25-4552-a89a-2d51f837205c?syn-25a6b1a6=1",
-      "summary": "After 10 years, a prominent populist right may be better understood as the norm rather than a blip",
-      "image": "https://images.ft.com/v3/image/raw/https%3A%2F%2Fd1e00ek4ebabms.cloudfront.net%2Fproduction%2Ff6981b23-109d-45ca-afcb-cb60eec29044.jpg?source=next-home-page&dpr=2&width=580&fit=scale-down"
+      "published": "Sat, 05 Dec 2026 16:26:55 GMT",
+      "link": "https://www.bloomberg.com/news/videos/2026-12-05/pointed-bloomberg-s-weekly-news-quiz-for-risk-takers-video",
+      "summary": "Pointed offers a strategic twist to the news quiz format, testing not just players’ knowledge of the news but also their confidence in their answers. Join Bloomberg’s Lisa Mateo, Christina Ruffini and Tim Stenovec as they play and check out the quiz for yourself at Bloomberg.com ",
+      "image": null
     },
     {
-      "title": "Suffer more to savour more",
-      "source": "Financial Times",
-      "category": "mercati",
-      "published": "Sat, 05 Dec 2026 05:00:57 GMT",
-      "link": "https://www.ft.com/content/62352e6f-d0b9-4ae3-9a33-17afac914d15?syn-25a6b1a6=1",
-      "summary": "The case for winter and other hardships",
-      "image": "https://images.ft.com/v3/image/raw/https%3A%2F%2Fd1e00ek4ebabms.cloudfront.net%2Fproduction%2F2d74d1d0-6a01-41cb-a891-0a2a340b67c6.jpg?source=next-home-page&dpr=2&width=580&fit=scale-down"
-    },
-    {
-      "title": "StanChart slashes bitcoin price targets, Metaplanet could sell $320 million of its BTC, and more",
-      "source": "The Block",
+      "title": "If an AI Helps Hack Your Company, Who Pays? Big Companies Don’t Really Know",
+      "source": "Decrypt",
       "category": "crypto",
-      "published": "Sat, 05 Dec 2026 04:31:00 +0000",
-      "link": "https://www.theblock.co/newsletters/the-daily/2026-12-04-stanchart-bitcoin-price-targets-metaplanet-btc-more-crypto-news-450718",
-      "summary": "In today's newsletter, Standard Chartered cuts bitcoin price targets through 2030; Metaplanet could sell bitcoin worth over $320 million; and more.",
-      "image": "https://www.tbstat.com/cdn-cgi/image/width=1600,height=900,fit=cover,format=jpeg,quality=80/wp/uploads/2026/12/GettyImages-1331982939-e1796418153566.jpg"
+      "published": "Sat, 05 Dec 2026 16:01:02 +0000",
+      "link": "https://decrypt.co/384639/if-ai-helps-hack-your-company-who-pays-big-companies",
+      "summary": "As AI makes cyberattacks cheaper and faster, businesses are questioning whether the companies developing these powerful models should also bear some financial responsibility for the damage they help cause.",
+      "image": "https://cdn.decrypt.co/wp-content/uploads/2025/05/judge-decrypt-style-gID_7.png"
     },
     {
-      "title": "The Hidden Half-Life Of College Football Conference Championship Races",
-      "source": "Forbes",
+      "title": "Elon Musk's father Errol hospitalised in Rome after suspected mini-stroke",
+      "source": "Reuters",
       "category": "mercati",
-      "published": "Fri, 04 Dec 2026 23:03:04 -0500",
-      "link": "https://www.forbes.com/sites/giovannimalloy/2026/12/04/the-hidden-half-life-of-college-football-conference-championship-races/",
-      "summary": "Explore how survival analysis reveals when 2026 college football conference championship races narrowed and what a 24-team playoff could mean for competition.",
-      "image": "https://imageio.forbes.com/specials-images/imageserve/6b13839ab68b78c473343674/0x0.jpg"
+      "published": "Sat, 05 Dec 2026 14:43:33 GMT",
+      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQOXdUcVk3QXZjSUQxcDFfV3JGVXR0OC1sQ0VBWTdGSFJHZE11ZVBTU19wOWxTR3IwODBpSTFWMFNIRm5DX2QtcGJHQlhvekpVdGRsZ2QzZnRSWGFHWHIwYTh3NndwelBqeDRPeExYU2xGMkVCSV9vYUFOZGR5ZzAzNVp2VDBvaDZKTFg0cnpUN09EamdLNlRRSzNDODY1M1BrVTQ1dEVqWS1oVTVHRldWMHRBMnZaWlkxdnc?oc=5",
+      "summary": "Elon Musk's father Errol hospitalised in Rome after suspected mini-stroke &nbsp;&nbsp; Reuters",
+      "image": null
     },
     {
-      "title": "Why Nvidia’s CEO says he cut off contact with Alice Huang — and other takeaways from his House testimony",
-      "source": "MarketWatch",
-      "category": "mercati",
-      "published": "Sat, 05 Dec 2026 03:07:00 GMT",
-      "link": "https://www.marketwatch.com/story/jensen-huang-said-i-do-not-recall-more-than-100-times-in-house-testimony-and-other-new-takeaways-3fbb2560?mod=mw_rss_topstories",
-      "summary": "Transcript of closed-door hearing released moments after Nvidia acknowledged delay of a key filing.",
-      "image": "https://images.mktw.net/im-97498503"
+      "title": "Here’s what happened in crypto today",
+      "source": "Cointelegraph",
+      "category": "crypto",
+      "published": "Sat, 05 Dec 2026 14:31:00 +0000",
+      "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "summary": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
+      "image": "https://s3-images.ctmedia.io/media/article-covers/article-covers-110589-what-happened-in-crypto-today.jpg"
     },
     {
-      "title": "You will soon be able to trade stocks almost all day long. What to know about the new 23/5 trading.",
-      "source": "MarketWatch",
+      "title": "Binance announces post-quantum upgrade for blockchain security",
+      "source": "Cointelegraph",
+      "category": "crypto",
+      "published": "Sat, 05 Dec 2026 14:23:00 +0000",
+      "link": "https://cointelegraph.com/news/binance-announces-post-quantum-upgrade-for-blockchain-security?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "summary": "The plan includes a cold-wallet migration and at least $10 million for blockchain security work.",
+      "image": "https://s3-images.ctmedia.io/media/article-covers/2026/11/01M6GEN8GP66RSSXHPQAF0HADV/binance-searchlight.jpg"
+    },
+    {
+      "title": "Stablecoin e rendimenti dei Treasury: 3,5 miliardi, quasi 4 punti base in meno",
+      "source": "The Cryptonomist",
+      "category": "crypto",
+      "published": "Sat, 05 Dec 2026 13:15:27 +0000",
+      "link": "https://cryptonomist.ch/2026/12/05/stablecoin-e-rendimenti-dei-treasury/",
+      "summary": "Stablecoin e rendimenti dei Treasury: secondo uno studio della BIS, gli afflussi consistenti nelle stablecoin riducono i tassi dei T-bill a breve.",
+      "image": "https://cryptonomist.ch/wp-content/uploads/2026/12/stablecoin-impact-treasury-yields-1.webp"
+    },
+    {
+      "title": "Bitcoin down 13.8% at $41,399",
+      "source": "Reuters",
       "category": "mercati",
-      "published": "Sat, 05 Dec 2026 02:02:00 GMT",
-      "link": "https://www.marketwatch.com/story/you-will-soon-be-able-to-trade-stocks-almost-all-day-long-what-to-know-about-the-new-23-5-trading-ed3cc239?mod=mw_rss_topstories",
-      "summary": "Nasdaq, NYSE Arca will add an overnight session that expands trading to 23 hours.",
-      "image": "https://images.mktw.net/im-88911176"
+      "published": "Sat, 05 Dec 2026 13:15:15 GMT",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE41Y2VkSEpJNkhpZ0JOdl9FXzY3QXFaVnpmSmpFM1NUQXVSblo4LWtjWFlWWjdQMnVLLUx0RnZsNHd2V1RXZUVkUUFhSUdWeTNaclktRTdqUE02emJKZlBlVURDdnZXZjNrYVdFR1hxamIyTV9ESFE?oc=5",
+      "summary": "Bitcoin down 13.8% at $41,399 &nbsp;&nbsp; Reuters",
+      "image": null
+    },
+    {
+      "title": "Il nuovo bad debt di Aave è di soli 0,07 dollari nelle versioni V3 e V4",
+      "source": "The Cryptonomist",
+      "category": "crypto",
+      "published": "Sat, 05 Dec 2026 13:15:14 +0000",
+      "link": "https://cryptonomist.ch/2026/12/05/bad-debt-di-aave/",
+      "summary": "Il bad debt di Aave è quasi nullo: 0,07 dollari su V3 e V4 tra il 12 e il 15 novembre 2026, nonostante 41,3 milioni di dollari di liquidazioni.",
+      "image": "https://cryptonomist.ch/wp-content/uploads/2026/12/aave-bad-debt-report-1.webp"
+    },
+    {
+      "title": "Vagueposting Is Fueling AI-Related Encryption Panic",
+      "source": "Wired",
+      "category": "tech",
+      "published": "Sat, 05 Dec 2026 13:00:00 +0000",
+      "link": "https://www.wired.com/story/ai-vagueposting-is-fueling-encryption-panic/",
+      "summary": "Thanks to a week of confusing statements, misleading speculation, and unhelpful silence from major voices in tech, you’d be forgiven for freaking out about rumors that encryption is broken (it’s not).",
+      "image": "https://media.wired.com/photos/6b13160fca0103b386d88fa8/master/pass/Kernel-Panic-Bad-Messaging-AI-Panic-Security.jpg"
+    },
+    {
+      "title": "Scientists Found the Universe’s Oldest ‘Little Red Dot’ Yet. They Still Don’t Know What It Is",
+      "source": "Wired",
+      "category": "tech",
+      "published": "Sat, 05 Dec 2026 12:00:00 +0000",
+      "link": "https://www.wired.com/story/scientists-found-the-universes-oldest-little-red-dot-yet-they-still-dont-know-what-it-is/",
+      "summary": "The James Webb Space Telescope has recorded many of these mysterious spots, and finding the oldest ones might help uncover how these enigmatic cosmic structures came to be.",
+      "image": "https://media.wired.com/photos/6b11ee8d4b3d750af2b3abb7/master/pass/potm2505a%20(1).jpg"
+    },
+    {
+      "title": "Bank of America Investors Privately Question CEO’s Future",
+      "source": "The Wall Street Journal",
+      "category": "mercati",
+      "published": "Sat, 05 Dec 2026 11:56:00 GMT",
+      "link": "https://www.wsj.com/finance/investing/bank-of-america-investors-privately-question-ceos-future-3749ccc0?mod=rss_markets_main",
+      "summary": "Plus, an F-16 jet fighter went down near the Strait of Hormuz and what our columnist learned from years of conversations with Warren Buffett.",
+      "image": "https://images.wsj.net/im-34306471"
     },
     {
       "title": "Bank of America Investors Privately Ask if It’s Time for Brian Moynihan to Go",
@@ -2076,129 +2229,12 @@
       "image": "https://images.wsj.net/im-34306471"
     },
     {
-      "title": "Lessons From Years of Conversation With Warren Buffett",
-      "source": "The Wall Street Journal",
-      "category": "mercati",
-      "published": "Sat, 05 Dec 2026 02:00:00 GMT",
-      "link": "https://www.wsj.com/finance/investing/lessons-from-years-of-conversation-with-warren-buffett-4837a326?mod=rss_markets_main",
-      "summary": "The investing legend seemed even more curious and eager to learn in person.",
-      "image": "https://images.wsj.net/im-16962909"
-    },
-    {
-      "title": "Bitcoin’s drop forces Trump Media to send $25M to cover Blockchain.com margin call: Reuters",
-      "source": "The Block",
-      "category": "crypto",
-      "published": "Sat, 05 Dec 2026 01:48:30 +0000",
-      "link": "https://www.theblock.co/news/business/2026-12-04-trump-media-25-million-margin-call-blockchain-com-bitcoin-loan-450761",
-      "summary": "Trump Media sent $25 million to cover a Blockchain.com margin call on its bitcoin-backed loan, Reuters reported.",
-      "image": "https://www.tbstat.com/cdn-cgi/image/width=1600,height=900,fit=cover,format=jpeg,quality=80/wp/uploads/2026/12/GettyImages-2252063606-scaled.jpg"
-    },
-    {
-      "title": "In new SEC filing, Nvidia faults its own bosses as Huang probe continues",
-      "source": "TechCrunch",
-      "category": "tech",
-      "published": "Sat, 05 Dec 2026 01:29:08 +0000",
-      "link": "https://techcrunch.com/2026/12/04/in-new-sec-filing-nvidia-faults-its-own-bosses-as-huang-probe-continues/",
-      "summary": "Explaining why its quarterly report is late, the company pointed to a problem with the \"tone at the top.\"",
-      "image": "https://techcrunch.com/wp-content/uploads/2026/12/Screenshot-2026-12-03-at-8.48.32-AM.png?resize=1200,796"
-    },
-    {
       "title": "Nvidia Stock Extends Losses as Lawmakers Release Huang’s House Testimony",
       "source": "Barron's",
       "category": "mercati",
       "published": "Sat, 05 Dec 2026 01:27:00 GMT",
       "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNZnFsN3lhUTZaZl85LURtWVgxd3QyM2RXMTdjNTcwbU9hT1NqME96RWdrLXU4cVJLSVFlZ085QUdTSVpia04teGZyeDUxdHhiRzhLNFNNb1VfS01wajVCQlBZZWdKQWpQdVRMczFVNjl3TlFOeTNTQWdTby1rTF9ZTWRkSQ?oc=5",
       "summary": "Nvidia Stock Extends Losses as Lawmakers Release Huang’s House Testimony &nbsp;&nbsp; Barron's",
-      "image": null
-    },
-    {
-      "title": "Insurgents in Pakistan Attack Vast Mining Project, Taking Hostages, Authorities Say",
-      "source": "The New York Times",
-      "category": "mercati",
-      "published": "Sat, 05 Dec 2026 00:28:51 +0000",
-      "link": "https://www.nytimes.com/2026/12/04/world/asia/insurgents-pakistan-balochistan-attack-mine.html",
-      "summary": "Security services in Balochistan province launched a rescue operation after the assault, which underscored the security challenges facing companies operating in the mineral-rich province.",
-      "image": "https://static01.nyt.com/images/2026/12/06/multimedia/06int-pakistan-zwth/06int-pakistan-zwth-mediumSquareAt3X.jpg"
-    },
-    {
-      "title": "OpenAI’s annualized revenue reportedly hovers at $50B",
-      "source": "TechCrunch",
-      "category": "tech",
-      "published": "Sat, 05 Dec 2026 00:14:47 +0000",
-      "link": "https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/",
-      "summary": "Revenue was reportedly stagnant for the quarter, but the company also had a billing issue with its two new frontier models, it said, and ad revenue may be improving.",
-      "image": "https://techcrunch.com/wp-content/uploads/2025/04/GettyImages-2197366846.jpg?resize=1200,800"
-    },
-    {
-      "title": "Cheniere Energy and Roivant Sciences to Join the S&P 500. These Stocks Are Leaving.",
-      "source": "Barron's",
-      "category": "mercati",
-      "published": "Fri, 04 Dec 2026 23:04:00 GMT",
-      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQWlJUUjA4UzNZdlZkQ3NOb09qamp3dFR1NFhKMkM5ckYwX1l0SWNwbEFkQUxOTERlN01UaVVxOEE3MmZrWDg5UGotajRkT2szNTVYOF83SUVmd21zNjdfWnBNX3dXRXJhT09Xb1hqMVZRVXQwRnh2UjdkcGZ0VXJyel8xeXJacmVETE4xZA?oc=5",
-      "summary": "Cheniere Energy and Roivant Sciences to Join the S&amp;P 500. These Stocks Are Leaving. &nbsp;&nbsp; Barron's",
-      "image": null
-    },
-    {
-      "title": "Why Metaplanet might sell Bitcoin to buy back its stock",
-      "source": "Cointelegraph",
-      "category": "crypto",
-      "published": "Fri, 04 Dec 2026 22:46:06 +0000",
-      "link": "https://cointelegraph.com/news/why-metaplanet-might-sell-bitcoin-to-buy-back-its-stock?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "summary": "Buying back discounted shares could leave Metaplanet with fewer coins in its treasury but more Bitcoin behind each remaining share.",
-      "image": "https://s3-images.ctmedia.io/media/article-covers/2026/09/01M2X3YT6NGAV29VGER3AJRNFW/hi-metaplanet-seeks-bitcoin-1.jpg"
-    },
-    {
-      "title": "Here’s what happened in crypto today",
-      "source": "Cointelegraph",
-      "category": "crypto",
-      "published": "Fri, 04 Dec 2026 22:28:34 +0000",
-      "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "summary": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
-      "image": "https://s3-images.ctmedia.io/media/article-covers/article-covers-110589-what-happened-in-crypto-today.jpg"
-    },
-    {
-      "title": "Trump Media Could Get Rekt as Bitcoin Breaches Estimated Loan Liquidation Levels",
-      "source": "Decrypt",
-      "category": "crypto",
-      "published": "Fri, 04 Dec 2026 22:06:02 +0000",
-      "link": "https://decrypt.co/384617/trump-media-could-get-rekt-bitcoin-breaches-estimated-loan-liquidation",
-      "summary": "The Bitcoin index specified in Trump Media’s loan agreement fell below an independently estimated liquidation range.",
-      "image": "https://cdn.decrypt.co/wp-content/uploads/2025/05/trump-decrypt-style-01-gID_7.png"
-    },
-    {
-      "title": "CFTC Draws the Line on Sports Betting Contracts in New Prediction-Market Rule",
-      "source": "Decrypt",
-      "category": "crypto",
-      "published": "Fri, 04 Dec 2026 21:05:03 +0000",
-      "link": "https://decrypt.co/384615/cftc-draws-line-sports-betting-contracts-prediction-market-rule",
-      "summary": "The final rule greenlights bets on game outcomes, scores and season stats as \"unlikely\" to violate its public-interest standard, while flagging player-injury, officiating, in-game prop and youth-sports contracts as likely barred.",
-      "image": "https://cdn.decrypt.co/wp-content/uploads/2026/05/decrypt-style-nfl-football-gID_7.png"
-    },
-    {
-      "title": "Palazzo Chigi non esercita il golden power sull'Opas di Intesa per Mps",
-      "source": "ANSA Economia",
-      "category": "italia",
-      "published": "Fri, 4 Dec 2026 20:25:20 +0100",
-      "link": "https://www.ansa.it/sito/notizie/economia/2026/12/04/palazzo-chigi-non-esercita-il-golden-power-sullopas-di-intesa-per-mps_bd45d297-08b2-4e8e-b918-804f742d9806.html",
-      "summary": "Ottenute tutte le autorizzazione per l'Offerta",
-      "image": null
-    },
-    {
-      "title": "Stellantis: Exor, famiglia Peugeot e Bpifrance confermano la fiducia in Filosa",
-      "source": "ANSA Economia",
-      "category": "italia",
-      "published": "Fri, 4 Dec 2026 20:24:18 +0100",
-      "link": "https://www.ansa.it/sito/notizie/economia/2026/12/04/stellantis-exor-famiglia-peugeot-e-bpifrance-confermano-la-fiducia-in-filosa_2af98f5c-704c-4791-ae96-8fba763c6ef6.html",
-      "summary": "Robert Peugeot a Bloomberg, 'ha mandato chiaro: ripristinare le performance dell'azienda'",
-      "image": null
-    },
-    {
-      "title": "Carl Icahn's firm hits record low after report bondholders hire advisers amid debt selloff",
-      "source": "Reuters",
-      "category": "mercati",
-      "published": "Fri, 04 Dec 2026 18:45:43 GMT",
-      "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNakJQSDRrZDN1WnZkYnZtRnVkcXBaNUV5d3ZQMnM4R3VLQVU2cE1aYzZHTmJJdTBWdEEtdEg5Q1hWRS1Qcy02aTlsVWRHOUswR1lSa0ZjRVBfSGZlUVRCSkVwQnhJeFE4Tk9meGZTOTcxUjJwQ1N6UmJlT3p6UXVtVHVEWlRwRllOazZUSVlOME92QVdiWVpqeEF5Y094V2pNQjJQWW80VVM3dm1XYUxLbUsxMW9BTDREWmRlcHlCMHNqNEgtYUdvdQ?oc=5",
-      "summary": "Carl Icahn's firm hits record low after report bondholders hire advisers amid debt selloff &nbsp;&nbsp; Reuters",
       "image": null
     },
     {
@@ -2218,42 +2254,6 @@
       "link": "https://www.wallstreetitalia.com/eni-main-partner-di-art-is-light-al-gazometro-di-roma-torna-il-luxometro-dopo-ventanni/",
       "summary": "Dal 4 dicembre 2026 al 9 gennaio 2027 il Gazometro Ostiense ospita la manifestazione di arte contemporanea sostenuta da Eni. Torna il Luxometro di Angelo Bonello, a vent'anni dalla prima apparizione.",
       "image": null
-    },
-    {
-      "title": "OpenSea vuole mostrare le probabilità dei pacchetti di carte prima di pagare",
-      "source": "The Cryptonomist",
-      "category": "crypto",
-      "published": "Fri, 04 Dec 2026 17:14:39 +0000",
-      "link": "https://cryptonomist.ch/2026/12/04/pacchetti-di-carte-opensea/",
-      "summary": "OpenSea prevede pacchetti di carte OpenSea con probabilità visibili prima dell'acquisto per utenti e collezionisti. Scopri di più sulla funzione.",
-      "image": "https://cryptonomist.ch/wp-content/uploads/2026/12/opensea-card-pack-openings-1.webp"
-    },
-    {
-      "title": "Oracle's five-year CDS widens to new peak, bond yield hits record high",
-      "source": "Reuters",
-      "category": "mercati",
-      "published": "Fri, 04 Dec 2026 16:21:06 GMT",
-      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNbzdNcFBMNno0ZmI5OU5lWXNKNm5ZeTRMZjFfbWRsM2h0UWpFeW9wZ25kUzlFdmwyTzU0Y0hFQUZTLUpaY0dGNFNocWtQcmVBNXNIMVhtanJYcDlEa0VvdHI5WEJXeVVBRXp1UXBiVnZDQlZiX2twUXNfMzRJeDV0dEs5Ti1iM2dxZEtDbkVBbTBFTXJXZndRVmJlN05tT1AtZmJDc2tRUTM2YXlkU0pr?oc=5",
-      "summary": "Oracle's five-year CDS widens to new peak, bond yield hits record high &nbsp;&nbsp; Reuters",
-      "image": null
-    },
-    {
-      "title": "Jensen Huang’s Testimony Was an Embarrassment",
-      "source": "Wired",
-      "category": "tech",
-      "published": "Fri, 04 Dec 2026 16:00:00 +0000",
-      "link": "https://www.wired.com/story/jensen-huangs-testimony-was-an-embarrassment/",
-      "summary": "The reinstated Nvidia CEO came across as unrepentant, testy, and naive in congressional hearings this week. It’s time for him to go.",
-      "image": "https://media.wired.com/photos/6b11ead77e9470a00ed37db4/master/pass/Backchannel-Jensen-Testifies-2307466435-Business.jpg"
-    },
-    {
-      "title": "Le azioni Nvidia scendono dell’8,99% a 137,03 dollari, sotto tutte e tre le EMA giornaliere",
-      "source": "The Cryptonomist",
-      "category": "crypto",
-      "published": "Fri, 04 Dec 2026 15:33:52 +0000",
-      "link": "https://cryptonomist.ch/2026/12/04/nvidia-azioni-trading-rsi14/",
-      "summary": "Le azioni Nvidia (NVDA) mantengono un'impostazione ribassista sul grafico giornaliero, sotto tutte le principali medie mobili, con RSI in ipervenduto.",
-      "image": "https://cryptonomist.ch/wp-content/uploads/2026/12/NVDA-stock.webp"
     },
     {
       "title": "Usa, occupazione in calo a novembre: persi 6mila posti, disoccupazione al 4%",
@@ -2301,46 +2301,46 @@
       "image": "http://i2.cdn.turner.com/money/dam/assets/170203124414-apple-iphone-120x90.jpg"
     },
     {
-      "title": "Author Correction: Delayed electron–hole recombination in a pseudo-direct semiconductor",
+      "title": "OpenAI claims another maths breakthrough as Poincaré conjecture falls to AI",
       "source": "Nature",
       "category": "scienza",
       "published": "",
-      "link": "https://www.nature.com/articles/s41586-026-11503-6",
-      "summary": "Nature, Published online: 04 December 2026; doi:10.1038/s41586-026-11503-6 Author Correction: Delayed electron–hole recombination in a pseudo-direct semiconductor",
+      "link": "https://www.nature.com/articles/d41586-026-03994-0",
+      "summary": "Nature, Published online: 05 December 2026; doi:10.1038/d41586-026-03994-0 OpenAI says an AI model has overturned a longstanding conjecture in topology, closing a century-old saga if the results are verified.",
       "image": null
     }
   ],
-  "generated_at": "2026-12-05 08:19:17",
+  "generated_at": "2026-12-05 21:17:30",
   "markets_brief": {
     "items": [
       {
-        "title": "China has the world’s highest carbon emissions. It’s also the world's biggest exporter of green technology — by miles",
-        "source": "CNBC",
-        "link": "https://www.cnbc.com/2026/12/05/china-clean-tech-exports-carbon-emissions.html"
+        "title": "US military executes Fort Hood murderer by firing squad",
+        "source": "Financial Times",
+        "link": "https://www.ft.com/content/fe164c14-9148-4130-9ea6-9719554296f6?syn-25a6b1a6=1"
       },
       {
-        "title": "'Granny core' is the hobby economy's hottest new trend as 'funflation' bites",
-        "source": "CNBC",
-        "link": "https://www.cnbc.com/2026/12/05/funflation-hobby-granny-core-gen-z.html"
-      },
-      {
-        "title": "Oil Firm With Indian Roots Is Quietly Building a Nigerian Empire",
+        "title": "Big Tech’s Borrowing Slowdown Offers Relief to US Bond Investors",
         "source": "Bloomberg",
-        "link": "https://www.bloomberg.com/news/articles/2026-12-05/oil-firm-with-indian-roots-is-quietly-building-a-nigerian-empire"
+        "link": "https://www.bloomberg.com/news/articles/2026-12-05/in-ai-tug-of-war-us-bond-investors-gain-ground-credit-weekly"
       },
       {
-        "title": "NFL Week 13 Sunday Night Football Best Player Props—Steelers Vs. Texans",
-        "source": "Forbes",
-        "link": "https://www.forbes.com/sites/joshshepardson/2026/12/05/nfl-week-13-sunday-night-football-best-player-props-steelers-vs-texans/"
+        "title": "I have a $700,000 investment account. My adviser wants me to sell my mutual funds and start tax-loss harvesting. Is that wise?",
+        "source": "MarketWatch",
+        "link": "https://www.marketwatch.com/story/i-have-a-700-000-investment-account-my-adviser-wants-me-to-sell-my-mutual-funds-and-start-tax-loss-harvesting-is-that-wise-16ee8191?mod=mw_rss_topstories"
       },
       {
-        "title": "Sympathy and Indignation in China After Huang’s Grilling in Congress",
+        "title": "Skydance Has a New Co-C.E.O. Some Call Him the Terminator.",
         "source": "The New York Times",
-        "link": "https://www.nytimes.com/2026/12/05/world/asia/sympathy-china-huang-congress.html"
+        "link": "https://www.nytimes.com/2026/12/05/business/media/ynon-kreiz-skydance.html"
+      },
+      {
+        "title": "Former Army Maj. Nidal Hasan executed by firing squad at Fort Hood, where he killed 13 people",
+        "source": "CNBC",
+        "link": "https://www.cnbc.com/2026/12/05/nidal-hasan-executed-firing-squad-fort-hood.html"
       }
     ],
-    "prose_html": "<p>La Cina si trova in un paradosso energetico mentre il maggior emettitore di carbonio al mondo domina contemporaneamente le esportazioni globali di tecnologie verdi in modo significativo, evidenziando la tensione tra le emissioni e la leadership nel settore delle tecnologie pulite. Nel frattempo, il comportamento dei consumatori sta cambiando poiché il &quot;granny core&quot; emerge come il trend più caldo dell&#x27;economia hobbistica, spinto dalle pressioni della funflation che stanno ridisegnando il modo in cui le persone spendono il reddito discrezionale. Nei mercati energetici, una società petrolifera con radici indiane sta espandendosi aggressivamente in Nigeria, segnalando un rinnovato interesse per le infrastrutture energetiche africane.</p>",
-    "prose_html_en": "<p>China&#x27;s energy paradox deepens as the world&#x27;s largest carbon emitter simultaneously dominates global green technology exports by a significant margin, underscoring the tension between emissions output and clean-tech leadership. Meanwhile, consumer behavior is shifting as &quot;granny core&quot; emerges as the hobby economy&#x27;s hottest trend, driven by funflation pressures that are reshaping how people spend discretionary income. In energy markets, an Indian-rooted oil firm is expanding aggressively into Nigeria, signaling renewed interest in African energy infrastructure.</p>"
+    "prose_html": "<p>La spesa in conto capitale dei Big Tech si sta raffreddando, alleviando la pressione sui mercati obbligazionari americani mentre la domanda di prestiti dal settore rallenta. Nel frattempo, i gestori di portafoglio stanno riconsiderando le strategie fiscali, con i consulenti che raccomandano passaggi verso il tax-loss harvesting per ottimizzare i rendimenti al netto delle tasse in mercati volatili.</p>",
+    "prose_html_en": "<p>Big Tech&#x27;s capital spending is cooling, easing pressure on US bond markets as borrowing demand from the sector slows. Meanwhile, portfolio managers are reassessing tax strategies, with advisers recommending shifts toward tax-loss harvesting to optimize after-tax returns in volatile markets.</p>"
   },
   "live_close_movers": {
     "captured_at": "2026-12-04T21:15:39Z",

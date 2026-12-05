@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-05T07:19:44Z",
+  "updated": "2026-12-05T20:17:53Z",
   "session_date": "2026-12-04",
   "universe": 556,
   "up": {
-    "count": 291,
+    "count": 296,
     "by_length": {
-      "1": 156,
-      "2": 46,
-      "3": 63,
-      "4": 18,
+      "1": 162,
+      "2": 45,
+      "3": 60,
+      "4": 21,
       "5": 3,
-      "6": 1,
+      "7": 1,
       "8+": 4
     },
     "top": [
@@ -57,8 +57,8 @@
         "indices": [
           "ftsemib"
         ],
-        "days": 6,
-        "cum_pct": 13.09
+        "days": 7,
+        "cum_pct": 13.64
       },
       {
         "symbol": "CBOE",
@@ -86,6 +86,15 @@
         ],
         "days": 5,
         "cum_pct": 3.63
+      },
+      {
+        "symbol": "FCT.MI",
+        "name": "Fincantieri",
+        "indices": [
+          "ftsemib"
+        ],
+        "days": 4,
+        "cum_pct": 8.77
       },
       {
         "symbol": "NEM",
@@ -141,26 +150,17 @@
         ],
         "days": 4,
         "cum_pct": 6.56
-      },
-      {
-        "symbol": "STZ",
-        "name": "Constellation Brands",
-        "indices": [
-          "sp500"
-        ],
-        "days": 4,
-        "cum_pct": 5.7
       }
     ]
   },
   "down": {
-    "count": 263,
+    "count": 259,
     "by_length": {
-      "1": 165,
-      "2": 62,
-      "3": 23,
-      "4": 2,
-      "5": 10,
+      "1": 147,
+      "2": 74,
+      "3": 25,
+      "4": 1,
+      "5": 11,
       "6": 1
     },
     "top": [
@@ -268,6 +268,15 @@
         "cum_pct": -3.53
       },
       {
+        "symbol": "FBK.MI",
+        "name": "FinecoBank",
+        "indices": [
+          "ftsemib"
+        ],
+        "days": -5,
+        "cum_pct": -2.89
+      },
+      {
         "symbol": "NFLX",
         "name": "Netflix",
         "indices": [
@@ -276,15 +285,6 @@
         ],
         "days": -4,
         "cum_pct": -5.85
-      },
-      {
-        "symbol": "FBK.MI",
-        "name": "FinecoBank",
-        "indices": [
-          "ftsemib"
-        ],
-        "days": -4,
-        "cum_pct": -2.07
       },
       {
         "symbol": "MSTR",
@@ -307,6 +307,6 @@
     ]
   },
   "flat": {
-    "count": 2
+    "count": 1
   }
 }
