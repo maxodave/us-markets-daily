@@ -1,30 +1,30 @@
 {
-  "updated": "2026-12-07T16:09:06Z",
+  "updated": "2026-12-07T16:32:49Z",
   "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": -0.92,
-      "last": 7229.65
+      "pct": -1.08,
+      "last": 7218.6
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": -1.56,
-      "last": 26475.15
+      "pct": -1.75,
+      "last": 26425.97
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": -0.47,
-      "last": 50528.2
+      "pct": -0.57,
+      "last": 50478.41
     },
     {
       "key": "ftsemib",
       "label": "FTSE MIB",
-      "pct": 0.05,
-      "last": 49921.99
+      "pct": -0.12,
+      "last": 49834.61
     }
   ],
   "movers": {
@@ -32,104 +32,104 @@
       {
         "symbol": "MOD",
         "name": "Modexus Solutions, Inc.",
-        "pct": 33.89
+        "pct": 36.94
       },
       {
         "symbol": "SM",
         "name": "SM Energy Company",
-        "pct": 9.81
-      },
-      {
-        "symbol": "SHOP",
-        "name": "Shopify Inc. - Class A Subordinate Voting Sh",
-        "pct": 9.63
+        "pct": 8.75
       },
       {
         "symbol": "BLSH",
         "name": "Bullish",
-        "pct": 7.89
+        "pct": 7.94
       },
       {
-        "symbol": "ATEN",
-        "name": "A10 Networks, Inc.",
-        "pct": 7.36
-      },
-      {
-        "symbol": "VSXY",
-        "name": "Victorias Secret & Co.",
-        "pct": 7.13
+        "symbol": "SHOP",
+        "name": "Shopify Inc. - Class A Subordinate Voting Sh",
+        "pct": 7.48
       },
       {
         "symbol": "COIN",
         "name": "Coinbase Global, Inc.",
-        "pct": 6.44
+        "pct": 7.1
+      },
+      {
+        "symbol": "ATEN",
+        "name": "A10 Networks, Inc.",
+        "pct": 7.1
+      },
+      {
+        "symbol": "VSXY",
+        "name": "Victorias Secret & Co.",
+        "pct": 6.58
       },
       {
         "symbol": "FIGR",
         "name": "Figure Technology Solutions, Inc.",
-        "pct": 6.17
+        "pct": 6.26
       },
       {
         "symbol": "RBLX",
         "name": "Roblox Corporation",
-        "pct": 6.16
+        "pct": 6.08
       },
       {
-        "symbol": "AAON",
-        "name": "AAON, Inc.",
-        "pct": 5.88
+        "symbol": "VXX",
+        "name": "iPath Series B S&P 500 VIX Short-Term Future",
+        "pct": 5.48
       }
     ],
     "losers": [
       {
         "symbol": "GOVX",
         "name": "GeoVax Labs, Inc.",
-        "pct": -50.41
+        "pct": -49.58
       },
       {
         "symbol": "CHPT",
         "name": "ChargePoint Holdings, Inc.",
-        "pct": -17.98
+        "pct": -18.09
       },
       {
         "symbol": "ARQQ",
         "name": "Arqit Quantum Inc.",
-        "pct": -16.22
+        "pct": -13.88
       },
       {
         "symbol": "SNDK",
         "name": "Sandisk Corporation",
-        "pct": -11.61
-      },
-      {
-        "symbol": "MWH",
-        "name": "SOLV Energy, Inc.",
-        "pct": -10.84
-      },
-      {
-        "symbol": "TSLA",
-        "name": "Tesla, Inc.",
-        "pct": -10.82
-      },
-      {
-        "symbol": "AI",
-        "name": "C3.ai, Inc.",
-        "pct": -10.18
+        "pct": -12.13
       },
       {
         "symbol": "USAR",
         "name": "USA Rare Earth, Inc.",
-        "pct": -9.87
+        "pct": -11.23
+      },
+      {
+        "symbol": "AI",
+        "name": "C3.ai, Inc.",
+        "pct": -10.83
       },
       {
         "symbol": "XE",
         "name": "X-Energy, Inc.",
-        "pct": -9.61
+        "pct": -10.69
       },
       {
-        "symbol": "SEI",
-        "name": "Solaris Energy Infrastructure, Inc.",
-        "pct": -9.26
+        "symbol": "MWH",
+        "name": "SOLV Energy, Inc.",
+        "pct": -10.43
+      },
+      {
+        "symbol": "TSLA",
+        "name": "Tesla, Inc.",
+        "pct": -10.36
+      },
+      {
+        "symbol": "LEU",
+        "name": "Centrus Energy Corp.",
+        "pct": -10.23
       }
     ],
     "universe": 1246
