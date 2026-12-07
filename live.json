@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04T21:15:39Z",
+  "updated": "2026-12-07T14:01:07Z",
   "market_open": false,
   "indices": [
     {
@@ -23,12 +23,32 @@
     {
       "key": "ftsemib",
       "label": "FTSE MIB",
-      "pct": -0.4,
-      "last": 49893.28
+      "pct": -0.25,
+      "last": 49771.3
     }
   ],
   "movers": {
     "gainers": [
+      {
+        "symbol": "JAGX",
+        "name": "Jaguar Health, Inc.",
+        "pct": 61.52
+      },
+      {
+        "symbol": "GOVX",
+        "name": "GeoVax Labs, Inc.",
+        "pct": 53.6
+      },
+      {
+        "symbol": "ATRC",
+        "name": "AtriCure, Inc.",
+        "pct": 23.89
+      },
+      {
+        "symbol": "BYND",
+        "name": "Beyond Meat, Inc.",
+        "pct": 22.31
+      },
       {
         "symbol": "S",
         "name": "SentinelOne, Inc.",
@@ -38,6 +58,11 @@
         "symbol": "DOCU",
         "name": "DocuSign, Inc.",
         "pct": 15.07
+      },
+      {
+        "symbol": "CHPT",
+        "name": "ChargePoint Holdings, Inc.",
+        "pct": 11.37
       },
       {
         "symbol": "VSXY",
@@ -53,48 +78,18 @@
         "symbol": "TTAN",
         "name": "ServiceTitan, Inc.",
         "pct": 8.08
-      },
-      {
-        "symbol": "BBW",
-        "name": "Build-A-Bear Workshop, Inc.",
-        "pct": 7.41
-      },
-      {
-        "symbol": "VXX",
-        "name": "iPath Series B S&P 500 VIX Short-Term Future",
-        "pct": 7.37
-      },
-      {
-        "symbol": "AKAM",
-        "name": "Akamai Technologies, Inc.",
-        "pct": 7.28
-      },
-      {
-        "symbol": "ULTA",
-        "name": "Ulta Beauty, Inc.",
-        "pct": 5.88
-      },
-      {
-        "symbol": "F",
-        "name": "Ford Motor Company",
-        "pct": 5.83
       }
     ],
     "losers": [
       {
-        "symbol": "RETO",
-        "name": "ReTo Eco-Solutions, Inc. - Class A Shares",
-        "pct": -96.07
+        "symbol": "FRHC",
+        "name": "Freedom Holding Corp.",
+        "pct": -25.4
       },
       {
         "symbol": "CBRS",
         "name": "Cerebras Systems Inc.",
         "pct": -17.71
-      },
-      {
-        "symbol": "UMAC",
-        "name": "Unusual Machines, Inc.",
-        "pct": -16.52
       },
       {
         "symbol": "WULF",
@@ -114,7 +109,7 @@
       {
         "symbol": "MARA",
         "name": "MARA Holdings, Inc.",
-        "pct": -12.8
+        "pct": -12.71
       },
       {
         "symbol": "CRWV",
@@ -130,8 +125,13 @@
         "symbol": "ASST",
         "name": "Strive, Inc.",
         "pct": -11.81
+      },
+      {
+        "symbol": "NBIS",
+        "name": "Nebius Group N.V.",
+        "pct": -11.49
       }
     ],
-    "universe": 1307
+    "universe": 1246
   }
 }
