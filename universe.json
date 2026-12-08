@@ -1,15 +1,16 @@
 {
-  "generated_at": "2026-12-04",
+  "generated_at": "2026-12-07",
   "guardiano": {
-    "controllato_alle": "2026-12-07T02:48:24Z",
-    "ora_new_york": "Sun 06 21:48",
+    "controllato_alle": "2026-12-08T07:15:18Z",
+    "ora_new_york": "Tue 08 02:15",
     "date_storia": {
-      "2026-12-04": 556
+      "2026-12-07": 518,
+      "2026-12-04": 40
     },
-    "riferimento": "2026-12-04",
+    "riferimento": "2026-12-07",
     "azione": "coincide",
     "riparati": 0,
-    "seduta": "2026-12-04"
+    "seduta": "2026-12-07"
   },
   "companies": [
     {
@@ -69,14 +70,6 @@
       "indices": [
         "sp500",
         "nasdaq100"
-      ]
-    },
-    {
-      "yf_symbol": "AES",
-      "symbol": "AES",
-      "name": "AES Corporation",
-      "indices": [
-        "sp500"
       ]
     },
     {
@@ -526,14 +519,6 @@
       "yf_symbol": "BBY",
       "symbol": "BBY",
       "name": "Best Buy",
-      "indices": [
-        "sp500"
-      ]
-    },
-    {
-      "yf_symbol": "TECH",
-      "symbol": "TECH",
-      "name": "Bio-Techne",
       "indices": [
         "sp500"
       ]
@@ -3258,6 +3243,14 @@
       ]
     },
     {
+      "yf_symbol": "RKT",
+      "symbol": "RKT",
+      "name": "Rocket Companies",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
       "yf_symbol": "ROK",
       "symbol": "ROK",
       "name": "Rockwell Automation",
@@ -3370,6 +3363,14 @@
       "yf_symbol": "NOW",
       "symbol": "NOW",
       "name": "ServiceNow",
+      "indices": [
+        "sp500"
+      ]
+    },
+    {
+      "yf_symbol": "SN",
+      "symbol": "SN",
+      "name": "SharkNinja",
       "indices": [
         "sp500"
       ]

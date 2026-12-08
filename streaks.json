@@ -1,55 +1,28 @@
 {
-  "updated": "2026-12-07T02:52:31Z",
-  "session_date": "2026-12-04",
-  "universe": 556,
+  "updated": "2026-12-08T07:21:46Z",
+  "session_date": "2026-12-07",
+  "universe": 558,
   "up": {
-    "count": 296,
+    "count": 156,
     "by_length": {
-      "1": 162,
-      "2": 45,
-      "3": 60,
-      "4": 21,
-      "5": 3,
+      "1": 57,
+      "2": 64,
+      "3": 12,
+      "4": 14,
+      "5": 6,
+      "6": 1,
       "7": 1,
-      "8+": 4
+      "8+": 1
     },
     "top": [
-      {
-        "symbol": "FTNT",
-        "name": "Fortinet",
-        "indices": [
-          "sp500",
-          "nasdaq100"
-        ],
-        "days": 9,
-        "cum_pct": 43.1
-      },
       {
         "symbol": "TKO",
         "name": "TKO Group Holdings",
         "indices": [
           "sp500"
         ],
-        "days": 9,
-        "cum_pct": 17.07
-      },
-      {
-        "symbol": "GWW",
-        "name": "W. W. Grainger",
-        "indices": [
-          "sp500"
-        ],
-        "days": 9,
-        "cum_pct": 9.08
-      },
-      {
-        "symbol": "RTX",
-        "name": "RTX Corporation",
-        "indices": [
-          "sp500"
-        ],
-        "days": 9,
-        "cum_pct": 8.46
+        "days": 10,
+        "cum_pct": 18.14
       },
       {
         "symbol": "LDO.MI",
@@ -66,26 +39,64 @@
         "indices": [
           "sp500"
         ],
-        "days": 5,
-        "cum_pct": 5.73
+        "days": 6,
+        "cum_pct": 9.23
       },
       {
-        "symbol": "CNP",
-        "name": "CenterPoint Energy",
+        "symbol": "SN",
+        "name": "SharkNinja",
         "indices": [
           "sp500"
         ],
         "days": 5,
-        "cum_pct": 4.23
+        "cum_pct": 12.1
       },
       {
-        "symbol": "FTV",
-        "name": "Fortive",
+        "symbol": "CDW",
+        "name": "CDW Corporation",
         "indices": [
           "sp500"
         ],
         "days": 5,
-        "cum_pct": 3.63
+        "cum_pct": 8.21
+      },
+      {
+        "symbol": "REGN",
+        "name": "Regeneron Pharmaceuticals",
+        "indices": [
+          "sp500",
+          "nasdaq100"
+        ],
+        "days": 5,
+        "cum_pct": 6.77
+      },
+      {
+        "symbol": "MNST",
+        "name": "Monster Beverage",
+        "indices": [
+          "sp500",
+          "nasdaq100"
+        ],
+        "days": 5,
+        "cum_pct": 6.66
+      },
+      {
+        "symbol": "NWS",
+        "name": "News Corp (Class B)",
+        "indices": [
+          "sp500"
+        ],
+        "days": 5,
+        "cum_pct": 5.1
+      },
+      {
+        "symbol": "HST",
+        "name": "Host Hotels & Resorts",
+        "indices": [
+          "sp500"
+        ],
+        "days": 5,
+        "cum_pct": 3.69
       },
       {
         "symbol": "FCT.MI",
@@ -97,99 +108,72 @@
         "cum_pct": 8.77
       },
       {
-        "symbol": "NEM",
-        "name": "Newmont",
-        "indices": [
-          "sp500"
-        ],
-        "days": 4,
-        "cum_pct": 8.4
-      },
-      {
-        "symbol": "CDW",
-        "name": "CDW Corporation",
-        "indices": [
-          "sp500"
-        ],
-        "days": 4,
-        "cum_pct": 8.18
-      },
-      {
-        "symbol": "BF.B",
-        "name": "Brown–Forman",
-        "indices": [
-          "sp500"
-        ],
-        "days": 4,
-        "cum_pct": 7.56
-      },
-      {
-        "symbol": "J",
-        "name": "Jacobs Solutions",
-        "indices": [
-          "sp500"
-        ],
-        "days": 4,
-        "cum_pct": 7.45
-      },
-      {
-        "symbol": "FCX",
-        "name": "Freeport-McMoRan",
-        "indices": [
-          "sp500"
-        ],
-        "days": 4,
-        "cum_pct": 6.61
-      },
-      {
-        "symbol": "MNST",
-        "name": "Monster Beverage",
+        "symbol": "AXON",
+        "name": "Axon Enterprise",
         "indices": [
           "sp500",
           "nasdaq100"
         ],
         "days": 4,
-        "cum_pct": 6.56
+        "cum_pct": 8.26
+      },
+      {
+        "symbol": "KR",
+        "name": "Kroger",
+        "indices": [
+          "sp500"
+        ],
+        "days": 4,
+        "cum_pct": 6.05
+      },
+      {
+        "symbol": "VTRS",
+        "name": "Viatris",
+        "indices": [
+          "sp500"
+        ],
+        "days": 4,
+        "cum_pct": 5.51
+      },
+      {
+        "symbol": "CPR.MI",
+        "name": "Campari",
+        "indices": [
+          "ftsemib"
+        ],
+        "days": 4,
+        "cum_pct": 5.47
+      },
+      {
+        "symbol": "CCEP",
+        "name": "Coca-Cola Europacific Partners",
+        "indices": [
+          "nasdaq100"
+        ],
+        "days": 4,
+        "cum_pct": 5.41
       }
     ]
   },
   "down": {
-    "count": 259,
+    "count": 398,
     "by_length": {
-      "1": 147,
-      "2": 74,
-      "3": 25,
-      "4": 1,
-      "5": 11,
-      "6": 1
+      "1": 195,
+      "2": 141,
+      "3": 44,
+      "4": 12,
+      "5": 1,
+      "6": 5
     },
     "top": [
       {
-        "symbol": "AZO",
-        "name": "AutoZone",
+        "symbol": "DECK",
+        "name": "Deckers Brands",
         "indices": [
           "sp500"
         ],
         "days": -6,
-        "cum_pct": -7.59
-      },
-      {
-        "symbol": "FISV",
-        "name": "Fiserv",
-        "indices": [
-          "sp500"
-        ],
-        "days": -5,
-        "cum_pct": -12.16
-      },
-      {
-        "symbol": "NOW",
-        "name": "ServiceNow",
-        "indices": [
-          "sp500"
-        ],
-        "days": -5,
-        "cum_pct": -8.99
+        "cum_pct": -12.59
       },
       {
         "symbol": "ROST",
@@ -198,8 +182,17 @@
           "sp500",
           "nasdaq100"
         ],
-        "days": -5,
-        "cum_pct": -8.55
+        "days": -6,
+        "cum_pct": -12.24
+      },
+      {
+        "symbol": "NOW",
+        "name": "ServiceNow",
+        "indices": [
+          "sp500"
+        ],
+        "days": -6,
+        "cum_pct": -10.03
       },
       {
         "symbol": "FICO",
@@ -207,36 +200,8 @@
         "indices": [
           "sp500"
         ],
-        "days": -5,
-        "cum_pct": -7.78
-      },
-      {
-        "symbol": "DECK",
-        "name": "Deckers Brands",
-        "indices": [
-          "sp500"
-        ],
-        "days": -5,
-        "cum_pct": -7.63
-      },
-      {
-        "symbol": "ALGN",
-        "name": "Align Technology",
-        "indices": [
-          "sp500"
-        ],
-        "days": -5,
-        "cum_pct": -6.68
-      },
-      {
-        "symbol": "CMCSA",
-        "name": "Comcast",
-        "indices": [
-          "sp500",
-          "nasdaq100"
-        ],
-        "days": -5,
-        "cum_pct": -6.25
+        "days": -6,
+        "cum_pct": -7.81
       },
       {
         "symbol": "HBAN",
@@ -244,28 +209,8 @@
         "indices": [
           "sp500"
         ],
-        "days": -5,
-        "cum_pct": -4.92
-      },
-      {
-        "symbol": "SCHW",
-        "name": "Charles Schwab Corporation",
-        "indices": [
-          "sp500"
-        ],
-        "days": -5,
-        "cum_pct": -4.43
-      },
-      {
-        "symbol": "AAPL",
-        "name": "Apple Inc.",
-        "indices": [
-          "sp500",
-          "dow",
-          "nasdaq100"
-        ],
-        "days": -5,
-        "cum_pct": -3.53
+        "days": -6,
+        "cum_pct": -6.52
       },
       {
         "symbol": "FBK.MI",
@@ -277,36 +222,95 @@
         "cum_pct": -2.89
       },
       {
-        "symbol": "NFLX",
-        "name": "Netflix",
+        "symbol": "NVDA",
+        "name": "Nvidia",
+        "indices": [
+          "sp500",
+          "dow",
+          "nasdaq100"
+        ],
+        "days": -4,
+        "cum_pct": -16.47
+      },
+      {
+        "symbol": "SNPS",
+        "name": "Synopsys",
         "indices": [
           "sp500",
           "nasdaq100"
         ],
         "days": -4,
-        "cum_pct": -5.85
+        "cum_pct": -8.26
       },
       {
-        "symbol": "MSTR",
-        "name": "MicroStrategy",
+        "symbol": "CRM",
+        "name": "Salesforce",
+        "indices": [
+          "sp500",
+          "dow"
+        ],
+        "days": -4,
+        "cum_pct": -7.34
+      },
+      {
+        "symbol": "CDNS",
+        "name": "Cadence Design Systems",
+        "indices": [
+          "sp500",
+          "nasdaq100"
+        ],
+        "days": -4,
+        "cum_pct": -7.05
+      },
+      {
+        "symbol": "GS",
+        "name": "Goldman Sachs",
+        "indices": [
+          "sp500",
+          "dow"
+        ],
+        "days": -4,
+        "cum_pct": -5.6
+      },
+      {
+        "symbol": "MELI",
+        "name": "Mercado Libre",
         "indices": [
           "nasdaq100"
         ],
-        "days": -3,
-        "cum_pct": -24.58
+        "days": -4,
+        "cum_pct": -5.41
       },
       {
-        "symbol": "COIN",
-        "name": "Coinbase",
+        "symbol": "BNY",
+        "name": "BNY Mellon",
         "indices": [
           "sp500"
         ],
-        "days": -3,
-        "cum_pct": -16.67
+        "days": -4,
+        "cum_pct": -4.87
+      },
+      {
+        "symbol": "EXE",
+        "name": "Expand Energy",
+        "indices": [
+          "sp500"
+        ],
+        "days": -4,
+        "cum_pct": -4.83
+      },
+      {
+        "symbol": "ADM",
+        "name": "Archer Daniels Midland",
+        "indices": [
+          "sp500"
+        ],
+        "days": -4,
+        "cum_pct": -4.57
       }
     ]
   },
   "flat": {
-    "count": 1
+    "count": 4
   }
 }
