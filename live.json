@@ -1,137 +1,137 @@
 {
-  "updated": "2026-12-07T21:20:34Z",
-  "market_open": false,
+  "updated": "2026-12-09T19:15:39Z",
+  "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": -1.02,
-      "last": 7222.54
+      "pct": -0.83,
+      "last": 7196.61
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": -1.64,
-      "last": 26454.18
+      "pct": -0.41,
+      "last": 26583.18
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": -0.68,
-      "last": 50420.61
+      "pct": -0.84,
+      "last": 50309.04
     },
     {
       "key": "ftsemib",
       "label": "FTSE MIB",
-      "pct": -0.27,
-      "last": 49763.33
+      "pct": 1.41,
+      "last": 50452.52
     }
   ],
   "movers": {
     "gainers": [
       {
+        "symbol": "AVAV",
+        "name": "AeroVironment, Inc.",
+        "pct": 31.34
+      },
+      {
+        "symbol": "CHWY",
+        "name": "Chewy, Inc.",
+        "pct": 28.25
+      },
+      {
         "symbol": "MOD",
         "name": "Modexus Solutions, Inc.",
-        "pct": 32.59
+        "pct": 23.18
       },
       {
-        "symbol": "BLSH",
-        "name": "Bullish",
-        "pct": 14.17
+        "symbol": "DNTH",
+        "name": "Dianthus Therapeutics, Inc.",
+        "pct": 17.26
       },
       {
-        "symbol": "FRHC",
-        "name": "Freedom Holding Corp.",
-        "pct": 9.17
+        "symbol": "NAVN",
+        "name": "Navan, Inc.",
+        "pct": 15.69
       },
       {
-        "symbol": "RBLX",
-        "name": "Roblox Corporation",
-        "pct": 7.97
+        "symbol": "KRMN",
+        "name": "Karman Holdings Inc.",
+        "pct": 10.13
       },
       {
-        "symbol": "COIN",
-        "name": "Coinbase Global, Inc.",
-        "pct": 7.92
+        "symbol": "PURR",
+        "name": "Hyperliquid Strategies Inc",
+        "pct": 9.76
       },
       {
-        "symbol": "MAT",
-        "name": "Mattel, Inc.",
-        "pct": 7.41
+        "symbol": "MU",
+        "name": "Micron Technology, Inc.",
+        "pct": 9.75
       },
       {
-        "symbol": "SM",
-        "name": "SM Energy Company",
-        "pct": 7.23
+        "symbol": "VKTX",
+        "name": "Viking Therapeutics, Inc.",
+        "pct": 9.58
       },
       {
-        "symbol": "CHTR",
-        "name": "Charter Communications, Inc.",
-        "pct": 6.47
-      },
-      {
-        "symbol": "IRTC",
-        "name": "iRhythm Holdings, Inc.",
-        "pct": 6.47
-      },
-      {
-        "symbol": "SEZL",
-        "name": "Sezzle Inc.",
-        "pct": 5.57
+        "symbol": "FRVO",
+        "name": "Fervo Energy Company",
+        "pct": 9.11
       }
     ],
     "losers": [
       {
-        "symbol": "GOVX",
-        "name": "GeoVax Labs, Inc.",
-        "pct": -51.14
+        "symbol": "FSLY",
+        "name": "Fastly, Inc.",
+        "pct": -8.22
       },
       {
-        "symbol": "CHPT",
-        "name": "ChargePoint Holdings, Inc.",
-        "pct": -20.64
+        "symbol": "NTSK",
+        "name": "Netskope, Inc.",
+        "pct": -8.06
       },
       {
-        "symbol": "ETON",
-        "name": "Eton Pharmaceuticals, Inc.",
-        "pct": -14.72
+        "symbol": "FROG",
+        "name": "JFrog Ltd.",
+        "pct": -8.03
       },
       {
-        "symbol": "ARQQ",
-        "name": "Arqit Quantum Inc.",
-        "pct": -13.17
+        "symbol": "WLY",
+        "name": "John Wiley & Sons, Inc.",
+        "pct": -7.92
       },
       {
-        "symbol": "XE",
-        "name": "X-Energy, Inc.",
-        "pct": -13.13
+        "symbol": "ATEN",
+        "name": "A10 Networks, Inc.",
+        "pct": -7.84
       },
       {
-        "symbol": "DDS",
-        "name": "Dillard's, Inc.",
-        "pct": -12.47
+        "symbol": "GTLB",
+        "name": "GitLab Inc.",
+        "pct": -7.41
       },
       {
-        "symbol": "JAGX",
-        "name": "Jaguar Health, Inc.",
-        "pct": -11.91
+        "symbol": "NET",
+        "name": "Cloudflare, Inc.",
+        "pct": -6.89
       },
       {
-        "symbol": "MWH",
-        "name": "SOLV Energy, Inc.",
-        "pct": -11.6
+        "symbol": "NVMI",
+        "name": "Nova Ltd.",
+        "pct": -6.6
       },
       {
-        "symbol": "SNDK",
-        "name": "Sandisk Corporation",
-        "pct": -11.35
+        "symbol": "SAIL",
+        "name": "SailPoint, Inc.",
+        "pct": -6.57
       },
       {
-        "symbol": "FCEL",
-        "name": "FuelCell Energy, Inc.",
-        "pct": -11.13
+        "symbol": "CBRL",
+        "name": "Cracker Barrel Old Country Store, Inc.",
+        "pct": -6.39
       }
     ],
-    "universe": 1246
+    "universe": 1223
   }
 }
