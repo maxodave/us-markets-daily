@@ -1,24 +1,24 @@
 {
-  "updated": "2026-12-09T19:35:39Z",
+  "updated": "2026-12-09T19:45:40Z",
   "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": -0.89,
-      "last": 7192.51
+      "pct": -0.62,
+      "last": 7211.9
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": -0.5,
-      "last": 26560.6
+      "pct": -0.19,
+      "last": 26644.16
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": -0.88,
-      "last": 50288.79
+      "pct": -0.56,
+      "last": 50450.62
     },
     {
       "key": "ftsemib",
@@ -32,104 +32,104 @@
       {
         "symbol": "AVAV",
         "name": "AeroVironment, Inc.",
-        "pct": 32.92
+        "pct": 33.98
       },
       {
         "symbol": "CHWY",
         "name": "Chewy, Inc.",
-        "pct": 26.62
+        "pct": 26.57
       },
       {
         "symbol": "MOD",
         "name": "Modexus Solutions, Inc.",
-        "pct": 23.09
+        "pct": 23.2
       },
       {
         "symbol": "DNTH",
         "name": "Dianthus Therapeutics, Inc.",
-        "pct": 17.51
+        "pct": 19.05
       },
       {
         "symbol": "NAVN",
         "name": "Navan, Inc.",
-        "pct": 15.86
+        "pct": 16.59
       },
       {
         "symbol": "KRMN",
         "name": "Karman Holdings Inc.",
-        "pct": 10.7
+        "pct": 11.59
       },
       {
         "symbol": "FRVO",
         "name": "Fervo Energy Company",
-        "pct": 9.54
+        "pct": 9.63
       },
       {
-        "symbol": "MU",
-        "name": "Micron Technology, Inc.",
-        "pct": 8.49
+        "symbol": "SNPS",
+        "name": "Synopsys, Inc.",
+        "pct": 9.02
       },
       {
         "symbol": "PURR",
         "name": "Hyperliquid Strategies Inc",
-        "pct": 8.36
+        "pct": 8.92
       },
       {
-        "symbol": "VKTX",
-        "name": "Viking Therapeutics, Inc.",
-        "pct": 7.34
+        "symbol": "MU",
+        "name": "Micron Technology, Inc.",
+        "pct": 8.85
       }
     ],
     "losers": [
       {
+        "symbol": "WLY",
+        "name": "John Wiley & Sons, Inc.",
+        "pct": -8.4
+      },
+      {
         "symbol": "FSLY",
         "name": "Fastly, Inc.",
-        "pct": -8.93
+        "pct": -8.24
       },
       {
         "symbol": "FROG",
         "name": "JFrog Ltd.",
-        "pct": -8.67
-      },
-      {
-        "symbol": "WLY",
-        "name": "John Wiley & Sons, Inc.",
-        "pct": -8.29
+        "pct": -8.17
       },
       {
         "symbol": "NTSK",
         "name": "Netskope, Inc.",
-        "pct": -8.25
-      },
-      {
-        "symbol": "ATEN",
-        "name": "A10 Networks, Inc.",
-        "pct": -7.78
-      },
-      {
-        "symbol": "GTLB",
-        "name": "GitLab Inc.",
-        "pct": -7.41
+        "pct": -7.85
       },
       {
         "symbol": "SAIL",
         "name": "SailPoint, Inc.",
-        "pct": -7.18
+        "pct": -7.22
       },
       {
-        "symbol": "NET",
-        "name": "Cloudflare, Inc.",
-        "pct": -6.88
+        "symbol": "GTLB",
+        "name": "GitLab Inc.",
+        "pct": -7.04
+      },
+      {
+        "symbol": "ATEN",
+        "name": "A10 Networks, Inc.",
+        "pct": -7.01
       },
       {
         "symbol": "ACHC",
         "name": "Acadia Healthcare Company, Inc.",
-        "pct": -6.8
+        "pct": -6.61
       },
       {
         "symbol": "CBRL",
         "name": "Cracker Barrel Old Country Store, Inc.",
-        "pct": -6.75
+        "pct": -6.42
+      },
+      {
+        "symbol": "NET",
+        "name": "Cloudflare, Inc.",
+        "pct": -6.22
       }
     ],
     "universe": 1223
