@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-09T06:05:52Z",
-  "session_date": "2026-12-08",
+  "updated": "2026-12-10T09:59:50Z",
+  "session_date": "2026-12-09",
   "universe": 558,
   "up": {
-    "count": 247,
+    "count": 268,
     "by_length": {
-      "1": 163,
-      "2": 32,
-      "3": 36,
-      "4": 5,
-      "5": 5,
-      "6": 4,
+      "1": 154,
+      "2": 82,
+      "3": 16,
+      "4": 10,
+      "5": 3,
+      "6": 1,
       "7": 1,
       "8+": 1
     },
@@ -21,36 +21,8 @@
         "indices": [
           "sp500"
         ],
-        "days": 11,
-        "cum_pct": 18.57
-      },
-      {
-        "symbol": "CBOE",
-        "name": "Cboe Global Markets",
-        "indices": [
-          "sp500"
-        ],
-        "days": 7,
-        "cum_pct": 10.71
-      },
-      {
-        "symbol": "REGN",
-        "name": "Regeneron Pharmaceuticals",
-        "indices": [
-          "sp500",
-          "nasdaq100"
-        ],
-        "days": 6,
-        "cum_pct": 9.37
-      },
-      {
-        "symbol": "CDW",
-        "name": "CDW Corporation",
-        "indices": [
-          "sp500"
-        ],
-        "days": 6,
-        "cum_pct": 8.29
+        "days": 12,
+        "cum_pct": 19.83
       },
       {
         "symbol": "NWS",
@@ -58,17 +30,8 @@
         "indices": [
           "sp500"
         ],
-        "days": 6,
-        "cum_pct": 6.93
-      },
-      {
-        "symbol": "HST",
-        "name": "Host Hotels & Resorts",
-        "indices": [
-          "sp500"
-        ],
-        "days": 6,
-        "cum_pct": 4.45
+        "days": 7,
+        "cum_pct": 6.96
       },
       {
         "symbol": "AXON",
@@ -77,46 +40,8 @@
           "sp500",
           "nasdaq100"
         ],
-        "days": 5,
-        "cum_pct": 13.08
-      },
-      {
-        "symbol": "CPR.MI",
-        "name": "Campari",
-        "indices": [
-          "ftsemib"
-        ],
-        "days": 5,
-        "cum_pct": 5.94
-      },
-      {
-        "symbol": "CCEP",
-        "name": "Coca-Cola Europacific Partners",
-        "indices": [
-          "nasdaq100"
-        ],
-        "days": 5,
-        "cum_pct": 5.56
-      },
-      {
-        "symbol": "KO",
-        "name": "Coca-Cola Company (The)",
-        "indices": [
-          "sp500",
-          "dow"
-        ],
-        "days": 5,
-        "cum_pct": 3.27
-      },
-      {
-        "symbol": "PG",
-        "name": "Procter & Gamble",
-        "indices": [
-          "sp500",
-          "dow"
-        ],
-        "days": 5,
-        "cum_pct": 2.94
+        "days": 6,
+        "cum_pct": 16.63
       },
       {
         "symbol": "CSCO",
@@ -126,26 +51,8 @@
           "dow",
           "nasdaq100"
         ],
-        "days": 4,
-        "cum_pct": 15.35
-      },
-      {
-        "symbol": "ZTS",
-        "name": "Zoetis",
-        "indices": [
-          "sp500"
-        ],
-        "days": 4,
-        "cum_pct": 7.67
-      },
-      {
-        "symbol": "LTMC.MI",
-        "name": "Lottomatica Group",
-        "indices": [
-          "ftsemib"
-        ],
-        "days": 4,
-        "cum_pct": 7.57
+        "days": 5,
+        "cum_pct": 18.86
       },
       {
         "symbol": "DPZ",
@@ -153,49 +60,125 @@
         "indices": [
           "sp500"
         ],
-        "days": 4,
-        "cum_pct": 3.43
-      }
-    ]
-  },
-  "down": {
-    "count": 309,
-    "by_length": {
-      "1": 75,
-      "2": 121,
-      "3": 83,
-      "4": 24,
-      "5": 2,
-      "7": 4
-    },
-    "top": [
+        "days": 5,
+        "cum_pct": 5.32
+      },
       {
-        "symbol": "ROST",
-        "name": "Ross Stores",
+        "symbol": "HSIC",
+        "name": "Henry Schein",
+        "indices": [
+          "sp500"
+        ],
+        "days": 5,
+        "cum_pct": 2.67
+      },
+      {
+        "symbol": "CPRT",
+        "name": "Copart",
         "indices": [
           "sp500",
           "nasdaq100"
         ],
-        "days": -7,
-        "cum_pct": -13.18
+        "days": 4,
+        "cum_pct": 10.12
       },
       {
-        "symbol": "DECK",
-        "name": "Deckers Brands",
+        "symbol": "SHOP",
+        "name": "Shopify",
+        "indices": [
+          "nasdaq100"
+        ],
+        "days": 4,
+        "cum_pct": 9.34
+      },
+      {
+        "symbol": "HAS",
+        "name": "Hasbro",
         "indices": [
           "sp500"
         ],
-        "days": -7,
-        "cum_pct": -12.87
+        "days": 4,
+        "cum_pct": 7.46
       },
+      {
+        "symbol": "CBRE",
+        "name": "CBRE Group",
+        "indices": [
+          "sp500"
+        ],
+        "days": 4,
+        "cum_pct": 3.78
+      },
+      {
+        "symbol": "WYNN",
+        "name": "Wynn Resorts",
+        "indices": [
+          "sp500"
+        ],
+        "days": 4,
+        "cum_pct": 3.35
+      },
+      {
+        "symbol": "DIS",
+        "name": "Walt Disney Company (The)",
+        "indices": [
+          "sp500",
+          "dow"
+        ],
+        "days": 4,
+        "cum_pct": 2.48
+      },
+      {
+        "symbol": "V",
+        "name": "Visa Inc.",
+        "indices": [
+          "sp500",
+          "dow"
+        ],
+        "days": 4,
+        "cum_pct": 2.18
+      },
+      {
+        "symbol": "ADP",
+        "name": "Automatic Data Processing",
+        "indices": [
+          "sp500",
+          "nasdaq100"
+        ],
+        "days": 4,
+        "cum_pct": 2.12
+      },
+      {
+        "symbol": "AVIO.MI",
+        "name": "Avio",
+        "indices": [
+          "ftsemib"
+        ],
+        "days": 4,
+        "cum_pct": 2.03
+      }
+    ]
+  },
+  "down": {
+    "count": 289,
+    "by_length": {
+      "1": 149,
+      "2": 49,
+      "3": 56,
+      "4": 13,
+      "5": 17,
+      "6": 3,
+      "8+": 2
+    },
+    "top": [
       {
         "symbol": "FICO",
         "name": "Fair Isaac",
         "indices": [
           "sp500"
         ],
-        "days": -7,
-        "cum_pct": -9.1
+        "days": -8,
+        "cum_pct": -9.23
       },
       {
         "symbol": "HBAN",
@@ -203,19 +186,17 @@
         "indices": [
           "sp500"
         ],
-        "days": -7,
-        "cum_pct": -6.72
+        "days": -8,
+        "cum_pct": -6.78
       },
       {
-        "symbol": "NVDA",
-        "name": "Nvidia",
+        "symbol": "NEXI.MI",
+        "name": "Nexi",
         "indices": [
-          "sp500",
-          "dow",
-          "nasdaq100"
+          "ftsemib"
         ],
-        "days": -5,
-        "cum_pct": -17.11
+        "days": -6,
+        "cum_pct": -8.08
       },
       {
         "symbol": "ADM",
@@ -223,26 +204,17 @@
         "indices": [
           "sp500"
         ],
-        "days": -5,
-        "cum_pct": -5.19
+        "days": -6,
+        "cum_pct": -6.04
       },
       {
-        "symbol": "STLAM.MI",
-        "name": "Stellantis",
+        "symbol": "MONC.MI",
+        "name": "Moncler",
         "indices": [
           "ftsemib"
         ],
-        "days": -4,
-        "cum_pct": -8.57
-      },
-      {
-        "symbol": "LULU",
-        "name": "Lululemon Athletica",
-        "indices": [
-          "sp500"
-        ],
-        "days": -4,
-        "cum_pct": -7.5
+        "days": -6,
+        "cum_pct": -5.41
       },
       {
         "symbol": "UBER",
@@ -250,35 +222,8 @@
         "indices": [
           "sp500"
         ],
-        "days": -4,
-        "cum_pct": -5.67
-      },
-      {
-        "symbol": "NCLH",
-        "name": "Norwegian Cruise Line Holdings",
-        "indices": [
-          "sp500"
-        ],
-        "days": -4,
-        "cum_pct": -5.22
-      },
-      {
-        "symbol": "C",
-        "name": "Citigroup",
-        "indices": [
-          "sp500"
-        ],
-        "days": -4,
-        "cum_pct": -4.88
-      },
-      {
-        "symbol": "BG",
-        "name": "Bunge Global",
-        "indices": [
-          "sp500"
-        ],
-        "days": -4,
-        "cum_pct": -4.69
+        "days": -5,
+        "cum_pct": -6.9
       },
       {
         "symbol": "TFC",
@@ -286,17 +231,17 @@
         "indices": [
           "sp500"
         ],
-        "days": -4,
-        "cum_pct": -4.55
+        "days": -5,
+        "cum_pct": -5.99
       },
       {
-        "symbol": "PNC",
-        "name": "PNC Financial Services",
+        "symbol": "C",
+        "name": "Citigroup",
         "indices": [
           "sp500"
         ],
-        "days": -4,
-        "cum_pct": -4.54
+        "days": -5,
+        "cum_pct": -5.56
       },
       {
         "symbol": "USB",
@@ -304,12 +249,66 @@
         "indices": [
           "sp500"
         ],
-        "days": -4,
-        "cum_pct": -4.24
+        "days": -5,
+        "cum_pct": -5.33
+      },
+      {
+        "symbol": "MTB",
+        "name": "M&T Bank",
+        "indices": [
+          "sp500"
+        ],
+        "days": -5,
+        "cum_pct": -5.29
+      },
+      {
+        "symbol": "PNC",
+        "name": "PNC Financial Services",
+        "indices": [
+          "sp500"
+        ],
+        "days": -5,
+        "cum_pct": -5.29
+      },
+      {
+        "symbol": "BG",
+        "name": "Bunge Global",
+        "indices": [
+          "sp500"
+        ],
+        "days": -5,
+        "cum_pct": -4.98
+      },
+      {
+        "symbol": "RF",
+        "name": "Regions Financial Corporation",
+        "indices": [
+          "sp500"
+        ],
+        "days": -5,
+        "cum_pct": -4.84
+      },
+      {
+        "symbol": "D",
+        "name": "Dominion Energy",
+        "indices": [
+          "sp500"
+        ],
+        "days": -5,
+        "cum_pct": -3.85
+      },
+      {
+        "symbol": "FITB",
+        "name": "Fifth Third Bancorp",
+        "indices": [
+          "sp500"
+        ],
+        "days": -5,
+        "cum_pct": -3.82
       }
     ]
   },
   "flat": {
-    "count": 2
+    "count": 1
   }
 }
