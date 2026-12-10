@@ -615,7 +615,152 @@ def headline_for(session_date: str, stats: dict, gainers: list[dict], lang: str,
         return tone
 
 
+def iter_editions(editions_dir: str):
+    """(data, percorso, contenuto), dalla piu' vecchia."""
+    try:
+        names = sorted(n for n in os.listdir(editions_dir) if n.endswith(".json"))
+    except FileNotFoundError:
+        return
+    for name in names:
+        path = os.path.join(editions_dir, name)
+        try:
+            with open(path, encoding="utf-8") as f:
+                edition = json.load(f)
+        except (OSError, ValueError):
+            continue
+        if isinstance(edition, dict):
+            yield name[: -len(".json")], path, edition
+
+
+def last_closed_session(now_ny: datetime | None = None) -> str:
+    """La seduta che a quest'ora dovrebbe gia' avere il suo resoconto.
+
+    Prima delle 16:30 di New York la seduta di oggi non e' chiusa: si guarda
+    quella precedente. Sabato e domenica si torna al venerdi'.
+    """
+    now_ny = now_ny or datetime.now(NY_TZ)
+    day = now_ny.date()
+    if now_ny.weekday() < 5 and (now_ny.hour * 60 + now_ny.minute) < 16 * 60 + 30:
+        day -= timedelta(days=1)
+    while day.weekday() >= 5:
+        day -= timedelta(days=1)
+    return day.isoformat()
+
+
+def session_report_dates(editions_dir: str, session_date: str | None) -> list[str]:
+    """Date dei file che raccontano questa seduta. I riassunti del weekend no."""
+    if not session_date:
+        return []
+    found = []
+    for date, _path, edition in iter_editions(editions_dir):
+        if edition.get("edition_kind") == "weekend_recap":
+            continue
+        if edition.get("session_date") == session_date:
+            found.append(date)
+    return found
+
+
+def duplicate_session_files(editions_dir: str) -> list[str]:
+    """Resoconti ripetuti: di ogni seduta resta il primo file."""
+    groups: dict[str, list[str]] = {}
+    for _date, path, edition in iter_editions(editions_dir):
+        if edition.get("edition_kind") == "weekend_recap":
+            continue
+        key = edition.get("session_date") or ""
+        groups.setdefault(key, []).append(path)
+    extras: list[str] = []
+    for paths in groups.values():
+        extras.extend(paths[1:])
+    return extras
+
+
+def claim_edition_path(edition_date: str, session_date: str | None, is_recap: bool,
+                       editions_dir: str) -> str | None:
+    """Dove scrivere, senza cancellare il resoconto di un'altra seduta.
+
+    Se il file di oggi racconta gia' un'altra seduta (capita quando il cron
+    arriva la mattina dopo), quel file si sposta e il nuovo resoconto prende
+    il suo posto. Non si sovrascrive mai l'unica copia di una seduta.
+    """
+    path = os.path.join(editions_dir, f"{edition_date}.json")
+    if not os.path.exists(path):
+        return path
+    try:
+        with open(path, encoding="utf-8") as f:
+            existing = json.load(f)
+    except (OSError, ValueError):
+        return path
+    held = existing.get("session_date")
+    if is_recap or held == session_date or existing.get("edition_kind") == "weekend_recap":
+        return path
+    spare = os.path.join(editions_dir, f"{held}.json")
+    if os.path.exists(spare):
+        spare = os.path.join(editions_dir, f"{held}-archivio.json")
+    if os.path.exists(spare):
+        print(f"Non sovrascrivo {path}: e' l'unica copia della seduta {held}.")
+        return None
+    os.replace(path, spare)
+    print(f"Conservo il resoconto della seduta {held} in {os.path.basename(spare)}.")
+    return path
+
+
+def refresh_published_news(editions_dir: str) -> None:
+    """Aggiorna il feed dell'edizione in pagina, senza un secondo resoconto."""
+    found = list(iter_editions(editions_dir))
+    if not found:
+        print("Nessuna edizione su cui aggiornare le notizie.")
+        return
+    _date, path, edition = found[-1]
+    fresh = load_feed_items(load_feed_raw())
+    if not fresh:
+        print("Nessuna notizia recente: lascio il feed gia' pubblicato.")
+        return
+    edition["feed"] = fresh
+    brief = edition.get("markets_brief")
+    if not isinstance(brief, dict):
+        brief = {}
+    brief["items"] = top_markets_items(load_feed_raw(), None)
+    edition["markets_brief"] = brief
+    edition["feed_refreshed_at"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(edition, f, indent=2, ensure_ascii=False)
+    print(f"Notizie aggiornate su {path} ({len(fresh)} articoli), senza un nuovo resoconto.")
+
+
+def what_is_needed(caller: str, editions_dir: str = EDITIONS_DIR) -> str:
+    """Cosa deve fare questo giro: session, news, recap o skip.
+
+    session = la seduta chiusa non ha ancora un resoconto.
+    news    = il resoconto c'e': si rinnovano solo le notizie.
+    recap   = sabato o domenica, il riassunto del giorno.
+    skip    = non c'e' niente da fare (un giro LIVE a seduta gia' pubblicata).
+    """
+    rome = datetime.now(ZoneInfo("Europe/Rome"))
+    closed = last_closed_session()
+    if caller == "daily" and rome.weekday() >= 5:
+        print(
+            f"Weekend: riassunto del {rome.date().isoformat()} (seduta di riferimento {closed}).",
+            file=sys.stderr,
+        )
+        return "recap"
+    exists = bool(session_report_dates(editions_dir, closed))
+    if exists:
+        print(f"La seduta {closed} e' gia' in archivio.", file=sys.stderr)
+        return "news" if caller == "daily" else "skip"
+    print(f"Manca il resoconto della seduta {closed}.", file=sys.stderr)
+    return "session"
+
+
 def main():
+    if "--need" in sys.argv:
+        caller = "live" if "live" in sys.argv else "daily"
+        print(f"need={what_is_needed(caller)}")
+        return
+
+    if "--news-only" in sys.argv:
+        refresh_published_news(EDITIONS_DIR)
+        return
+
     force = "--force" in sys.argv
 
     with open(DATA_FILE) as f:
@@ -625,10 +770,6 @@ def main():
     edition_date = datetime.now().strftime("%Y-%m-%d")
 
     os.makedirs(EDITIONS_DIR, exist_ok=True)
-    out_path = os.path.join(EDITIONS_DIR, f"{edition_date}.json")
-    if os.path.exists(out_path) and not force:
-        print(f"Edizione {edition_date} gia' presente: {out_path} (usa --force per rigenerarla)")
-        return
 
     # Il bivio: recap (digest "mercati chiusi") oppure edizione di seduta coi top
     # gainer/loser. Il recap vale SOLO nei giorni davvero senza contrattazioni —
@@ -669,6 +810,29 @@ def main():
 
     is_weekend_day = datetime.strptime(edition_date, "%Y-%m-%d").weekday() >= 5  # 5=sabato, 6=domenica
     is_recap = is_weekend_day and weekend_edition.is_recap_edition(session_date, prev)
+
+    # Un feriale non riscrive una seduta gia' raccontata in un altro file.
+    # E' il lunedi' alle 3 di notte che ricopiava il resoconto di venerdi'.
+    # Il file di oggi si puo' rigenerare (--force): non e' un secondo resoconto.
+    if (
+        not is_recap
+        and session_date
+        and any(d != edition_date for d in session_report_dates(EDITIONS_DIR, session_date))
+    ):
+        print(
+            f"La seduta {session_date} e' gia' raccontata. "
+            "Non creo un secondo resoconto."
+        )
+        refresh_published_news(EDITIONS_DIR)
+        return
+
+    out_path = claim_edition_path(edition_date, session_date, is_recap, EDITIONS_DIR)
+    if out_path is None:
+        refresh_published_news(EDITIONS_DIR)
+        return
+    if os.path.exists(out_path) and not force:
+        print(f"Edizione gia' presente: {out_path} (usa --force per rigenerarla)")
+        return
 
     # Un recap non deve MAI ereditare il commento della seduta: quel testo parla
     # dei mover di venerdi', che qui non compaiono. Il suo commento e' un altro

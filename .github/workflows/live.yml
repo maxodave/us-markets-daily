@@ -188,10 +188,11 @@ concurrency:
 jobs:
   quotes:
     runs-on: ubuntu-latest
-    # Dieci minuti per tutti, schedule o mano. E' il tetto del punto 5, esteso
-    # il 3 dicembre 2026 anche al lancio manuale: un click su "loop" non deve
-    # poter tenere il runner per ore. Un giro vero dura circa due minuti.
-    timeout-minutes: 10
+    # Venticinque minuti, non dieci: se manca l'edizione della seduta chiusa
+    # questo giro la scrive (una volta, non un ciclo) e poi esce. Il giro delle
+    # quotazioni da solo dura due minuti. Il tetto resta corto apposta: un
+    # click non puo' tenere il runner per ore.
+    timeout-minutes: 25
     env:
       TZ: Europe/Rome
     steps:
@@ -207,6 +208,8 @@ jobs:
           if [ "${ASKED_MODE:-}" = "loop" ]; then
             echo "Richiesta 'loop' ignorata: un ciclo di ore fa scartare gli schedule. Un solo giro."
           fi
+          echo "run=no" >> "$GITHUB_OUTPUT"
+          echo "heal=no" >> "$GITHUB_OUTPUT"
 
           # Tutto in ora di NEW YORK: gestisce da se' il cambio dell'ora legale.
           DOW=$(TZ=America/New_York date +%u)             # 1=lun .. 7=dom
@@ -223,42 +226,42 @@ jobs:
           echo "Ora di New York: $(TZ=America/New_York date '+%a %H:%M %Z')."
 
           if [ "$DOW" -gt 5 ]; then
-            echo "Weekend a New York: niente seduta, esco."
-            echo "run=no" >> "$GITHUB_OUTPUT"; exit 0
+            echo "Weekend a New York: niente quotazioni. L'edizione del weekend la fa il suo cron."
+            exit 0
           fi
-          if [ "$NOW" -lt "$EARLY" ] || [ "$NOW" -ge "$CLOSE" ]; then
-            echo "Fuori dalla finestra 08:00-16:25 ET: esco senza fare il giro."
-            echo "(E' il caso che il 28/08/2026 aveva fatto ciclare un job tutta la notte.)"
-            echo "run=no" >> "$GITHUB_OUTPUT"; exit 0
-          fi
-
-          # Non si aspetta le 09:00. Aspettare terrebbe un runner fermo fino a
-          # un'ora per un giro da quaranta secondi: e' il consumo che ha fatto
-          # crollare le consegne. Si esce, e il giro lo fa lo slot dopo — a
-          # dieci minuti di distanza.
-          if [ "$NOW" -lt "$OPEN" ]; then
-            echo "Prima delle 09:00 ET: esco, tocca allo slot successivo."
-            echo "run=no" >> "$GITHUB_OUTPUT"; exit 0
+          # Fuori dall'orario delle quotazioni non si cicla. Si controlla solo
+          # se manca il resoconto della seduta gia' chiusa: un giro, poi si esce.
+          # Cosi' anche uno slot LIVE arrivato la mattina dopo recupera l'edizione
+          # che il cron delle 22:30 non ha consegnato.
+          if [ "$NOW" -lt "$EARLY" ] || [ "$NOW" -ge "$CLOSE" ] || [ "$NOW" -lt "$OPEN" ]; then
+            echo "Fuori dalla finestra delle quotazioni: controllo se manca l'edizione."
+            echo "heal=yes" >> "$GITHUB_OUTPUT"
+            exit 0
           fi
 
           echo "run=yes" >> "$GITHUB_OUTPUT"
           echo "Un solo giro, dentro la finestra 09:00-16:25 ET."
 
       - uses: actions/checkout@v4
-        if: steps.gate.outputs.run == 'yes'
+        if: steps.gate.outputs.run == 'yes' || steps.gate.outputs.heal == 'yes'
         with:
           # Non tutta la storia: gli scatti pesano. Due commit bastano perche',
           # dopo il nostro, HEAD~1 esista. Il push riapplica solo quel commit
           # sopra il main remoto (rebase --onto), anche se l'edizione ha
           # spinto nel frattempo.
           fetch-depth: 2
+      - name: Manca l'edizione della seduta chiusa?
+        id: heal
+        if: steps.gate.outputs.heal == 'yes'
+        run: python3 pipeline/build_edition.py --need live >> "$GITHUB_OUTPUT"
+
       - uses: actions/setup-python@v5
-        if: steps.gate.outputs.run == 'yes'
+        if: steps.gate.outputs.run == 'yes' || steps.heal.outputs.need == 'session'
         with:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-        if: steps.gate.outputs.run == 'yes'
+        if: steps.gate.outputs.run == 'yes' || steps.heal.outputs.need == 'session'
 
       - name: Quotazioni — un giro solo
         if: steps.gate.outputs.run == 'yes'
@@ -327,3 +330,45 @@ jobs:
           git commit -q -m "Live quotes $(date -u '+%Y-%m-%d %H:%M UTC')"
           pubblica || echo "Push non riuscito: il prossimo giro recupera le quotazioni."
           echo "Fatto."
+
+      # Un giro LIVE arrivato fuori orario (la mattina dopo, o appena dopo la
+      # campana) scrive l'edizione se il cron delle 22:30 non l'ha consegnata.
+      # Una volta sola: se il resoconto c'e' gia', lo step qui sopra ha detto skip.
+      - name: Recupera l'edizione mancante
+        if: steps.heal.outputs.need == 'session'
+        run: |
+          bash pipeline/run_edition.sh session
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          pubblica() {
+            local tentativo
+            git rev-parse --verify HEAD~1 >/dev/null
+            for tentativo in 1 2 3 4 5 6; do
+              if ! git fetch origin main; then
+                echo "Fetch fallito (tentativo ${tentativo})."
+                sleep $((tentativo * 3))
+                continue
+              fi
+              if ! git rebase --onto FETCH_HEAD HEAD~1; then
+                echo "Rebase non riuscito (tentativo ${tentativo})."
+                git rebase --abort >/dev/null 2>&1 || true
+                echo "::error::Il commit non si applica su main. Edizione non pubblicata."
+                return 1
+              fi
+              if git push origin HEAD:main; then
+                echo "Pubblicato su main (tentativo ${tentativo})."
+                return 0
+              fi
+              echo "Push rifiutato (tentativo ${tentativo}): main si e' mosso, riprovo."
+              sleep $((tentativo * 3))
+            done
+            echo "::error::Edizione non pubblicata dopo 6 tentativi."
+            return 1
+          }
+          git add index.html editions universe.json universe_live.json streaks.json
+          if git diff --cached --quiet; then
+            echo "Nessuna modifica rispetto all'ultima pubblicazione."
+          else
+            git commit -m "Edizione del $(date '+%Y-%m-%d %H:%M %Z')"
+            pubblica
+          fi
