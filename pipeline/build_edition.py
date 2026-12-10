@@ -50,6 +50,7 @@ Uso:
 """
 import json
 import os
+import re
 import sys
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
@@ -109,6 +110,9 @@ INDEX_LABELS = {
 # Notizie da mostrare nel feed visuale dell'edizione
 FEED_CATEGORIES = ("mercati", "italia", "crypto", "tech", "scienza")
 MAX_FEED_ITEMS = 40
+# Stesso limite di fetch_feed_news.MAX_AGE. Senza, in fondo al feed restano per
+# mesi la CNN del 2017, le tende di Wired Italia e i pezzi di Nature senza data.
+FEED_MAX_AGE = timedelta(days=2)
 # 10 per lato: l'edizione mostra i 10 top gainer e i 10 top loser della seduta, e
 # il blocco "notizie dietro i mover" ne deriva fino a 20 schede (una per titolo).
 # fetch_news.py ne interroga gia' 12 per lato (MOVERS_ONLY_N), quindi c'e' margine.
@@ -288,8 +292,21 @@ def build_paragraphs(
     return paragraphs
 
 
+def article_is_fresh(item: dict, now: datetime | None = None) -> bool:
+    """Vero se la notizia ha una data e non e' piu' vecchia di due giorni.
+
+    Senza data si scarta. Nature non la mette, e il pezzo finiva in fondo al
+    feed per sempre, con i tag <i> ancora nel titolo.
+    """
+    published = weekend_edition.parse_published(item.get("published") or "")
+    if published is None:
+        return False
+    now = now or datetime.now(timezone.utc)
+    return published >= now - FEED_MAX_AGE
+
+
 def load_feed_raw() -> list[dict]:
-    """Tutte le notizie del feed, senza tagli.
+    """Tutte le notizie recenti del feed, senza il taglio a 40.
 
     Separata da load_feed_items() perche' l'edizione del fine settimana deve
     poter filtrare sull'orario di pubblicazione: partire dai 40 gia' selezionati
@@ -300,7 +317,14 @@ def load_feed_raw() -> list[dict]:
             feed = json.load(f)
     except FileNotFoundError:
         return []
-    return [i for i in feed.get("items", []) if i.get("category") in FEED_CATEGORIES]
+    fresh = []
+    for item in feed.get("items", []):
+        if item.get("category") not in FEED_CATEGORIES or not article_is_fresh(item):
+            continue
+        title = re.sub(r"<[^>]+>", "", item.get("title") or "")
+        item["title"] = re.sub(r"\s+", " ", title).strip()
+        fresh.append(item)
+    return fresh
 
 
 def load_feed_items(items: list[dict] | None = None) -> list[dict]:
