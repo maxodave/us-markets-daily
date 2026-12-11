@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10T21:20:32Z",
+  "updated": "2026-12-11T14:01:35Z",
   "market_open": false,
   "indices": [
     {
@@ -23,26 +23,51 @@
     {
       "key": "ftsemib",
       "label": "FTSE MIB",
-      "pct": -1.3,
-      "last": 49787.82
+      "pct": -1.74,
+      "last": 48928.91
     }
   ],
   "movers": {
     "gainers": [
+      {
+        "symbol": "VNDA",
+        "name": "Vanda Pharmaceuticals Inc.",
+        "pct": 31.62
+      },
+      {
+        "symbol": "FEIM",
+        "name": "Frequency Electronics, Inc.",
+        "pct": 29.45
+      },
       {
         "symbol": "VKTX",
         "name": "Viking Therapeutics, Inc.",
         "pct": 15.57
       },
       {
+        "symbol": "GLUE",
+        "name": "Monte Rosa Therapeutics, Inc.",
+        "pct": 15.01
+      },
+      {
         "symbol": "VXX",
         "name": "iPath Series B S&P 500 VIX Short-Term Future",
-        "pct": 14.0
+        "pct": 13.9
+      },
+      {
+        "symbol": "SHAZ",
+        "name": "SharonAI Holdings, Inc.",
+        "pct": 7.6
       },
       {
         "symbol": "SKYD",
         "name": "Skydance Corporation",
         "pct": 7.44
+      },
+      {
+        "symbol": "OXM",
+        "name": "Oxford Industries, Inc.",
+        "pct": 5.75
       },
       {
         "symbol": "FRHC",
@@ -53,31 +78,6 @@
         "symbol": "VSNT",
         "name": "Versant Media Group, Inc.",
         "pct": 5.42
-      },
-      {
-        "symbol": "PL",
-        "name": "Planet Labs PBC",
-        "pct": 4.57
-      },
-      {
-        "symbol": "CPRT",
-        "name": "Copart, Inc.",
-        "pct": 4.48
-      },
-      {
-        "symbol": "VAC",
-        "name": "Marriott Vacations Worldwide Corporation",
-        "pct": 3.86
-      },
-      {
-        "symbol": "KRMN",
-        "name": "Karman Holdings Inc.",
-        "pct": 3.7
-      },
-      {
-        "symbol": "BNAI",
-        "name": "Brand Engagement Network Inc.",
-        "pct": 3.6
       }
     ],
     "losers": [
@@ -87,9 +87,19 @@
         "pct": -23.05
       },
       {
+        "symbol": "WGS",
+        "name": "GeneDx Holdings Corp.",
+        "pct": -16.54
+      },
+      {
         "symbol": "UEC",
         "name": "Uranium Energy Corp.",
         "pct": -15.83
+      },
+      {
+        "symbol": "DAKT",
+        "name": "Daktronics, Inc.",
+        "pct": -12.78
       },
       {
         "symbol": "TEM",
@@ -120,18 +130,8 @@
         "symbol": "ASST",
         "name": "Strive, Inc.",
         "pct": -11.17
-      },
-      {
-        "symbol": "WRBY",
-        "name": "Warby Parker Inc.",
-        "pct": -10.98
-      },
-      {
-        "symbol": "APLD",
-        "name": "Applied Digital Corporation",
-        "pct": -10.8
       }
     ],
-    "universe": 1304
+    "universe": 1264
   }
 }
