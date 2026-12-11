@@ -1,24 +1,24 @@
 {
-  "updated": "2026-12-11T20:11:06Z",
+  "updated": "2026-12-11T20:21:02Z",
   "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": 0.35,
-      "last": 7070.76
+      "pct": 0.34,
+      "last": 7069.99
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": 1.19,
-      "last": 26288.53
+      "pct": 1.16,
+      "last": 26280.6
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": -0.15,
-      "last": 49065.06
+      "pct": -0.12,
+      "last": 49077.12
     },
     {
       "key": "ftsemib",
@@ -32,37 +32,42 @@
       {
         "symbol": "ALK",
         "name": "Alaska Air Group, Inc.",
-        "pct": 10.3
+        "pct": 10.55
       },
       {
         "symbol": "AAL",
         "name": "American Airlines Group, Inc.",
-        "pct": 8.88
+        "pct": 8.84
       },
       {
         "symbol": "VSEC",
         "name": "VSE Corporation",
-        "pct": 8.58
+        "pct": 8.45
       },
       {
         "symbol": "AVGO",
         "name": "Broadcom Inc.",
-        "pct": 8.06
+        "pct": 7.67
       },
       {
-        "symbol": "AFRM",
-        "name": "Affirm Holdings, Inc.",
-        "pct": 7.75
-      },
-      {
-        "symbol": "OXM",
-        "name": "Oxford Industries, Inc.",
-        "pct": 7.42
+        "symbol": "LSCC",
+        "name": "Lattice Semiconductor Corporation",
+        "pct": 7.46
       },
       {
         "symbol": "RIVN",
         "name": "Rivian Automotive, Inc.",
-        "pct": 7.36
+        "pct": 7.31
+      },
+      {
+        "symbol": "AFRM",
+        "name": "Affirm Holdings, Inc.",
+        "pct": 6.96
+      },
+      {
+        "symbol": "LUV",
+        "name": "Southwest Airlines Company",
+        "pct": 6.89
       },
       {
         "symbol": "TRIP",
@@ -70,66 +75,61 @@
         "pct": 6.82
       },
       {
-        "symbol": "LSCC",
-        "name": "Lattice Semiconductor Corporation",
-        "pct": 6.76
-      },
-      {
-        "symbol": "LUV",
-        "name": "Southwest Airlines Company",
-        "pct": 6.67
+        "symbol": "OXM",
+        "name": "Oxford Industries, Inc.",
+        "pct": 6.69
       }
     ],
     "losers": [
       {
         "symbol": "RH",
         "name": "RH",
-        "pct": -20.55
+        "pct": -22.61
       },
       {
         "symbol": "GME",
         "name": "GameStop Corporation",
-        "pct": -16.12
+        "pct": -16.31
       },
       {
         "symbol": "IREN",
         "name": "IREN Limited",
-        "pct": -10.19
-      },
-      {
-        "symbol": "PTEN",
-        "name": "Patterson-UTI Energy, Inc.",
-        "pct": -9.74
+        "pct": -10.52
       },
       {
         "symbol": "CLSK",
         "name": "CleanSpark, Inc.",
+        "pct": -10.33
+      },
+      {
+        "symbol": "PTEN",
+        "name": "Patterson-UTI Energy, Inc.",
+        "pct": -9.84
+      },
+      {
+        "symbol": "WULF",
+        "name": "TeraWulf Inc.",
+        "pct": -9.56
+      },
+      {
+        "symbol": "CIFR",
+        "name": "Cipher Digital Inc.",
         "pct": -9.55
       },
       {
         "symbol": "DELL",
         "name": "Dell Technologies Inc.",
-        "pct": -9.43
+        "pct": -9.46
+      },
+      {
+        "symbol": "CRGY",
+        "name": "Crescent Energy Company",
+        "pct": -9.21
       },
       {
         "symbol": "DDS",
         "name": "Dillard's, Inc.",
-        "pct": -8.94
-      },
-      {
-        "symbol": "MTDR",
-        "name": "Matador Resources Company",
-        "pct": -8.92
-      },
-      {
-        "symbol": "WULF",
-        "name": "TeraWulf Inc.",
-        "pct": -8.92
-      },
-      {
-        "symbol": "PENG",
-        "name": "Penguin Solutions, Inc.",
-        "pct": -8.87
+        "pct": -9.02
       }
     ],
     "universe": 1264
