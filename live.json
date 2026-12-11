@@ -1,30 +1,30 @@
 {
-  "updated": "2026-12-11T16:31:30Z",
+  "updated": "2026-12-11T16:41:08Z",
   "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": 1.05,
-      "last": 7119.65
+      "pct": 0.87,
+      "last": 7107.43
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": 1.93,
-      "last": 26481.91
+      "pct": 1.63,
+      "last": 26401.75
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": 0.68,
-      "last": 49470.75
+      "pct": 0.61,
+      "last": 49436.59
     },
     {
       "key": "ftsemib",
       "label": "FTSE MIB",
-      "pct": -1.32,
-      "last": 49136.24
+      "pct": -1.26,
+      "last": 49168.15
     }
   ],
   "movers": {
@@ -32,104 +32,104 @@
       {
         "symbol": "ALK",
         "name": "Alaska Air Group, Inc.",
-        "pct": 12.74
+        "pct": 12.72
       },
       {
         "symbol": "VSEC",
         "name": "VSE Corporation",
-        "pct": 10.27
+        "pct": 10.21
       },
       {
         "symbol": "LSCC",
         "name": "Lattice Semiconductor Corporation",
-        "pct": 9.92
-      },
-      {
-        "symbol": "CORT",
-        "name": "Corcept Therapeutics Incorporated",
-        "pct": 9.3
+        "pct": 9.77
       },
       {
         "symbol": "AAL",
         "name": "American Airlines Group, Inc.",
-        "pct": 9.26
+        "pct": 9.47
       },
       {
         "symbol": "LUV",
         "name": "Southwest Airlines Company",
-        "pct": 8.72
+        "pct": 8.92
       },
       {
-        "symbol": "COHR",
-        "name": "Coherent Corp.",
-        "pct": 8.35
-      },
-      {
-        "symbol": "SHOP",
-        "name": "Shopify Inc. - Class A Subordinate Voting Sh",
-        "pct": 8.1
-      },
-      {
-        "symbol": "FIGR",
-        "name": "Figure Technology Solutions, Inc.",
-        "pct": 7.93
+        "symbol": "CORT",
+        "name": "Corcept Therapeutics Incorporated",
+        "pct": 8.62
       },
       {
         "symbol": "DUOL",
         "name": "Duolingo, Inc.",
-        "pct": 7.71
+        "pct": 8.3
+      },
+      {
+        "symbol": "COHR",
+        "name": "Coherent Corp.",
+        "pct": 7.58
+      },
+      {
+        "symbol": "SHOP",
+        "name": "Shopify Inc. - Class A Subordinate Voting Sh",
+        "pct": 7.57
+      },
+      {
+        "symbol": "DAL",
+        "name": "Delta Air Lines, Inc.",
+        "pct": 7.52
       }
     ],
     "losers": [
       {
         "symbol": "RH",
         "name": "RH",
-        "pct": -15.81
+        "pct": -16.13
       },
       {
         "symbol": "GME",
         "name": "GameStop Corporation",
-        "pct": -10.23
-      },
-      {
-        "symbol": "PL",
-        "name": "Planet Labs PBC",
-        "pct": -9.26
-      },
-      {
-        "symbol": "CRGY",
-        "name": "Crescent Energy Company",
-        "pct": -7.46
-      },
-      {
-        "symbol": "PTEN",
-        "name": "Patterson-UTI Energy, Inc.",
-        "pct": -7.36
+        "pct": -11.1
       },
       {
         "symbol": "IREN",
         "name": "IREN Limited",
-        "pct": -7.24
+        "pct": -8.41
       },
       {
-        "symbol": "APA",
-        "name": "APA Corporation",
-        "pct": -7.15
+        "symbol": "PL",
+        "name": "Planet Labs PBC",
+        "pct": -8.17
       },
       {
-        "symbol": "MTDR",
-        "name": "Matador Resources Company",
-        "pct": -6.87
+        "symbol": "CRGY",
+        "name": "Crescent Energy Company",
+        "pct": -7.36
       },
       {
-        "symbol": "EQNR",
-        "name": "Equinor ASA",
-        "pct": -6.85
+        "symbol": "MARA",
+        "name": "MARA Holdings, Inc.",
+        "pct": -7.29
+      },
+      {
+        "symbol": "PTEN",
+        "name": "Patterson-UTI Energy, Inc.",
+        "pct": -7.17
+      },
+      {
+        "symbol": "CLSK",
+        "name": "CleanSpark, Inc.",
+        "pct": -6.92
       },
       {
         "symbol": "DDS",
         "name": "Dillard's, Inc.",
-        "pct": -6.76
+        "pct": -6.75
+      },
+      {
+        "symbol": "MTDR",
+        "name": "Matador Resources Company",
+        "pct": -6.68
       }
     ],
     "universe": 1264
