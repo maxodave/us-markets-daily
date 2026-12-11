@@ -1,30 +1,30 @@
 {
-  "updated": "2026-12-11T15:41:08Z",
+  "updated": "2026-12-11T15:51:05Z",
   "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": 0.45,
-      "last": 7077.52
+      "pct": 0.48,
+      "last": 7079.28
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": 0.86,
-      "last": 26203.56
+      "pct": 0.96,
+      "last": 26228.49
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": 0.43,
-      "last": 49351.01
+      "pct": 0.38,
+      "last": 49327.16
     },
     {
       "key": "ftsemib",
       "label": "FTSE MIB",
-      "pct": -1.84,
-      "last": 48876.85
+      "pct": -1.54,
+      "last": 49029.02
     }
   ],
   "movers": {
@@ -32,32 +32,32 @@
       {
         "symbol": "ALK",
         "name": "Alaska Air Group, Inc.",
-        "pct": 14.27
+        "pct": 14.26
       },
       {
         "symbol": "VSEC",
         "name": "VSE Corporation",
-        "pct": 10.84
-      },
-      {
-        "symbol": "CORT",
-        "name": "Corcept Therapeutics Incorporated",
-        "pct": 10.44
-      },
-      {
-        "symbol": "LUV",
-        "name": "Southwest Airlines Company",
-        "pct": 9.54
+        "pct": 10.79
       },
       {
         "symbol": "AAL",
         "name": "American Airlines Group, Inc.",
-        "pct": 9.52
+        "pct": 9.77
+      },
+      {
+        "symbol": "LUV",
+        "name": "Southwest Airlines Company",
+        "pct": 9.33
+      },
+      {
+        "symbol": "CORT",
+        "name": "Corcept Therapeutics Incorporated",
+        "pct": 9.07
       },
       {
         "symbol": "BLDR",
         "name": "Builders FirstSource, Inc.",
-        "pct": 8.68
+        "pct": 8.17
       },
       {
         "symbol": "TRIP",
@@ -65,71 +65,71 @@
         "pct": 7.91
       },
       {
+        "symbol": "QXO",
+        "name": "QXO, Inc.",
+        "pct": 7.37
+      },
+      {
         "symbol": "DUOL",
         "name": "Duolingo, Inc.",
-        "pct": 7.64
+        "pct": 7.29
       },
       {
         "symbol": "DAL",
         "name": "Delta Air Lines, Inc.",
-        "pct": 7.31
-      },
-      {
-        "symbol": "QXO",
-        "name": "QXO, Inc.",
-        "pct": 7.16
+        "pct": 7.23
       }
     ],
     "losers": [
       {
         "symbol": "RH",
         "name": "RH",
-        "pct": -14.06
+        "pct": -13.4
       },
       {
         "symbol": "GME",
         "name": "GameStop Corporation",
-        "pct": -9.65
-      },
-      {
-        "symbol": "PL",
-        "name": "Planet Labs PBC",
-        "pct": -8.21
+        "pct": -9.35
       },
       {
         "symbol": "IREN",
         "name": "IREN Limited",
-        "pct": -8.15
+        "pct": -7.86
       },
       {
         "symbol": "PTEN",
         "name": "Patterson-UTI Energy, Inc.",
-        "pct": -8.04
+        "pct": -7.51
       },
       {
         "symbol": "APA",
         "name": "APA Corporation",
-        "pct": -7.71
+        "pct": -7.5
+      },
+      {
+        "symbol": "PL",
+        "name": "Planet Labs PBC",
+        "pct": -7.45
       },
       {
         "symbol": "CRGY",
         "name": "Crescent Energy Company",
-        "pct": -7.41
-      },
-      {
-        "symbol": "DELL",
-        "name": "Dell Technologies Inc.",
-        "pct": -7.32
+        "pct": -7.36
       },
       {
         "symbol": "MTDR",
         "name": "Matador Resources Company",
-        "pct": -7.27
+        "pct": -7.1
       },
       {
-        "symbol": "EQNR",
-        "name": "Equinor ASA",
-        "pct": -6.9
+        "symbol": "DELL",
+        "name": "Dell Technologies Inc.",
+        "pct": -7.06
+      },
+      {
+        "symbol": "VG",
+        "name": "Venture Global, Inc.",
+        "pct": -6.71
       }
     ],
     "universe": 1264
