@@ -1,30 +1,30 @@
 {
-  "updated": "2026-12-14T14:41:08Z",
+  "updated": "2026-12-14T14:51:06Z",
   "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": 0.64,
-      "last": 7110.7
+      "pct": 0.82,
+      "last": 7123.19
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": 1.14,
-      "last": 26601.33
+      "pct": 1.44,
+      "last": 26680.63
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": 0.06,
-      "last": 49024.83
+      "pct": 0.23,
+      "last": 49105.13
     },
     {
       "key": "ftsemib",
       "label": "FTSE MIB",
-      "pct": 0.49,
-      "last": 49441.96
+      "pct": 0.37,
+      "last": 49386.69
     }
   ],
   "movers": {
@@ -32,106 +32,106 @@
       {
         "symbol": "ORKA",
         "name": "Oruka Therapeutics, Inc.",
-        "pct": 24.74
+        "pct": 23.56
+      },
+      {
+        "symbol": "IRLA",
+        "name": "IRulya Therapeutics Inc.",
+        "pct": 12.1
       },
       {
         "symbol": "PRM",
         "name": "Perimeter Group Inc.",
-        "pct": 12.35
+        "pct": 11.72
       },
       {
         "symbol": "XE",
         "name": "X-Energy, Inc.",
-        "pct": 11.71
-      },
-      {
-        "symbol": "QMCO",
-        "name": "Quantum Corporation",
-        "pct": 8.78
-      },
-      {
-        "symbol": "SNDK",
-        "name": "Sandisk Corporation",
-        "pct": 8.01
-      },
-      {
-        "symbol": "ACCV",
-        "name": "Accelevation Holdings Corp.",
-        "pct": 7.8
-      },
-      {
-        "symbol": "DOCN",
-        "name": "DigitalOcean Holdings, Inc.",
-        "pct": 7.68
-      },
-      {
-        "symbol": "LNC",
-        "name": "Lincoln National Corporation",
-        "pct": 7.54
+        "pct": 10.17
       },
       {
         "symbol": "LYCA",
         "name": "Lycia Therapeutics, Inc.",
-        "pct": 7.48
+        "pct": 9.31
       },
       {
-        "symbol": "PURR",
-        "name": "Hyperliquid Strategies Inc",
-        "pct": 7.29
+        "symbol": "DDOG",
+        "name": "Datadog, Inc.",
+        "pct": 9.24
+      },
+      {
+        "symbol": "CTRI",
+        "name": "Centuri Holdings, Inc.",
+        "pct": 9.14
+      },
+      {
+        "symbol": "LNC",
+        "name": "Lincoln National Corporation",
+        "pct": 9.1
+      },
+      {
+        "symbol": "SVV",
+        "name": "Savers Value Village, Inc.",
+        "pct": 8.79
+      },
+      {
+        "symbol": "ACCV",
+        "name": "Accelevation Holdings Corp.",
+        "pct": 8.71
       }
     ],
     "losers": [
       {
         "symbol": "USAR",
         "name": "USA Rare Earth, Inc.",
-        "pct": -13.48
-      },
-      {
-        "symbol": "SLS",
-        "name": "SELLAS Life Sciences Group, Inc.",
-        "pct": -9.21
+        "pct": -10.74
       },
       {
         "symbol": "BMY",
         "name": "Bristol-Myers Squibb Company",
-        "pct": -8.67
+        "pct": -8.91
+      },
+      {
+        "symbol": "SLS",
+        "name": "SELLAS Life Sciences Group, Inc.",
+        "pct": -7.76
       },
       {
         "symbol": "RH",
         "name": "RH",
-        "pct": -7.48
+        "pct": -5.1
       },
       {
         "symbol": "CMG",
         "name": "Chipotle Mexican Grill, Inc.",
-        "pct": -5.47
-      },
-      {
-        "symbol": "BA",
-        "name": "Boeing Company (The)",
-        "pct": -5.02
-      },
-      {
-        "symbol": "AFL",
-        "name": "AFLAC Incorporated",
-        "pct": -4.79
+        "pct": -4.95
       },
       {
         "symbol": "HIMS",
         "name": "Hims & Hers Health, Inc.",
-        "pct": -4.51
+        "pct": -4.92
       },
       {
-        "symbol": "FRO",
-        "name": "Frontline Plc",
-        "pct": -3.93
+        "symbol": "BA",
+        "name": "Boeing Company (The)",
+        "pct": -4.61
       },
       {
-        "symbol": "MGA",
-        "name": "Magna International, Inc.",
-        "pct": -3.79
+        "symbol": "SBSW",
+        "name": "D/B/A Sibanye-Stillwater Limited ADS",
+        "pct": -4.26
+      },
+      {
+        "symbol": "AFL",
+        "name": "AFLAC Incorporated",
+        "pct": -4.15
+      },
+      {
+        "symbol": "AUGO",
+        "name": "Aura Minerals Inc.",
+        "pct": -4.04
       }
     ],
-    "universe": 1434
+    "universe": 1437
   }
 }
