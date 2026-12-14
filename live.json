@@ -1,30 +1,30 @@
 {
-  "updated": "2026-12-14T14:33:16Z",
+  "updated": "2026-12-14T14:41:08Z",
   "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": 0.36,
-      "last": 7090.73
+      "pct": 0.64,
+      "last": 7110.7
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": 0.62,
-      "last": 26464.92
+      "pct": 1.14,
+      "last": 26601.33
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": -0.07,
-      "last": 48958.16
+      "pct": 0.06,
+      "last": 49024.83
     },
     {
       "key": "ftsemib",
       "label": "FTSE MIB",
-      "pct": 0.46,
-      "last": 49430.51
+      "pct": 0.49,
+      "last": 49441.96
     }
   ],
   "movers": {
@@ -32,106 +32,106 @@
       {
         "symbol": "ORKA",
         "name": "Oruka Therapeutics, Inc.",
-        "pct": 17.96
+        "pct": 24.74
       },
       {
         "symbol": "PRM",
         "name": "Perimeter Group Inc.",
-        "pct": 9.98
+        "pct": 12.35
       },
       {
         "symbol": "XE",
         "name": "X-Energy, Inc.",
-        "pct": 7.59
+        "pct": 11.71
+      },
+      {
+        "symbol": "QMCO",
+        "name": "Quantum Corporation",
+        "pct": 8.78
+      },
+      {
+        "symbol": "SNDK",
+        "name": "Sandisk Corporation",
+        "pct": 8.01
+      },
+      {
+        "symbol": "ACCV",
+        "name": "Accelevation Holdings Corp.",
+        "pct": 7.8
+      },
+      {
+        "symbol": "DOCN",
+        "name": "DigitalOcean Holdings, Inc.",
+        "pct": 7.68
       },
       {
         "symbol": "LNC",
         "name": "Lincoln National Corporation",
-        "pct": 6.93
+        "pct": 7.54
       },
       {
-        "symbol": "TXCP",
-        "name": "Texas Capital Bancshares, Inc.",
-        "pct": 6.58
-      },
-      {
-        "symbol": "CTRI",
-        "name": "Centuri Holdings, Inc.",
-        "pct": 6.18
-      },
-      {
-        "symbol": "RCEL",
-        "name": "Avita Medical, Inc.",
-        "pct": 6.17
-      },
-      {
-        "symbol": "SKYD",
-        "name": "Skydance Corporation",
-        "pct": 5.95
+        "symbol": "LYCA",
+        "name": "Lycia Therapeutics, Inc.",
+        "pct": 7.48
       },
       {
         "symbol": "PURR",
         "name": "Hyperliquid Strategies Inc",
-        "pct": 5.23
-      },
-      {
-        "symbol": "COHR",
-        "name": "Coherent Corp.",
-        "pct": 4.75
+        "pct": 7.29
       }
     ],
     "losers": [
       {
         "symbol": "USAR",
         "name": "USA Rare Earth, Inc.",
-        "pct": -14.11
+        "pct": -13.48
       },
       {
         "symbol": "SLS",
         "name": "SELLAS Life Sciences Group, Inc.",
-        "pct": -11.29
+        "pct": -9.21
       },
       {
         "symbol": "BMY",
         "name": "Bristol-Myers Squibb Company",
-        "pct": -9.22
+        "pct": -8.67
       },
       {
         "symbol": "RH",
         "name": "RH",
-        "pct": -6.66
-      },
-      {
-        "symbol": "CNL",
-        "name": "Collective Mining Ltd.",
-        "pct": -5.78
-      },
-      {
-        "symbol": "BA",
-        "name": "Boeing Company (The)",
-        "pct": -5.71
-      },
-      {
-        "symbol": "OBX",
-        "name": "Obsidian Therapeutics, Inc.",
-        "pct": -5.05
-      },
-      {
-        "symbol": "RDNT",
-        "name": "RadNet, Inc.",
-        "pct": -4.86
-      },
-      {
-        "symbol": "HIMS",
-        "name": "Hims & Hers Health, Inc.",
-        "pct": -4.54
+        "pct": -7.48
       },
       {
         "symbol": "CMG",
         "name": "Chipotle Mexican Grill, Inc.",
-        "pct": -4.37
+        "pct": -5.47
+      },
+      {
+        "symbol": "BA",
+        "name": "Boeing Company (The)",
+        "pct": -5.02
+      },
+      {
+        "symbol": "AFL",
+        "name": "AFLAC Incorporated",
+        "pct": -4.79
+      },
+      {
+        "symbol": "HIMS",
+        "name": "Hims & Hers Health, Inc.",
+        "pct": -4.51
+      },
+      {
+        "symbol": "FRO",
+        "name": "Frontline Plc",
+        "pct": -3.93
+      },
+      {
+        "symbol": "MGA",
+        "name": "Magna International, Inc.",
+        "pct": -3.79
       }
     ],
-    "universe": 1420
+    "universe": 1434
   }
 }
