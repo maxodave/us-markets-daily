@@ -1,135 +1,135 @@
 {
-  "updated": "2026-12-14T16:50:37Z",
+  "updated": "2026-12-14T17:00:37Z",
   "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": -0.38,
-      "last": 7038.69
+      "pct": -0.21,
+      "last": 7050.11
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": -0.22,
-      "last": 26243.19
+      "pct": -0.03,
+      "last": 26292.42
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": -0.59,
-      "last": 48707.81
+      "pct": -0.37,
+      "last": 48812.53
     },
     {
       "key": "ftsemib",
       "label": "FTSE MIB",
       "pct": 0.11,
-      "last": 49258.91
+      "last": 49257.77
     }
   ],
   "movers": {
     "gainers": [
       {
-        "symbol": "IRLA",
-        "name": "IRulya Therapeutics Inc.",
-        "pct": 18.26
-      },
-      {
         "symbol": "ORKA",
         "name": "Oruka Therapeutics, Inc.",
-        "pct": 18.25
-      },
-      {
-        "symbol": "BRVE",
-        "name": "Braveheart Bio, Inc.",
-        "pct": 17.55
+        "pct": 19.04
       },
       {
         "symbol": "PRM",
         "name": "Perimeter Group Inc.",
-        "pct": 16.67
+        "pct": 15.73
+      },
+      {
+        "symbol": "IRLA",
+        "name": "IRulya Therapeutics Inc.",
+        "pct": 15.47
+      },
+      {
+        "symbol": "BRVE",
+        "name": "Braveheart Bio, Inc.",
+        "pct": 15.35
       },
       {
         "symbol": "ALMR",
         "name": "Alamar Biosciences, Inc.",
-        "pct": 12.53
+        "pct": 13.79
       },
       {
         "symbol": "LYCA",
         "name": "Lycia Therapeutics, Inc.",
-        "pct": 12.39
-      },
-      {
-        "symbol": "ADRX",
-        "name": "ADARx Pharmaceuticals, Inc.",
-        "pct": 11.33
+        "pct": 12.72
       },
       {
         "symbol": "SKYD",
         "name": "Skydance Corporation",
-        "pct": 11.19
+        "pct": 11.83
       },
       {
         "symbol": "COAG",
         "name": "Hemab Therapeutics Holdings, Inc.",
-        "pct": 10.31
+        "pct": 11.34
+      },
+      {
+        "symbol": "ADRX",
+        "name": "ADARx Pharmaceuticals, Inc.",
+        "pct": 11.01
       },
       {
         "symbol": "TRLV",
         "name": "Trulieve Cannabis Corp. Subordinate Voting S",
-        "pct": 9.95
+        "pct": 9.16
       }
     ],
     "losers": [
       {
         "symbol": "USAR",
         "name": "USA Rare Earth, Inc.",
-        "pct": -17.95
+        "pct": -15.83
       },
       {
         "symbol": "SLS",
         "name": "SELLAS Life Sciences Group, Inc.",
-        "pct": -11.9
+        "pct": -11.19
       },
       {
         "symbol": "RH",
         "name": "RH",
-        "pct": -8.69
+        "pct": -8.83
       },
       {
         "symbol": "FCEL",
         "name": "FuelCell Energy, Inc.",
-        "pct": -8.66
+        "pct": -8.57
       },
       {
         "symbol": "HIMS",
         "name": "Hims & Hers Health, Inc.",
-        "pct": -8.58
-      },
-      {
-        "symbol": "PS",
-        "name": "Pershing Square Inc.",
-        "pct": -7.71
+        "pct": -8.48
       },
       {
         "symbol": "BMY",
         "name": "Bristol-Myers Squibb Company",
-        "pct": -7.54
+        "pct": -7.66
       },
       {
         "symbol": "SHAZ",
         "name": "SharonAI Holdings, Inc.",
-        "pct": -7.51
+        "pct": -7.35
       },
       {
         "symbol": "CMG",
         "name": "Chipotle Mexican Grill, Inc.",
-        "pct": -7.35
+        "pct": -7.1
+      },
+      {
+        "symbol": "PS",
+        "name": "Pershing Square Inc.",
+        "pct": -7.07
       },
       {
         "symbol": "RDW",
         "name": "Redwire Corporation",
-        "pct": -6.65
+        "pct": -6.5
       }
     ],
     "universe": 1437
