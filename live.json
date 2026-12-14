@@ -1,30 +1,30 @@
 {
-  "updated": "2026-12-14T14:31:31Z",
+  "updated": "2026-12-14T14:33:16Z",
   "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": 0.32,
-      "last": 7087.57
+      "pct": 0.36,
+      "last": 7090.73
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": 0.36,
-      "last": 26396.32
+      "pct": 0.62,
+      "last": 26464.92
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": -0.01,
-      "last": 48991.26
+      "pct": -0.07,
+      "last": 48958.16
     },
     {
       "key": "ftsemib",
       "label": "FTSE MIB",
-      "pct": 0.53,
-      "last": 49465.57
+      "pct": 0.46,
+      "last": 49430.51
     }
   ],
   "movers": {
@@ -32,37 +32,22 @@
       {
         "symbol": "ORKA",
         "name": "Oruka Therapeutics, Inc.",
-        "pct": 16.9
+        "pct": 17.96
       },
       {
         "symbol": "PRM",
         "name": "Perimeter Group Inc.",
-        "pct": 8.57
+        "pct": 9.98
       },
       {
         "symbol": "XE",
         "name": "X-Energy, Inc.",
-        "pct": 8.38
+        "pct": 7.59
       },
       {
-        "symbol": "PL",
-        "name": "Planet Labs PBC",
-        "pct": 7.05
-      },
-      {
-        "symbol": "SVV",
-        "name": "Savers Value Village, Inc.",
-        "pct": 6.79
-      },
-      {
-        "symbol": "RCEL",
-        "name": "Avita Medical, Inc.",
-        "pct": 6.65
-      },
-      {
-        "symbol": "CTRI",
-        "name": "Centuri Holdings, Inc.",
-        "pct": 6.63
+        "symbol": "LNC",
+        "name": "Lincoln National Corporation",
+        "pct": 6.93
       },
       {
         "symbol": "TXCP",
@@ -70,46 +55,66 @@
         "pct": 6.58
       },
       {
-        "symbol": "SKYD",
-        "name": "Skydance Corporation",
-        "pct": 5.66
+        "symbol": "CTRI",
+        "name": "Centuri Holdings, Inc.",
+        "pct": 6.18
       },
       {
-        "symbol": "LNC",
-        "name": "Lincoln National Corporation",
-        "pct": 5.38
+        "symbol": "RCEL",
+        "name": "Avita Medical, Inc.",
+        "pct": 6.17
+      },
+      {
+        "symbol": "SKYD",
+        "name": "Skydance Corporation",
+        "pct": 5.95
+      },
+      {
+        "symbol": "PURR",
+        "name": "Hyperliquid Strategies Inc",
+        "pct": 5.23
+      },
+      {
+        "symbol": "COHR",
+        "name": "Coherent Corp.",
+        "pct": 4.75
       }
     ],
     "losers": [
       {
         "symbol": "USAR",
         "name": "USA Rare Earth, Inc.",
-        "pct": -13.24
+        "pct": -14.11
       },
       {
         "symbol": "SLS",
         "name": "SELLAS Life Sciences Group, Inc.",
-        "pct": -10.18
+        "pct": -11.29
       },
       {
         "symbol": "BMY",
         "name": "Bristol-Myers Squibb Company",
-        "pct": -8.63
+        "pct": -9.22
       },
       {
         "symbol": "RH",
         "name": "RH",
-        "pct": -7.32
-      },
-      {
-        "symbol": "OBX",
-        "name": "Obsidian Therapeutics, Inc.",
-        "pct": -5.8
+        "pct": -6.66
       },
       {
         "symbol": "CNL",
         "name": "Collective Mining Ltd.",
-        "pct": -5.58
+        "pct": -5.78
+      },
+      {
+        "symbol": "BA",
+        "name": "Boeing Company (The)",
+        "pct": -5.71
+      },
+      {
+        "symbol": "OBX",
+        "name": "Obsidian Therapeutics, Inc.",
+        "pct": -5.05
       },
       {
         "symbol": "RDNT",
@@ -117,21 +122,16 @@
         "pct": -4.86
       },
       {
-        "symbol": "BA",
-        "name": "Boeing Company (The)",
-        "pct": -4.5
+        "symbol": "HIMS",
+        "name": "Hims & Hers Health, Inc.",
+        "pct": -4.54
       },
       {
         "symbol": "CMG",
         "name": "Chipotle Mexican Grill, Inc.",
-        "pct": -4.31
-      },
-      {
-        "symbol": "HIMS",
-        "name": "Hims & Hers Health, Inc.",
-        "pct": -4.06
+        "pct": -4.37
       }
     ],
-    "universe": 1399
+    "universe": 1420
   }
 }
