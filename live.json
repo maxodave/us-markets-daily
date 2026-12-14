@@ -1,24 +1,24 @@
 {
-  "updated": "2026-12-14T17:41:09Z",
+  "updated": "2026-12-14T17:51:02Z",
   "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": -0.65,
-      "last": 7019.63
+      "pct": -0.59,
+      "last": 7023.7
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": -0.54,
-      "last": 26159.37
+      "pct": -0.53,
+      "last": 26163.12
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": -0.73,
-      "last": 48635.25
+      "pct": -0.63,
+      "last": 48685.06
     },
     {
       "key": "ftsemib",
@@ -30,106 +30,106 @@
   "movers": {
     "gainers": [
       {
-        "symbol": "ORKA",
-        "name": "Oruka Therapeutics, Inc.",
-        "pct": 18.49
-      },
-      {
         "symbol": "BRVE",
         "name": "Braveheart Bio, Inc.",
-        "pct": 18.38
+        "pct": 18.74
       },
       {
         "symbol": "IRLA",
         "name": "IRulya Therapeutics Inc.",
-        "pct": 15.5
+        "pct": 18.1
+      },
+      {
+        "symbol": "ORKA",
+        "name": "Oruka Therapeutics, Inc.",
+        "pct": 18.03
       },
       {
         "symbol": "PRM",
         "name": "Perimeter Group Inc.",
-        "pct": 12.81
+        "pct": 12.97
       },
       {
         "symbol": "SKYD",
         "name": "Skydance Corporation",
-        "pct": 11.63
+        "pct": 11.83
       },
       {
         "symbol": "ALMR",
         "name": "Alamar Biosciences, Inc.",
-        "pct": 11.3
-      },
-      {
-        "symbol": "LYCA",
-        "name": "Lycia Therapeutics, Inc.",
-        "pct": 10.21
+        "pct": 11.31
       },
       {
         "symbol": "XE",
         "name": "X-Energy, Inc.",
-        "pct": 9.65
+        "pct": 9.91
       },
       {
-        "symbol": "TRLV",
-        "name": "Trulieve Cannabis Corp. Subordinate Voting S",
-        "pct": 9.46
+        "symbol": "AVLN",
+        "name": "Avalyn Pharma Inc.",
+        "pct": 9.75
       },
       {
-        "symbol": "COAG",
-        "name": "Hemab Therapeutics Holdings, Inc.",
-        "pct": 9.39
+        "symbol": "LYCA",
+        "name": "Lycia Therapeutics, Inc.",
+        "pct": 9.63
+      },
+      {
+        "symbol": "KRSA",
+        "name": "Korsana Biosciences, Inc.",
+        "pct": 9.56
       }
     ],
     "losers": [
       {
         "symbol": "USAR",
         "name": "USA Rare Earth, Inc.",
-        "pct": -16.28
+        "pct": -16.22
       },
       {
         "symbol": "SLS",
         "name": "SELLAS Life Sciences Group, Inc.",
-        "pct": -13.16
-      },
-      {
-        "symbol": "FCEL",
-        "name": "FuelCell Energy, Inc.",
-        "pct": -9.14
+        "pct": -13.59
       },
       {
         "symbol": "WULF",
         "name": "TeraWulf Inc.",
-        "pct": -9.04
+        "pct": -9.25
       },
       {
-        "symbol": "BMY",
-        "name": "Bristol-Myers Squibb Company",
-        "pct": -8.93
-      },
-      {
-        "symbol": "RH",
-        "name": "RH",
-        "pct": -8.73
-      },
-      {
-        "symbol": "HIMS",
-        "name": "Hims & Hers Health, Inc.",
-        "pct": -8.64
+        "symbol": "FCEL",
+        "name": "FuelCell Energy, Inc.",
+        "pct": -8.82
       },
       {
         "symbol": "PS",
         "name": "Pershing Square Inc.",
-        "pct": -8.45
+        "pct": -8.79
+      },
+      {
+        "symbol": "HIMS",
+        "name": "Hims & Hers Health, Inc.",
+        "pct": -8.54
       },
       {
         "symbol": "SHAZ",
         "name": "SharonAI Holdings, Inc.",
-        "pct": -8.17
+        "pct": -8.47
       },
       {
-        "symbol": "RDW",
-        "name": "Redwire Corporation",
-        "pct": -7.63
+        "symbol": "BMY",
+        "name": "Bristol-Myers Squibb Company",
+        "pct": -8.39
+      },
+      {
+        "symbol": "RH",
+        "name": "RH",
+        "pct": -8.36
+      },
+      {
+        "symbol": "IMNM",
+        "name": "Immunome, Inc.",
+        "pct": -7.92
       }
     ],
     "universe": 1437
