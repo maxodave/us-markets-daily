@@ -1,14 +1,14 @@
 {
-  "updated": "2026-12-14T03:43:44Z",
+  "updated": "2026-12-14T09:44:29Z",
   "session_date": "2026-12-11",
   "universe": 558,
   "up": {
-    "count": 265,
+    "count": 280,
     "by_length": {
-      "1": 249,
-      "2": 6,
-      "3": 5,
-      "4": 2,
+      "1": 255,
+      "2": 15,
+      "3": 4,
+      "4": 3,
       "5": 2,
       "6": 1
     },
@@ -63,6 +63,15 @@
         "cum_pct": 12.92
       },
       {
+        "symbol": "A2A.MI",
+        "name": "A2A",
+        "indices": [
+          "ftsemib"
+        ],
+        "days": 4,
+        "cum_pct": 0.83
+      },
+      {
         "symbol": "AZO",
         "name": "AutoZone",
         "indices": [
@@ -99,15 +108,6 @@
         "cum_pct": 1.48
       },
       {
-        "symbol": "A2A.MI",
-        "name": "A2A",
-        "indices": [
-          "ftsemib"
-        ],
-        "days": 3,
-        "cum_pct": 0.65
-      },
-      {
         "symbol": "SKYD",
         "name": "Skydance",
         "indices": [
@@ -117,6 +117,33 @@
         "cum_pct": 9.46
       },
       {
+        "symbol": "STLAM.MI",
+        "name": "Stellantis",
+        "indices": [
+          "ftsemib"
+        ],
+        "days": 2,
+        "cum_pct": 6.87
+      },
+      {
+        "symbol": "AMP.MI",
+        "name": "Amplifon",
+        "indices": [
+          "ftsemib"
+        ],
+        "days": 2,
+        "cum_pct": 4.03
+      },
+      {
+        "symbol": "TPRO.MI",
+        "name": "Technoprobe",
+        "indices": [
+          "ftsemib"
+        ],
+        "days": 2,
+        "cum_pct": 2.79
+      },
+      {
         "symbol": "DG",
         "name": "Dollar General",
         "indices": [
@@ -124,45 +151,18 @@
         ],
         "days": 2,
         "cum_pct": 2.67
-      },
-      {
-        "symbol": "VMRK",
-        "name": "Vivmark Residential",
-        "indices": [
-          "sp500"
-        ],
-        "days": 2,
-        "cum_pct": 1.02
-      },
-      {
-        "symbol": "T",
-        "name": "AT&T",
-        "indices": [
-          "sp500"
-        ],
-        "days": 2,
-        "cum_pct": 0.9
-      },
-      {
-        "symbol": "HSY",
-        "name": "Hershey Company (The)",
-        "indices": [
-          "sp500"
-        ],
-        "days": 2,
-        "cum_pct": 0.77
       }
     ]
   },
   "down": {
-    "count": 291,
+    "count": 276,
     "by_length": {
-      "1": 21,
-      "2": 113,
-      "3": 76,
+      "1": 20,
+      "2": 98,
+      "3": 77,
       "4": 25,
-      "5": 31,
-      "6": 7,
+      "5": 30,
+      "6": 8,
       "7": 15,
       "8+": 3
     },
