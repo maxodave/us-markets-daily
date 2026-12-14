@@ -1,24 +1,24 @@
 {
-  "updated": "2026-12-14T17:51:02Z",
+  "updated": "2026-12-14T17:53:24Z",
   "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
       "pct": -0.59,
-      "last": 7023.7
+      "last": 7023.83
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
       "pct": -0.53,
-      "last": 26163.12
+      "last": 26161.98
     },
     {
       "key": "dow",
       "label": "Dow Jones",
       "pct": -0.63,
-      "last": 48685.06
+      "last": 48686.41
     },
     {
       "key": "ftsemib",
@@ -32,17 +32,17 @@
       {
         "symbol": "BRVE",
         "name": "Braveheart Bio, Inc.",
-        "pct": 18.74
-      },
-      {
-        "symbol": "IRLA",
-        "name": "IRulya Therapeutics Inc.",
-        "pct": 18.1
+        "pct": 19.61
       },
       {
         "symbol": "ORKA",
         "name": "Oruka Therapeutics, Inc.",
-        "pct": 18.03
+        "pct": 18.33
+      },
+      {
+        "symbol": "IRLA",
+        "name": "IRulya Therapeutics Inc.",
+        "pct": 16.9
       },
       {
         "symbol": "PRM",
@@ -52,17 +52,12 @@
       {
         "symbol": "SKYD",
         "name": "Skydance Corporation",
-        "pct": 11.83
+        "pct": 11.89
       },
       {
         "symbol": "ALMR",
         "name": "Alamar Biosciences, Inc.",
         "pct": 11.31
-      },
-      {
-        "symbol": "XE",
-        "name": "X-Energy, Inc.",
-        "pct": 9.91
       },
       {
         "symbol": "AVLN",
@@ -75,61 +70,66 @@
         "pct": 9.63
       },
       {
+        "symbol": "XE",
+        "name": "X-Energy, Inc.",
+        "pct": 9.46
+      },
+      {
         "symbol": "KRSA",
         "name": "Korsana Biosciences, Inc.",
-        "pct": 9.56
+        "pct": 9.12
       }
     ],
     "losers": [
       {
         "symbol": "USAR",
         "name": "USA Rare Earth, Inc.",
-        "pct": -16.22
+        "pct": -16.3
       },
       {
         "symbol": "SLS",
         "name": "SELLAS Life Sciences Group, Inc.",
-        "pct": -13.59
+        "pct": -13.83
       },
       {
         "symbol": "WULF",
         "name": "TeraWulf Inc.",
-        "pct": -9.25
+        "pct": -9.42
       },
       {
         "symbol": "FCEL",
         "name": "FuelCell Energy, Inc.",
-        "pct": -8.82
-      },
-      {
-        "symbol": "PS",
-        "name": "Pershing Square Inc.",
-        "pct": -8.79
+        "pct": -9.07
       },
       {
         "symbol": "HIMS",
         "name": "Hims & Hers Health, Inc.",
-        "pct": -8.54
+        "pct": -8.71
+      },
+      {
+        "symbol": "PS",
+        "name": "Pershing Square Inc.",
+        "pct": -8.65
       },
       {
         "symbol": "SHAZ",
         "name": "SharonAI Holdings, Inc.",
-        "pct": -8.47
+        "pct": -8.59
       },
       {
         "symbol": "BMY",
         "name": "Bristol-Myers Squibb Company",
-        "pct": -8.39
-      },
-      {
-        "symbol": "RH",
-        "name": "RH",
-        "pct": -8.36
+        "pct": -8.49
       },
       {
         "symbol": "IMNM",
         "name": "Immunome, Inc.",
-        "pct": -7.92
+        "pct": -8.35
+      },
+      {
+        "symbol": "RH",
+        "name": "RH",
+        "pct": -8.3
       }
     ],
     "universe": 1437
