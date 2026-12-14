@@ -1,24 +1,24 @@
 {
-  "updated": "2026-12-14T19:51:21Z",
+  "updated": "2026-12-14T20:01:47Z",
   "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
       "pct": -0.5,
-      "last": 7030.17
+      "last": 7029.72
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": -0.42,
-      "last": 26191.79
+      "pct": -0.45,
+      "last": 26183.04
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": -0.58,
-      "last": 48708.36
+      "pct": -0.55,
+      "last": 48724.42
     },
     {
       "key": "ftsemib",
@@ -32,27 +32,32 @@
       {
         "symbol": "BRVE",
         "name": "Braveheart Bio, Inc.",
-        "pct": 22.3
+        "pct": 24.45
       },
       {
         "symbol": "IRLA",
         "name": "IRulya Therapeutics Inc.",
-        "pct": 19.75
+        "pct": 20.22
       },
       {
         "symbol": "ORKA",
         "name": "Oruka Therapeutics, Inc.",
-        "pct": 18.7
+        "pct": 18.27
       },
       {
         "symbol": "ALMR",
         "name": "Alamar Biosciences, Inc.",
-        "pct": 14.11
+        "pct": 13.99
       },
       {
         "symbol": "PRM",
         "name": "Perimeter Group Inc.",
-        "pct": 12.97
+        "pct": 13.2
+      },
+      {
+        "symbol": "XE",
+        "name": "X-Energy, Inc.",
+        "pct": 11.07
       },
       {
         "symbol": "SKYD",
@@ -60,76 +65,71 @@
         "pct": 10.84
       },
       {
-        "symbol": "XE",
-        "name": "X-Energy, Inc.",
-        "pct": 10.1
-      },
-      {
         "symbol": "AVLN",
         "name": "Avalyn Pharma Inc.",
-        "pct": 9.59
+        "pct": 10.3
       },
       {
         "symbol": "RCEL",
         "name": "Avita Medical, Inc.",
-        "pct": 9.49
+        "pct": 9.37
       },
       {
         "symbol": "TRLV",
         "name": "Trulieve Cannabis Corp. Subordinate Voting S",
-        "pct": 8.91
+        "pct": 9.35
       }
     ],
     "losers": [
       {
         "symbol": "SLS",
         "name": "SELLAS Life Sciences Group, Inc.",
-        "pct": -15.31
+        "pct": -15.58
       },
       {
         "symbol": "USAR",
         "name": "USA Rare Earth, Inc.",
-        "pct": -14.53
-      },
-      {
-        "symbol": "RH",
-        "name": "RH",
-        "pct": -10.63
+        "pct": -14.42
       },
       {
         "symbol": "IMNM",
         "name": "Immunome, Inc.",
-        "pct": -10.42
+        "pct": -10.54
+      },
+      {
+        "symbol": "RH",
+        "name": "RH",
+        "pct": -10.2
       },
       {
         "symbol": "BMY",
         "name": "Bristol-Myers Squibb Company",
-        "pct": -10.14
+        "pct": -9.81
       },
       {
         "symbol": "TTWO",
         "name": "Take-Two Interactive Software, Inc.",
-        "pct": -7.04
+        "pct": -7.52
       },
       {
         "symbol": "HIMS",
         "name": "Hims & Hers Health, Inc.",
-        "pct": -7.03
+        "pct": -7.24
       },
       {
         "symbol": "SHAZ",
         "name": "SharonAI Holdings, Inc.",
-        "pct": -7.03
+        "pct": -7.15
       },
       {
-        "symbol": "MSGR",
-        "name": "MSG Rangers Corp.",
-        "pct": -6.97
+        "symbol": "CRSP",
+        "name": "CRISPR Therapeutics AG",
+        "pct": -6.77
       },
       {
-        "symbol": "OUST",
-        "name": "Ouster, Inc.",
-        "pct": -6.79
+        "symbol": "PS",
+        "name": "Pershing Square Inc.",
+        "pct": -6.51
       }
     ],
     "universe": 1437
