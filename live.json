@@ -1,137 +1,137 @@
 {
-  "updated": "2026-12-14T14:21:11Z",
-  "market_open": false,
+  "updated": "2026-12-14T14:31:31Z",
+  "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": 0.29,
-      "last": 7066.17
+      "pct": 0.32,
+      "last": 7087.57
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": 1.28,
-      "last": 26312.85
+      "pct": 0.36,
+      "last": 26396.32
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": -0.29,
-      "last": 48993.88
+      "pct": -0.01,
+      "last": 48991.26
     },
     {
       "key": "ftsemib",
       "label": "FTSE MIB",
-      "pct": 0.45,
-      "last": 49422.7
+      "pct": 0.53,
+      "last": 49465.57
     }
   ],
   "movers": {
     "gainers": [
       {
-        "symbol": "AGLT",
-        "name": "Agility Robotics, Inc.",
-        "pct": 14.13
+        "symbol": "ORKA",
+        "name": "Oruka Therapeutics, Inc.",
+        "pct": 16.9
       },
       {
-        "symbol": "BBNX",
-        "name": "Beta Bionics, Inc.",
-        "pct": 14.03
+        "symbol": "PRM",
+        "name": "Perimeter Group Inc.",
+        "pct": 8.57
       },
       {
-        "symbol": "ULCC",
-        "name": "Frontier Group Holdings, Inc.",
-        "pct": 13.91
+        "symbol": "XE",
+        "name": "X-Energy, Inc.",
+        "pct": 8.38
       },
       {
-        "symbol": "MMYT",
-        "name": "MakeMyTrip Limited",
-        "pct": 13.18
+        "symbol": "PL",
+        "name": "Planet Labs PBC",
+        "pct": 7.05
       },
       {
-        "symbol": "ALK",
-        "name": "Alaska Air Group, Inc.",
-        "pct": 11.49
+        "symbol": "SVV",
+        "name": "Savers Value Village, Inc.",
+        "pct": 6.79
       },
       {
-        "symbol": "ALGT",
-        "name": "Allegiant Travel Company",
-        "pct": 10.58
+        "symbol": "RCEL",
+        "name": "Avita Medical, Inc.",
+        "pct": 6.65
       },
       {
-        "symbol": "SHOP",
-        "name": "Shopify Inc. - Class A Subordinate Voting Sh",
-        "pct": 10.31
+        "symbol": "CTRI",
+        "name": "Centuri Holdings, Inc.",
+        "pct": 6.63
       },
       {
-        "symbol": "SEZL",
-        "name": "Sezzle Inc.",
-        "pct": 9.9
+        "symbol": "TXCP",
+        "name": "Texas Capital Bancshares, Inc.",
+        "pct": 6.58
       },
       {
-        "symbol": "AAL",
-        "name": "American Airlines Group, Inc.",
-        "pct": 9.31
+        "symbol": "SKYD",
+        "name": "Skydance Corporation",
+        "pct": 5.66
       },
       {
-        "symbol": "LSCC",
-        "name": "Lattice Semiconductor Corporation",
-        "pct": 8.98
+        "symbol": "LNC",
+        "name": "Lincoln National Corporation",
+        "pct": 5.38
       }
     ],
     "losers": [
       {
+        "symbol": "USAR",
+        "name": "USA Rare Earth, Inc.",
+        "pct": -13.24
+      },
+      {
+        "symbol": "SLS",
+        "name": "SELLAS Life Sciences Group, Inc.",
+        "pct": -10.18
+      },
+      {
+        "symbol": "BMY",
+        "name": "Bristol-Myers Squibb Company",
+        "pct": -8.63
+      },
+      {
         "symbol": "RH",
         "name": "RH",
-        "pct": -22.61
+        "pct": -7.32
       },
       {
-        "symbol": "GME",
-        "name": "GameStop Corporation",
-        "pct": -17.56
+        "symbol": "OBX",
+        "name": "Obsidian Therapeutics, Inc.",
+        "pct": -5.8
       },
       {
-        "symbol": "IREN",
-        "name": "IREN Limited",
-        "pct": -12.23
+        "symbol": "CNL",
+        "name": "Collective Mining Ltd.",
+        "pct": -5.58
       },
       {
-        "symbol": "CIFR",
-        "name": "Cipher Digital Inc.",
-        "pct": -10.3
+        "symbol": "RDNT",
+        "name": "RadNet, Inc.",
+        "pct": -4.86
       },
       {
-        "symbol": "PTEN",
-        "name": "Patterson-UTI Energy, Inc.",
-        "pct": -9.98
+        "symbol": "BA",
+        "name": "Boeing Company (The)",
+        "pct": -4.5
       },
       {
-        "symbol": "MTDR",
-        "name": "Matador Resources Company",
-        "pct": -9.69
+        "symbol": "CMG",
+        "name": "Chipotle Mexican Grill, Inc.",
+        "pct": -4.31
       },
       {
-        "symbol": "MUR",
-        "name": "Murphy Oil Corporation",
-        "pct": -9.53
-      },
-      {
-        "symbol": "CRGY",
-        "name": "Crescent Energy Company",
-        "pct": -9.5
-      },
-      {
-        "symbol": "NOG",
-        "name": "Northern Oil and Gas, Inc.",
-        "pct": -9.42
-      },
-      {
-        "symbol": "WULF",
-        "name": "TeraWulf Inc.",
-        "pct": -9.41
+        "symbol": "HIMS",
+        "name": "Hims & Hers Health, Inc.",
+        "pct": -4.06
       }
     ],
-    "universe": 1437
+    "universe": 1399
   }
 }
