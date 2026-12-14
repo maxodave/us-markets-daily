@@ -1,30 +1,30 @@
 {
-  "updated": "2026-12-14T15:21:11Z",
+  "updated": "2026-12-14T15:31:26Z",
   "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": 0.68,
-      "last": 7113.22
+      "pct": 0.67,
+      "last": 7112.79
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": 1.21,
-      "last": 26620.05
+      "pct": 1.22,
+      "last": 26623.76
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": 0.24,
-      "last": 49111.78
+      "pct": 0.21,
+      "last": 49097.71
     },
     {
       "key": "ftsemib",
       "label": "FTSE MIB",
-      "pct": 0.53,
-      "last": 49463.96
+      "pct": 0.55,
+      "last": 49471.87
     }
   ],
   "movers": {
@@ -32,52 +32,52 @@
       {
         "symbol": "ORKA",
         "name": "Oruka Therapeutics, Inc.",
-        "pct": 22.76
+        "pct": 23.6
       },
       {
         "symbol": "PRM",
         "name": "Perimeter Group Inc.",
-        "pct": 15.54
+        "pct": 15.84
       },
       {
         "symbol": "LYCA",
         "name": "Lycia Therapeutics, Inc.",
-        "pct": 12.92
+        "pct": 12.84
       },
       {
         "symbol": "ALMR",
         "name": "Alamar Biosciences, Inc.",
-        "pct": 11.71
+        "pct": 12.73
       },
       {
         "symbol": "XE",
         "name": "X-Energy, Inc.",
-        "pct": 11.45
-      },
-      {
-        "symbol": "SKYD",
-        "name": "Skydance Corporation",
-        "pct": 10.69
-      },
-      {
-        "symbol": "DDOG",
-        "name": "Datadog, Inc.",
-        "pct": 10.56
+        "pct": 11.82
       },
       {
         "symbol": "IRLA",
         "name": "IRulya Therapeutics Inc.",
-        "pct": 9.81
+        "pct": 11.55
       },
       {
-        "symbol": "CTRI",
-        "name": "Centuri Holdings, Inc.",
-        "pct": 9.79
+        "symbol": "SKYD",
+        "name": "Skydance Corporation",
+        "pct": 10.27
+      },
+      {
+        "symbol": "DDOG",
+        "name": "Datadog, Inc.",
+        "pct": 10.25
+      },
+      {
+        "symbol": "RCEL",
+        "name": "Avita Medical, Inc.",
+        "pct": 10.04
       },
       {
         "symbol": "LNC",
         "name": "Lincoln National Corporation",
-        "pct": 9.54
+        "pct": 9.85
       }
     ],
     "losers": [
@@ -89,47 +89,47 @@
       {
         "symbol": "SLS",
         "name": "SELLAS Life Sciences Group, Inc.",
-        "pct": -8.88
+        "pct": -10.45
       },
       {
         "symbol": "RH",
         "name": "RH",
-        "pct": -8.7
+        "pct": -8.8
       },
       {
         "symbol": "BMY",
         "name": "Bristol-Myers Squibb Company",
-        "pct": -7.68
+        "pct": -7.9
       },
       {
         "symbol": "CMG",
         "name": "Chipotle Mexican Grill, Inc.",
-        "pct": -6.8
+        "pct": -7.24
       },
       {
         "symbol": "HIMS",
         "name": "Hims & Hers Health, Inc.",
-        "pct": -5.5
+        "pct": -5.76
       },
       {
         "symbol": "BA",
         "name": "Boeing Company (The)",
-        "pct": -5.4
-      },
-      {
-        "symbol": "CRSP",
-        "name": "CRISPR Therapeutics AG",
-        "pct": -4.46
-      },
-      {
-        "symbol": "SBSW",
-        "name": "D/B/A Sibanye-Stillwater Limited ADS",
-        "pct": -4.45
+        "pct": -4.88
       },
       {
         "symbol": "SSRM",
         "name": "SSR Mining Inc.",
         "pct": -4.44
+      },
+      {
+        "symbol": "CRSP",
+        "name": "CRISPR Therapeutics AG",
+        "pct": -4.36
+      },
+      {
+        "symbol": "SBSW",
+        "name": "D/B/A Sibanye-Stillwater Limited ADS",
+        "pct": -4.27
       }
     ],
     "universe": 1437
