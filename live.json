@@ -1,30 +1,30 @@
 {
-  "updated": "2026-12-14T15:11:09Z",
+  "updated": "2026-12-14T15:21:11Z",
   "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
       "pct": 0.68,
-      "last": 7113.3
+      "last": 7113.22
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": 1.22,
-      "last": 26623.48
+      "pct": 1.21,
+      "last": 26620.05
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": 0.21,
-      "last": 49097.97
+      "pct": 0.24,
+      "last": 49111.78
     },
     {
       "key": "ftsemib",
       "label": "FTSE MIB",
-      "pct": 0.46,
-      "last": 49428.34
+      "pct": 0.53,
+      "last": 49463.96
     }
   ],
   "movers": {
@@ -32,104 +32,104 @@
       {
         "symbol": "ORKA",
         "name": "Oruka Therapeutics, Inc.",
-        "pct": 22.2
+        "pct": 22.76
       },
       {
         "symbol": "PRM",
         "name": "Perimeter Group Inc.",
-        "pct": 14.65
+        "pct": 15.54
       },
       {
         "symbol": "LYCA",
         "name": "Lycia Therapeutics, Inc.",
-        "pct": 10.49
+        "pct": 12.92
+      },
+      {
+        "symbol": "ALMR",
+        "name": "Alamar Biosciences, Inc.",
+        "pct": 11.71
       },
       {
         "symbol": "XE",
         "name": "X-Energy, Inc.",
-        "pct": 10.19
-      },
-      {
-        "symbol": "CTRI",
-        "name": "Centuri Holdings, Inc.",
-        "pct": 9.83
-      },
-      {
-        "symbol": "LNC",
-        "name": "Lincoln National Corporation",
-        "pct": 9.09
-      },
-      {
-        "symbol": "DDOG",
-        "name": "Datadog, Inc.",
-        "pct": 9.03
-      },
-      {
-        "symbol": "PURR",
-        "name": "Hyperliquid Strategies Inc",
-        "pct": 8.75
+        "pct": 11.45
       },
       {
         "symbol": "SKYD",
         "name": "Skydance Corporation",
-        "pct": 8.67
+        "pct": 10.69
       },
       {
-        "symbol": "SNDK",
-        "name": "Sandisk Corporation",
-        "pct": 8.61
+        "symbol": "DDOG",
+        "name": "Datadog, Inc.",
+        "pct": 10.56
+      },
+      {
+        "symbol": "IRLA",
+        "name": "IRulya Therapeutics Inc.",
+        "pct": 9.81
+      },
+      {
+        "symbol": "CTRI",
+        "name": "Centuri Holdings, Inc.",
+        "pct": 9.79
+      },
+      {
+        "symbol": "LNC",
+        "name": "Lincoln National Corporation",
+        "pct": 9.54
       }
     ],
     "losers": [
       {
         "symbol": "USAR",
         "name": "USA Rare Earth, Inc.",
-        "pct": -15.2
+        "pct": -14.34
       },
       {
         "symbol": "SLS",
         "name": "SELLAS Life Sciences Group, Inc.",
-        "pct": -9.39
-      },
-      {
-        "symbol": "BMY",
-        "name": "Bristol-Myers Squibb Company",
-        "pct": -8.31
+        "pct": -8.88
       },
       {
         "symbol": "RH",
         "name": "RH",
-        "pct": -7.78
+        "pct": -8.7
+      },
+      {
+        "symbol": "BMY",
+        "name": "Bristol-Myers Squibb Company",
+        "pct": -7.68
       },
       {
         "symbol": "CMG",
         "name": "Chipotle Mexican Grill, Inc.",
-        "pct": -6.94
+        "pct": -6.8
       },
       {
         "symbol": "HIMS",
         "name": "Hims & Hers Health, Inc.",
-        "pct": -6.44
+        "pct": -5.5
       },
       {
         "symbol": "BA",
         "name": "Boeing Company (The)",
-        "pct": -5.39
-      },
-      {
-        "symbol": "SSRM",
-        "name": "SSR Mining Inc.",
-        "pct": -4.77
-      },
-      {
-        "symbol": "SBSW",
-        "name": "D/B/A Sibanye-Stillwater Limited ADS",
-        "pct": -4.57
+        "pct": -5.4
       },
       {
         "symbol": "CRSP",
         "name": "CRISPR Therapeutics AG",
-        "pct": -4.53
+        "pct": -4.46
+      },
+      {
+        "symbol": "SBSW",
+        "name": "D/B/A Sibanye-Stillwater Limited ADS",
+        "pct": -4.45
+      },
+      {
+        "symbol": "SSRM",
+        "name": "SSR Mining Inc.",
+        "pct": -4.44
       }
     ],
     "universe": 1437
