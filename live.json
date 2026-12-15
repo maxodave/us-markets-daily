@@ -1,30 +1,30 @@
 {
-  "updated": "2026-12-15T14:41:05Z",
+  "updated": "2026-12-15T14:51:05Z",
   "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": 0.42,
-      "last": 7014.15
+      "pct": 0.23,
+      "last": 7000.45
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": 0.92,
-      "last": 26191.04
+      "pct": 0.59,
+      "last": 26103.88
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": 0.06,
-      "last": 48527.47
+      "pct": -0.12,
+      "last": 48440.55
     },
     {
       "key": "ftsemib",
       "label": "FTSE MIB",
-      "pct": -1.52,
-      "last": 48604.05
+      "pct": -1.35,
+      "last": 48692.06
     }
   ],
   "movers": {
@@ -32,106 +32,106 @@
       {
         "symbol": "RLAY",
         "name": "Relay Therapeutics, Inc.",
-        "pct": 15.02
+        "pct": 15.99
       },
       {
         "symbol": "MANE",
         "name": "Veradermics, Incorporated",
-        "pct": 13.74
+        "pct": 13.11
       },
       {
         "symbol": "ORCL",
         "name": "Oracle Corporation",
-        "pct": 9.93
+        "pct": 8.21
       },
       {
         "symbol": "SYM",
         "name": "Symbotic Inc.",
-        "pct": 6.64
-      },
-      {
-        "symbol": "CBRS",
-        "name": "Cerebras Systems Inc.",
-        "pct": 5.99
-      },
-      {
-        "symbol": "RH",
-        "name": "RH",
-        "pct": 5.38
-      },
-      {
-        "symbol": "UTI",
-        "name": "Universal Technical Institute Inc",
-        "pct": 5.35
-      },
-      {
-        "symbol": "SMTC",
-        "name": "Semtech Corporation",
-        "pct": 5.01
-      },
-      {
-        "symbol": "LFTO",
-        "name": "Liftoff Mobile, Inc.",
-        "pct": 4.98
+        "pct": 6.41
       },
       {
         "symbol": "WOLF",
         "name": "Wolfspeed, Inc.",
-        "pct": 4.55
+        "pct": 6.15
+      },
+      {
+        "symbol": "NET",
+        "name": "Cloudflare, Inc.",
+        "pct": 5.77
+      },
+      {
+        "symbol": "KOD",
+        "name": "Kodiak Sciences Inc",
+        "pct": 5.6
+      },
+      {
+        "symbol": "UTI",
+        "name": "Universal Technical Institute Inc",
+        "pct": 5.59
+      },
+      {
+        "symbol": "SHAZ",
+        "name": "SharonAI Holdings, Inc.",
+        "pct": 5.04
+      },
+      {
+        "symbol": "VSAT",
+        "name": "ViaSat, Inc.",
+        "pct": 5.0
       }
     ],
     "losers": [
       {
-        "symbol": "VIRT",
-        "name": "Virtu Financial, Inc.",
-        "pct": -5.91
-      },
-      {
         "symbol": "USAR",
         "name": "USA Rare Earth, Inc.",
-        "pct": -5.45
-      },
-      {
-        "symbol": "ACI",
-        "name": "Albertsons Companies, Inc.",
-        "pct": -5.41
+        "pct": -8.35
       },
       {
         "symbol": "SLS",
         "name": "SELLAS Life Sciences Group, Inc.",
-        "pct": -5.01
+        "pct": -8.26
       },
       {
-        "symbol": "RDDT",
-        "name": "Reddit, Inc.",
-        "pct": -4.69
+        "symbol": "WRBY",
+        "name": "Warby Parker Inc.",
+        "pct": -7.39
       },
       {
-        "symbol": "OKLO",
-        "name": "Oklo Inc.",
-        "pct": -4.14
+        "symbol": "VIRT",
+        "name": "Virtu Financial, Inc.",
+        "pct": -6.14
+      },
+      {
+        "symbol": "ACI",
+        "name": "Albertsons Companies, Inc.",
+        "pct": -5.62
       },
       {
         "symbol": "TTAN",
         "name": "ServiceTitan, Inc.",
-        "pct": -3.64
+        "pct": -4.47
       },
       {
-        "symbol": "SNDX",
-        "name": "Syndax Pharmaceuticals, Inc.",
-        "pct": -3.46
+        "symbol": "KVYO",
+        "name": "Klaviyo, Inc. Series A",
+        "pct": -3.89
+      },
+      {
+        "symbol": "BIO",
+        "name": "Bio-Rad Laboratories, Inc.",
+        "pct": -3.68
       },
       {
         "symbol": "PFE",
         "name": "Pfizer, Inc.",
-        "pct": -3.27
+        "pct": -3.31
       },
       {
-        "symbol": "CRCL",
-        "name": "Circle Internet Group, Inc.",
-        "pct": -3.18
+        "symbol": "ACN",
+        "name": "Accenture plc",
+        "pct": -3.03
       }
     ],
-    "universe": 1289
+    "universe": 1292
   }
 }
