@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-14T09:44:29Z",
-  "session_date": "2026-12-11",
+  "updated": "2026-12-15T12:24:24Z",
+  "session_date": "2026-12-14",
   "universe": 558,
   "up": {
-    "count": 280,
+    "count": 156,
     "by_length": {
-      "1": 255,
-      "2": 15,
-      "3": 4,
-      "4": 3,
+      "1": 87,
+      "2": 57,
+      "3": 8,
+      "4": 1,
       "5": 2,
-      "6": 1
+      "7": 1
     },
     "top": [
       {
@@ -20,38 +20,8 @@
           "sp500",
           "nasdaq100"
         ],
-        "days": 6,
-        "cum_pct": 15.3
-      },
-      {
-        "symbol": "APP",
-        "name": "AppLovin",
-        "indices": [
-          "sp500",
-          "nasdaq100"
-        ],
-        "days": 5,
-        "cum_pct": 15.75
-      },
-      {
-        "symbol": "NFLX",
-        "name": "Netflix",
-        "indices": [
-          "sp500",
-          "nasdaq100"
-        ],
-        "days": 5,
-        "cum_pct": 6.74
-      },
-      {
-        "symbol": "AVGO",
-        "name": "Broadcom",
-        "indices": [
-          "sp500",
-          "nasdaq100"
-        ],
-        "days": 4,
-        "cum_pct": 13.08
+        "days": 7,
+        "cum_pct": 17.82
       },
       {
         "symbol": "SPCX",
@@ -59,8 +29,8 @@
         "indices": [
           "nasdaq100"
         ],
-        "days": 4,
-        "cum_pct": 12.92
+        "days": 5,
+        "cum_pct": 14.63
       },
       {
         "symbol": "A2A.MI",
@@ -68,35 +38,8 @@
         "indices": [
           "ftsemib"
         ],
-        "days": 4,
-        "cum_pct": 0.83
-      },
-      {
-        "symbol": "AZO",
-        "name": "AutoZone",
-        "indices": [
-          "sp500"
-        ],
-        "days": 3,
-        "cum_pct": 4.86
-      },
-      {
-        "symbol": "HCA",
-        "name": "HCA Healthcare",
-        "indices": [
-          "sp500"
-        ],
-        "days": 3,
-        "cum_pct": 3.1
-      },
-      {
-        "symbol": "WST",
-        "name": "West Pharmaceutical Services",
-        "indices": [
-          "sp500"
-        ],
-        "days": 3,
-        "cum_pct": 1.86
+        "days": 5,
+        "cum_pct": 1.62
       },
       {
         "symbol": "LHX",
@@ -104,8 +47,8 @@
         "indices": [
           "sp500"
         ],
-        "days": 3,
-        "cum_pct": 1.48
+        "days": 4,
+        "cum_pct": 1.55
       },
       {
         "symbol": "SKYD",
@@ -113,35 +56,17 @@
         "indices": [
           "sp500"
         ],
-        "days": 2,
-        "cum_pct": 9.46
+        "days": 3,
+        "cum_pct": 20.0
       },
       {
-        "symbol": "STLAM.MI",
-        "name": "Stellantis",
+        "symbol": "AVIO.MI",
+        "name": "Avio",
         "indices": [
           "ftsemib"
         ],
-        "days": 2,
-        "cum_pct": 6.87
-      },
-      {
-        "symbol": "AMP.MI",
-        "name": "Amplifon",
-        "indices": [
-          "ftsemib"
-        ],
-        "days": 2,
-        "cum_pct": 4.03
-      },
-      {
-        "symbol": "TPRO.MI",
-        "name": "Technoprobe",
-        "indices": [
-          "ftsemib"
-        ],
-        "days": 2,
-        "cum_pct": 2.79
+        "days": 3,
+        "cum_pct": 4.12
       },
       {
         "symbol": "DG",
@@ -149,59 +74,105 @@
         "indices": [
           "sp500"
         ],
+        "days": 3,
+        "cum_pct": 3.34
+      },
+      {
+        "symbol": "NEXI.MI",
+        "name": "Nexi",
+        "indices": [
+          "ftsemib"
+        ],
+        "days": 3,
+        "cum_pct": 1.86
+      },
+      {
+        "symbol": "MCD",
+        "name": "McDonald's",
+        "indices": [
+          "sp500",
+          "dow"
+        ],
+        "days": 3,
+        "cum_pct": 1.85
+      },
+      {
+        "symbol": "HER.MI",
+        "name": "Hera",
+        "indices": [
+          "ftsemib"
+        ],
+        "days": 3,
+        "cum_pct": 1.52
+      },
+      {
+        "symbol": "VMRK",
+        "name": "Vivmark Residential",
+        "indices": [
+          "sp500"
+        ],
+        "days": 3,
+        "cum_pct": 1.28
+      },
+      {
+        "symbol": "T",
+        "name": "AT&T",
+        "indices": [
+          "sp500"
+        ],
+        "days": 3,
+        "cum_pct": 0.99
+      },
+      {
+        "symbol": "SHOP",
+        "name": "Shopify",
+        "indices": [
+          "nasdaq100"
+        ],
         "days": 2,
-        "cum_pct": 2.67
+        "cum_pct": 12.33
+      },
+      {
+        "symbol": "FLEX",
+        "name": "Flex Ltd.",
+        "indices": [
+          "sp500"
+        ],
+        "days": 2,
+        "cum_pct": 7.37
+      },
+      {
+        "symbol": "HWM",
+        "name": "Howmet Aerospace",
+        "indices": [
+          "sp500"
+        ],
+        "days": 2,
+        "cum_pct": 7.03
       }
     ]
   },
   "down": {
-    "count": 276,
+    "count": 399,
     "by_length": {
-      "1": 20,
-      "2": 98,
-      "3": 77,
-      "4": 25,
-      "5": 30,
-      "6": 8,
-      "7": 15,
-      "8+": 3
+      "1": 205,
+      "2": 17,
+      "3": 61,
+      "4": 62,
+      "5": 17,
+      "6": 21,
+      "7": 4,
+      "8+": 12
     },
     "top": [
-      {
-        "symbol": "HBAN",
-        "name": "Huntington Bancshares",
-        "indices": [
-          "sp500"
-        ],
-        "days": -10,
-        "cum_pct": -15.96
-      },
-      {
-        "symbol": "FICO",
-        "name": "Fair Isaac",
-        "indices": [
-          "sp500"
-        ],
-        "days": -10,
-        "cum_pct": -13.69
-      },
       {
         "symbol": "ADM",
         "name": "Archer Daniels Midland",
         "indices": [
           "sp500"
         ],
-        "days": -8,
-        "cum_pct": -8.84
-      },
-      {
-        "symbol": "TFC",
-        "name": "Truist Financial",
-        "indices": [
-          "sp500"
-        ],
-        "days": -7,
-        "cum_pct": -10.85
+        "days": -9,
+        "cum_pct": -9.42
       },
       {
         "symbol": "HPQ",
@@ -209,8 +180,17 @@
         "indices": [
           "sp500"
         ],
-        "days": -7,
-        "cum_pct": -10.67
+        "days": -8,
+        "cum_pct": -13.4
+      },
+      {
+        "symbol": "TFC",
+        "name": "Truist Financial",
+        "indices": [
+          "sp500"
+        ],
+        "days": -8,
+        "cum_pct": -12.94
       },
       {
         "symbol": "USB",
@@ -218,8 +198,8 @@
         "indices": [
           "sp500"
         ],
-        "days": -7,
-        "cum_pct": -10.26
+        "days": -8,
+        "cum_pct": -12.14
       },
       {
         "symbol": "PNC",
@@ -227,8 +207,8 @@
         "indices": [
           "sp500"
         ],
-        "days": -7,
-        "cum_pct": -10.07
+        "days": -8,
+        "cum_pct": -11.87
       },
       {
         "symbol": "RF",
@@ -236,8 +216,8 @@
         "indices": [
           "sp500"
         ],
-        "days": -7,
-        "cum_pct": -9.93
+        "days": -8,
+        "cum_pct": -11.66
       },
       {
         "symbol": "MTB",
@@ -245,8 +225,8 @@
         "indices": [
           "sp500"
         ],
-        "days": -7,
-        "cum_pct": -9.88
+        "days": -8,
+        "cum_pct": -11.19
       },
       {
         "symbol": "C",
@@ -254,26 +234,8 @@
         "indices": [
           "sp500"
         ],
-        "days": -7,
-        "cum_pct": -9.64
-      },
-      {
-        "symbol": "EG",
-        "name": "Everest Group",
-        "indices": [
-          "sp500"
-        ],
-        "days": -7,
-        "cum_pct": -9.13
-      },
-      {
-        "symbol": "D",
-        "name": "Dominion Energy",
-        "indices": [
-          "sp500"
-        ],
-        "days": -7,
-        "cum_pct": -8.89
+        "days": -8,
+        "cum_pct": -10.78
       },
       {
         "symbol": "FITB",
@@ -281,8 +243,26 @@
         "indices": [
           "sp500"
         ],
-        "days": -7,
-        "cum_pct": -8.82
+        "days": -8,
+        "cum_pct": -10.1
+      },
+      {
+        "symbol": "WFC",
+        "name": "Wells Fargo",
+        "indices": [
+          "sp500"
+        ],
+        "days": -8,
+        "cum_pct": -9.68
+      },
+      {
+        "symbol": "D",
+        "name": "Dominion Energy",
+        "indices": [
+          "sp500"
+        ],
+        "days": -8,
+        "cum_pct": -8.99
       },
       {
         "symbol": "UBER",
@@ -290,21 +270,39 @@
         "indices": [
           "sp500"
         ],
-        "days": -7,
-        "cum_pct": -8.71
+        "days": -8,
+        "cum_pct": -8.92
       },
       {
-        "symbol": "AEE",
-        "name": "Ameren",
+        "symbol": "APD",
+        "name": "Air Products",
         "indices": [
           "sp500"
         ],
         "days": -7,
-        "cum_pct": -8.23
+        "cum_pct": -9.78
+      },
+      {
+        "symbol": "FDX",
+        "name": "FedEx",
+        "indices": [
+          "sp500"
+        ],
+        "days": -7,
+        "cum_pct": -9.47
+      },
+      {
+        "symbol": "EVRG",
+        "name": "Evergy",
+        "indices": [
+          "sp500"
+        ],
+        "days": -7,
+        "cum_pct": -7.87
       }
     ]
   },
   "flat": {
-    "count": 2
+    "count": 3
   }
 }
