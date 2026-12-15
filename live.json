@@ -1,30 +1,30 @@
 {
-  "updated": "2026-12-15T15:21:12Z",
+  "updated": "2026-12-15T15:31:17Z",
   "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": -0.16,
-      "last": 6973.55
+      "pct": -0.29,
+      "last": 6963.94
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": 0.34,
-      "last": 26039.45
+      "pct": 0.18,
+      "last": 25999.44
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": -0.56,
-      "last": 48230.12
+      "pct": -0.73,
+      "last": 48144.63
     },
     {
       "key": "ftsemib",
       "label": "FTSE MIB",
-      "pct": -1.32,
-      "last": 48705.34
+      "pct": -1.31,
+      "last": 48710.65
     }
   ],
   "movers": {
@@ -32,104 +32,104 @@
       {
         "symbol": "RLAY",
         "name": "Relay Therapeutics, Inc.",
-        "pct": 17.09
+        "pct": 16.29
       },
       {
         "symbol": "MANE",
         "name": "Veradermics, Incorporated",
-        "pct": 13.05
+        "pct": 11.37
       },
       {
         "symbol": "ORCL",
         "name": "Oracle Corporation",
-        "pct": 9.11
-      },
-      {
-        "symbol": "KOD",
-        "name": "Kodiak Sciences Inc",
-        "pct": 8.79
+        "pct": 9.37
       },
       {
         "symbol": "NET",
         "name": "Cloudflare, Inc.",
-        "pct": 7.36
+        "pct": 7.93
       },
       {
-        "symbol": "WOLF",
-        "name": "Wolfspeed, Inc.",
-        "pct": 6.51
-      },
-      {
-        "symbol": "VSAT",
-        "name": "ViaSat, Inc.",
-        "pct": 6.28
-      },
-      {
-        "symbol": "ANT",
-        "name": "Anthropic, PBC",
-        "pct": 6.1
-      },
-      {
-        "symbol": "QNT",
-        "name": "Quantinuum Inc.",
-        "pct": 5.81
+        "symbol": "KOD",
+        "name": "Kodiak Sciences Inc",
+        "pct": 6.73
       },
       {
         "symbol": "RBRK",
         "name": "Rubrik, Inc.",
-        "pct": 5.27
+        "pct": 6.44
+      },
+      {
+        "symbol": "VSAT",
+        "name": "ViaSat, Inc.",
+        "pct": 6.4
+      },
+      {
+        "symbol": "QNT",
+        "name": "Quantinuum Inc.",
+        "pct": 5.51
+      },
+      {
+        "symbol": "ANT",
+        "name": "Anthropic, PBC",
+        "pct": 5.37
+      },
+      {
+        "symbol": "CBRS",
+        "name": "Cerebras Systems Inc.",
+        "pct": 5.04
       }
     ],
     "losers": [
       {
         "symbol": "SLS",
         "name": "SELLAS Life Sciences Group, Inc.",
-        "pct": -12.29
+        "pct": -14.8
       },
       {
         "symbol": "USAR",
         "name": "USA Rare Earth, Inc.",
-        "pct": -9.43
+        "pct": -11.37
       },
       {
         "symbol": "AAOI",
         "name": "Applied Optoelectronics, Inc.",
-        "pct": -7.7
-      },
-      {
-        "symbol": "ACI",
-        "name": "Albertsons Companies, Inc.",
-        "pct": -6.58
+        "pct": -7.92
       },
       {
         "symbol": "KODK",
         "name": "Eastman Kodak Company Common New",
-        "pct": -6.22
+        "pct": -7.31
       },
       {
-        "symbol": "CRCL",
-        "name": "Circle Internet Group, Inc.",
-        "pct": -4.98
-      },
-      {
-        "symbol": "SNDX",
-        "name": "Syndax Pharmaceuticals, Inc.",
-        "pct": -4.59
+        "symbol": "ACI",
+        "name": "Albertsons Companies, Inc.",
+        "pct": -6.59
       },
       {
         "symbol": "VIRT",
         "name": "Virtu Financial, Inc.",
-        "pct": -4.4
+        "pct": -5.28
+      },
+      {
+        "symbol": "CRCL",
+        "name": "Circle Internet Group, Inc.",
+        "pct": -5.05
       },
       {
         "symbol": "WRBY",
         "name": "Warby Parker Inc.",
-        "pct": -4.36
+        "pct": -4.92
       },
       {
-        "symbol": "OKLO",
-        "name": "Oklo Inc.",
+        "symbol": "PFE",
+        "name": "Pfizer, Inc.",
         "pct": -4.29
+      },
+      {
+        "symbol": "COIN",
+        "name": "Coinbase Global, Inc.",
+        "pct": -4.23
       }
     ],
     "universe": 1292
