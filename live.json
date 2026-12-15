@@ -1,24 +1,24 @@
 {
-  "updated": "2026-12-15T17:11:24Z",
+  "updated": "2026-12-15T17:21:20Z",
   "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": -0.55,
-      "last": 6946.22
+      "pct": -0.63,
+      "last": 6940.76
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": 0.19,
-      "last": 26002.07
+      "pct": 0.13,
+      "last": 25985.61
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": -1.19,
-      "last": 47924.4
+      "pct": -1.27,
+      "last": 47883.31
     },
     {
       "key": "ftsemib",
@@ -32,89 +32,84 @@
       {
         "symbol": "RLAY",
         "name": "Relay Therapeutics, Inc.",
-        "pct": 14.86
+        "pct": 15.53
       },
       {
         "symbol": "MANE",
         "name": "Veradermics, Incorporated",
-        "pct": 12.57
+        "pct": 12.83
       },
       {
         "symbol": "ORCL",
         "name": "Oracle Corporation",
-        "pct": 10.09
+        "pct": 10.95
       },
       {
         "symbol": "NET",
         "name": "Cloudflare, Inc.",
-        "pct": 9.93
-      },
-      {
-        "symbol": "CBRS",
-        "name": "Cerebras Systems Inc.",
-        "pct": 8.66
+        "pct": 10.15
       },
       {
         "symbol": "RBRK",
         "name": "Rubrik, Inc.",
-        "pct": 7.9
+        "pct": 8.91
+      },
+      {
+        "symbol": "CBRS",
+        "name": "Cerebras Systems Inc.",
+        "pct": 8.48
       },
       {
         "symbol": "KOD",
         "name": "Kodiak Sciences Inc",
-        "pct": 7.68
+        "pct": 7.36
       },
       {
         "symbol": "DDOG",
         "name": "Datadog, Inc.",
-        "pct": 6.09
-      },
-      {
-        "symbol": "IONQ",
-        "name": "IonQ, Inc.",
-        "pct": 5.81
+        "pct": 7.34
       },
       {
         "symbol": "PRAX",
         "name": "Praxis Precision Medicines, Inc.",
-        "pct": 5.32
+        "pct": 6.29
+      },
+      {
+        "symbol": "IONQ",
+        "name": "IonQ, Inc.",
+        "pct": 5.88
       }
     ],
     "losers": [
       {
         "symbol": "ABSI",
         "name": "Absci Corporation",
-        "pct": -33.8
+        "pct": -31.57
       },
       {
         "symbol": "SLS",
         "name": "SELLAS Life Sciences Group, Inc.",
-        "pct": -17.44
+        "pct": -17.59
       },
       {
         "symbol": "CRCL",
         "name": "Circle Internet Group, Inc.",
-        "pct": -6.48
+        "pct": -6.84
       },
       {
         "symbol": "COIN",
         "name": "Coinbase Global, Inc.",
-        "pct": -5.32
+        "pct": -5.71
       },
       {
         "symbol": "EXPE",
         "name": "Expedia Group, Inc.",
-        "pct": -4.56
+        "pct": -4.4
       },
       {
         "symbol": "PFE",
         "name": "Pfizer, Inc.",
-        "pct": -4.22
-      },
-      {
-        "symbol": "FIG",
-        "name": "Figma, Inc.",
-        "pct": -4.16
+        "pct": -4.31
       },
       {
         "symbol": "AZO",
@@ -124,12 +119,17 @@
       {
         "symbol": "HOOD",
         "name": "Robinhood Markets, Inc.",
-        "pct": -3.98
+        "pct": -3.96
       },
       {
-        "symbol": "FISV",
-        "name": "Fiserv, Inc.",
-        "pct": -3.79
+        "symbol": "CIFR",
+        "name": "Cipher Digital Inc.",
+        "pct": -3.9
+      },
+      {
+        "symbol": "EQT",
+        "name": "EQT Corporation",
+        "pct": -3.71
       }
     ],
     "universe": 337
