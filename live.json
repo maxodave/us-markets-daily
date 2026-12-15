@@ -1,24 +1,24 @@
 {
-  "updated": "2026-12-15T20:51:08Z",
-  "market_open": true,
+  "updated": "2026-12-15T21:01:45Z",
+  "market_open": false,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": -0.96,
-      "last": 6917.38
+      "pct": -1.3,
+      "last": 6893.46
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": -0.39,
-      "last": 25850.07
+      "pct": -0.86,
+      "last": 25728.48
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": -1.38,
-      "last": 47831.22
+      "pct": -1.62,
+      "last": 47713.77
     },
     {
       "key": "ftsemib",
@@ -32,84 +32,89 @@
       {
         "symbol": "RLAY",
         "name": "Relay Therapeutics, Inc.",
-        "pct": 17.06
+        "pct": 16.5
       },
       {
         "symbol": "MANE",
         "name": "Veradermics, Incorporated",
-        "pct": 13.9
-      },
-      {
-        "symbol": "ORCL",
-        "name": "Oracle Corporation",
-        "pct": 10.25
+        "pct": 14.24
       },
       {
         "symbol": "NET",
         "name": "Cloudflare, Inc.",
-        "pct": 9.74
+        "pct": 10.31
+      },
+      {
+        "symbol": "ORCL",
+        "name": "Oracle Corporation",
+        "pct": 9.89
       },
       {
         "symbol": "RBRK",
         "name": "Rubrik, Inc.",
-        "pct": 7.17
+        "pct": 7.26
       },
       {
         "symbol": "PRAX",
         "name": "Praxis Precision Medicines, Inc.",
-        "pct": 7.15
+        "pct": 7.04
       },
       {
         "symbol": "CBRS",
         "name": "Cerebras Systems Inc.",
-        "pct": 6.96
+        "pct": 6.8
       },
       {
         "symbol": "DDOG",
         "name": "Datadog, Inc.",
-        "pct": 6.28
+        "pct": 6.27
       },
       {
-        "symbol": "ANT",
-        "name": "Anthropic, PBC",
-        "pct": 5.75
+        "symbol": "WULF",
+        "name": "TeraWulf Inc.",
+        "pct": 5.74
       },
       {
-        "symbol": "IONQ",
-        "name": "IonQ, Inc.",
-        "pct": 5.55
+        "symbol": "OKTA",
+        "name": "Okta, Inc.",
+        "pct": 5.2
       }
     ],
     "losers": [
       {
         "symbol": "ABSI",
         "name": "Absci Corporation",
-        "pct": -33.07
+        "pct": -33.32
       },
       {
         "symbol": "SLS",
         "name": "SELLAS Life Sciences Group, Inc.",
-        "pct": -19.17
+        "pct": -19.63
       },
       {
         "symbol": "CRCL",
         "name": "Circle Internet Group, Inc.",
-        "pct": -6.09
+        "pct": -5.96
       },
       {
         "symbol": "AZO",
         "name": "AutoZone, Inc.",
-        "pct": -5.35
+        "pct": -5.77
+      },
+      {
+        "symbol": "SAIA",
+        "name": "Saia, Inc.",
+        "pct": -5.22
       },
       {
         "symbol": "ULTA",
         "name": "Ulta Beauty, Inc.",
-        "pct": -5.03
+        "pct": -5.12
       },
       {
         "symbol": "EXPE",
         "name": "Expedia Group, Inc.",
-        "pct": -4.88
+        "pct": -4.93
       },
       {
         "symbol": "PFE",
@@ -117,19 +122,14 @@
         "pct": -4.86
       },
       {
+        "symbol": "COIN",
+        "name": "Coinbase Global, Inc.",
+        "pct": -4.64
+      },
+      {
         "symbol": "EQT",
         "name": "EQT Corporation",
-        "pct": -4.75
-      },
-      {
-        "symbol": "SAIA",
-        "name": "Saia, Inc.",
-        "pct": -4.6
-      },
-      {
-        "symbol": "ORLY",
-        "name": "O'Reilly Automotive, Inc.",
-        "pct": -4.42
+        "pct": -4.63
       }
     ],
     "universe": 337
