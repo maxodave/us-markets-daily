@@ -1,30 +1,30 @@
 {
-  "updated": "2026-12-16T15:11:19Z",
+  "updated": "2026-12-16T15:15:36Z",
   "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": 0.44,
-      "last": 6924.1
+      "pct": 0.46,
+      "last": 6925.21
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": 1.46,
-      "last": 26103.08
+      "pct": 1.4,
+      "last": 26089.45
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": -0.13,
-      "last": 47657.76
+      "pct": -0.05,
+      "last": 47693.71
     },
     {
       "key": "ftsemib",
       "label": "FTSE MIB",
-      "pct": -1.1,
-      "last": 48231.42
+      "pct": -1.02,
+      "last": 48271.28
     }
   ],
   "movers": {
@@ -32,104 +32,104 @@
       {
         "symbol": "XENE",
         "name": "Xenon Pharmaceuticals Inc.",
-        "pct": 27.14
-      },
-      {
-        "symbol": "ALKS",
-        "name": "Alkermes plc",
-        "pct": 17.08
+        "pct": 26.81
       },
       {
         "symbol": "FRVO",
         "name": "Fervo Energy Company",
-        "pct": 16.3
+        "pct": 18.22
+      },
+      {
+        "symbol": "ALKS",
+        "name": "Alkermes plc",
+        "pct": 17.18
       },
       {
         "symbol": "JBL",
         "name": "Jabil Inc.",
-        "pct": 14.73
-      },
-      {
-        "symbol": "CBRS",
-        "name": "Cerebras Systems Inc.",
-        "pct": 12.12
+        "pct": 14.48
       },
       {
         "symbol": "ORKA",
         "name": "Oruka Therapeutics, Inc.",
-        "pct": 12.11
+        "pct": 14.27
+      },
+      {
+        "symbol": "CBRS",
+        "name": "Cerebras Systems Inc.",
+        "pct": 11.83
       },
       {
         "symbol": "SNDK",
         "name": "Sandisk Corporation",
-        "pct": 10.99
+        "pct": 10.21
       },
       {
         "symbol": "CRWV",
         "name": "CoreWeave, Inc.",
-        "pct": 10.58
+        "pct": 9.29
+      },
+      {
+        "symbol": "STX",
+        "name": "Seagate Technology Holdings PLC",
+        "pct": 8.56
       },
       {
         "symbol": "WDC",
         "name": "Western Digital Corporation",
-        "pct": 9.13
-      },
-      {
-        "symbol": "CLS",
-        "name": "Celestica, Inc.",
-        "pct": 9.06
+        "pct": 8.55
       }
     ],
     "losers": [
       {
         "symbol": "AG",
         "name": "First Majestic Silver Corp.",
-        "pct": -13.79
+        "pct": -13.93
       },
       {
         "symbol": "PRAX",
         "name": "Praxis Precision Medicines, Inc.",
-        "pct": -8.91
+        "pct": -10.55
       },
       {
         "symbol": "AXSM",
         "name": "Axsome Therapeutics, Inc.",
-        "pct": -6.8
+        "pct": -8.32
       },
       {
         "symbol": "HEI",
         "name": "Heico Corporation",
-        "pct": -6.55
-      },
-      {
-        "symbol": "MSTR",
-        "name": "Strategy Inc",
-        "pct": -5.83
-      },
-      {
-        "symbol": "TMDX",
-        "name": "TransMedics Group, Inc.",
-        "pct": -5.82
-      },
-      {
-        "symbol": "COCO",
-        "name": "The Vita Coco Company, Inc.",
-        "pct": -5.78
-      },
-      {
-        "symbol": "GLOB",
-        "name": "Globant S.A.",
-        "pct": -5.75
-      },
-      {
-        "symbol": "TTC",
-        "name": "Toro Company (The)",
-        "pct": -5.66
+        "pct": -6.97
       },
       {
         "symbol": "ACN",
         "name": "Accenture plc",
-        "pct": -5.39
+        "pct": -6.19
+      },
+      {
+        "symbol": "TTC",
+        "name": "Toro Company (The)",
+        "pct": -5.95
+      },
+      {
+        "symbol": "GLOB",
+        "name": "Globant S.A.",
+        "pct": -5.9
+      },
+      {
+        "symbol": "TMDX",
+        "name": "TransMedics Group, Inc.",
+        "pct": -5.74
+      },
+      {
+        "symbol": "COCO",
+        "name": "The Vita Coco Company, Inc.",
+        "pct": -5.63
+      },
+      {
+        "symbol": "MSTR",
+        "name": "Strategy Inc",
+        "pct": -5.44
       }
     ],
     "universe": 1314
