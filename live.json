@@ -1,30 +1,30 @@
 {
-  "updated": "2026-12-16T14:31:30Z",
+  "updated": "2026-12-16T14:41:08Z",
   "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": 0.36,
-      "last": 6918.84
+      "pct": 0.47,
+      "last": 6926.43
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": 1.3,
-      "last": 26062.4
+      "pct": 1.38,
+      "last": 26082.0
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": -0.22,
-      "last": 47612.82
+      "pct": -0.08,
+      "last": 47681.63
     },
     {
       "key": "ftsemib",
       "label": "FTSE MIB",
-      "pct": -0.5,
-      "last": 48522.53
+      "pct": -0.54,
+      "last": 48504.05
     }
   ],
   "movers": {
@@ -32,106 +32,106 @@
       {
         "symbol": "XENE",
         "name": "Xenon Pharmaceuticals Inc.",
-        "pct": 26.98
-      },
-      {
-        "symbol": "JBL",
-        "name": "Jabil Inc.",
-        "pct": 21.73
+        "pct": 27.84
       },
       {
         "symbol": "ALKS",
         "name": "Alkermes plc",
-        "pct": 15.5
+        "pct": 19.57
       },
       {
         "symbol": "FRVO",
         "name": "Fervo Energy Company",
-        "pct": 14.56
+        "pct": 19.29
       },
       {
-        "symbol": "FLEX",
-        "name": "Flex Ltd.",
-        "pct": 11.23
+        "symbol": "JBL",
+        "name": "Jabil Inc.",
+        "pct": 15.01
       },
       {
         "symbol": "CBRS",
         "name": "Cerebras Systems Inc.",
-        "pct": 9.65
-      },
-      {
-        "symbol": "SANM",
-        "name": "Sanmina Corporation",
-        "pct": 8.66
+        "pct": 11.34
       },
       {
         "symbol": "STX",
         "name": "Seagate Technology Holdings PLC",
-        "pct": 8.65
+        "pct": 9.66
+      },
+      {
+        "symbol": "FLEX",
+        "name": "Flex Ltd.",
+        "pct": 9.49
       },
       {
         "symbol": "STM",
         "name": "STMicroelectronics N.V.",
-        "pct": 8.13
+        "pct": 8.56
       },
       {
-        "symbol": "MXL",
-        "name": "MaxLinear, Inc",
-        "pct": 7.96
+        "symbol": "WDC",
+        "name": "Western Digital Corporation",
+        "pct": 8.53
+      },
+      {
+        "symbol": "SNDK",
+        "name": "Sandisk Corporation",
+        "pct": 8.09
       }
     ],
     "losers": [
       {
-        "symbol": "PRAX",
-        "name": "Praxis Precision Medicines, Inc.",
-        "pct": -16.86
-      },
-      {
         "symbol": "AG",
         "name": "First Majestic Silver Corp.",
-        "pct": -11.98
+        "pct": -14.23
       },
       {
-        "symbol": "RKLB",
-        "name": "Rocket Lab Corporation",
-        "pct": -8.18
-      },
-      {
-        "symbol": "LIFE",
-        "name": "Ethos Technologies Inc.",
-        "pct": -6.24
+        "symbol": "ABSI",
+        "name": "Absci Corporation",
+        "pct": -7.22
       },
       {
         "symbol": "AXSM",
         "name": "Axsome Therapeutics, Inc.",
-        "pct": -6.05
+        "pct": -7.2
       },
       {
-        "symbol": "SLS",
-        "name": "SELLAS Life Sciences Group, Inc.",
-        "pct": -5.62
-      },
-      {
-        "symbol": "BRBR",
-        "name": "BellRing Brands, Inc.",
-        "pct": -5.27
-      },
-      {
-        "symbol": "HEI",
-        "name": "Heico Corporation",
-        "pct": -5.19
+        "symbol": "PRAX",
+        "name": "Praxis Precision Medicines, Inc.",
+        "pct": -6.95
       },
       {
         "symbol": "WRBY",
         "name": "Warby Parker Inc.",
-        "pct": -4.58
+        "pct": -5.67
       },
       {
-        "symbol": "DIS",
-        "name": "Walt Disney Company (The)",
-        "pct": -4.06
+        "symbol": "HEI",
+        "name": "Heico Corporation",
+        "pct": -5.33
+      },
+      {
+        "symbol": "TTC",
+        "name": "Toro Company (The)",
+        "pct": -5.15
+      },
+      {
+        "symbol": "TTAN",
+        "name": "ServiceTitan, Inc.",
+        "pct": -4.39
+      },
+      {
+        "symbol": "OMC",
+        "name": "Omnicom Group Inc.",
+        "pct": -4.19
+      },
+      {
+        "symbol": "COCO",
+        "name": "The Vita Coco Company, Inc.",
+        "pct": -4.11
       }
     ],
-    "universe": 1277
+    "universe": 1311
   }
 }
