@@ -1,30 +1,30 @@
 {
-  "updated": "2026-12-16T16:31:25Z",
+  "updated": "2026-12-16T16:41:15Z",
   "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": 0.11,
-      "last": 6901.05
+      "pct": 0.22,
+      "last": 6908.96
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": 0.48,
-      "last": 25850.96
+      "pct": 0.63,
+      "last": 25891.37
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": -0.04,
-      "last": 47699.31
+      "pct": -0.01,
+      "last": 47714.04
     },
     {
       "key": "ftsemib",
       "label": "FTSE MIB",
-      "pct": -1.06,
-      "last": 48249.44
+      "pct": -0.96,
+      "last": 48301.21
     }
   ],
   "movers": {
@@ -32,104 +32,104 @@
       {
         "symbol": "XENE",
         "name": "Xenon Pharmaceuticals Inc.",
-        "pct": 23.42
+        "pct": 23.62
       },
       {
         "symbol": "ALKS",
         "name": "Alkermes plc",
-        "pct": 20.73
+        "pct": 22.35
       },
       {
         "symbol": "FRVO",
         "name": "Fervo Energy Company",
-        "pct": 16.89
+        "pct": 18.74
       },
       {
         "symbol": "ORKA",
         "name": "Oruka Therapeutics, Inc.",
-        "pct": 15.6
+        "pct": 13.76
       },
       {
         "symbol": "JBL",
         "name": "Jabil Inc.",
-        "pct": 13.26
+        "pct": 13.63
       },
       {
         "symbol": "CBRS",
         "name": "Cerebras Systems Inc.",
-        "pct": 9.8
+        "pct": 10.39
       },
       {
         "symbol": "GRAL",
         "name": "GRAIL, Inc.",
-        "pct": 8.18
-      },
-      {
-        "symbol": "TRMB",
-        "name": "Trimble Inc.",
-        "pct": 7.86
+        "pct": 9.83
       },
       {
         "symbol": "FICO",
         "name": "Fair Isaac Corporation",
-        "pct": 7.81
+        "pct": 8.59
       },
       {
         "symbol": "TXG",
         "name": "10x Genomics, Inc.",
-        "pct": 7.7
+        "pct": 8.29
+      },
+      {
+        "symbol": "ABSI",
+        "name": "Absci Corporation",
+        "pct": 8.24
       }
     ],
     "losers": [
       {
         "symbol": "AG",
         "name": "First Majestic Silver Corp.",
-        "pct": -14.06
+        "pct": -14.1
       },
       {
         "symbol": "RKLB",
         "name": "Rocket Lab Corporation",
-        "pct": -9.85
+        "pct": -10.01
       },
       {
         "symbol": "AXSM",
         "name": "Axsome Therapeutics, Inc.",
-        "pct": -9.53
+        "pct": -9.77
       },
       {
         "symbol": "MSTR",
         "name": "Strategy Inc",
-        "pct": -8.42
+        "pct": -8.44
       },
       {
         "symbol": "TTAN",
         "name": "ServiceTitan, Inc.",
-        "pct": -8.3
+        "pct": -7.89
       },
       {
         "symbol": "HEI",
         "name": "Heico Corporation",
-        "pct": -7.94
-      },
-      {
-        "symbol": "PRAX",
-        "name": "Praxis Precision Medicines, Inc.",
-        "pct": -7.69
+        "pct": -7.39
       },
       {
         "symbol": "BMNR",
         "name": "BitMine Immersion Technologies, Inc.",
-        "pct": -6.91
+        "pct": -7.04
       },
       {
-        "symbol": "KRYS",
-        "name": "Krystal Biotech, Inc.",
-        "pct": -6.55
+        "symbol": "PRAX",
+        "name": "Praxis Precision Medicines, Inc.",
+        "pct": -6.85
       },
       {
         "symbol": "ASST",
         "name": "Strive, Inc.",
         "pct": -6.31
+      },
+      {
+        "symbol": "AVAV",
+        "name": "AeroVironment, Inc.",
+        "pct": -6.23
       }
     ],
     "universe": 1314
