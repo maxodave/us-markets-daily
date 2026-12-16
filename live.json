@@ -1,30 +1,30 @@
 {
-  "updated": "2026-12-16T14:51:12Z",
+  "updated": "2026-12-16T15:01:32Z",
   "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": 0.11,
-      "last": 6901.05
+      "pct": 0.05,
+      "last": 6897.29
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": 0.85,
-      "last": 25947.67
+      "pct": 0.77,
+      "last": 25926.25
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": -0.36,
-      "last": 47548.88
+      "pct": -0.32,
+      "last": 47564.68
     },
     {
       "key": "ftsemib",
       "label": "FTSE MIB",
-      "pct": -0.86,
-      "last": 48345.9
+      "pct": -1.0,
+      "last": 48279.84
     }
   ],
   "movers": {
@@ -32,104 +32,104 @@
       {
         "symbol": "XENE",
         "name": "Xenon Pharmaceuticals Inc.",
-        "pct": 26.29
+        "pct": 26.9
       },
       {
         "symbol": "ALKS",
         "name": "Alkermes plc",
-        "pct": 18.2
+        "pct": 17.21
       },
       {
         "symbol": "FRVO",
         "name": "Fervo Energy Company",
-        "pct": 17.33
+        "pct": 15.07
       },
       {
         "symbol": "JBL",
         "name": "Jabil Inc.",
-        "pct": 14.08
+        "pct": 14.31
       },
       {
         "symbol": "CBRS",
         "name": "Cerebras Systems Inc.",
-        "pct": 9.53
+        "pct": 11.78
       },
       {
-        "symbol": "GRAL",
-        "name": "GRAIL, Inc.",
-        "pct": 8.84
-      },
-      {
-        "symbol": "TWST",
-        "name": "Twist Bioscience Corporation",
-        "pct": 8.32
-      },
-      {
-        "symbol": "STX",
-        "name": "Seagate Technology Holdings PLC",
-        "pct": 7.98
-      },
-      {
-        "symbol": "SNDK",
-        "name": "Sandisk Corporation",
-        "pct": 7.84
+        "symbol": "ORKA",
+        "name": "Oruka Therapeutics, Inc.",
+        "pct": 10.36
       },
       {
         "symbol": "WDC",
         "name": "Western Digital Corporation",
-        "pct": 7.71
+        "pct": 8.47
+      },
+      {
+        "symbol": "SNDK",
+        "name": "Sandisk Corporation",
+        "pct": 8.29
+      },
+      {
+        "symbol": "TWST",
+        "name": "Twist Bioscience Corporation",
+        "pct": 8.1
+      },
+      {
+        "symbol": "STX",
+        "name": "Seagate Technology Holdings PLC",
+        "pct": 7.86
       }
     ],
     "losers": [
       {
         "symbol": "AG",
         "name": "First Majestic Silver Corp.",
-        "pct": -13.38
+        "pct": -14.91
       },
       {
         "symbol": "PRAX",
         "name": "Praxis Precision Medicines, Inc.",
-        "pct": -7.12
+        "pct": -10.28
       },
       {
         "symbol": "AXSM",
         "name": "Axsome Therapeutics, Inc.",
-        "pct": -7.0
-      },
-      {
-        "symbol": "COCO",
-        "name": "The Vita Coco Company, Inc.",
-        "pct": -6.97
+        "pct": -8.46
       },
       {
         "symbol": "RKLB",
         "name": "Rocket Lab Corporation",
-        "pct": -6.84
-      },
-      {
-        "symbol": "TTAN",
-        "name": "ServiceTitan, Inc.",
-        "pct": -5.5
+        "pct": -8.01
       },
       {
         "symbol": "HEI",
         "name": "Heico Corporation",
-        "pct": -5.5
+        "pct": -6.72
       },
       {
-        "symbol": "ABSI",
-        "name": "Absci Corporation",
-        "pct": -4.74
+        "symbol": "MSTR",
+        "name": "Strategy Inc",
+        "pct": -6.25
+      },
+      {
+        "symbol": "COCO",
+        "name": "The Vita Coco Company, Inc.",
+        "pct": -6.12
       },
       {
         "symbol": "ACN",
         "name": "Accenture plc",
-        "pct": -4.72
+        "pct": -6.0
       },
       {
-        "symbol": "SLS",
-        "name": "SELLAS Life Sciences Group, Inc.",
-        "pct": -4.66
+        "symbol": "TTAN",
+        "name": "ServiceTitan, Inc.",
+        "pct": -5.93
+      },
+      {
+        "symbol": "QNT",
+        "name": "Quantinuum Inc.",
+        "pct": -5.16
       }
     ],
     "universe": 1314
