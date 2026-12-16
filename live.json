@@ -1,30 +1,30 @@
 {
-  "updated": "2026-12-16T14:41:08Z",
+  "updated": "2026-12-16T14:51:12Z",
   "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": 0.47,
-      "last": 6926.43
+      "pct": 0.11,
+      "last": 6901.05
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": 1.38,
-      "last": 26082.0
+      "pct": 0.85,
+      "last": 25947.67
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": -0.08,
-      "last": 47681.63
+      "pct": -0.36,
+      "last": 47548.88
     },
     {
       "key": "ftsemib",
       "label": "FTSE MIB",
-      "pct": -0.54,
-      "last": 48504.05
+      "pct": -0.86,
+      "last": 48345.9
     }
   ],
   "movers": {
@@ -32,106 +32,106 @@
       {
         "symbol": "XENE",
         "name": "Xenon Pharmaceuticals Inc.",
-        "pct": 27.84
+        "pct": 26.29
       },
       {
         "symbol": "ALKS",
         "name": "Alkermes plc",
-        "pct": 19.57
+        "pct": 18.2
       },
       {
         "symbol": "FRVO",
         "name": "Fervo Energy Company",
-        "pct": 19.29
+        "pct": 17.33
       },
       {
         "symbol": "JBL",
         "name": "Jabil Inc.",
-        "pct": 15.01
+        "pct": 14.08
       },
       {
         "symbol": "CBRS",
         "name": "Cerebras Systems Inc.",
-        "pct": 11.34
+        "pct": 9.53
+      },
+      {
+        "symbol": "GRAL",
+        "name": "GRAIL, Inc.",
+        "pct": 8.84
+      },
+      {
+        "symbol": "TWST",
+        "name": "Twist Bioscience Corporation",
+        "pct": 8.32
       },
       {
         "symbol": "STX",
         "name": "Seagate Technology Holdings PLC",
-        "pct": 9.66
-      },
-      {
-        "symbol": "FLEX",
-        "name": "Flex Ltd.",
-        "pct": 9.49
-      },
-      {
-        "symbol": "STM",
-        "name": "STMicroelectronics N.V.",
-        "pct": 8.56
-      },
-      {
-        "symbol": "WDC",
-        "name": "Western Digital Corporation",
-        "pct": 8.53
+        "pct": 7.98
       },
       {
         "symbol": "SNDK",
         "name": "Sandisk Corporation",
-        "pct": 8.09
+        "pct": 7.84
+      },
+      {
+        "symbol": "WDC",
+        "name": "Western Digital Corporation",
+        "pct": 7.71
       }
     ],
     "losers": [
       {
         "symbol": "AG",
         "name": "First Majestic Silver Corp.",
-        "pct": -14.23
-      },
-      {
-        "symbol": "ABSI",
-        "name": "Absci Corporation",
-        "pct": -7.22
-      },
-      {
-        "symbol": "AXSM",
-        "name": "Axsome Therapeutics, Inc.",
-        "pct": -7.2
+        "pct": -13.38
       },
       {
         "symbol": "PRAX",
         "name": "Praxis Precision Medicines, Inc.",
-        "pct": -6.95
+        "pct": -7.12
       },
       {
-        "symbol": "WRBY",
-        "name": "Warby Parker Inc.",
-        "pct": -5.67
-      },
-      {
-        "symbol": "HEI",
-        "name": "Heico Corporation",
-        "pct": -5.33
-      },
-      {
-        "symbol": "TTC",
-        "name": "Toro Company (The)",
-        "pct": -5.15
-      },
-      {
-        "symbol": "TTAN",
-        "name": "ServiceTitan, Inc.",
-        "pct": -4.39
-      },
-      {
-        "symbol": "OMC",
-        "name": "Omnicom Group Inc.",
-        "pct": -4.19
+        "symbol": "AXSM",
+        "name": "Axsome Therapeutics, Inc.",
+        "pct": -7.0
       },
       {
         "symbol": "COCO",
         "name": "The Vita Coco Company, Inc.",
-        "pct": -4.11
+        "pct": -6.97
+      },
+      {
+        "symbol": "RKLB",
+        "name": "Rocket Lab Corporation",
+        "pct": -6.84
+      },
+      {
+        "symbol": "TTAN",
+        "name": "ServiceTitan, Inc.",
+        "pct": -5.5
+      },
+      {
+        "symbol": "HEI",
+        "name": "Heico Corporation",
+        "pct": -5.5
+      },
+      {
+        "symbol": "ABSI",
+        "name": "Absci Corporation",
+        "pct": -4.74
+      },
+      {
+        "symbol": "ACN",
+        "name": "Accenture plc",
+        "pct": -4.72
+      },
+      {
+        "symbol": "SLS",
+        "name": "SELLAS Life Sciences Group, Inc.",
+        "pct": -4.66
       }
     ],
-    "universe": 1311
+    "universe": 1314
   }
 }
