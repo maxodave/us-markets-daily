@@ -1,24 +1,24 @@
 {
-  "updated": "2026-12-16T19:31:21Z",
+  "updated": "2026-12-16T19:41:06Z",
   "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": 1.22,
-      "last": 6978.06
+      "pct": 1.16,
+      "last": 6973.72
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": 2.04,
-      "last": 26254.06
+      "pct": 1.95,
+      "last": 26230.12
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": 0.58,
-      "last": 47993.36
+      "pct": 0.52,
+      "last": 47968.55
     },
     {
       "key": "ftsemib",
@@ -32,104 +32,104 @@
       {
         "symbol": "ALKS",
         "name": "Alkermes plc",
-        "pct": 27.14
+        "pct": 26.15
       },
       {
         "symbol": "FRVO",
         "name": "Fervo Energy Company",
-        "pct": 24.3
+        "pct": 24.23
       },
       {
         "symbol": "XENE",
         "name": "Xenon Pharmaceuticals Inc.",
-        "pct": 23.93
+        "pct": 23.98
       },
       {
         "symbol": "JBL",
         "name": "Jabil Inc.",
-        "pct": 17.76
-      },
-      {
-        "symbol": "ORKA",
-        "name": "Oruka Therapeutics, Inc.",
-        "pct": 15.48
-      },
-      {
-        "symbol": "ABSI",
-        "name": "Absci Corporation",
-        "pct": 14.68
+        "pct": 18.98
       },
       {
         "symbol": "TXG",
         "name": "10x Genomics, Inc.",
-        "pct": 14.6
+        "pct": 15.98
+      },
+      {
+        "symbol": "ORKA",
+        "name": "Oruka Therapeutics, Inc.",
+        "pct": 15.77
       },
       {
         "symbol": "CBRS",
         "name": "Cerebras Systems Inc.",
-        "pct": 14.17
+        "pct": 14.58
+      },
+      {
+        "symbol": "ABSI",
+        "name": "Absci Corporation",
+        "pct": 13.97
       },
       {
         "symbol": "GRAL",
         "name": "GRAIL, Inc.",
-        "pct": 13.23
+        "pct": 12.58
       },
       {
-        "symbol": "CIEN",
-        "name": "Ciena Corporation",
-        "pct": 12.08
+        "symbol": "TWST",
+        "name": "Twist Bioscience Corporation",
+        "pct": 11.72
       }
     ],
     "losers": [
       {
         "symbol": "AG",
         "name": "First Majestic Silver Corp.",
-        "pct": -11.09
+        "pct": -11.05
       },
       {
         "symbol": "AXSM",
         "name": "Axsome Therapeutics, Inc.",
-        "pct": -9.43
+        "pct": -9.18
       },
       {
         "symbol": "PRAX",
         "name": "Praxis Precision Medicines, Inc.",
-        "pct": -8.67
+        "pct": -9.17
       },
       {
         "symbol": "TTAN",
         "name": "ServiceTitan, Inc.",
-        "pct": -6.49
-      },
-      {
-        "symbol": "HEI",
-        "name": "Heico Corporation",
-        "pct": -6.48
+        "pct": -6.8
       },
       {
         "symbol": "MSTR",
         "name": "Strategy Inc",
-        "pct": -6.16
+        "pct": -6.51
       },
       {
         "symbol": "RKLB",
         "name": "Rocket Lab Corporation",
-        "pct": -5.78
+        "pct": -6.14
       },
       {
         "symbol": "KRYS",
         "name": "Krystal Biotech, Inc.",
-        "pct": -5.62
-      },
-      {
-        "symbol": "KMTS",
-        "name": "Kestra Medical Technologies, Ltd.",
-        "pct": -5.54
+        "pct": -5.77
       },
       {
         "symbol": "SLS",
         "name": "SELLAS Life Sciences Group, Inc.",
-        "pct": -5.4
+        "pct": -5.67
+      },
+      {
+        "symbol": "KMTS",
+        "name": "Kestra Medical Technologies, Ltd.",
+        "pct": -5.66
+      },
+      {
+        "symbol": "LVS",
+        "name": "Las Vegas Sands Corp.",
+        "pct": -5.66
       }
     ],
     "universe": 1314
