@@ -1,30 +1,30 @@
 {
-  "updated": "2026-12-16T15:01:32Z",
+  "updated": "2026-12-16T15:11:19Z",
   "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": 0.05,
-      "last": 6897.29
+      "pct": 0.44,
+      "last": 6924.1
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": 0.77,
-      "last": 25926.25
+      "pct": 1.46,
+      "last": 26103.08
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": -0.32,
-      "last": 47564.68
+      "pct": -0.13,
+      "last": 47657.76
     },
     {
       "key": "ftsemib",
       "label": "FTSE MIB",
-      "pct": -1.0,
-      "last": 48279.84
+      "pct": -1.1,
+      "last": 48231.42
     }
   ],
   "movers": {
@@ -32,104 +32,104 @@
       {
         "symbol": "XENE",
         "name": "Xenon Pharmaceuticals Inc.",
-        "pct": 26.9
+        "pct": 27.14
       },
       {
         "symbol": "ALKS",
         "name": "Alkermes plc",
-        "pct": 17.21
+        "pct": 17.08
       },
       {
         "symbol": "FRVO",
         "name": "Fervo Energy Company",
-        "pct": 15.07
+        "pct": 16.3
       },
       {
         "symbol": "JBL",
         "name": "Jabil Inc.",
-        "pct": 14.31
+        "pct": 14.73
       },
       {
         "symbol": "CBRS",
         "name": "Cerebras Systems Inc.",
-        "pct": 11.78
+        "pct": 12.12
       },
       {
         "symbol": "ORKA",
         "name": "Oruka Therapeutics, Inc.",
-        "pct": 10.36
-      },
-      {
-        "symbol": "WDC",
-        "name": "Western Digital Corporation",
-        "pct": 8.47
+        "pct": 12.11
       },
       {
         "symbol": "SNDK",
         "name": "Sandisk Corporation",
-        "pct": 8.29
+        "pct": 10.99
       },
       {
-        "symbol": "TWST",
-        "name": "Twist Bioscience Corporation",
-        "pct": 8.1
+        "symbol": "CRWV",
+        "name": "CoreWeave, Inc.",
+        "pct": 10.58
       },
       {
-        "symbol": "STX",
-        "name": "Seagate Technology Holdings PLC",
-        "pct": 7.86
+        "symbol": "WDC",
+        "name": "Western Digital Corporation",
+        "pct": 9.13
+      },
+      {
+        "symbol": "CLS",
+        "name": "Celestica, Inc.",
+        "pct": 9.06
       }
     ],
     "losers": [
       {
         "symbol": "AG",
         "name": "First Majestic Silver Corp.",
-        "pct": -14.91
+        "pct": -13.79
       },
       {
         "symbol": "PRAX",
         "name": "Praxis Precision Medicines, Inc.",
-        "pct": -10.28
+        "pct": -8.91
       },
       {
         "symbol": "AXSM",
         "name": "Axsome Therapeutics, Inc.",
-        "pct": -8.46
-      },
-      {
-        "symbol": "RKLB",
-        "name": "Rocket Lab Corporation",
-        "pct": -8.01
+        "pct": -6.8
       },
       {
         "symbol": "HEI",
         "name": "Heico Corporation",
-        "pct": -6.72
+        "pct": -6.55
       },
       {
         "symbol": "MSTR",
         "name": "Strategy Inc",
-        "pct": -6.25
+        "pct": -5.83
+      },
+      {
+        "symbol": "TMDX",
+        "name": "TransMedics Group, Inc.",
+        "pct": -5.82
       },
       {
         "symbol": "COCO",
         "name": "The Vita Coco Company, Inc.",
-        "pct": -6.12
+        "pct": -5.78
+      },
+      {
+        "symbol": "GLOB",
+        "name": "Globant S.A.",
+        "pct": -5.75
+      },
+      {
+        "symbol": "TTC",
+        "name": "Toro Company (The)",
+        "pct": -5.66
       },
       {
         "symbol": "ACN",
         "name": "Accenture plc",
-        "pct": -6.0
-      },
-      {
-        "symbol": "TTAN",
-        "name": "ServiceTitan, Inc.",
-        "pct": -5.93
-      },
-      {
-        "symbol": "QNT",
-        "name": "Quantinuum Inc.",
-        "pct": -5.16
+        "pct": -5.39
       }
     ],
     "universe": 1314
