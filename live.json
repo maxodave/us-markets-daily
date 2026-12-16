@@ -1,137 +1,137 @@
 {
-  "updated": "2026-12-16T14:21:07Z",
-  "market_open": false,
+  "updated": "2026-12-16T14:31:30Z",
+  "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": -1.3,
-      "last": 6893.46
+      "pct": 0.36,
+      "last": 6918.84
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": -0.86,
-      "last": 25728.48
+      "pct": 1.3,
+      "last": 26062.4
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": -1.62,
-      "last": 47713.51
+      "pct": -0.22,
+      "last": 47612.82
     },
     {
       "key": "ftsemib",
       "label": "FTSE MIB",
-      "pct": -0.51,
-      "last": 48518.86
+      "pct": -0.5,
+      "last": 48522.53
     }
   ],
   "movers": {
     "gainers": [
       {
-        "symbol": "RLAY",
-        "name": "Relay Therapeutics, Inc.",
-        "pct": 16.5
+        "symbol": "XENE",
+        "name": "Xenon Pharmaceuticals Inc.",
+        "pct": 26.98
       },
       {
-        "symbol": "MANE",
-        "name": "Veradermics, Incorporated",
-        "pct": 14.31
+        "symbol": "JBL",
+        "name": "Jabil Inc.",
+        "pct": 21.73
       },
       {
-        "symbol": "WOLF",
-        "name": "Wolfspeed, Inc.",
-        "pct": 13.08
+        "symbol": "ALKS",
+        "name": "Alkermes plc",
+        "pct": 15.5
       },
       {
-        "symbol": "NET",
-        "name": "Cloudflare, Inc.",
-        "pct": 10.27
+        "symbol": "FRVO",
+        "name": "Fervo Energy Company",
+        "pct": 14.56
       },
       {
-        "symbol": "ORCL",
-        "name": "Oracle Corporation",
-        "pct": 9.86
+        "symbol": "FLEX",
+        "name": "Flex Ltd.",
+        "pct": 11.23
       },
       {
-        "symbol": "GENI",
-        "name": "Genius Sports Limited",
-        "pct": 8.78
+        "symbol": "CBRS",
+        "name": "Cerebras Systems Inc.",
+        "pct": 9.65
       },
       {
-        "symbol": "FSLY",
-        "name": "Fastly, Inc.",
-        "pct": 8.67
+        "symbol": "SANM",
+        "name": "Sanmina Corporation",
+        "pct": 8.66
       },
       {
-        "symbol": "LMND",
-        "name": "Lemonade, Inc.",
-        "pct": 8.52
+        "symbol": "STX",
+        "name": "Seagate Technology Holdings PLC",
+        "pct": 8.65
       },
       {
-        "symbol": "LIFE",
-        "name": "Ethos Technologies Inc.",
-        "pct": 7.49
+        "symbol": "STM",
+        "name": "STMicroelectronics N.V.",
+        "pct": 8.13
       },
       {
-        "symbol": "INFQ",
-        "name": "Infleqtion, Inc.",
-        "pct": 7.31
+        "symbol": "MXL",
+        "name": "MaxLinear, Inc",
+        "pct": 7.96
       }
     ],
     "losers": [
       {
-        "symbol": "ABSI",
-        "name": "Absci Corporation",
-        "pct": -33.32
+        "symbol": "PRAX",
+        "name": "Praxis Precision Medicines, Inc.",
+        "pct": -16.86
+      },
+      {
+        "symbol": "AG",
+        "name": "First Majestic Silver Corp.",
+        "pct": -11.98
+      },
+      {
+        "symbol": "RKLB",
+        "name": "Rocket Lab Corporation",
+        "pct": -8.18
+      },
+      {
+        "symbol": "LIFE",
+        "name": "Ethos Technologies Inc.",
+        "pct": -6.24
+      },
+      {
+        "symbol": "AXSM",
+        "name": "Axsome Therapeutics, Inc.",
+        "pct": -6.05
       },
       {
         "symbol": "SLS",
         "name": "SELLAS Life Sciences Group, Inc.",
-        "pct": -19.63
+        "pct": -5.62
       },
       {
-        "symbol": "KMTS",
-        "name": "Kestra Medical Technologies, Ltd.",
-        "pct": -14.23
+        "symbol": "BRBR",
+        "name": "BellRing Brands, Inc.",
+        "pct": -5.27
       },
       {
-        "symbol": "USAR",
-        "name": "USA Rare Earth, Inc.",
-        "pct": -13.31
-      },
-      {
-        "symbol": "ACI",
-        "name": "Albertsons Companies, Inc.",
-        "pct": -11.24
-      },
-      {
-        "symbol": "GRAL",
-        "name": "GRAIL, Inc.",
-        "pct": -11.19
+        "symbol": "HEI",
+        "name": "Heico Corporation",
+        "pct": -5.19
       },
       {
         "symbol": "WRBY",
         "name": "Warby Parker Inc.",
-        "pct": -10.83
+        "pct": -4.58
       },
       {
-        "symbol": "VIRT",
-        "name": "Virtu Financial, Inc.",
-        "pct": -10.56
-      },
-      {
-        "symbol": "HGV",
-        "name": "Hilton Grand Vacations Inc.",
-        "pct": -7.77
-      },
-      {
-        "symbol": "KSS",
-        "name": "Kohl's Corporation",
-        "pct": -7.65
+        "symbol": "DIS",
+        "name": "Walt Disney Company (The)",
+        "pct": -4.06
       }
     ],
-    "universe": 1314
+    "universe": 1277
   }
 }
