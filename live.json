@@ -1,30 +1,30 @@
 {
-  "updated": "2026-12-16T15:41:15Z",
+  "updated": "2026-12-16T15:51:05Z",
   "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": 0.21,
-      "last": 6907.93
+      "pct": 0.28,
+      "last": 6912.76
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": 0.89,
-      "last": 25957.35
+      "pct": 1.0,
+      "last": 25985.66
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": -0.2,
-      "last": 47621.31
+      "pct": -0.12,
+      "last": 47663.24
     },
     {
       "key": "ftsemib",
       "label": "FTSE MIB",
       "pct": -0.8,
-      "last": 48376.3
+      "last": 48375.56
     }
   ],
   "movers": {
@@ -32,104 +32,104 @@
       {
         "symbol": "XENE",
         "name": "Xenon Pharmaceuticals Inc.",
-        "pct": 26.64
+        "pct": 25.75
       },
       {
         "symbol": "ALKS",
         "name": "Alkermes plc",
-        "pct": 19.21
-      },
-      {
-        "symbol": "ORKA",
-        "name": "Oruka Therapeutics, Inc.",
-        "pct": 14.21
-      },
-      {
-        "symbol": "JBL",
-        "name": "Jabil Inc.",
-        "pct": 14.18
+        "pct": 18.77
       },
       {
         "symbol": "FRVO",
         "name": "Fervo Energy Company",
-        "pct": 14.0
+        "pct": 17.33
+      },
+      {
+        "symbol": "JBL",
+        "name": "Jabil Inc.",
+        "pct": 14.39
+      },
+      {
+        "symbol": "ORKA",
+        "name": "Oruka Therapeutics, Inc.",
+        "pct": 13.89
       },
       {
         "symbol": "CBRS",
         "name": "Cerebras Systems Inc.",
-        "pct": 10.85
+        "pct": 12.23
       },
       {
         "symbol": "SNDK",
         "name": "Sandisk Corporation",
-        "pct": 8.58
-      },
-      {
-        "symbol": "TWST",
-        "name": "Twist Bioscience Corporation",
-        "pct": 8.39
+        "pct": 8.72
       },
       {
         "symbol": "TRMB",
         "name": "Trimble Inc.",
-        "pct": 8.03
+        "pct": 8.33
       },
       {
-        "symbol": "STM",
-        "name": "STMicroelectronics N.V.",
-        "pct": 8.0
+        "symbol": "TWST",
+        "name": "Twist Bioscience Corporation",
+        "pct": 8.3
+      },
+      {
+        "symbol": "CRDO",
+        "name": "Credo Technology Group Holding Ltd",
+        "pct": 8.2
       }
     ],
     "losers": [
       {
         "symbol": "AG",
         "name": "First Majestic Silver Corp.",
-        "pct": -13.92
+        "pct": -13.55
       },
       {
         "symbol": "RKLB",
         "name": "Rocket Lab Corporation",
-        "pct": -8.92
-      },
-      {
-        "symbol": "MSTR",
-        "name": "Strategy Inc",
-        "pct": -8.77
-      },
-      {
-        "symbol": "ASST",
-        "name": "Strive, Inc.",
-        "pct": -7.95
+        "pct": -8.58
       },
       {
         "symbol": "TTAN",
         "name": "ServiceTitan, Inc.",
-        "pct": -7.81
-      },
-      {
-        "symbol": "PRAX",
-        "name": "Praxis Precision Medicines, Inc.",
-        "pct": -7.13
+        "pct": -8.06
       },
       {
         "symbol": "HEI",
         "name": "Heico Corporation",
-        "pct": -6.99
+        "pct": -7.61
       },
       {
         "symbol": "AXSM",
         "name": "Axsome Therapeutics, Inc.",
-        "pct": -6.78
+        "pct": -7.54
       },
       {
-        "symbol": "BMNR",
-        "name": "BitMine Immersion Technologies, Inc.",
-        "pct": -6.34
+        "symbol": "MSTR",
+        "name": "Strategy Inc",
+        "pct": -7.5
       },
       {
-        "symbol": "USAR",
-        "name": "USA Rare Earth, Inc.",
-        "pct": -5.86
+        "symbol": "PRAX",
+        "name": "Praxis Precision Medicines, Inc.",
+        "pct": -7.25
+      },
+      {
+        "symbol": "ASST",
+        "name": "Strive, Inc.",
+        "pct": -5.83
+      },
+      {
+        "symbol": "ACN",
+        "name": "Accenture plc",
+        "pct": -5.45
+      },
+      {
+        "symbol": "AVAV",
+        "name": "AeroVironment, Inc.",
+        "pct": -5.34
       }
     ],
     "universe": 1314
