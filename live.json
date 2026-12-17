@@ -1,30 +1,30 @@
 {
-  "updated": "2026-12-17T14:31:37Z",
+  "updated": "2026-12-17T14:41:12Z",
   "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": 1.48,
-      "last": 7072.93
+      "pct": 1.68,
+      "last": 7087.25
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": 2.17,
-      "last": 26800.25
+      "pct": 2.38,
+      "last": 26854.17
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": 0.65,
-      "last": 48208.5
+      "pct": 0.9,
+      "last": 48329.37
     },
     {
       "key": "ftsemib",
       "label": "FTSE MIB",
-      "pct": 1.6,
-      "last": 49021.49
+      "pct": 1.66,
+      "last": 49049.89
     }
   ],
   "movers": {
@@ -32,106 +32,106 @@
       {
         "symbol": "WOLF",
         "name": "Wolfspeed, Inc.",
-        "pct": 22.36
-      },
-      {
-        "symbol": "SHAZ",
-        "name": "SharonAI Holdings, Inc.",
-        "pct": 13.41
-      },
-      {
-        "symbol": "MRNA",
-        "name": "Moderna, Inc.",
-        "pct": 13.18
-      },
-      {
-        "symbol": "NBIS",
-        "name": "Nebius Group N.V.",
-        "pct": 11.64
+        "pct": 30.31
       },
       {
         "symbol": "CIFR",
         "name": "Cipher Digital Inc.",
-        "pct": 11.61
+        "pct": 14.04
       },
       {
-        "symbol": "APLD",
-        "name": "Applied Digital Corporation",
-        "pct": 10.45
+        "symbol": "SHAZ",
+        "name": "SharonAI Holdings, Inc.",
+        "pct": 12.08
+      },
+      {
+        "symbol": "ASTS",
+        "name": "AST SpaceMobile, Inc.",
+        "pct": 11.56
+      },
+      {
+        "symbol": "NBIS",
+        "name": "Nebius Group N.V.",
+        "pct": 11.11
+      },
+      {
+        "symbol": "MRNA",
+        "name": "Moderna, Inc.",
+        "pct": 10.73
       },
       {
         "symbol": "NVTS",
         "name": "Navitas Semiconductor Corporation",
-        "pct": 10.14
-      },
-      {
-        "symbol": "TEM",
-        "name": "Tempus AI, Inc.",
-        "pct": 10.05
+        "pct": 10.67
       },
       {
         "symbol": "IREN",
         "name": "IREN Limited",
-        "pct": 10.01
+        "pct": 10.5
+      },
+      {
+        "symbol": "APLD",
+        "name": "Applied Digital Corporation",
+        "pct": 9.91
       },
       {
         "symbol": "GLXY",
         "name": "Galaxy Digital Inc.",
-        "pct": 9.27
+        "pct": 9.76
       }
     ],
     "losers": [
       {
         "symbol": "MLKN",
         "name": "MillerKnoll, Inc.",
-        "pct": -18.73
-      },
-      {
-        "symbol": "SHOP",
-        "name": "Shopify Inc. - Class A Subordinate Voting Sh",
-        "pct": -7.0
-      },
-      {
-        "symbol": "NAVN",
-        "name": "Navan, Inc.",
-        "pct": -6.2
-      },
-      {
-        "symbol": "LEN",
-        "name": "Lennar Corporation",
-        "pct": -5.95
-      },
-      {
-        "symbol": "NTSK",
-        "name": "Netskope, Inc.",
-        "pct": -4.29
-      },
-      {
-        "symbol": "VXX",
-        "name": "iPath Series B S&P 500 VIX Short-Term Future",
-        "pct": -3.6
+        "pct": -21.78
       },
       {
         "symbol": "STLD",
         "name": "Steel Dynamics, Inc.",
-        "pct": -3.19
+        "pct": -5.1
       },
       {
-        "symbol": "LRN",
-        "name": "Stride, Inc.",
-        "pct": -2.63
+        "symbol": "GRAL",
+        "name": "GRAIL, Inc.",
+        "pct": -4.69
       },
       {
-        "symbol": "PHM",
-        "name": "PulteGroup, Inc.",
-        "pct": -2.59
+        "symbol": "LEN",
+        "name": "Lennar Corporation",
+        "pct": -4.65
       },
       {
-        "symbol": "LQDA",
-        "name": "Liquidia Corporation",
-        "pct": -2.52
+        "symbol": "NAVN",
+        "name": "Navan, Inc.",
+        "pct": -3.68
+      },
+      {
+        "symbol": "SHOP",
+        "name": "Shopify Inc. - Class A Subordinate Voting Sh",
+        "pct": -3.66
+      },
+      {
+        "symbol": "NTSK",
+        "name": "Netskope, Inc.",
+        "pct": -3.52
+      },
+      {
+        "symbol": "VXX",
+        "name": "iPath Series B S&P 500 VIX Short-Term Future",
+        "pct": -3.45
+      },
+      {
+        "symbol": "MRP",
+        "name": "Millrose Properties, Inc.",
+        "pct": -3.0
+      },
+      {
+        "symbol": "CMG",
+        "name": "Chipotle Mexican Grill, Inc.",
+        "pct": -2.86
       }
     ],
-    "universe": 1327
+    "universe": 1353
   }
 }
