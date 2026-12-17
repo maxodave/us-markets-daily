@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T21:21:07Z",
+  "updated": "2026-12-17T14:01:32Z",
   "market_open": false,
   "indices": [
     {
@@ -23,8 +23,8 @@
     {
       "key": "ftsemib",
       "label": "FTSE MIB",
-      "pct": -1.04,
-      "last": 48261.02
+      "pct": 1.56,
+      "last": 49002.87
     }
   ],
   "movers": {
@@ -50,6 +50,11 @@
         "pct": 20.99
       },
       {
+        "symbol": "WOR",
+        "name": "Worthington Enterprises, Inc.",
+        "pct": 19.61
+      },
+      {
         "symbol": "TXG",
         "name": "10x Genomics, Inc.",
         "pct": 17.47
@@ -65,22 +70,22 @@
         "pct": 16.49
       },
       {
-        "symbol": "ORKA",
-        "name": "Oruka Therapeutics, Inc.",
-        "pct": 15.63
+        "symbol": "EXK",
+        "name": "Endeavour Silver Corporation",
+        "pct": 16.27
       },
       {
-        "symbol": "ABSI",
-        "name": "Absci Corporation",
-        "pct": 14.81
-      },
-      {
-        "symbol": "TWST",
-        "name": "Twist Bioscience Corporation",
-        "pct": 14.38
+        "symbol": "FLNC",
+        "name": "Fluence Energy, Inc.",
+        "pct": 16.14
       }
     ],
     "losers": [
+      {
+        "symbol": "BKV",
+        "name": "BKV Corporation",
+        "pct": -12.05
+      },
       {
         "symbol": "AG",
         "name": "First Majestic Silver Corp.",
@@ -95,11 +100,6 @@
         "symbol": "PRAX",
         "name": "Praxis Precision Medicines, Inc.",
         "pct": -8.57
-      },
-      {
-        "symbol": "KMTS",
-        "name": "Kestra Medical Technologies, Ltd.",
-        "pct": -8.27
       },
       {
         "symbol": "KRYS",
@@ -132,6 +132,6 @@
         "pct": -5.66
       }
     ],
-    "universe": 1314
+    "universe": 1356
   }
 }
