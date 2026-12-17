@@ -1,30 +1,30 @@
 {
-  "updated": "2026-12-17T15:01:46Z",
+  "updated": "2026-12-17T15:11:28Z",
   "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": 2.09,
-      "last": 7115.84
+      "pct": 2.33,
+      "last": 7132.27
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": 2.91,
-      "last": 26993.94
+      "pct": 3.22,
+      "last": 27075.11
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": 1.12,
-      "last": 48436.12
+      "pct": 1.34,
+      "last": 48540.24
     },
     {
       "key": "ftsemib",
       "label": "FTSE MIB",
-      "pct": 1.71,
-      "last": 49075.55
+      "pct": 1.98,
+      "last": 49204.65
     }
   ],
   "movers": {
@@ -32,104 +32,104 @@
       {
         "symbol": "WOLF",
         "name": "Wolfspeed, Inc.",
-        "pct": 29.81
+        "pct": 30.38
       },
       {
         "symbol": "CIFR",
         "name": "Cipher Digital Inc.",
-        "pct": 21.24
+        "pct": 19.27
       },
       {
         "symbol": "MRNA",
         "name": "Moderna, Inc.",
-        "pct": 16.18
+        "pct": 17.32
       },
       {
         "symbol": "ASTS",
         "name": "AST SpaceMobile, Inc.",
-        "pct": 13.6
+        "pct": 13.53
       },
       {
         "symbol": "GLXY",
         "name": "Galaxy Digital Inc.",
-        "pct": 12.53
-      },
-      {
-        "symbol": "KMX",
-        "name": "CarMax Inc",
-        "pct": 12.51
+        "pct": 12.69
       },
       {
         "symbol": "NVTS",
         "name": "Navitas Semiconductor Corporation",
-        "pct": 12.38
-      },
-      {
-        "symbol": "BMNR",
-        "name": "BitMine Immersion Technologies, Inc.",
-        "pct": 12.34
+        "pct": 12.36
       },
       {
         "symbol": "SHAZ",
         "name": "SharonAI Holdings, Inc.",
-        "pct": 12.08
+        "pct": 12.21
+      },
+      {
+        "symbol": "BE",
+        "name": "Bloom Energy Corporation",
+        "pct": 11.92
+      },
+      {
+        "symbol": "BMNR",
+        "name": "BitMine Immersion Technologies, Inc.",
+        "pct": 11.91
       },
       {
         "symbol": "IREN",
         "name": "IREN Limited",
-        "pct": 11.43
+        "pct": 11.55
       }
     ],
     "losers": [
       {
         "symbol": "MLKN",
         "name": "MillerKnoll, Inc.",
-        "pct": -21.57
+        "pct": -21.3
       },
       {
         "symbol": "GRAL",
         "name": "GRAIL, Inc.",
-        "pct": -6.36
+        "pct": -5.82
       },
       {
         "symbol": "VXX",
         "name": "iPath Series B S&P 500 VIX Short-Term Future",
-        "pct": -4.9
+        "pct": -5.34
       },
       {
         "symbol": "LEN",
         "name": "Lennar Corporation",
-        "pct": -4.4
-      },
-      {
-        "symbol": "STLD",
-        "name": "Steel Dynamics, Inc.",
-        "pct": -4.03
-      },
-      {
-        "symbol": "ACN",
-        "name": "Accenture plc",
-        "pct": -3.73
+        "pct": -4.26
       },
       {
         "symbol": "WIX",
         "name": "Wix.com Ltd.",
-        "pct": -3.32
+        "pct": -3.44
       },
       {
-        "symbol": "MRP",
-        "name": "Millrose Properties, Inc.",
-        "pct": -3.11
+        "symbol": "CMG",
+        "name": "Chipotle Mexican Grill, Inc.",
+        "pct": -3.23
       },
       {
-        "symbol": "SPOT",
-        "name": "Spotify Technology S.A.",
-        "pct": -3.05
+        "symbol": "ACN",
+        "name": "Accenture plc",
+        "pct": -3.22
       },
       {
-        "symbol": "IT",
-        "name": "Gartner, Inc.",
-        "pct": -3.0
+        "symbol": "JBS",
+        "name": "JBS N.V. Class A",
+        "pct": -3.2
+      },
+      {
+        "symbol": "FICO",
+        "name": "Fair Isaac Corporation",
+        "pct": -3.09
+      },
+      {
+        "symbol": "STLD",
+        "name": "Steel Dynamics, Inc.",
+        "pct": -2.98
       }
     ],
     "universe": 1355
