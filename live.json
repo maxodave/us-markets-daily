@@ -1,137 +1,137 @@
 {
-  "updated": "2026-12-17T14:21:07Z",
-  "market_open": false,
+  "updated": "2026-12-17T14:31:37Z",
+  "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": 1.17,
-      "last": 6974.08
+      "pct": 1.48,
+      "last": 7072.93
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": 2.04,
-      "last": 26252.68
+      "pct": 2.17,
+      "last": 26800.25
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": 0.41,
-      "last": 47916.42
+      "pct": 0.65,
+      "last": 48208.5
     },
     {
       "key": "ftsemib",
       "label": "FTSE MIB",
-      "pct": 1.56,
-      "last": 49001.92
+      "pct": 1.6,
+      "last": 49021.49
     }
   ],
   "movers": {
     "gainers": [
       {
-        "symbol": "ALKS",
-        "name": "Alkermes plc",
-        "pct": 27.2
-      },
-      {
-        "symbol": "XENE",
-        "name": "Xenon Pharmaceuticals Inc.",
-        "pct": 24.88
-      },
-      {
-        "symbol": "FRVO",
-        "name": "Fervo Energy Company",
-        "pct": 22.59
-      },
-      {
-        "symbol": "JBL",
-        "name": "Jabil Inc.",
-        "pct": 20.99
-      },
-      {
-        "symbol": "WOR",
-        "name": "Worthington Enterprises, Inc.",
-        "pct": 19.61
-      },
-      {
-        "symbol": "TXG",
-        "name": "10x Genomics, Inc.",
-        "pct": 17.47
-      },
-      {
-        "symbol": "CBRS",
-        "name": "Cerebras Systems Inc.",
-        "pct": 17.11
+        "symbol": "WOLF",
+        "name": "Wolfspeed, Inc.",
+        "pct": 22.36
       },
       {
         "symbol": "SHAZ",
         "name": "SharonAI Holdings, Inc.",
-        "pct": 16.49
+        "pct": 13.41
       },
       {
-        "symbol": "EXK",
-        "name": "Endeavour Silver Corporation",
-        "pct": 16.27
+        "symbol": "MRNA",
+        "name": "Moderna, Inc.",
+        "pct": 13.18
       },
       {
-        "symbol": "FLNC",
-        "name": "Fluence Energy, Inc.",
-        "pct": 16.14
+        "symbol": "NBIS",
+        "name": "Nebius Group N.V.",
+        "pct": 11.64
+      },
+      {
+        "symbol": "CIFR",
+        "name": "Cipher Digital Inc.",
+        "pct": 11.61
+      },
+      {
+        "symbol": "APLD",
+        "name": "Applied Digital Corporation",
+        "pct": 10.45
+      },
+      {
+        "symbol": "NVTS",
+        "name": "Navitas Semiconductor Corporation",
+        "pct": 10.14
+      },
+      {
+        "symbol": "TEM",
+        "name": "Tempus AI, Inc.",
+        "pct": 10.05
+      },
+      {
+        "symbol": "IREN",
+        "name": "IREN Limited",
+        "pct": 10.01
+      },
+      {
+        "symbol": "GLXY",
+        "name": "Galaxy Digital Inc.",
+        "pct": 9.27
       }
     ],
     "losers": [
       {
-        "symbol": "BKV",
-        "name": "BKV Corporation",
-        "pct": -12.05
+        "symbol": "MLKN",
+        "name": "MillerKnoll, Inc.",
+        "pct": -18.73
       },
       {
-        "symbol": "AG",
-        "name": "First Majestic Silver Corp.",
-        "pct": -10.96
+        "symbol": "SHOP",
+        "name": "Shopify Inc. - Class A Subordinate Voting Sh",
+        "pct": -7.0
       },
       {
-        "symbol": "AXSM",
-        "name": "Axsome Therapeutics, Inc.",
-        "pct": -9.79
+        "symbol": "NAVN",
+        "name": "Navan, Inc.",
+        "pct": -6.2
       },
       {
-        "symbol": "PRAX",
-        "name": "Praxis Precision Medicines, Inc.",
-        "pct": -8.57
+        "symbol": "LEN",
+        "name": "Lennar Corporation",
+        "pct": -5.95
       },
       {
-        "symbol": "KRYS",
-        "name": "Krystal Biotech, Inc.",
-        "pct": -6.39
+        "symbol": "NTSK",
+        "name": "Netskope, Inc.",
+        "pct": -4.29
       },
       {
-        "symbol": "LVS",
-        "name": "Las Vegas Sands Corp.",
-        "pct": -6.09
+        "symbol": "VXX",
+        "name": "iPath Series B S&P 500 VIX Short-Term Future",
+        "pct": -3.6
       },
       {
-        "symbol": "HEI",
-        "name": "Heico Corporation",
-        "pct": -5.86
+        "symbol": "STLD",
+        "name": "Steel Dynamics, Inc.",
+        "pct": -3.19
       },
       {
-        "symbol": "SLS",
-        "name": "SELLAS Life Sciences Group, Inc.",
-        "pct": -5.8
+        "symbol": "LRN",
+        "name": "Stride, Inc.",
+        "pct": -2.63
       },
       {
-        "symbol": "FLUT",
-        "name": "Flutter Entertainment plc",
-        "pct": -5.75
+        "symbol": "PHM",
+        "name": "PulteGroup, Inc.",
+        "pct": -2.59
       },
       {
-        "symbol": "RKLB",
-        "name": "Rocket Lab Corporation",
-        "pct": -5.66
+        "symbol": "LQDA",
+        "name": "Liquidia Corporation",
+        "pct": -2.52
       }
     ],
-    "universe": 1356
+    "universe": 1327
   }
 }
