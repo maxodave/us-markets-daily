@@ -1,30 +1,30 @@
 {
-  "updated": "2026-12-18T16:21:15Z",
+  "updated": "2026-12-18T16:31:29Z",
   "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": 1.21,
-      "last": 7285.19
+      "pct": 1.36,
+      "last": 7296.19
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": 0.83,
-      "last": 27639.31
+      "pct": 1.02,
+      "last": 27689.53
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": 1.43,
-      "last": 49683.66
+      "pct": 1.56,
+      "last": 49745.9
     },
     {
       "key": "ftsemib",
       "label": "FTSE MIB",
-      "pct": 1.07,
-      "last": 49771.64
+      "pct": 1.13,
+      "last": 49800.78
     }
   ],
   "movers": {
@@ -32,104 +32,104 @@
       {
         "symbol": "BB",
         "name": "BlackBerry Limited",
-        "pct": 12.08
-      },
-      {
-        "symbol": "QNT",
-        "name": "Quantinuum Inc.",
-        "pct": 11.17
+        "pct": 12.55
       },
       {
         "symbol": "NTSK",
         "name": "Netskope, Inc.",
-        "pct": 10.18
+        "pct": 10.74
       },
       {
-        "symbol": "TENB",
-        "name": "Tenable Holdings, Inc.",
-        "pct": 9.44
+        "symbol": "QNT",
+        "name": "Quantinuum Inc.",
+        "pct": 10.32
       },
       {
         "symbol": "RGTI",
         "name": "Rigetti Computing, Inc.",
-        "pct": 9.38
+        "pct": 10.31
+      },
+      {
+        "symbol": "TENB",
+        "name": "Tenable Holdings, Inc.",
+        "pct": 9.71
       },
       {
         "symbol": "ATEN",
         "name": "A10 Networks, Inc.",
-        "pct": 9.03
+        "pct": 8.68
+      },
+      {
+        "symbol": "KMX",
+        "name": "CarMax Inc",
+        "pct": 8.24
       },
       {
         "symbol": "FTNT",
         "name": "Fortinet, Inc.",
-        "pct": 8.3
+        "pct": 8.19
       },
       {
         "symbol": "ZS",
         "name": "Zscaler, Inc.",
-        "pct": 8.16
+        "pct": 7.98
       },
       {
         "symbol": "CRWD",
         "name": "CrowdStrike Holdings, Inc.",
-        "pct": 8.05
-      },
-      {
-        "symbol": "LIFE",
-        "name": "Ethos Technologies Inc.",
-        "pct": 7.89
+        "pct": 7.97
       }
     ],
     "losers": [
       {
         "symbol": "FCEL",
         "name": "FuelCell Energy, Inc.",
-        "pct": -9.53
+        "pct": -10.27
       },
       {
         "symbol": "SNDK",
         "name": "Sandisk Corporation",
-        "pct": -9.3
+        "pct": -9.12
       },
       {
         "symbol": "MU",
         "name": "Micron Technology, Inc.",
-        "pct": -9.19
+        "pct": -8.79
       },
       {
         "symbol": "AAOI",
         "name": "Applied Optoelectronics, Inc.",
-        "pct": -7.1
+        "pct": -6.69
       },
       {
         "symbol": "PRAX",
         "name": "Praxis Precision Medicines, Inc.",
-        "pct": -7.03
+        "pct": -6.53
       },
       {
         "symbol": "KOD",
         "name": "Kodiak Sciences Inc",
-        "pct": -6.61
+        "pct": -6.49
       },
       {
         "symbol": "RHP",
         "name": "Ryman Hospitality Properties, Inc. (REIT)",
-        "pct": -6.51
+        "pct": -5.91
       },
       {
         "symbol": "CRDO",
         "name": "Credo Technology Group Holding Ltd",
-        "pct": -6.28
+        "pct": -5.88
       },
       {
         "symbol": "WDC",
         "name": "Western Digital Corporation",
-        "pct": -6.12
+        "pct": -5.79
       },
       {
         "symbol": "STX",
         "name": "Seagate Technology Holdings PLC",
-        "pct": -4.96
+        "pct": -4.82
       }
     ],
     "universe": 1347
