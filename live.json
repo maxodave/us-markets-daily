@@ -1,24 +1,24 @@
 {
-  "updated": "2026-12-18T19:51:14Z",
+  "updated": "2026-12-18T20:11:13Z",
   "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": 1.42,
-      "last": 7300.24
+      "pct": 1.44,
+      "last": 7301.72
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
       "pct": 1.35,
-      "last": 27779.86
+      "last": 27781.73
     },
     {
       "key": "dow",
       "label": "Dow Jones",
       "pct": 1.42,
-      "last": 49675.79
+      "last": 49679.08
     },
     {
       "key": "ftsemib",
@@ -30,106 +30,106 @@
   "movers": {
     "gainers": [
       {
-        "symbol": "QNT",
-        "name": "Quantinuum Inc.",
-        "pct": 13.5
-      },
-      {
         "symbol": "RGTI",
         "name": "Rigetti Computing, Inc.",
-        "pct": 13.08
+        "pct": 14.27
+      },
+      {
+        "symbol": "QNT",
+        "name": "Quantinuum Inc.",
+        "pct": 14.0
       },
       {
         "symbol": "LUNR",
         "name": "Intuitive Machines, Inc.",
-        "pct": 11.1
+        "pct": 11.79
       },
       {
         "symbol": "FLY",
         "name": "Firefly Aerospace Inc.",
-        "pct": 10.13
-      },
-      {
-        "symbol": "BB",
-        "name": "BlackBerry Limited",
-        "pct": 9.39
-      },
-      {
-        "symbol": "ATEN",
-        "name": "A10 Networks, Inc.",
-        "pct": 9.34
-      },
-      {
-        "symbol": "NTSK",
-        "name": "Netskope, Inc.",
-        "pct": 9.18
-      },
-      {
-        "symbol": "IONQ",
-        "name": "IonQ, Inc.",
-        "pct": 9.14
-      },
-      {
-        "symbol": "QBTS",
-        "name": "D-Wave Quantum Inc.",
-        "pct": 8.48
+        "pct": 10.55
       },
       {
         "symbol": "APP",
         "name": "Applovin Corporation",
-        "pct": 8.1
+        "pct": 9.87
+      },
+      {
+        "symbol": "IONQ",
+        "name": "IonQ, Inc.",
+        "pct": 9.63
+      },
+      {
+        "symbol": "QBTS",
+        "name": "D-Wave Quantum Inc.",
+        "pct": 9.44
+      },
+      {
+        "symbol": "ATEN",
+        "name": "A10 Networks, Inc.",
+        "pct": 9.1
+      },
+      {
+        "symbol": "BB",
+        "name": "BlackBerry Limited",
+        "pct": 8.97
+      },
+      {
+        "symbol": "NTSK",
+        "name": "Netskope, Inc.",
+        "pct": 8.93
       }
     ],
     "losers": [
       {
         "symbol": "PRAX",
         "name": "Praxis Precision Medicines, Inc.",
-        "pct": -10.48
+        "pct": -10.96
       },
       {
         "symbol": "KOD",
         "name": "Kodiak Sciences Inc",
-        "pct": -7.71
-      },
-      {
-        "symbol": "SNDK",
-        "name": "Sandisk Corporation",
-        "pct": -7.3
+        "pct": -7.74
       },
       {
         "symbol": "XENE",
         "name": "Xenon Pharmaceuticals Inc.",
+        "pct": -7.21
+      },
+      {
+        "symbol": "SNDK",
+        "name": "Sandisk Corporation",
+        "pct": -7.14
+      },
+      {
+        "symbol": "CELC",
+        "name": "Celcuity Inc.",
         "pct": -6.89
       },
       {
         "symbol": "MU",
         "name": "Micron Technology, Inc.",
-        "pct": -6.77
+        "pct": -6.62
       },
       {
         "symbol": "FCEL",
         "name": "FuelCell Energy, Inc.",
-        "pct": -6.47
-      },
-      {
-        "symbol": "CELC",
-        "name": "Celcuity Inc.",
-        "pct": -6.38
-      },
-      {
-        "symbol": "AAOI",
-        "name": "Applied Optoelectronics, Inc.",
-        "pct": -6.16
-      },
-      {
-        "symbol": "BEAM",
-        "name": "Beam Therapeutics Inc.",
-        "pct": -5.38
+        "pct": -6.07
       },
       {
         "symbol": "UPBD",
         "name": "Upbound Group, Inc.",
-        "pct": -5.23
+        "pct": -6.05
+      },
+      {
+        "symbol": "XNCR",
+        "name": "Xencor, Inc.",
+        "pct": -5.74
+      },
+      {
+        "symbol": "AAOI",
+        "name": "Applied Optoelectronics, Inc.",
+        "pct": -5.65
       }
     ],
     "universe": 1347
