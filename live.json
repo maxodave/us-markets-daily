@@ -1,137 +1,137 @@
 {
-  "updated": "2026-12-18T14:21:18Z",
-  "market_open": false,
+  "updated": "2026-12-18T14:31:28Z",
+  "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": 3.25,
-      "last": 7196.6
+      "pct": 0.04,
+      "last": 7200.83
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": 4.49,
-      "last": 27406.29
+      "pct": -0.35,
+      "last": 27316.05
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": 2.24,
-      "last": 48973.79
+      "pct": 0.43,
+      "last": 49191.73
     },
     {
       "key": "ftsemib",
       "label": "FTSE MIB",
-      "pct": 0.25,
-      "last": 49369.85
+      "pct": 0.35,
+      "last": 49419.38
     }
   ],
   "movers": {
     "gainers": [
       {
-        "symbol": "OCC",
-        "name": "Optical Cable Corporation",
-        "pct": 59.75
+        "symbol": "DRI",
+        "name": "Darden Restaurants, Inc.",
+        "pct": 7.82
       },
       {
-        "symbol": "WOLF",
-        "name": "Wolfspeed, Inc.",
-        "pct": 36.69
+        "symbol": "CCL",
+        "name": "Carnival Corporation Ltd.",
+        "pct": 6.27
       },
       {
-        "symbol": "AGLT",
-        "name": "Agility Robotics, Inc.",
-        "pct": 23.83
+        "symbol": "NTSK",
+        "name": "Netskope, Inc.",
+        "pct": 6.03
       },
       {
-        "symbol": "BMNR",
-        "name": "BitMine Immersion Technologies, Inc.",
-        "pct": 17.35
+        "symbol": "TWST",
+        "name": "Twist Bioscience Corporation",
+        "pct": 5.27
       },
       {
-        "symbol": "CMPS",
-        "name": "COMPASS Pathways Plc - American Depository S",
-        "pct": 16.65
+        "symbol": "PANW",
+        "name": "Palo Alto Networks, Inc.",
+        "pct": 5.09
       },
       {
-        "symbol": "GLXY",
-        "name": "Galaxy Digital Inc.",
-        "pct": 16.19
+        "symbol": "RDDT",
+        "name": "Reddit, Inc.",
+        "pct": 4.53
       },
       {
-        "symbol": "CRDO",
-        "name": "Credo Technology Group Holding Ltd",
-        "pct": 15.66
-      },
-      {
-        "symbol": "ALAB",
-        "name": "Astera Labs, Inc.",
-        "pct": 14.66
-      },
-      {
-        "symbol": "PENG",
-        "name": "Penguin Solutions, Inc.",
-        "pct": 14.07
+        "symbol": "TENB",
+        "name": "Tenable Holdings, Inc.",
+        "pct": 4.53
       },
       {
         "symbol": "KMX",
         "name": "CarMax Inc",
-        "pct": 13.9
+        "pct": 4.41
+      },
+      {
+        "symbol": "CRWD",
+        "name": "CrowdStrike Holdings, Inc.",
+        "pct": 4.25
+      },
+      {
+        "symbol": "RBRK",
+        "name": "Rubrik, Inc.",
+        "pct": 4.19
       }
     ],
     "losers": [
       {
-        "symbol": "MLKN",
-        "name": "MillerKnoll, Inc.",
-        "pct": -21.45
+        "symbol": "SNDK",
+        "name": "Sandisk Corporation",
+        "pct": -8.46
       },
       {
-        "symbol": "VXX",
-        "name": "iPath Series B S&P 500 VIX Short-Term Future",
-        "pct": -9.35
+        "symbol": "UPBD",
+        "name": "Upbound Group, Inc.",
+        "pct": -8.23
       },
       {
-        "symbol": "GRAL",
-        "name": "GRAIL, Inc.",
-        "pct": -8.52
+        "symbol": "MU",
+        "name": "Micron Technology, Inc.",
+        "pct": -7.64
       },
       {
         "symbol": "FCEL",
         "name": "FuelCell Energy, Inc.",
-        "pct": -6.48
+        "pct": -5.03
       },
       {
-        "symbol": "FA",
-        "name": "First Advantage Corporation",
-        "pct": -6.18
+        "symbol": "MSTR",
+        "name": "Strategy Inc",
+        "pct": -4.44
       },
       {
-        "symbol": "LEN",
-        "name": "Lennar Corporation",
-        "pct": -5.49
+        "symbol": "OCC",
+        "name": "Optical Cable Corporation",
+        "pct": -4.35
       },
       {
-        "symbol": "SPOT",
-        "name": "Spotify Technology S.A.",
-        "pct": -4.96
+        "symbol": "AG",
+        "name": "First Majestic Silver Corp.",
+        "pct": -4.13
       },
       {
-        "symbol": "JBS",
-        "name": "JBS N.V. Class A",
-        "pct": -4.95
+        "symbol": "SLS",
+        "name": "SELLAS Life Sciences Group, Inc.",
+        "pct": -4.01
       },
       {
-        "symbol": "SPHR",
-        "name": "Sphere Entertainment Co.",
-        "pct": -4.9
+        "symbol": "EXK",
+        "name": "Endeavour Silver Corporation",
+        "pct": -3.63
       },
       {
-        "symbol": "TKO",
-        "name": "TKO Group Holdings, Inc.",
-        "pct": -4.86
+        "symbol": "SIG",
+        "name": "Signet Jewelers Limited",
+        "pct": -3.58
       }
     ],
-    "universe": 1349
+    "universe": 1315
   }
 }
