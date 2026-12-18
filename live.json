@@ -1,30 +1,30 @@
 {
-  "updated": "2026-12-18T14:51:29Z",
+  "updated": "2026-12-18T15:01:48Z",
   "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": 0.38,
-      "last": 7225.56
+      "pct": 0.2,
+      "last": 7212.5
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": 0.2,
-      "last": 27465.76
+      "pct": -0.23,
+      "last": 27347.57
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": 0.51,
-      "last": 49233.14
+      "pct": 0.42,
+      "last": 49188.88
     },
     {
       "key": "ftsemib",
       "label": "FTSE MIB",
-      "pct": 0.59,
-      "last": 49537.87
+      "pct": 0.85,
+      "last": 49665.18
     }
   ],
   "movers": {
@@ -32,104 +32,104 @@
       {
         "symbol": "BB",
         "name": "BlackBerry Limited",
-        "pct": 14.82
+        "pct": 14.16
       },
       {
         "symbol": "QNT",
         "name": "Quantinuum Inc.",
-        "pct": 9.5
-      },
-      {
-        "symbol": "KMX",
-        "name": "CarMax Inc",
-        "pct": 8.49
+        "pct": 10.16
       },
       {
         "symbol": "NTSK",
         "name": "Netskope, Inc.",
-        "pct": 8.38
+        "pct": 8.78
+      },
+      {
+        "symbol": "KMX",
+        "name": "CarMax Inc",
+        "pct": 7.83
       },
       {
         "symbol": "RGTI",
         "name": "Rigetti Computing, Inc.",
-        "pct": 7.62
-      },
-      {
-        "symbol": "QBTS",
-        "name": "D-Wave Quantum Inc.",
-        "pct": 7.58
-      },
-      {
-        "symbol": "RBRK",
-        "name": "Rubrik, Inc.",
-        "pct": 7.34
+        "pct": 6.71
       },
       {
         "symbol": "CORZ",
         "name": "Core Scientific, Inc.",
-        "pct": 6.44
+        "pct": 6.47
       },
       {
-        "symbol": "IONQ",
-        "name": "IonQ, Inc.",
-        "pct": 6.41
+        "symbol": "SONO",
+        "name": "Sonos, Inc.",
+        "pct": 6.33
       },
       {
         "symbol": "S",
         "name": "SentinelOne, Inc.",
-        "pct": 6.02
+        "pct": 6.22
+      },
+      {
+        "symbol": "QBTS",
+        "name": "D-Wave Quantum Inc.",
+        "pct": 6.06
+      },
+      {
+        "symbol": "SAIL",
+        "name": "SailPoint, Inc.",
+        "pct": 6.04
       }
     ],
     "losers": [
       {
         "symbol": "MU",
         "name": "Micron Technology, Inc.",
-        "pct": -8.45
-      },
-      {
-        "symbol": "FCEL",
-        "name": "FuelCell Energy, Inc.",
-        "pct": -7.27
+        "pct": -9.83
       },
       {
         "symbol": "SNDK",
         "name": "Sandisk Corporation",
-        "pct": -6.89
+        "pct": -9.81
       },
       {
-        "symbol": "RHP",
-        "name": "Ryman Hospitality Properties, Inc. (REIT)",
-        "pct": -5.32
+        "symbol": "FCEL",
+        "name": "FuelCell Energy, Inc.",
+        "pct": -8.73
       },
       {
-        "symbol": "UPBD",
-        "name": "Upbound Group, Inc.",
-        "pct": -5.1
+        "symbol": "AAOI",
+        "name": "Applied Optoelectronics, Inc.",
+        "pct": -6.93
+      },
+      {
+        "symbol": "CRDO",
+        "name": "Credo Technology Group Holding Ltd",
+        "pct": -6.03
+      },
+      {
+        "symbol": "WDC",
+        "name": "Western Digital Corporation",
+        "pct": -5.44
       },
       {
         "symbol": "MRNA",
         "name": "Moderna, Inc.",
-        "pct": -4.99
+        "pct": -5.42
       },
       {
         "symbol": "NKE",
         "name": "Nike, Inc.",
-        "pct": -4.69
+        "pct": -5.05
       },
       {
-        "symbol": "KOD",
-        "name": "Kodiak Sciences Inc",
-        "pct": -4.03
+        "symbol": "RHP",
+        "name": "Ryman Hospitality Properties, Inc. (REIT)",
+        "pct": -4.88
       },
       {
-        "symbol": "TRAX",
-        "name": "First Tracks Biotherapeutics, Inc.",
-        "pct": -3.9
-      },
-      {
-        "symbol": "SIG",
-        "name": "Signet Jewelers Limited",
-        "pct": -3.85
+        "symbol": "STX",
+        "name": "Seagate Technology Holdings PLC",
+        "pct": -4.67
       }
     ],
     "universe": 1347
