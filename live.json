@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-18T21:01:44Z",
+  "updated": "2026-12-18T21:11:16Z",
   "market_open": false,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": 1.44,
-      "last": 7301.69
+      "pct": 1.43,
+      "last": 7301.33
     },
     {
       "key": "nasdaq100",
@@ -18,7 +18,7 @@
       "key": "dow",
       "label": "Dow Jones",
       "pct": 1.21,
-      "last": 49575.19
+      "last": 49574.63
     },
     {
       "key": "ftsemib",
@@ -62,12 +62,12 @@
       {
         "symbol": "IONQ",
         "name": "IonQ, Inc.",
-        "pct": 11.29
+        "pct": 11.32
       },
       {
         "symbol": "RBRK",
         "name": "Rubrik, Inc.",
-        "pct": 9.43
+        "pct": 9.67
       },
       {
         "symbol": "APP",
@@ -77,14 +77,14 @@
       {
         "symbol": "ATEN",
         "name": "A10 Networks, Inc.",
-        "pct": 9.12
+        "pct": 9.06
       }
     ],
     "losers": [
       {
         "symbol": "PRAX",
         "name": "Praxis Precision Medicines, Inc.",
-        "pct": -13.06
+        "pct": -13.1
       },
       {
         "symbol": "KOD",
@@ -109,7 +109,12 @@
       {
         "symbol": "NKE",
         "name": "Nike, Inc.",
-        "pct": -6.59
+        "pct": -6.53
+      },
+      {
+        "symbol": "RHP",
+        "name": "Ryman Hospitality Properties, Inc. (REIT)",
+        "pct": -6.22
       },
       {
         "symbol": "MU",
@@ -117,14 +122,9 @@
         "pct": -6.22
       },
       {
-        "symbol": "RHP",
-        "name": "Ryman Hospitality Properties, Inc. (REIT)",
-        "pct": -6.18
-      },
-      {
         "symbol": "SLS",
         "name": "SELLAS Life Sciences Group, Inc.",
-        "pct": -5.5
+        "pct": -5.67
       },
       {
         "symbol": "CELC",
