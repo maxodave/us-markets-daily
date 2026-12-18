@@ -1,24 +1,24 @@
 {
-  "updated": "2026-12-18T19:21:11Z",
+  "updated": "2026-12-18T19:31:34Z",
   "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": 1.28,
-      "last": 7290.38
+      "pct": 1.31,
+      "last": 7292.6
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": 1.23,
-      "last": 27748.2
+      "pct": 1.26,
+      "last": 27756.0
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": 1.24,
-      "last": 49591.18
+      "pct": 1.28,
+      "last": 49608.49
     },
     {
       "key": "ftsemib",
@@ -32,84 +32,89 @@
       {
         "symbol": "QNT",
         "name": "Quantinuum Inc.",
-        "pct": 14.22
+        "pct": 14.17
       },
       {
         "symbol": "RGTI",
         "name": "Rigetti Computing, Inc.",
-        "pct": 13.44
-      },
-      {
-        "symbol": "IONQ",
-        "name": "IonQ, Inc.",
-        "pct": 9.69
+        "pct": 14.04
       },
       {
         "symbol": "BB",
         "name": "BlackBerry Limited",
-        "pct": 9.27
+        "pct": 10.12
+      },
+      {
+        "symbol": "IONQ",
+        "name": "IonQ, Inc.",
+        "pct": 10.07
       },
       {
         "symbol": "ATEN",
         "name": "A10 Networks, Inc.",
-        "pct": 9.07
+        "pct": 9.29
       },
       {
         "symbol": "QBTS",
         "name": "D-Wave Quantum Inc.",
-        "pct": 8.64
-      },
-      {
-        "symbol": "NTSK",
-        "name": "Netskope, Inc.",
-        "pct": 8.49
+        "pct": 9.17
       },
       {
         "symbol": "LUNR",
         "name": "Intuitive Machines, Inc.",
-        "pct": 8.27
+        "pct": 8.7
+      },
+      {
+        "symbol": "NTSK",
+        "name": "Netskope, Inc.",
+        "pct": 8.38
+      },
+      {
+        "symbol": "FLY",
+        "name": "Firefly Aerospace Inc.",
+        "pct": 8.08
       },
       {
         "symbol": "APP",
         "name": "Applovin Corporation",
-        "pct": 8.0
-      },
-      {
-        "symbol": "LIFE",
-        "name": "Ethos Technologies Inc.",
-        "pct": 7.79
+        "pct": 7.87
       }
     ],
     "losers": [
       {
         "symbol": "PRAX",
         "name": "Praxis Precision Medicines, Inc.",
-        "pct": -10.29
+        "pct": -10.65
       },
       {
         "symbol": "KOD",
         "name": "Kodiak Sciences Inc",
-        "pct": -8.77
+        "pct": -8.88
       },
       {
         "symbol": "SNDK",
         "name": "Sandisk Corporation",
-        "pct": -7.55
-      },
-      {
-        "symbol": "MU",
-        "name": "Micron Technology, Inc.",
-        "pct": -6.87
+        "pct": -7.68
       },
       {
         "symbol": "XENE",
         "name": "Xenon Pharmaceuticals Inc.",
-        "pct": -6.59
+        "pct": -7.23
+      },
+      {
+        "symbol": "MU",
+        "name": "Micron Technology, Inc.",
+        "pct": -6.88
       },
       {
         "symbol": "FCEL",
         "name": "FuelCell Energy, Inc.",
-        "pct": -6.29
+        "pct": -6.47
+      },
+      {
+        "symbol": "TRAX",
+        "name": "First Tracks Biotherapeutics, Inc.",
+        "pct": -6.32
       },
       {
         "symbol": "AAOI",
@@ -117,19 +122,14 @@
         "pct": -6.06
       },
       {
-        "symbol": "TRAX",
-        "name": "First Tracks Biotherapeutics, Inc.",
-        "pct": -5.83
-      },
-      {
-        "symbol": "NKE",
-        "name": "Nike, Inc.",
-        "pct": -5.78
-      },
-      {
         "symbol": "CELC",
         "name": "Celcuity Inc.",
-        "pct": -5.58
+        "pct": -5.85
+      },
+      {
+        "symbol": "BEAM",
+        "name": "Beam Therapeutics Inc.",
+        "pct": -5.47
       }
     ],
     "universe": 1347
