@@ -1,24 +1,24 @@
 {
-  "updated": "2026-12-18T17:31:49Z",
+  "updated": "2026-12-18T17:41:06Z",
   "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": 1.56,
-      "last": 7310.58
+      "pct": 1.37,
+      "last": 7296.88
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": 1.31,
-      "last": 27768.89
+      "pct": 1.16,
+      "last": 27729.69
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": 1.68,
-      "last": 49804.73
+      "pct": 1.46,
+      "last": 49697.96
     },
     {
       "key": "ftsemib",
@@ -30,106 +30,106 @@
   "movers": {
     "gainers": [
       {
-        "symbol": "BB",
-        "name": "BlackBerry Limited",
-        "pct": 13.28
-      },
-      {
         "symbol": "QNT",
         "name": "Quantinuum Inc.",
-        "pct": 13.0
+        "pct": 12.95
       },
       {
         "symbol": "RGTI",
         "name": "Rigetti Computing, Inc.",
-        "pct": 12.4
+        "pct": 12.27
+      },
+      {
+        "symbol": "BB",
+        "name": "BlackBerry Limited",
+        "pct": 10.33
       },
       {
         "symbol": "ATEN",
         "name": "A10 Networks, Inc.",
-        "pct": 9.66
-      },
-      {
-        "symbol": "NTSK",
-        "name": "Netskope, Inc.",
-        "pct": 9.41
+        "pct": 9.02
       },
       {
         "symbol": "COCO",
         "name": "The Vita Coco Company, Inc.",
-        "pct": 9.1
+        "pct": 8.78
       },
       {
-        "symbol": "TENB",
-        "name": "Tenable Holdings, Inc.",
-        "pct": 9.01
-      },
-      {
-        "symbol": "CLF",
-        "name": "Cleveland-Cliffs Inc.",
-        "pct": 8.5
-      },
-      {
-        "symbol": "QBTS",
-        "name": "D-Wave Quantum Inc.",
-        "pct": 8.42
+        "symbol": "LIFE",
+        "name": "Ethos Technologies Inc.",
+        "pct": 8.68
       },
       {
         "symbol": "IONQ",
         "name": "IonQ, Inc.",
-        "pct": 8.26
+        "pct": 8.65
+      },
+      {
+        "symbol": "NTSK",
+        "name": "Netskope, Inc.",
+        "pct": 8.46
+      },
+      {
+        "symbol": "QBTS",
+        "name": "D-Wave Quantum Inc.",
+        "pct": 8.43
+      },
+      {
+        "symbol": "TENB",
+        "name": "Tenable Holdings, Inc.",
+        "pct": 7.79
       }
     ],
     "losers": [
       {
-        "symbol": "PRAX",
-        "name": "Praxis Precision Medicines, Inc.",
-        "pct": -11.13
-      },
-      {
         "symbol": "SNDK",
         "name": "Sandisk Corporation",
-        "pct": -9.12
+        "pct": -8.4
       },
       {
-        "symbol": "FCEL",
-        "name": "FuelCell Energy, Inc.",
-        "pct": -8.67
-      },
-      {
-        "symbol": "MU",
-        "name": "Micron Technology, Inc.",
-        "pct": -8.12
+        "symbol": "PRAX",
+        "name": "Praxis Precision Medicines, Inc.",
+        "pct": -8.37
       },
       {
         "symbol": "KOD",
         "name": "Kodiak Sciences Inc",
-        "pct": -7.25
+        "pct": -7.72
+      },
+      {
+        "symbol": "FCEL",
+        "name": "FuelCell Energy, Inc.",
+        "pct": -7.7
+      },
+      {
+        "symbol": "MU",
+        "name": "Micron Technology, Inc.",
+        "pct": -7.63
       },
       {
         "symbol": "RHP",
         "name": "Ryman Hospitality Properties, Inc. (REIT)",
-        "pct": -5.89
-      },
-      {
-        "symbol": "AAOI",
-        "name": "Applied Optoelectronics, Inc.",
-        "pct": -5.41
-      },
-      {
-        "symbol": "WDC",
-        "name": "Western Digital Corporation",
-        "pct": -5.29
-      },
-      {
-        "symbol": "TRAX",
-        "name": "First Tracks Biotherapeutics, Inc.",
-        "pct": -5.03
+        "pct": -6.12
       },
       {
         "symbol": "BEAM",
         "name": "Beam Therapeutics Inc.",
-        "pct": -5.0
+        "pct": -5.28
+      },
+      {
+        "symbol": "WDC",
+        "name": "Western Digital Corporation",
+        "pct": -5.1
+      },
+      {
+        "symbol": "AAOI",
+        "name": "Applied Optoelectronics, Inc.",
+        "pct": -4.93
+      },
+      {
+        "symbol": "TRAX",
+        "name": "First Tracks Biotherapeutics, Inc.",
+        "pct": -4.84
       }
     ],
     "universe": 1347
