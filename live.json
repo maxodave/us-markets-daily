@@ -1,137 +1,137 @@
 {
-  "updated": "2026-12-18T14:31:28Z",
+  "updated": "2026-12-18T14:41:16Z",
   "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
       "pct": 0.04,
-      "last": 7200.83
+      "last": 7200.7
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": -0.35,
-      "last": 27316.05
+      "pct": -0.18,
+      "last": 27361.73
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": 0.43,
-      "last": 49191.73
+      "pct": 0.2,
+      "last": 49078.22
     },
     {
       "key": "ftsemib",
       "label": "FTSE MIB",
-      "pct": 0.35,
-      "last": 49419.38
+      "pct": 0.46,
+      "last": 49475.37
     }
   ],
   "movers": {
     "gainers": [
       {
-        "symbol": "DRI",
-        "name": "Darden Restaurants, Inc.",
-        "pct": 7.82
-      },
-      {
-        "symbol": "CCL",
-        "name": "Carnival Corporation Ltd.",
-        "pct": 6.27
-      },
-      {
-        "symbol": "NTSK",
-        "name": "Netskope, Inc.",
-        "pct": 6.03
-      },
-      {
-        "symbol": "TWST",
-        "name": "Twist Bioscience Corporation",
-        "pct": 5.27
-      },
-      {
-        "symbol": "PANW",
-        "name": "Palo Alto Networks, Inc.",
-        "pct": 5.09
-      },
-      {
-        "symbol": "RDDT",
-        "name": "Reddit, Inc.",
-        "pct": 4.53
-      },
-      {
-        "symbol": "TENB",
-        "name": "Tenable Holdings, Inc.",
-        "pct": 4.53
-      },
-      {
-        "symbol": "KMX",
-        "name": "CarMax Inc",
-        "pct": 4.41
-      },
-      {
-        "symbol": "CRWD",
-        "name": "CrowdStrike Holdings, Inc.",
-        "pct": 4.25
+        "symbol": "BB",
+        "name": "BlackBerry Limited",
+        "pct": 11.49
       },
       {
         "symbol": "RBRK",
         "name": "Rubrik, Inc.",
-        "pct": 4.19
+        "pct": 8.92
+      },
+      {
+        "symbol": "NTSK",
+        "name": "Netskope, Inc.",
+        "pct": 8.52
+      },
+      {
+        "symbol": "OKTA",
+        "name": "Okta, Inc.",
+        "pct": 6.99
+      },
+      {
+        "symbol": "QNT",
+        "name": "Quantinuum Inc.",
+        "pct": 6.82
+      },
+      {
+        "symbol": "RGTI",
+        "name": "Rigetti Computing, Inc.",
+        "pct": 6.8
+      },
+      {
+        "symbol": "QBTS",
+        "name": "D-Wave Quantum Inc.",
+        "pct": 6.76
+      },
+      {
+        "symbol": "CORZ",
+        "name": "Core Scientific, Inc.",
+        "pct": 6.52
+      },
+      {
+        "symbol": "KMX",
+        "name": "CarMax Inc",
+        "pct": 6.45
+      },
+      {
+        "symbol": "AXTI",
+        "name": "AXT Inc",
+        "pct": 6.44
       }
     ],
     "losers": [
       {
-        "symbol": "SNDK",
-        "name": "Sandisk Corporation",
-        "pct": -8.46
-      },
-      {
-        "symbol": "UPBD",
-        "name": "Upbound Group, Inc.",
-        "pct": -8.23
-      },
-      {
         "symbol": "MU",
         "name": "Micron Technology, Inc.",
-        "pct": -7.64
+        "pct": -7.88
+      },
+      {
+        "symbol": "SNDK",
+        "name": "Sandisk Corporation",
+        "pct": -7.15
+      },
+      {
+        "symbol": "MRNA",
+        "name": "Moderna, Inc.",
+        "pct": -6.22
       },
       {
         "symbol": "FCEL",
         "name": "FuelCell Energy, Inc.",
-        "pct": -5.03
+        "pct": -5.87
       },
       {
-        "symbol": "MSTR",
-        "name": "Strategy Inc",
-        "pct": -4.44
+        "symbol": "NKE",
+        "name": "Nike, Inc.",
+        "pct": -5.54
       },
       {
-        "symbol": "OCC",
-        "name": "Optical Cable Corporation",
-        "pct": -4.35
-      },
-      {
-        "symbol": "AG",
-        "name": "First Majestic Silver Corp.",
-        "pct": -4.13
+        "symbol": "HAS",
+        "name": "Hasbro, Inc.",
+        "pct": -5.18
       },
       {
         "symbol": "SLS",
         "name": "SELLAS Life Sciences Group, Inc.",
-        "pct": -4.01
+        "pct": -5.06
       },
       {
-        "symbol": "EXK",
-        "name": "Endeavour Silver Corporation",
-        "pct": -3.63
+        "symbol": "MSTR",
+        "name": "Strategy Inc",
+        "pct": -4.13
       },
       {
-        "symbol": "SIG",
-        "name": "Signet Jewelers Limited",
-        "pct": -3.58
+        "symbol": "KOD",
+        "name": "Kodiak Sciences Inc",
+        "pct": -3.97
+      },
+      {
+        "symbol": "UPBD",
+        "name": "Upbound Group, Inc.",
+        "pct": -3.77
       }
     ],
-    "universe": 1315
+    "universe": 1347
   }
 }
