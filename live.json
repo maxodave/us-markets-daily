@@ -1,30 +1,30 @@
 {
-  "updated": "2026-12-18T14:41:16Z",
+  "updated": "2026-12-18T14:51:29Z",
   "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": 0.04,
-      "last": 7200.7
+      "pct": 0.38,
+      "last": 7225.56
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": -0.18,
-      "last": 27361.73
+      "pct": 0.2,
+      "last": 27465.76
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": 0.2,
-      "last": 49078.22
+      "pct": 0.51,
+      "last": 49233.14
     },
     {
       "key": "ftsemib",
       "label": "FTSE MIB",
-      "pct": 0.46,
-      "last": 49475.37
+      "pct": 0.59,
+      "last": 49537.87
     }
   ],
   "movers": {
@@ -32,104 +32,104 @@
       {
         "symbol": "BB",
         "name": "BlackBerry Limited",
-        "pct": 11.49
-      },
-      {
-        "symbol": "RBRK",
-        "name": "Rubrik, Inc.",
-        "pct": 8.92
-      },
-      {
-        "symbol": "NTSK",
-        "name": "Netskope, Inc.",
-        "pct": 8.52
-      },
-      {
-        "symbol": "OKTA",
-        "name": "Okta, Inc.",
-        "pct": 6.99
+        "pct": 14.82
       },
       {
         "symbol": "QNT",
         "name": "Quantinuum Inc.",
-        "pct": 6.82
-      },
-      {
-        "symbol": "RGTI",
-        "name": "Rigetti Computing, Inc.",
-        "pct": 6.8
-      },
-      {
-        "symbol": "QBTS",
-        "name": "D-Wave Quantum Inc.",
-        "pct": 6.76
-      },
-      {
-        "symbol": "CORZ",
-        "name": "Core Scientific, Inc.",
-        "pct": 6.52
+        "pct": 9.5
       },
       {
         "symbol": "KMX",
         "name": "CarMax Inc",
-        "pct": 6.45
+        "pct": 8.49
       },
       {
-        "symbol": "AXTI",
-        "name": "AXT Inc",
+        "symbol": "NTSK",
+        "name": "Netskope, Inc.",
+        "pct": 8.38
+      },
+      {
+        "symbol": "RGTI",
+        "name": "Rigetti Computing, Inc.",
+        "pct": 7.62
+      },
+      {
+        "symbol": "QBTS",
+        "name": "D-Wave Quantum Inc.",
+        "pct": 7.58
+      },
+      {
+        "symbol": "RBRK",
+        "name": "Rubrik, Inc.",
+        "pct": 7.34
+      },
+      {
+        "symbol": "CORZ",
+        "name": "Core Scientific, Inc.",
         "pct": 6.44
+      },
+      {
+        "symbol": "IONQ",
+        "name": "IonQ, Inc.",
+        "pct": 6.41
+      },
+      {
+        "symbol": "S",
+        "name": "SentinelOne, Inc.",
+        "pct": 6.02
       }
     ],
     "losers": [
       {
         "symbol": "MU",
         "name": "Micron Technology, Inc.",
-        "pct": -7.88
-      },
-      {
-        "symbol": "SNDK",
-        "name": "Sandisk Corporation",
-        "pct": -7.15
-      },
-      {
-        "symbol": "MRNA",
-        "name": "Moderna, Inc.",
-        "pct": -6.22
+        "pct": -8.45
       },
       {
         "symbol": "FCEL",
         "name": "FuelCell Energy, Inc.",
-        "pct": -5.87
+        "pct": -7.27
       },
       {
-        "symbol": "NKE",
-        "name": "Nike, Inc.",
-        "pct": -5.54
+        "symbol": "SNDK",
+        "name": "Sandisk Corporation",
+        "pct": -6.89
       },
       {
-        "symbol": "HAS",
-        "name": "Hasbro, Inc.",
-        "pct": -5.18
-      },
-      {
-        "symbol": "SLS",
-        "name": "SELLAS Life Sciences Group, Inc.",
-        "pct": -5.06
-      },
-      {
-        "symbol": "MSTR",
-        "name": "Strategy Inc",
-        "pct": -4.13
-      },
-      {
-        "symbol": "KOD",
-        "name": "Kodiak Sciences Inc",
-        "pct": -3.97
+        "symbol": "RHP",
+        "name": "Ryman Hospitality Properties, Inc. (REIT)",
+        "pct": -5.32
       },
       {
         "symbol": "UPBD",
         "name": "Upbound Group, Inc.",
-        "pct": -3.77
+        "pct": -5.1
+      },
+      {
+        "symbol": "MRNA",
+        "name": "Moderna, Inc.",
+        "pct": -4.99
+      },
+      {
+        "symbol": "NKE",
+        "name": "Nike, Inc.",
+        "pct": -4.69
+      },
+      {
+        "symbol": "KOD",
+        "name": "Kodiak Sciences Inc",
+        "pct": -4.03
+      },
+      {
+        "symbol": "TRAX",
+        "name": "First Tracks Biotherapeutics, Inc.",
+        "pct": -3.9
+      },
+      {
+        "symbol": "SIG",
+        "name": "Signet Jewelers Limited",
+        "pct": -3.85
       }
     ],
     "universe": 1347
