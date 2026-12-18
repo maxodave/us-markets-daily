@@ -1,30 +1,30 @@
 {
-  "updated": "2026-12-18T15:11:12Z",
+  "updated": "2026-12-18T15:21:33Z",
   "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": 0.33,
-      "last": 7221.52
+      "pct": 0.47,
+      "last": 7232.15
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": -0.31,
-      "last": 27326.22
+      "pct": -0.04,
+      "last": 27401.18
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": 0.74,
-      "last": 49346.31
+      "pct": 0.88,
+      "last": 49411.8
     },
     {
       "key": "ftsemib",
       "label": "FTSE MIB",
-      "pct": 0.8,
-      "last": 49638.17
+      "pct": 0.77,
+      "last": 49625.14
     }
   ],
   "movers": {
@@ -32,104 +32,104 @@
       {
         "symbol": "BB",
         "name": "BlackBerry Limited",
-        "pct": 14.73
-      },
-      {
-        "symbol": "QNT",
-        "name": "Quantinuum Inc.",
-        "pct": 11.07
+        "pct": 13.15
       },
       {
         "symbol": "RGTI",
         "name": "Rigetti Computing, Inc.",
-        "pct": 10.93
+        "pct": 11.51
       },
       {
-        "symbol": "QBTS",
-        "name": "D-Wave Quantum Inc.",
-        "pct": 9.12
+        "symbol": "QNT",
+        "name": "Quantinuum Inc.",
+        "pct": 11.37
       },
       {
         "symbol": "NTSK",
         "name": "Netskope, Inc.",
-        "pct": 9.02
+        "pct": 9.85
       },
       {
-        "symbol": "KMX",
-        "name": "CarMax Inc",
-        "pct": 8.12
-      },
-      {
-        "symbol": "SHAZ",
-        "name": "SharonAI Holdings, Inc.",
-        "pct": 7.92
-      },
-      {
-        "symbol": "CORZ",
-        "name": "Core Scientific, Inc.",
-        "pct": 7.69
-      },
-      {
-        "symbol": "IONQ",
-        "name": "IonQ, Inc.",
-        "pct": 7.38
+        "symbol": "QBTS",
+        "name": "D-Wave Quantum Inc.",
+        "pct": 9.01
       },
       {
         "symbol": "TENB",
         "name": "Tenable Holdings, Inc.",
-        "pct": 7.3
+        "pct": 8.86
+      },
+      {
+        "symbol": "ATEN",
+        "name": "A10 Networks, Inc.",
+        "pct": 8.2
+      },
+      {
+        "symbol": "KMX",
+        "name": "CarMax Inc",
+        "pct": 8.19
+      },
+      {
+        "symbol": "ZS",
+        "name": "Zscaler, Inc.",
+        "pct": 8.02
+      },
+      {
+        "symbol": "CORZ",
+        "name": "Core Scientific, Inc.",
+        "pct": 8.01
       }
     ],
     "losers": [
       {
         "symbol": "MU",
         "name": "Micron Technology, Inc.",
-        "pct": -10.39
+        "pct": -10.41
       },
       {
         "symbol": "SNDK",
         "name": "Sandisk Corporation",
-        "pct": -10.03
+        "pct": -10.11
       },
       {
         "symbol": "FCEL",
         "name": "FuelCell Energy, Inc.",
-        "pct": -8.53
+        "pct": -8.87
       },
       {
         "symbol": "CRDO",
         "name": "Credo Technology Group Holding Ltd",
-        "pct": -7.05
+        "pct": -7.61
       },
       {
         "symbol": "AAOI",
         "name": "Applied Optoelectronics, Inc.",
-        "pct": -6.85
+        "pct": -6.79
       },
       {
         "symbol": "WDC",
         "name": "Western Digital Corporation",
-        "pct": -5.71
+        "pct": -5.93
       },
       {
         "symbol": "STX",
         "name": "Seagate Technology Holdings PLC",
-        "pct": -5.16
+        "pct": -5.47
       },
       {
-        "symbol": "MRNA",
-        "name": "Moderna, Inc.",
-        "pct": -5.07
+        "symbol": "DMRA",
+        "name": "Damora Therapeutics, Inc.",
+        "pct": -5.06
       },
       {
-        "symbol": "TER",
-        "name": "Teradyne, Inc.",
-        "pct": -4.98
+        "symbol": "LRCX",
+        "name": "Lam Research Corporation",
+        "pct": -4.97
       },
       {
-        "symbol": "TSEM",
-        "name": "Tower Semiconductor Ltd.",
-        "pct": -4.96
+        "symbol": "UPBD",
+        "name": "Upbound Group, Inc.",
+        "pct": -4.89
       }
     ],
     "universe": 1347
