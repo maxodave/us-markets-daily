@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T21:21:19Z",
+  "updated": "2026-12-18T14:01:51Z",
   "market_open": false,
   "indices": [
     {
@@ -23,21 +23,36 @@
     {
       "key": "ftsemib",
       "label": "FTSE MIB",
-      "pct": 2.06,
-      "last": 49244.13
+      "pct": 0.27,
+      "last": 49381.99
     }
   ],
   "movers": {
     "gainers": [
+      {
+        "symbol": "OCC",
+        "name": "Optical Cable Corporation",
+        "pct": 59.75
+      },
       {
         "symbol": "WOLF",
         "name": "Wolfspeed, Inc.",
         "pct": 36.69
       },
       {
+        "symbol": "AGLT",
+        "name": "Agility Robotics, Inc.",
+        "pct": 23.83
+      },
+      {
         "symbol": "BMNR",
         "name": "BitMine Immersion Technologies, Inc.",
         "pct": 17.35
+      },
+      {
+        "symbol": "CMPS",
+        "name": "COMPASS Pathways Plc - American Depository S",
+        "pct": 16.65
       },
       {
         "symbol": "GLXY",
@@ -63,21 +78,6 @@
         "symbol": "KMX",
         "name": "CarMax Inc",
         "pct": 13.9
-      },
-      {
-        "symbol": "SITM",
-        "name": "SiTime Corporation",
-        "pct": 13.89
-      },
-      {
-        "symbol": "INFQ",
-        "name": "Infleqtion, Inc.",
-        "pct": 13.84
-      },
-      {
-        "symbol": "MXL",
-        "name": "MaxLinear, Inc",
-        "pct": 13.62
       }
     ],
     "losers": [
@@ -95,6 +95,16 @@
         "symbol": "GRAL",
         "name": "GRAIL, Inc.",
         "pct": -8.52
+      },
+      {
+        "symbol": "FCEL",
+        "name": "FuelCell Energy, Inc.",
+        "pct": -6.48
+      },
+      {
+        "symbol": "FA",
+        "name": "First Advantage Corporation",
+        "pct": -6.18
       },
       {
         "symbol": "LEN",
@@ -120,18 +130,8 @@
         "symbol": "TKO",
         "name": "TKO Group Holdings, Inc.",
         "pct": -4.86
-      },
-      {
-        "symbol": "ORKA",
-        "name": "Oruka Therapeutics, Inc.",
-        "pct": -4.3
-      },
-      {
-        "symbol": "CAR",
-        "name": "Avis Budget Group, Inc.",
-        "pct": -4.12
       }
     ],
-    "universe": 1355
+    "universe": 1349
   }
 }
