@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-19T04:51:57Z",
+  "updated": "2026-12-19T11:50:01Z",
   "session_date": "2026-12-18",
   "universe": 558,
   "up": {
-    "count": 452,
+    "count": 450,
     "by_length": {
-      "1": 101,
-      "2": 133,
-      "3": 171,
+      "1": 78,
+      "2": 150,
+      "3": 174,
       "4": 31,
-      "5": 12,
+      "5": 13,
       "6": 4
     },
     "top": [
@@ -141,24 +141,23 @@
         "cum_pct": 10.73
       },
       {
-        "symbol": "HONA",
-        "name": "Honeywell Aerospace",
+        "symbol": "UNI.MI",
+        "name": "Unipol",
         "indices": [
-          "sp500",
-          "nasdaq100"
+          "ftsemib"
         ],
         "days": 5,
-        "cum_pct": 5.78
+        "cum_pct": 6.81
       }
     ]
   },
   "down": {
-    "count": 105,
+    "count": 106,
     "by_length": {
-      "1": 81,
-      "2": 10,
+      "1": 86,
+      "2": 8,
       "3": 3,
-      "4": 3,
+      "4": 1,
       "5": 6,
       "7": 1,
       "8+": 1
@@ -237,24 +236,6 @@
         "cum_pct": -2.8
       },
       {
-        "symbol": "BC.MI",
-        "name": "Brunello Cucinelli",
-        "indices": [
-          "ftsemib"
-        ],
-        "days": -4,
-        "cum_pct": -15.75
-      },
-      {
-        "symbol": "CPR.MI",
-        "name": "Campari",
-        "indices": [
-          "ftsemib"
-        ],
-        "days": -4,
-        "cum_pct": -2.81
-      },
-      {
         "symbol": "ESS",
         "name": "Essex Property Trust",
         "indices": [
@@ -262,15 +243,6 @@
         ],
         "days": -4,
         "cum_pct": -1.24
-      },
-      {
-        "symbol": "PIRC.MI",
-        "name": "Pirelli & C.",
-        "indices": [
-          "ftsemib"
-        ],
-        "days": -3,
-        "cum_pct": -1.89
       },
       {
         "symbol": "SHOP",
@@ -291,6 +263,15 @@
         "cum_pct": -1.07
       },
       {
+        "symbol": "AVIO.MI",
+        "name": "Avio",
+        "indices": [
+          "ftsemib"
+        ],
+        "days": -3,
+        "cum_pct": -0.19
+      },
+      {
         "symbol": "TWLO",
         "name": "Twilio",
         "indices": [
@@ -298,10 +279,29 @@
         ],
         "days": -2,
         "cum_pct": -5.69
+      },
+      {
+        "symbol": "HAS",
+        "name": "Hasbro",
+        "indices": [
+          "sp500"
+        ],
+        "days": -2,
+        "cum_pct": -4.69
+      },
+      {
+        "symbol": "CPRT",
+        "name": "Copart",
+        "indices": [
+          "sp500",
+          "nasdaq100"
+        ],
+        "days": -2,
+        "cum_pct": -1.61
       }
     ]
   },
   "flat": {
-    "count": 1
+    "count": 2
   }
 }
