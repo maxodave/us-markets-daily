@@ -1,30 +1,30 @@
 {
-  "updated": "2026-12-21T14:41:08Z",
+  "updated": "2026-12-21T14:51:10Z",
   "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": 0.55,
-      "last": 7343.35
+      "pct": 0.45,
+      "last": 7335.72
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": 0.19,
-      "last": 27882.67
+      "pct": -0.19,
+      "last": 27777.54
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": 0.37,
-      "last": 49779.08
+      "pct": 0.39,
+      "last": 49787.68
     },
     {
       "key": "ftsemib",
       "label": "FTSE MIB",
-      "pct": 1.01,
-      "last": 50344.41
+      "pct": 0.87,
+      "last": 50276.53
     }
   ],
   "movers": {
@@ -32,32 +32,37 @@
       {
         "symbol": "ASTS",
         "name": "AST SpaceMobile, Inc.",
-        "pct": 20.23
+        "pct": 21.35
       },
       {
         "symbol": "XE",
         "name": "X-Energy, Inc.",
-        "pct": 12.62
-      },
-      {
-        "symbol": "AGLT",
-        "name": "Agility Robotics, Inc.",
-        "pct": 10.7
+        "pct": 10.71
       },
       {
         "symbol": "NAVI",
         "name": "Navient Holdings, Inc.",
-        "pct": 10.35
+        "pct": 9.62
       },
       {
         "symbol": "KRMN",
         "name": "Karman Holdings Inc.",
-        "pct": 8.65
+        "pct": 8.9
       },
       {
         "symbol": "PRAX",
         "name": "Praxis Precision Medicines, Inc.",
-        "pct": 8.22
+        "pct": 8.69
+      },
+      {
+        "symbol": "AGLT",
+        "name": "Agility Robotics, Inc.",
+        "pct": 7.86
+      },
+      {
+        "symbol": "HAWK",
+        "name": "HawkEye 360, Inc.",
+        "pct": 7.84
       },
       {
         "symbol": "ALM",
@@ -65,73 +70,68 @@
         "pct": 7.34
       },
       {
-        "symbol": "UUUU",
-        "name": "Energy Fuels Inc",
-        "pct": 7.19
+        "symbol": "WGS",
+        "name": "GeneDx Holdings Corp.",
+        "pct": 7.26
       },
       {
         "symbol": "TEM",
         "name": "Tempus AI, Inc.",
-        "pct": 6.91
-      },
-      {
-        "symbol": "CAI",
-        "name": "Caris Life Sciences, Inc.",
-        "pct": 6.83
+        "pct": 6.95
       }
     ],
     "losers": [
       {
         "symbol": "VKTX",
         "name": "Viking Therapeutics, Inc.",
-        "pct": -21.44
+        "pct": -21.25
       },
       {
         "symbol": "PSQL",
         "name": "Pasqal Holding SA",
-        "pct": -11.34
+        "pct": -14.17
       },
       {
         "symbol": "ANT",
         "name": "Anthropic, PBC",
-        "pct": -8.51
-      },
-      {
-        "symbol": "ALAB",
-        "name": "Astera Labs, Inc.",
-        "pct": -8.36
+        "pct": -9.32
       },
       {
         "symbol": "COCO",
         "name": "The Vita Coco Company, Inc.",
-        "pct": -7.83
+        "pct": -8.24
       },
       {
         "symbol": "FIVE",
         "name": "Five Below, Inc.",
-        "pct": -6.68
+        "pct": -7.57
       },
       {
-        "symbol": "BRVE",
-        "name": "Braveheart Bio, Inc.",
-        "pct": -6.22
+        "symbol": "ALAB",
+        "name": "Astera Labs, Inc.",
+        "pct": -7.48
       },
       {
         "symbol": "KSS",
         "name": "Kohl's Corporation",
-        "pct": -6.12
-      },
-      {
-        "symbol": "MARA",
-        "name": "MARA Holdings, Inc.",
-        "pct": -5.85
+        "pct": -6.41
       },
       {
         "symbol": "NBIS",
         "name": "Nebius Group N.V.",
-        "pct": -5.75
+        "pct": -5.63
+      },
+      {
+        "symbol": "NAVN",
+        "name": "Navan, Inc.",
+        "pct": -5.41
+      },
+      {
+        "symbol": "MARA",
+        "name": "MARA Holdings, Inc.",
+        "pct": -5.36
       }
     ],
-    "universe": 1689
+    "universe": 1694
   }
 }
