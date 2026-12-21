@@ -1,24 +1,24 @@
 {
-  "updated": "2026-12-21T20:41:11Z",
+  "updated": "2026-12-21T20:51:13Z",
   "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": 0.59,
-      "last": 7346.12
+      "pct": 0.54,
+      "last": 7341.91
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": 0.01,
-      "last": 27832.72
+      "pct": -0.12,
+      "last": 27796.8
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": 0.46,
-      "last": 49825.14
+      "pct": 0.45,
+      "last": 49818.31
     },
     {
       "key": "ftsemib",
@@ -30,24 +30,24 @@
   "movers": {
     "gainers": [
       {
-        "symbol": "NAVI",
-        "name": "Navient Holdings, Inc.",
-        "pct": 20.15
-      },
-      {
         "symbol": "AGLT",
         "name": "Agility Robotics, Inc.",
-        "pct": 16.49
+        "pct": 18.94
+      },
+      {
+        "symbol": "NAVI",
+        "name": "Navient Holdings, Inc.",
+        "pct": 18.68
       },
       {
         "symbol": "ASTS",
         "name": "AST SpaceMobile, Inc.",
-        "pct": 15.31
+        "pct": 15.15
       },
       {
         "symbol": "HAWK",
         "name": "HawkEye 360, Inc.",
-        "pct": 12.44
+        "pct": 13.13
       },
       {
         "symbol": "RIVN",
@@ -55,81 +55,81 @@
         "pct": 10.46
       },
       {
-        "symbol": "XE",
-        "name": "X-Energy, Inc.",
-        "pct": 9.11
+        "symbol": "CSGP",
+        "name": "CoStar Group, Inc.",
+        "pct": 9.44
       },
       {
         "symbol": "PBLS",
         "name": "Parabilis Medicines, Inc.",
-        "pct": 9.09
+        "pct": 9.33
       },
       {
         "symbol": "RBLX",
         "name": "Roblox Corporation",
-        "pct": 8.98
+        "pct": 9.05
       },
       {
         "symbol": "NOVT",
         "name": "Novanta Inc.",
-        "pct": 8.47
+        "pct": 8.98
       },
       {
-        "symbol": "CSGP",
-        "name": "CoStar Group, Inc.",
-        "pct": 8.4
+        "symbol": "KRMN",
+        "name": "Karman Holdings Inc.",
+        "pct": 8.56
       }
     ],
     "losers": [
       {
         "symbol": "VKTX",
         "name": "Viking Therapeutics, Inc.",
-        "pct": -27.44
+        "pct": -28.15
       },
       {
         "symbol": "PSQL",
         "name": "Pasqal Holding SA",
-        "pct": -13.02
+        "pct": -14.44
       },
       {
         "symbol": "COCO",
         "name": "The Vita Coco Company, Inc.",
-        "pct": -12.15
-      },
-      {
-        "symbol": "NUAI",
-        "name": "New Era Energy & Digital, Inc.",
-        "pct": -9.89
+        "pct": -11.91
       },
       {
         "symbol": "MBX",
         "name": "MBX Biosciences, Inc.",
-        "pct": -9.37
+        "pct": -10.47
+      },
+      {
+        "symbol": "NUAI",
+        "name": "New Era Energy & Digital, Inc.",
+        "pct": -10.25
       },
       {
         "symbol": "MARA",
         "name": "MARA Holdings, Inc.",
-        "pct": -9.03
+        "pct": -9.62
       },
       {
         "symbol": "ELF",
         "name": "e.l.f. Beauty, Inc.",
-        "pct": -9.01
+        "pct": -9.21
       },
       {
         "symbol": "ALAB",
         "name": "Astera Labs, Inc.",
-        "pct": -8.68
+        "pct": -8.85
       },
       {
         "symbol": "BBWI",
         "name": "Bath & Body Works, Inc.",
-        "pct": -7.56
+        "pct": -7.66
       },
       {
-        "symbol": "CELH",
-        "name": "Celsius Holdings, Inc.",
-        "pct": -7.21
+        "symbol": "SSMR",
+        "name": "Sunshine Silver Mining & Refining Company",
+        "pct": -7.59
       }
     ],
     "universe": 1695
