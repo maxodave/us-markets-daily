@@ -610,20 +610,22 @@
     flex-direction: column; align-items: center; }
   .subs-body { width: 100%; margin-top: 18px; }
 
-  /* I tre piani. Niente prezzi scritti qui ne' nel markup: li porta /piani,
-     che li legge da Stripe. Un prezzo scritto nel sito e uno su Stripe prima o
-     poi divergono, e quello sbagliato e' sempre quello che legge il cliente. */
+  /* I tre piani. Gli importi di listino stanno gia' nel markup, cosi' la
+     vetrina si apre senza aspettare /piani. Il Worker resta la fonte viva:
+     se Stripe cambia un prezzo, app.js aggiorna solo il testo, senza
+     ricostruire la griglia. min-height tiene ferma la card anche in quel caso. */
   .piani { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
     margin: 26px auto 0; max-width: 780px; text-align: left; }
   @media (max-width: 720px) { .piani { grid-template-columns: minmax(0, 1fr); } }
   .piano { border: 1px solid var(--border-strong); border-radius: 12px; padding: 20px 18px;
     background: rgba(255,255,255,.02); display: flex; flex-direction: column; gap: 4px;
-    width: 100%; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+    width: 100%; min-height: 168px; font: inherit; color: inherit; text-align: left; cursor: pointer; }
   .piano:hover, .piano:focus-visible { border-color: var(--cat-scienza); }
   .piano:focus-visible { outline: 2px solid var(--cat-scienza); outline-offset: 3px; }
   .piano .p-nome { font-family: var(--mono); font-size: .72rem; letter-spacing: .18em;
     text-transform: uppercase; color: var(--cat-scienza); }
-  .piano .p-prezzo { font-family: var(--mono); font-size: 1.9rem; font-weight: 800; margin-top: 8px; }
+  .piano .p-prezzo { font-family: var(--mono); font-size: 1.9rem; font-weight: 800; margin-top: 8px;
+    min-height: 1.15em; }
   .piano .p-cadenza { font-family: var(--mono); font-size: .7rem; color: var(--muted);
     text-transform: uppercase; letter-spacing: .08em; }
   .piano .btn { margin-top: 16px; justify-content: center; pointer-events: none; }
