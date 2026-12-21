@@ -18,6 +18,10 @@
 <!-- Il sito e' solo scuro: vedi la nota in testa a style.css (2/11/2026). -->
 <meta name="color-scheme" content="dark">
 <meta name="apple-mobile-web-app-title" content="US.MD">
+<!-- I prezzi dei piani arrivano dal Worker; il preconnect toglie il handshake
+     dal clic su "Only for subscribers". I tre importi restano comunque gia'
+     nel markup, cosi' la vetrina si apre senza aspettare la rete. -->
+<link rel="preconnect" href="https://abbonamenti.pim-daverio.workers.dev" crossorigin>
 <style>
 __STYLE_CSS__
 </style>
@@ -127,10 +131,38 @@ __STYLE_CSS__
          nel markup e' gia' sul computer di chi non ha pagato, anche se coperto da
          un display:none. I punteggi arrivano a pagina aperta, da una richiesta
          autenticata al Worker, e non toccano mai il repo pubblico.
-         Il corpo lo costruisce app.js DOPO aver chiesto al Worker chi sta
-         guardando: prima di quella risposta non c'e' niente da vedere. -->
+         I PREZZI DEI PIANI invece sono pubblici (li restituisce /piani a
+         chiunque): stanno gia' qui, cosi' il clic su "Only for subscribers"
+         apre la vetrina completa. app.js li riallinea in silenzio se Stripe
+         cambia un importo, senza ridisegnare le card. Chi ha un token in
+         localStorage vede "Checking your access" al posto della vetrina,
+         perche' per lui la schermata giusta e' lo strumento, non i piani. -->
     <div class="subs-body" id="subsBody">
-      <div class="subs-note">Checking your access&hellip;</div>
+      <div class="subs-note">Daily fundamental scores for the 150 most traded U.S. stocks, rebuilt after every close. Choose how long you want in.</div>
+      <div class="piani" id="piani">
+        <button type="button" class="piano" data-piano="settimana">
+          <div class="p-nome">Weekly</div>
+          <div class="p-prezzo">€19</div>
+          <div class="p-cadenza">every week</div>
+          <span class="btn ghost">Choose</span>
+        </button>
+        <button type="button" class="piano" data-piano="mese">
+          <div class="p-nome">Monthly</div>
+          <div class="p-prezzo">€39</div>
+          <div class="p-cadenza">every month</div>
+          <span class="btn ghost">Choose</span>
+        </button>
+        <button type="button" class="piano" data-piano="anno">
+          <div class="p-nome">Yearly</div>
+          <div class="p-prezzo">€369</div>
+          <div class="p-cadenza">every year</div>
+          <span class="btn ghost">Choose</span>
+        </button>
+      </div>
+      <div class="subs-riga">
+        <button type="button" class="subs-link" id="giaAbbonato">Already a subscriber? Sign in</button>
+      </div>
+      <div class="subs-msg" id="subsMsg"></div>
     </div>
 
     <button class="btn ghost subs-close" id="subsCloseBtn" type="button">Back to the edition</button>

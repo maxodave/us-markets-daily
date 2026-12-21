@@ -18,6 +18,10 @@
 <!-- Il sito e' solo scuro: vedi la nota in testa a style.css (2/11/2026). -->
 <meta name="color-scheme" content="dark">
 <meta name="apple-mobile-web-app-title" content="US.MD">
+<!-- I prezzi dei piani arrivano dal Worker; il preconnect toglie il handshake
+     dal clic su "Only for subscribers". I tre importi restano comunque gia'
+     nel markup, cosi' la vetrina si apre senza aspettare la rete. -->
+<link rel="preconnect" href="https://abbonamenti.pim-daverio.workers.dev" crossorigin>
 <style>
   :root {
     --bg: #0b0d12; --panel: #12151c; --panel-2: #171b24; --border: #262b36;
@@ -631,20 +635,22 @@
     flex-direction: column; align-items: center; }
   .subs-body { width: 100%; margin-top: 18px; }
 
-  /* I tre piani. Niente prezzi scritti qui ne' nel markup: li porta /piani,
-     che li legge da Stripe. Un prezzo scritto nel sito e uno su Stripe prima o
-     poi divergono, e quello sbagliato e' sempre quello che legge il cliente. */
+  /* I tre piani. Gli importi di listino stanno gia' nel markup, cosi' la
+     vetrina si apre senza aspettare /piani. Il Worker resta la fonte viva:
+     se Stripe cambia un prezzo, app.js aggiorna solo il testo, senza
+     ricostruire la griglia. min-height tiene ferma la card anche in quel caso. */
   .piani { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
     margin: 26px auto 0; max-width: 780px; text-align: left; }
   @media (max-width: 720px) { .piani { grid-template-columns: minmax(0, 1fr); } }
   .piano { border: 1px solid var(--border-strong); border-radius: 12px; padding: 20px 18px;
     background: rgba(255,255,255,.02); display: flex; flex-direction: column; gap: 4px;
-    width: 100%; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+    width: 100%; min-height: 168px; font: inherit; color: inherit; text-align: left; cursor: pointer; }
   .piano:hover, .piano:focus-visible { border-color: var(--cat-scienza); }
   .piano:focus-visible { outline: 2px solid var(--cat-scienza); outline-offset: 3px; }
   .piano .p-nome { font-family: var(--mono); font-size: .72rem; letter-spacing: .18em;
     text-transform: uppercase; color: var(--cat-scienza); }
-  .piano .p-prezzo { font-family: var(--mono); font-size: 1.9rem; font-weight: 800; margin-top: 8px; }
+  .piano .p-prezzo { font-family: var(--mono); font-size: 1.9rem; font-weight: 800; margin-top: 8px;
+    min-height: 1.15em; }
   .piano .p-cadenza { font-family: var(--mono); font-size: .7rem; color: var(--muted);
     text-transform: uppercase; letter-spacing: .08em; }
   .piano .btn { margin-top: 16px; justify-content: center; pointer-events: none; }
@@ -850,10 +856,38 @@
          nel markup e' gia' sul computer di chi non ha pagato, anche se coperto da
          un display:none. I punteggi arrivano a pagina aperta, da una richiesta
          autenticata al Worker, e non toccano mai il repo pubblico.
-         Il corpo lo costruisce app.js DOPO aver chiesto al Worker chi sta
-         guardando: prima di quella risposta non c'e' niente da vedere. -->
+         I PREZZI DEI PIANI invece sono pubblici (li restituisce /piani a
+         chiunque): stanno gia' qui, cosi' il clic su "Only for subscribers"
+         apre la vetrina completa. app.js li riallinea in silenzio se Stripe
+         cambia un importo, senza ridisegnare le card. Chi ha un token in
+         localStorage vede "Checking your access" al posto della vetrina,
+         perche' per lui la schermata giusta e' lo strumento, non i piani. -->
     <div class="subs-body" id="subsBody">
-      <div class="subs-note">Checking your access&hellip;</div>
+      <div class="subs-note">Daily fundamental scores for the 150 most traded U.S. stocks, rebuilt after every close. Choose how long you want in.</div>
+      <div class="piani" id="piani">
+        <button type="button" class="piano" data-piano="settimana">
+          <div class="p-nome">Weekly</div>
+          <div class="p-prezzo">€19</div>
+          <div class="p-cadenza">every week</div>
+          <span class="btn ghost">Choose</span>
+        </button>
+        <button type="button" class="piano" data-piano="mese">
+          <div class="p-nome">Monthly</div>
+          <div class="p-prezzo">€39</div>
+          <div class="p-cadenza">every month</div>
+          <span class="btn ghost">Choose</span>
+        </button>
+        <button type="button" class="piano" data-piano="anno">
+          <div class="p-nome">Yearly</div>
+          <div class="p-prezzo">€369</div>
+          <div class="p-cadenza">every year</div>
+          <span class="btn ghost">Choose</span>
+        </button>
+      </div>
+      <div class="subs-riga">
+        <button type="button" class="subs-link" id="giaAbbonato">Already a subscriber? Sign in</button>
+      </div>
+      <div class="subs-msg" id="subsMsg"></div>
     </div>
 
     <button class="btn ghost subs-close" id="subsCloseBtn" type="button">Back to the edition</button>
@@ -2255,8 +2289,18 @@ renderDayByDay();
   function openSubsFull() {
     if (!subsFull) return;
     closeMcFull();
+    /* La vetrina va disegnata PRIMA di aggiungere .open: il primo fotogramma
+       visibile deve gia' avere i tre piani, senza "Checking…" ne' "Loading…". */
+    if (!leggiToken()) {
+      if (!vetrinaGiaPronta()) mostraVetrina();
+      else {
+        collegaVetrina();
+        caricaPiani();
+      }
+    } else {
+      verificaAccesso();
+    }
     subsFull.classList.add("open");
-    verificaAccesso();
   }
   function closeSubsFull() {
     chiudiOffline();
@@ -2266,10 +2310,11 @@ renderDayByDay();
   /* Si richiede lo stato A OGNI APERTURA, non una volta per sessione. Il token
      dura trenta giorni: fidarsi solo di lui vorrebbe dire che una disdetta ha
      effetto fra trenta giorni invece che subito. Costa una richiesta e vale la
-     differenza fra un abbonamento e un lasciapassare. */
+     differenza fra un abbonamento e un lasciapassare. Senza token non c'e'
+     niente da chiedere: la vetrina e' gia' nel markup. */
   function verificaAccesso() {
-    scrivi('<div class="subs-note">Checking your access&hellip;</div>');
     if (!leggiToken()) return mostraVetrina();
+    scrivi('<div class="subs-note">Checking your access&hellip;</div>');
     chiediAllaCassa("/stato").then(function (r) {
       if (r && r.attivo) return mostraStrumento(r);
       scordaToken();
@@ -2281,58 +2326,101 @@ renderDayByDay();
   }
 
   /* --- la vetrina: i tre piani ------------------------------------------- */
+  /* Listino pubblico, allineato a /piani. Serve al primo disegno: il Worker
+     resta la fonte viva e, se un importo cambia, aggiorna solo il testo. */
+  var PIANI_RISERVA = [
+    { piano: "settimana", etichetta: "Weekly", intervallo: "week", importo: 1900, valuta: "eur" },
+    { piano: "mese", etichetta: "Monthly", intervallo: "month", importo: 3900, valuta: "eur" },
+    { piano: "anno", etichetta: "Yearly", intervallo: "year", importo: 36900, valuta: "eur" }
+  ];
+  var pianiCorrenti = PIANI_RISERVA;
+  var pianiRichiesta = null;
+
+  function htmlPiano(p) {
+    var prezzo = (p.importo == null) ? "—" : prezzoLeggibile(p.importo, p.valuta);
+    return '<button type="button" class="piano" data-piano="' + esc(p.piano) + '">' +
+      '<div class="p-nome">' + esc(p.etichetta || p.piano) + '</div>' +
+      '<div class="p-prezzo">' + esc(prezzo) + '</div>' +
+      '<div class="p-cadenza">' + esc(cadenza(p.intervallo)) + '</div>' +
+      '<span class="btn ghost">Choose</span>' +
+      '</button>';
+  }
+
+  function htmlPiani(piani) {
+    var lista = (piani && piani.length) ? piani : PIANI_RISERVA;
+    return lista.map(htmlPiano).join("");
+  }
+
+  function vetrinaGiaPronta() {
+    return !!(document.getElementById("piani") && document.getElementById("giaAbbonato"));
+  }
+
+  function collegaVetrina() {
+    var g = document.getElementById("giaAbbonato");
+    if (g) g.onclick = mostraAccesso;
+  }
+
+  function caricaPiani() {
+    if (pianiRichiesta) return pianiRichiesta;
+    pianiRichiesta = fetch(CASSA + "/piani").then(function (r) {
+      return r.json();
+    }).then(function (d) {
+      var lista = (d && d.piani) || [];
+      if (lista.length) {
+        pianiCorrenti = lista;
+        aggiornaPianiSeCambiati(lista);
+      }
+      return pianiCorrenti;
+    }).catch(function () {
+      /* Origine non consentita (anteprima locale) o rete assente: restano
+         i prezzi gia' disegnati. Un secondo tentativo al prossimo clic
+         non serve: la vetrina e' gia' completa. */
+      return pianiCorrenti;
+    });
+    return pianiRichiesta;
+  }
+
+  function aggiornaPianiSeCambiati(piani) {
+    var box = document.getElementById("piani");
+    if (!box) return;
+    var lista = (piani && piani.length) ? piani : PIANI_RISERVA;
+    var cards = box.querySelectorAll(".piano");
+    if (cards.length !== lista.length) {
+      box.innerHTML = htmlPiani(lista);
+      return;
+    }
+    for (var i = 0; i < lista.length; i++) {
+      var p = lista[i];
+      var card = cards[i];
+      if (card.getAttribute("data-piano") !== String(p.piano)) {
+        box.innerHTML = htmlPiani(lista);
+        return;
+      }
+      var prezzo = (p.importo == null) ? "—" : prezzoLeggibile(p.importo, p.valuta);
+      var nome = card.querySelector(".p-nome");
+      var prezzoEl = card.querySelector(".p-prezzo");
+      var cadenzaEl = card.querySelector(".p-cadenza");
+      var etichetta = String(p.etichetta || p.piano);
+      var cad = cadenza(p.intervallo);
+      if (nome && nome.textContent !== etichetta) nome.textContent = etichetta;
+      if (prezzoEl && prezzoEl.textContent !== prezzo) prezzoEl.textContent = prezzo;
+      if (cadenzaEl && cadenzaEl.textContent !== cad) cadenzaEl.textContent = cad;
+    }
+  }
+
   function mostraVetrina(avviso) {
     scrivi(
       '<div class="subs-note">Daily fundamental scores for the 150 most traded U.S. stocks, ' +
         'rebuilt after every close. Choose how long you want in.</div>' +
-      '<div class="piani" id="piani"><div class="subs-note">Loading plans&hellip;</div></div>' +
+      '<div class="piani" id="piani">' + htmlPiani(pianiCorrenti) + '</div>' +
       '<div class="subs-riga">' +
         '<button type="button" class="subs-link" id="giaAbbonato">Already a subscriber? Sign in</button>' +
       '</div>' +
       '<div class="subs-msg" id="subsMsg"></div>'
     );
+    collegaVetrina();
     if (avviso) messaggio(avviso, "");
-    var g = document.getElementById("giaAbbonato");
-    if (g) g.addEventListener("click", mostraAccesso);
-
-    /* I prezzi NON sono scritti qui: li chiede al Worker, che li legge da
-       Stripe. Scritti in due posti prima o poi divergono, e quello sbagliato
-       sarebbe sempre quello letto dal cliente. Se il Worker non risponde,
-       restano comunque i tre nomi (Weekly / Monthly / Yearly): il clic non
-       apre piu' un pagamento, quindi un prezzo mancante non puo' far pagare
-       la cifra sbagliata. */
-    fetch(CASSA + "/piani").then(function (r) { return r.json(); }).then(function (d) {
-      disegnaPiani((d && d.piani) || []);
-    }).catch(function () {
-      disegnaPiani([]);
-    });
-  }
-
-  var PIANI_RISERVA = [
-    { piano: "settimana", etichetta: "Weekly", intervallo: "week" },
-    { piano: "mese", etichetta: "Monthly", intervallo: "month" },
-    { piano: "anno", etichetta: "Yearly", intervallo: "year" }
-  ];
-
-  function disegnaPiani(piani) {
-    var box = document.getElementById("piani");
-    if (!box) return;
-    var lista = (piani && piani.length) ? piani : PIANI_RISERVA;
-    box.innerHTML = lista.map(function (p) {
-      var prezzo = (p.importo == null) ? "—" : prezzoLeggibile(p.importo, p.valuta);
-      return '<button type="button" class="piano" data-piano="' + esc(p.piano) + '">' +
-        '<div class="p-nome">' + esc(p.etichetta || p.piano) + '</div>' +
-        '<div class="p-prezzo">' + esc(prezzo) + '</div>' +
-        '<div class="p-cadenza">' + esc(cadenza(p.intervallo)) + '</div>' +
-        '<span class="btn ghost">Choose</span>' +
-        '</button>';
-    }).join("");
-    /* Un listener sul contenitore, non sui bottoni: se la vetrina viene
-       ridisegnata, i listener appesi ai bottoni morirebbero con loro. */
-    box.addEventListener("click", function (e) {
-      var b = e.target.closest("[data-piano]");
-      if (b) mostraOffline();
-    });
+    caricaPiani();
   }
 
   function prezzoLeggibile(centesimi, valuta) {
@@ -2631,6 +2719,20 @@ renderDayByDay();
   if (subsBtn) subsBtn.addEventListener("click", openSubsFull);
   var subsCloseBtn = document.getElementById("subsCloseBtn");
   if (subsCloseBtn) subsCloseBtn.addEventListener("click", function () { closeSubsFull(); goEdition(); });
+  /* Un listener sul corpo dell'overlay, non sui bottoni: la vetrina puo'
+     essere quella gia' nel markup oppure ricostruita da mostraVetrina. */
+  if (subsBody) {
+    subsBody.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-piano]");
+      if (b) mostraOffline();
+    });
+  }
+  if (leggiToken()) {
+    scrivi('<div class="subs-note">Checking your access&hellip;</div>');
+  } else {
+    collegaVetrina();
+  }
+  caricaPiani();
   var mqOfflineBack = document.getElementById("mqOfflineBack");
   if (mqOfflineBack) mqOfflineBack.addEventListener("click", chiudiOffline);
   document.addEventListener("keydown", function (e) {

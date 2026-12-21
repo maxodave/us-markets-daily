@@ -1301,8 +1301,18 @@ renderDayByDay();
   function openSubsFull() {
     if (!subsFull) return;
     closeMcFull();
+    /* La vetrina va disegnata PRIMA di aggiungere .open: il primo fotogramma
+       visibile deve gia' avere i tre piani, senza "Checking…" ne' "Loading…". */
+    if (!leggiToken()) {
+      if (!vetrinaGiaPronta()) mostraVetrina();
+      else {
+        collegaVetrina();
+        caricaPiani();
+      }
+    } else {
+      verificaAccesso();
+    }
     subsFull.classList.add("open");
-    verificaAccesso();
   }
   function closeSubsFull() {
     chiudiOffline();
@@ -1312,10 +1322,11 @@ renderDayByDay();
   /* Si richiede lo stato A OGNI APERTURA, non una volta per sessione. Il token
      dura trenta giorni: fidarsi solo di lui vorrebbe dire che una disdetta ha
      effetto fra trenta giorni invece che subito. Costa una richiesta e vale la
-     differenza fra un abbonamento e un lasciapassare. */
+     differenza fra un abbonamento e un lasciapassare. Senza token non c'e'
+     niente da chiedere: la vetrina e' gia' nel markup. */
   function verificaAccesso() {
-    scrivi('<div class="subs-note">Checking your access&hellip;</div>');
     if (!leggiToken()) return mostraVetrina();
+    scrivi('<div class="subs-note">Checking your access&hellip;</div>');
     chiediAllaCassa("/stato").then(function (r) {
       if (r && r.attivo) return mostraStrumento(r);
       scordaToken();
@@ -1327,58 +1338,101 @@ renderDayByDay();
   }
 
   /* --- la vetrina: i tre piani ------------------------------------------- */
+  /* Listino pubblico, allineato a /piani. Serve al primo disegno: il Worker
+     resta la fonte viva e, se un importo cambia, aggiorna solo il testo. */
+  var PIANI_RISERVA = [
+    { piano: "settimana", etichetta: "Weekly", intervallo: "week", importo: 1900, valuta: "eur" },
+    { piano: "mese", etichetta: "Monthly", intervallo: "month", importo: 3900, valuta: "eur" },
+    { piano: "anno", etichetta: "Yearly", intervallo: "year", importo: 36900, valuta: "eur" }
+  ];
+  var pianiCorrenti = PIANI_RISERVA;
+  var pianiRichiesta = null;
+
+  function htmlPiano(p) {
+    var prezzo = (p.importo == null) ? "—" : prezzoLeggibile(p.importo, p.valuta);
+    return '<button type="button" class="piano" data-piano="' + esc(p.piano) + '">' +
+      '<div class="p-nome">' + esc(p.etichetta || p.piano) + '</div>' +
+      '<div class="p-prezzo">' + esc(prezzo) + '</div>' +
+      '<div class="p-cadenza">' + esc(cadenza(p.intervallo)) + '</div>' +
+      '<span class="btn ghost">Choose</span>' +
+      '</button>';
+  }
+
+  function htmlPiani(piani) {
+    var lista = (piani && piani.length) ? piani : PIANI_RISERVA;
+    return lista.map(htmlPiano).join("");
+  }
+
+  function vetrinaGiaPronta() {
+    return !!(document.getElementById("piani") && document.getElementById("giaAbbonato"));
+  }
+
+  function collegaVetrina() {
+    var g = document.getElementById("giaAbbonato");
+    if (g) g.onclick = mostraAccesso;
+  }
+
+  function caricaPiani() {
+    if (pianiRichiesta) return pianiRichiesta;
+    pianiRichiesta = fetch(CASSA + "/piani").then(function (r) {
+      return r.json();
+    }).then(function (d) {
+      var lista = (d && d.piani) || [];
+      if (lista.length) {
+        pianiCorrenti = lista;
+        aggiornaPianiSeCambiati(lista);
+      }
+      return pianiCorrenti;
+    }).catch(function () {
+      /* Origine non consentita (anteprima locale) o rete assente: restano
+         i prezzi gia' disegnati. Un secondo tentativo al prossimo clic
+         non serve: la vetrina e' gia' completa. */
+      return pianiCorrenti;
+    });
+    return pianiRichiesta;
+  }
+
+  function aggiornaPianiSeCambiati(piani) {
+    var box = document.getElementById("piani");
+    if (!box) return;
+    var lista = (piani && piani.length) ? piani : PIANI_RISERVA;
+    var cards = box.querySelectorAll(".piano");
+    if (cards.length !== lista.length) {
+      box.innerHTML = htmlPiani(lista);
+      return;
+    }
+    for (var i = 0; i < lista.length; i++) {
+      var p = lista[i];
+      var card = cards[i];
+      if (card.getAttribute("data-piano") !== String(p.piano)) {
+        box.innerHTML = htmlPiani(lista);
+        return;
+      }
+      var prezzo = (p.importo == null) ? "—" : prezzoLeggibile(p.importo, p.valuta);
+      var nome = card.querySelector(".p-nome");
+      var prezzoEl = card.querySelector(".p-prezzo");
+      var cadenzaEl = card.querySelector(".p-cadenza");
+      var etichetta = String(p.etichetta || p.piano);
+      var cad = cadenza(p.intervallo);
+      if (nome && nome.textContent !== etichetta) nome.textContent = etichetta;
+      if (prezzoEl && prezzoEl.textContent !== prezzo) prezzoEl.textContent = prezzo;
+      if (cadenzaEl && cadenzaEl.textContent !== cad) cadenzaEl.textContent = cad;
+    }
+  }
+
   function mostraVetrina(avviso) {
     scrivi(
       '<div class="subs-note">Daily fundamental scores for the 150 most traded U.S. stocks, ' +
         'rebuilt after every close. Choose how long you want in.</div>' +
-      '<div class="piani" id="piani"><div class="subs-note">Loading plans&hellip;</div></div>' +
+      '<div class="piani" id="piani">' + htmlPiani(pianiCorrenti) + '</div>' +
       '<div class="subs-riga">' +
         '<button type="button" class="subs-link" id="giaAbbonato">Already a subscriber? Sign in</button>' +
       '</div>' +
       '<div class="subs-msg" id="subsMsg"></div>'
     );
+    collegaVetrina();
     if (avviso) messaggio(avviso, "");
-    var g = document.getElementById("giaAbbonato");
-    if (g) g.addEventListener("click", mostraAccesso);
-
-    /* I prezzi NON sono scritti qui: li chiede al Worker, che li legge da
-       Stripe. Scritti in due posti prima o poi divergono, e quello sbagliato
-       sarebbe sempre quello letto dal cliente. Se il Worker non risponde,
-       restano comunque i tre nomi (Weekly / Monthly / Yearly): il clic non
-       apre piu' un pagamento, quindi un prezzo mancante non puo' far pagare
-       la cifra sbagliata. */
-    fetch(CASSA + "/piani").then(function (r) { return r.json(); }).then(function (d) {
-      disegnaPiani((d && d.piani) || []);
-    }).catch(function () {
-      disegnaPiani([]);
-    });
-  }
-
-  var PIANI_RISERVA = [
-    { piano: "settimana", etichetta: "Weekly", intervallo: "week" },
-    { piano: "mese", etichetta: "Monthly", intervallo: "month" },
-    { piano: "anno", etichetta: "Yearly", intervallo: "year" }
-  ];
-
-  function disegnaPiani(piani) {
-    var box = document.getElementById("piani");
-    if (!box) return;
-    var lista = (piani && piani.length) ? piani : PIANI_RISERVA;
-    box.innerHTML = lista.map(function (p) {
-      var prezzo = (p.importo == null) ? "—" : prezzoLeggibile(p.importo, p.valuta);
-      return '<button type="button" class="piano" data-piano="' + esc(p.piano) + '">' +
-        '<div class="p-nome">' + esc(p.etichetta || p.piano) + '</div>' +
-        '<div class="p-prezzo">' + esc(prezzo) + '</div>' +
-        '<div class="p-cadenza">' + esc(cadenza(p.intervallo)) + '</div>' +
-        '<span class="btn ghost">Choose</span>' +
-        '</button>';
-    }).join("");
-    /* Un listener sul contenitore, non sui bottoni: se la vetrina viene
-       ridisegnata, i listener appesi ai bottoni morirebbero con loro. */
-    box.addEventListener("click", function (e) {
-      var b = e.target.closest("[data-piano]");
-      if (b) mostraOffline();
-    });
+    caricaPiani();
   }
 
   function prezzoLeggibile(centesimi, valuta) {
@@ -1677,6 +1731,20 @@ renderDayByDay();
   if (subsBtn) subsBtn.addEventListener("click", openSubsFull);
   var subsCloseBtn = document.getElementById("subsCloseBtn");
   if (subsCloseBtn) subsCloseBtn.addEventListener("click", function () { closeSubsFull(); goEdition(); });
+  /* Un listener sul corpo dell'overlay, non sui bottoni: la vetrina puo'
+     essere quella gia' nel markup oppure ricostruita da mostraVetrina. */
+  if (subsBody) {
+    subsBody.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-piano]");
+      if (b) mostraOffline();
+    });
+  }
+  if (leggiToken()) {
+    scrivi('<div class="subs-note">Checking your access&hellip;</div>');
+  } else {
+    collegaVetrina();
+  }
+  caricaPiani();
   var mqOfflineBack = document.getElementById("mqOfflineBack");
   if (mqOfflineBack) mqOfflineBack.addEventListener("click", chiudiOffline);
   document.addEventListener("keydown", function (e) {
