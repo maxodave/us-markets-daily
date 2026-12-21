@@ -1,137 +1,137 @@
 {
-  "updated": "2026-12-21T14:21:09Z",
-  "market_open": false,
+  "updated": "2026-12-21T14:31:35Z",
+  "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": 1.43,
-      "last": 7301.33
+      "pct": 0.82,
+      "last": 7362.58
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": 1.52,
-      "last": 27826.76
+      "pct": 0.58,
+      "last": 27989.37
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": 1.21,
-      "last": 49574.63
+      "pct": 0.52,
+      "last": 49852.09
     },
     {
       "key": "ftsemib",
       "label": "FTSE MIB",
-      "pct": 1.06,
-      "last": 50367.55
+      "pct": 1.0,
+      "last": 50338.44
     }
   ],
   "movers": {
     "gainers": [
       {
-        "symbol": "ARQQ",
-        "name": "Arqit Quantum Inc.",
-        "pct": 25.55
+        "symbol": "ASTS",
+        "name": "AST SpaceMobile, Inc.",
+        "pct": 21.73
       },
       {
-        "symbol": "VOYG",
-        "name": "Voyager Technologies, Inc.",
-        "pct": 19.13
+        "symbol": "XE",
+        "name": "X-Energy, Inc.",
+        "pct": 16.3
       },
       {
-        "symbol": "RGTI",
-        "name": "Rigetti Computing, Inc.",
-        "pct": 17.42
+        "symbol": "KRMN",
+        "name": "Karman Holdings Inc.",
+        "pct": 9.8
       },
       {
-        "symbol": "QNT",
-        "name": "Quantinuum Inc.",
-        "pct": 16.24
+        "symbol": "AGLT",
+        "name": "Agility Robotics, Inc.",
+        "pct": 9.34
       },
       {
-        "symbol": "LUNR",
-        "name": "Intuitive Machines, Inc.",
-        "pct": 15.47
+        "symbol": "TWST",
+        "name": "Twist Bioscience Corporation",
+        "pct": 8.74
       },
       {
-        "symbol": "AMPX",
-        "name": "Amprius Technologies, Inc.",
-        "pct": 13.86
+        "symbol": "OKLO",
+        "name": "Oklo Inc.",
+        "pct": 8.22
       },
       {
-        "symbol": "ANT",
-        "name": "Anthropic, PBC",
-        "pct": 12.78
+        "symbol": "RDW",
+        "name": "Redwire Corporation",
+        "pct": 7.81
       },
       {
-        "symbol": "REAL",
-        "name": "The RealReal, Inc.",
-        "pct": 12.75
+        "symbol": "SG",
+        "name": "Sweetgreen, Inc.",
+        "pct": 7.7
       },
       {
-        "symbol": "FLY",
-        "name": "Firefly Aerospace Inc.",
-        "pct": 12.24
+        "symbol": "RKLB",
+        "name": "Rocket Lab Corporation",
+        "pct": 7.55
       },
       {
-        "symbol": "QBTS",
-        "name": "D-Wave Quantum Inc.",
-        "pct": 11.8
+        "symbol": "ALM",
+        "name": "Almonty Industries Inc.",
+        "pct": 6.9
       }
     ],
     "losers": [
       {
-        "symbol": "PRGS",
-        "name": "Progress Software Corporation",
-        "pct": -21.74
+        "symbol": "VKTX",
+        "name": "Viking Therapeutics, Inc.",
+        "pct": -19.77
       },
       {
-        "symbol": "TRLV",
-        "name": "Trulieve Cannabis Corp. Subordinate Voting S",
-        "pct": -19.33
+        "symbol": "COCO",
+        "name": "The Vita Coco Company, Inc.",
+        "pct": -5.51
       },
       {
-        "symbol": "PWP",
-        "name": "Perella Weinberg Partners",
-        "pct": -16.84
+        "symbol": "ANT",
+        "name": "Anthropic, PBC",
+        "pct": -5.15
       },
       {
-        "symbol": "OBX",
-        "name": "Obsidian Therapeutics, Inc.",
-        "pct": -15.59
+        "symbol": "TECK",
+        "name": "Teck Resources Ltd",
+        "pct": -4.7
       },
       {
-        "symbol": "PRAX",
-        "name": "Praxis Precision Medicines, Inc.",
-        "pct": -13.1
+        "symbol": "BSP",
+        "name": "Bending Spoons S.p.A.",
+        "pct": -4.68
       },
       {
-        "symbol": "KOD",
-        "name": "Kodiak Sciences Inc",
-        "pct": -9.91
+        "symbol": "ALAB",
+        "name": "Astera Labs, Inc.",
+        "pct": -4.63
       },
       {
-        "symbol": "FRNM",
-        "name": "Freenome, Inc.",
-        "pct": -8.06
-      },
-      {
-        "symbol": "UPBD",
-        "name": "Upbound Group, Inc.",
-        "pct": -7.5
-      },
-      {
-        "symbol": "XENE",
-        "name": "Xenon Pharmaceuticals Inc.",
-        "pct": -7.17
+        "symbol": "DPC",
+        "name": "DPC Holdings PLC",
+        "pct": -4.26
       },
       {
         "symbol": "BRVE",
         "name": "Braveheart Bio, Inc.",
-        "pct": -7.14
+        "pct": -4.24
+      },
+      {
+        "symbol": "PWP",
+        "name": "Perella Weinberg Partners",
+        "pct": -3.95
+      },
+      {
+        "symbol": "NAVN",
+        "name": "Navan, Inc.",
+        "pct": -3.95
       }
     ],
-    "universe": 1695
+    "universe": 1634
   }
 }
