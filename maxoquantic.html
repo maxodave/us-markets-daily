@@ -1,9 +1,12 @@
 <!doctype html>
-<html lang="it">
+<html lang="it" data-tone="black">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Maxoquantic Scoring</title>
+<title>Maxoquantic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* ==========================================================================
    SCREENER — la pagina che usa tutto il motore.
@@ -21,31 +24,7 @@
    colore del testo — perche' l'obiettivo e' lo stesso RENDERING, non un CSS
    piu' corretto di quello che si vuole imitare.
    -------------------------------------------------------------------------- */
-:root{
-  /* La pagina parte CHIARA. Sono gli stessi valori del tema chiaro di US
-     Markets Daily; il fondo scuro resta a un clic, con il pulsante «Tema»,
-     e la scelta viene ricordata dal browser. */
-  --bg:#f5f6f8; --panel:#ffffff; --panel-2:#f0f1f4; --border-c:#e0e2e8;
-  --textc:#0a0934; --mutedc:#6b7280; --accentc:#2f55e8;
-  --greenc:#0f9d46; --redc:#d33a3a; --yellowc:#c98a06;
-}
-@media (prefers-color-scheme: dark){
-  :root:where([data-theme="dark"]){
-    --bg:#0b0d12; --panel:#12151c; --panel-2:#171b24; --border-c:#262b36;
-    --textc:#e8eaed; --mutedc:#8a90a0; --accentc:#5b8def;
-    --greenc:#22c55e; --redc:#ef4444; --yellowc:#f5c542;
-  }
-}
-:root[data-theme="light"]{
-  --bg:#f5f6f8; --panel:#ffffff; --panel-2:#f0f1f4; --border-c:#e0e2e8;
-  --textc:#0a0934; --mutedc:#6b7280; --accentc:#2f55e8;
-  --greenc:#0f9d46; --redc:#d33a3a; --yellowc:#c98a06;
-}
-:root[data-theme="dark"]{
-  --bg:#0b0d12; --panel:#12151c; --panel-2:#171b24; --border-c:#262b36;
-  --textc:#e8eaed; --mutedc:#8a90a0; --accentc:#5b8def;
-  --greenc:#22c55e; --redc:#ef4444; --yellowc:#f5c542;
-}
+/* I colori non stanno più qui: un tono bianco o nero per scheda, in motion.css. */
 
 *{box-sizing:border-box}
 body{ margin:0; padding-bottom:24px;
@@ -60,19 +39,14 @@ body{ margin:0; padding-bottom:24px;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 /* Il campo stellare, la vignettatura e la grana sono fatti per un fondo scuro:
    sul chiaro sporcherebbero e basta. Si accendono solo nel tema scuro. */
-.vignette,.grain,#stars{ opacity:0; }
-:root[data-theme="dark"] .vignette{ opacity:1; }
-:root[data-theme="dark"] .grain{ opacity:.04; }
-:root[data-theme="dark"] #stars{ opacity:.55; }
+.vignette,.grain,#stars{ display:none; }
 
 /* barra in alto, a filo di pagina, come nella sorgente */
 .site-nav{ position:sticky; top:0; z-index:40; display:flex; align-items:center;
   justify-content:space-between; gap:20px; padding:14px clamp(16px,4vw,48px);
   margin:0 0 8px; width:100%;
-  background:linear-gradient(to bottom, rgba(255,255,255,.96), rgba(255,255,255,.82));
-  backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--border-c); }
-:root[data-theme="dark"] .site-nav{ background:linear-gradient(to bottom, rgba(5,6,10,.92), rgba(5,6,10,.72)); }
+  background:var(--background, #000); color:var(--foreground, #fff);
+  border-bottom:1px solid var(--border, #333); }
 .site-nav .brand{ display:flex; align-items:center; gap:9px; font-family:var(--mono);
   font-size:.86rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase; }
 .nav-links{ display:flex; gap:22px; align-items:center; }
@@ -318,9 +292,9 @@ table.sk-pesi input[type=number]{width:68px; padding:3px 6px}
 .sk-act b{font-size:13.5px; font-weight:600; display:block}
 .sk-act span{font-size:11.5px; color:var(--muted); line-height:1.35; white-space:normal}
 .sk-act:hover:not(:disabled){border-color:var(--accent); background:color-mix(in srgb,var(--accent) 6%,var(--surface))}
-.sk-act.primary{background:var(--accent); border-color:var(--accent); grid-column:span 2}
-.sk-act.primary b{font-size:15px; color:#fff}
-.sk-act.primary span{color:#fff; opacity:.88}
+.sk-act.primary{background:var(--foreground, #000); border-color:var(--foreground, #000); grid-column:span 2}
+.sk-act.primary b{font-size:15px; color:var(--background, #fff)}
+.sk-act.primary span{color:var(--background, #fff); opacity:.88}
 .sk-act.primary:hover:not(:disabled){background:var(--accent); filter:brightness(1.08)}
 .sk-act:disabled{opacity:.45; cursor:not-allowed}
 @media (max-width:640px){ .sk-act.primary{grid-column:span 1} }
@@ -342,16 +316,25 @@ table.sk-pesi input[type=number]{width:68px; padding:3px 6px}
   margin:20px 0 8px; border-bottom:1px solid var(--grid); padding-bottom:4px}
 details.sk-fold>summary{cursor:pointer; color:var(--ink2); font-size:13px; padding:4px 0}
 </style>
+<link rel="stylesheet" href="maxoquantic-motion.css">
 </head>
 <body>
 
-<!-- Sfondo: le tre superfici sovrapposte di US Markets Daily. -->
-<canvas id="stars" aria-hidden="true"></canvas>
-<div class="vignette" aria-hidden="true"></div>
-<div class="grain" aria-hidden="true"></div>
+<section id="mq-home" class="motion-home" data-tone="black" aria-labelledby="home-title">
+  <canvas id="mq-home-canvas" aria-hidden="true"></canvas>
+  <div class="motion-home-block" id="mq-home-block">
+    <h1 id="home-title"><span>Maxoquantic</span></h1>
+    <button type="button" id="mq-enter">Entra</button>
+  </div>
+  <nav class="motion-home-tabs" aria-label="Vai alla scheda">
+    <button type="button" data-home="chiusura">Maxomisura</button>
+    <button type="button" data-home="premarket">Maxonda</button>
+    <button type="button" data-home="maxocoerenza">Maxocoerenza</button>
+  </nav>
+</section>
 
-<header class="site-nav" id="siteNav">
-  <div class="brand"><span aria-hidden="true">&#128640;</span> <span id="nav-brand" data-i18n="nav_brand">Maxoquantic Scoring</span></div>
+<header class="site-nav" id="siteNav" data-tone="black">
+  <button type="button" class="brand brand-home" id="nav-home" title="Torna alla pagina iniziale"><span id="nav-brand" data-i18n="nav_brand">Maxoquantic</span></button>
   <nav class="nav-links" aria-label="Sezioni">
     <button type="button" class="nav-link live-link active" data-vista="chiusura" id="nav-chiusura"><span class="live-dot" id="punto-chiusura" hidden></span><span id="etichetta-chiusura">Chiusura</span></button>
     <button type="button" class="nav-link live-link" data-vista="premarket" id="nav-premarket"><span class="live-dot" id="punto-pre" hidden></span><span data-i18n="nav_pre">Pre-mercato</span></button>
@@ -1149,6 +1132,7 @@ details.sk-fold>summary{cursor:pointer; color:var(--ink2); font-size:13px; paddi
 
   function vaiA(nome) {
     VISTA = nome;
+    if (window.MaxoHome) window.MaxoHome.tone(nome);
     document.querySelectorAll("[data-vista]").forEach(function (b) {
       b.classList.toggle("active", b.getAttribute("data-vista") === nome);
     });
@@ -2123,6 +2107,7 @@ details.sk-fold>summary{cursor:pointer; color:var(--ink2); font-size:13px; paddi
     if (scheda) applicaScheda(scheda); else disegnaSchede();
     glossario();
     if (sel) dettaglio(sel);
+    if (window.MaxoHome && D.rows) window.MaxoHome.words(D.rows);
   }
 
   // ---------------------------------------------------------------- eventi
@@ -2232,6 +2217,7 @@ details.sk-fold>summary{cursor:pointer; color:var(--ink2); font-size:13px; paddi
       var simulati = pesiCambiati() ? JSON.parse(JSON.stringify(W)) : null;
       boot(D, simulati);
     }
+    if (window.MaxoHome) window.MaxoHome.syncLabels();
   }
   document.querySelectorAll("#langToggle .lang-chip").forEach(function (c) {
     c.addEventListener("click", function () { applicaLingua(c.getAttribute("data-lang")); });
@@ -2241,6 +2227,7 @@ details.sk-fold>summary{cursor:pointer; color:var(--ink2); font-size:13px; paddi
   });
   testoStatico();
 
+  window.vaiA = vaiA;
   collegaPannello().then(function () { return vaiA("chiusura"); });
   // La borsa puo' aprire o chiudere mentre la pagina resta aperta: ogni
   // minuto le etichette si riallineano da sole.
@@ -3237,5 +3224,6 @@ details.sk-fold>summary{cursor:pointer; color:var(--ink2); font-size:13px; paddi
   };
 })();
 </script>
+<script src="maxoquantic-motion.js"></script>
 </body>
 </html>
