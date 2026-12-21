@@ -137,6 +137,25 @@ __STYLE_CSS__
   </div>
 </div>
 
+<!-- Schermo Offline: si apre al clic su un piano, al posto del checkout Stripe.
+     Stesso disegno della pagina iniziale di Maxoquantic (anelli di ticker su
+     fondo nero), con "Offline" e "Coming soon... in 2027" al posto di Entra.
+     Il disegno degli anelli sta in app.js; qui c'e' solo il palco. -->
+<div class="mq-offline" id="mqOffline" role="dialog" aria-modal="true" aria-labelledby="mqOfflineTitle" hidden>
+  <canvas id="mqOfflineCanvas" aria-hidden="true"></canvas>
+  <button class="mq-offline-back" id="mqOfflineBack" type="button">Back to the plans</button>
+  <div class="mq-offline-block">
+    <h2 id="mqOfflineTitle">Maxoquantic</h2>
+    <div class="mq-offline-status">Offline</div>
+    <p class="mq-offline-soon">Coming soon... in 2027</p>
+  </div>
+  <div class="mq-offline-foot" aria-hidden="true">
+    <span>MAXOMISURA</span>
+    <span>MAXONDA</span>
+    <span>MAXOCOERENZA</span>
+  </div>
+</div>
+
 <!-- SCHERMO INTERO per lo scatto di una giornata. Overlay come .mc-full e
      .subs-full (stessa convenzione: classe "open" per mostrarlo), ma con una
      differenza: qui dentro c'e' un'IMMAGINE alta, quindi il palco scorre.

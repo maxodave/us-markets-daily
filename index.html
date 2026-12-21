@@ -614,8 +614,8 @@
     line-height: .98; letter-spacing: -.02em; margin: 0;
     background: linear-gradient(180deg, #fff, var(--cat-scienza));
     -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .subs-full .subs-note { color: var(--muted); margin-top: 16px; font-size: 1rem;
-    max-width: 46ch; line-height: 1.5; }
+  .subs-full .subs-note { color: var(--muted); margin: 16px auto 0; font-size: 1rem;
+    max-width: 46ch; line-height: 1.5; text-align: center; }
   .subs-full .subs-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 32px; }
   .subs-full .subs-actions .btn:hover { border-color: var(--cat-scienza); color: var(--cat-scienza); }
   .subs-full .subs-close { margin-top: 34px; }
@@ -626,7 +626,7 @@
      schermo, e un flex centrato che sborda taglia la PARTE ALTA, quella che non
      si raggiunge scrollando. Per questo il contenuto sta in un figlio con
      margin:auto: centrato quando ci sta, scorrevole quando non ci sta. */
-  .subs-full { overflow-y: auto; }
+  .subs-full { overflow-y: auto; justify-content: flex-start; }
   .subs-scroll { margin: auto; width: 100%; max-width: 1180px; display: flex;
     flex-direction: column; align-items: center; }
   .subs-body { width: 100%; margin-top: 18px; }
@@ -638,15 +638,57 @@
     margin: 26px auto 0; max-width: 780px; text-align: left; }
   @media (max-width: 720px) { .piani { grid-template-columns: minmax(0, 1fr); } }
   .piano { border: 1px solid var(--border-strong); border-radius: 12px; padding: 20px 18px;
-    background: rgba(255,255,255,.02); display: flex; flex-direction: column; gap: 4px; }
-  .piano:hover { border-color: var(--cat-scienza); }
+    background: rgba(255,255,255,.02); display: flex; flex-direction: column; gap: 4px;
+    width: 100%; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+  .piano:hover, .piano:focus-visible { border-color: var(--cat-scienza); }
+  .piano:focus-visible { outline: 2px solid var(--cat-scienza); outline-offset: 3px; }
   .piano .p-nome { font-family: var(--mono); font-size: .72rem; letter-spacing: .18em;
     text-transform: uppercase; color: var(--cat-scienza); }
   .piano .p-prezzo { font-family: var(--mono); font-size: 1.9rem; font-weight: 800; margin-top: 8px; }
   .piano .p-cadenza { font-family: var(--mono); font-size: .7rem; color: var(--muted);
     text-transform: uppercase; letter-spacing: .08em; }
-  .piano .btn { margin-top: 16px; justify-content: center; }
-  .piano .btn:hover { border-color: var(--cat-scienza); color: var(--cat-scienza); }
+  .piano .btn { margin-top: 16px; justify-content: center; pointer-events: none; }
+  .piano:hover .btn { border-color: var(--cat-scienza); color: var(--cat-scienza); }
+
+  /* Schermo Offline dopo il clic su un piano. Stesso palco della pagina
+     iniziale di Maxoquantic: fondo nero, anelli di ticker, titolo al centro. */
+  .mq-offline { position: fixed; inset: 0; z-index: 140; overflow: hidden;
+    background: #000; color: #fff; opacity: 0; pointer-events: none;
+    transition: opacity .28s ease; }
+  .mq-offline.open { opacity: 1; pointer-events: auto; }
+  .mq-offline[hidden] { display: none; }
+  .mq-offline.open[hidden] { display: block; }
+  .mq-offline canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .mq-offline-block { position: absolute; left: 50%; top: 50%;
+    transform: translate(-50%, -50%); display: grid; justify-items: center;
+    gap: clamp(14px, 2.6vmin, 22px); width: max-content; max-width: 92vw;
+    text-align: center; z-index: 1; }
+  .mq-offline-block h2 { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: clamp(2.4rem, min(8.4vw, 12vh), 5.4rem); font-weight: 700;
+    line-height: .96; letter-spacing: -.035em; color: #fff;
+    background: none; -webkit-background-clip: unset; background-clip: unset; }
+  .mq-offline-status { padding: 12px 34px; border-radius: 999px; background: #fff;
+    color: #e11d2e; font-size: 1.05rem; font-weight: 700; letter-spacing: .02em; }
+  .mq-offline-soon { margin: 0; color: rgba(255,255,255,.78); font-size: clamp(.95rem, 2.4vw, 1.15rem);
+    letter-spacing: .01em; }
+  .mq-offline-back { position: absolute; top: max(16px, env(safe-area-inset-top));
+    left: max(16px, env(safe-area-inset-left)); z-index: 2;
+    background: rgba(0,0,0,.62); border: 0; border-radius: 999px;
+    padding: 8px 12px; cursor: pointer;
+    color: rgba(255,255,255,.9); font: inherit; font-size: .82rem;
+    letter-spacing: .04em; }
+  .mq-offline-back:hover, .mq-offline-back:focus-visible { color: #fff; }
+  .mq-offline-foot { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1;
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 18px 28px;
+    padding: 56px 16px max(22px, env(safe-area-inset-bottom));
+    background: linear-gradient(transparent, #000 58px);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: .72rem; letter-spacing: .14em; text-transform: uppercase;
+    color: rgba(255,255,255,.38); }
+  @media (max-width: 600px) {
+    .mq-offline-status { padding: 11px 28px; font-size: .98rem; }
+    .mq-offline-foot { gap: 12px 18px; font-size: .64rem; letter-spacing: .1em; }
+  }
 
   .subs-riga { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
     align-items: center; margin-top: 26px; }
@@ -815,6 +857,25 @@
     </div>
 
     <button class="btn ghost subs-close" id="subsCloseBtn" type="button">Back to the edition</button>
+  </div>
+</div>
+
+<!-- Schermo Offline: si apre al clic su un piano, al posto del checkout Stripe.
+     Stesso disegno della pagina iniziale di Maxoquantic (anelli di ticker su
+     fondo nero), con "Offline" e "Coming soon... in 2027" al posto di Entra.
+     Il disegno degli anelli sta in app.js; qui c'e' solo il palco. -->
+<div class="mq-offline" id="mqOffline" role="dialog" aria-modal="true" aria-labelledby="mqOfflineTitle" hidden>
+  <canvas id="mqOfflineCanvas" aria-hidden="true"></canvas>
+  <button class="mq-offline-back" id="mqOfflineBack" type="button">Back to the plans</button>
+  <div class="mq-offline-block">
+    <h2 id="mqOfflineTitle">Maxoquantic</h2>
+    <div class="mq-offline-status">Offline</div>
+    <p class="mq-offline-soon">Coming soon... in 2027</p>
+  </div>
+  <div class="mq-offline-foot" aria-hidden="true">
+    <span>MAXOMISURA</span>
+    <span>MAXONDA</span>
+    <span>MAXOCOERENZA</span>
   </div>
 </div>
 
@@ -2197,7 +2258,10 @@ renderDayByDay();
     subsFull.classList.add("open");
     verificaAccesso();
   }
-  function closeSubsFull() { if (subsFull) subsFull.classList.remove("open"); }
+  function closeSubsFull() {
+    chiudiOffline();
+    if (subsFull) subsFull.classList.remove("open");
+  }
 
   /* Si richiede lo stato A OGNI APERTURA, non una volta per sessione. Il token
      dura trenta giorni: fidarsi solo di lui vorrebbe dire che una disdetta ha
@@ -2233,29 +2297,41 @@ renderDayByDay();
 
     /* I prezzi NON sono scritti qui: li chiede al Worker, che li legge da
        Stripe. Scritti in due posti prima o poi divergono, e quello sbagliato
-       sarebbe sempre quello letto dal cliente. */
+       sarebbe sempre quello letto dal cliente. Se il Worker non risponde,
+       restano comunque i tre nomi (Weekly / Monthly / Yearly): il clic non
+       apre piu' un pagamento, quindi un prezzo mancante non puo' far pagare
+       la cifra sbagliata. */
     fetch(CASSA + "/piani").then(function (r) { return r.json(); }).then(function (d) {
-      var piani = (d && d.piani) || [];
-      var box = document.getElementById("piani");
-      if (!box) return;
-      if (!piani.length) { box.innerHTML = '<div class="subs-note">Plans are not available right now.</div>'; return; }
-      box.innerHTML = piani.map(function (p) {
-        return '<div class="piano">' +
-          '<div class="p-nome">' + esc(p.etichetta || p.piano) + '</div>' +
-          '<div class="p-prezzo">' + esc(prezzoLeggibile(p.importo, p.valuta)) + '</div>' +
-          '<div class="p-cadenza">' + esc(cadenza(p.intervallo)) + '</div>' +
-          '<button type="button" class="btn ghost" data-piano="' + esc(p.piano) + '">Choose</button>' +
-          '</div>';
-      }).join("");
-      /* Un listener sul contenitore, non sui bottoni: se la vetrina viene
-         ridisegnata, i listener appesi ai bottoni morirebbero con loro. */
-      box.addEventListener("click", function (e) {
-        var b = e.target.closest("button[data-piano]");
-        if (b) vaiAPagare(b.getAttribute("data-piano"), b);
-      });
+      disegnaPiani((d && d.piani) || []);
     }).catch(function () {
-      var box = document.getElementById("piani");
-      if (box) box.innerHTML = '<div class="subs-note">Cannot load the plans right now.</div>';
+      disegnaPiani([]);
+    });
+  }
+
+  var PIANI_RISERVA = [
+    { piano: "settimana", etichetta: "Weekly", intervallo: "week" },
+    { piano: "mese", etichetta: "Monthly", intervallo: "month" },
+    { piano: "anno", etichetta: "Yearly", intervallo: "year" }
+  ];
+
+  function disegnaPiani(piani) {
+    var box = document.getElementById("piani");
+    if (!box) return;
+    var lista = (piani && piani.length) ? piani : PIANI_RISERVA;
+    box.innerHTML = lista.map(function (p) {
+      var prezzo = (p.importo == null) ? "—" : prezzoLeggibile(p.importo, p.valuta);
+      return '<button type="button" class="piano" data-piano="' + esc(p.piano) + '">' +
+        '<div class="p-nome">' + esc(p.etichetta || p.piano) + '</div>' +
+        '<div class="p-prezzo">' + esc(prezzo) + '</div>' +
+        '<div class="p-cadenza">' + esc(cadenza(p.intervallo)) + '</div>' +
+        '<span class="btn ghost">Choose</span>' +
+        '</button>';
+    }).join("");
+    /* Un listener sul contenitore, non sui bottoni: se la vetrina viene
+       ridisegnata, i listener appesi ai bottoni morirebbero con loro. */
+    box.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-piano]");
+      if (b) mostraOffline();
     });
   }
 
@@ -2271,24 +2347,135 @@ renderDayByDay();
     return i === "week" ? "every week" : i === "month" ? "every month" : i === "year" ? "every year" : "";
   }
 
-  function vaiAPagare(piano, bottone) {
-    bottone.disabled = true;
-    bottone.textContent = "Opening checkout…";
-    fetch(CASSA + "/checkout", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ piano: piano }),
-    }).then(function (r) { return r.json(); }).then(function (d) {
-      /* La carta non passa da qui: si va sul dominio di Stripe, che e' l'unico
-         posto in cui quel numero viene digitato. Questo sito non lo vede, non
-         lo tocca e non potrebbe conservarlo nemmeno volendo. */
-      if (d && d.url) { location.href = d.url; return; }
-      throw new Error("nessun indirizzo di pagamento");
-    }).catch(function () {
-      bottone.disabled = false;
-      bottone.textContent = "Choose";
-      messaggio("Could not open the payment page. Please try again.", "ko");
+  /* Il checkout Stripe e' spento: un clic su un piano apre lo schermo Offline
+     (Coming soon... in 2027) e non manda nessuno sulla pagina di pagamento. */
+  var mqOffline = document.getElementById("mqOffline");
+  var mqOfflineCanvas = document.getElementById("mqOfflineCanvas");
+  var mqOfflineRaf = 0;
+  var mqOfflineTickers = null;
+  var MQ_TICKER_FALLBACK = [
+    { s: "MRK", up: false }, { s: "TJX", up: true }, { s: "SMCI", up: true },
+    { s: "HPE", up: true }, { s: "NKE", up: false }, { s: "VIK", up: true },
+    { s: "TXN", up: true }, { s: "GOOGL", up: true }, { s: "APH", up: true },
+    { s: "MSFT", up: true }, { s: "MDLZ", up: true }, { s: "COIN", up: true },
+    { s: "ANET", up: true }, { s: "AMZN", up: true }, { s: "AAPL", up: true },
+    { s: "NVDA", up: true }, { s: "META", up: true }, { s: "TSLA", up: false },
+    { s: "NFLX", up: true }, { s: "AMD", up: false }, { s: "AVGO", up: true },
+    { s: "CRM", up: false }, { s: "ORCL", up: true }, { s: "ADBE", up: true },
+    { s: "INTC", up: false }, { s: "QCOM", up: true }, { s: "COST", up: true },
+    { s: "PEP", up: true }, { s: "KO", up: true }, { s: "JPM", up: true },
+    { s: "V", up: true }, { s: "MA", up: true }, { s: "UNH", up: false },
+    { s: "XOM", up: true }, { s: "CVX", up: false }, { s: "BA", up: false },
+    { s: "DIS", up: true }, { s: "NKE", up: false }, { s: "WMT", up: true },
+    { s: "PG", up: true }, { s: "HD", up: true }, { s: "CAT", up: true }
+  ];
+
+  function tickerDaLive(d) {
+    var out = [];
+    var movers = (d && d.movers) || {};
+    (movers.gainers || []).forEach(function (m) {
+      if (m && m.symbol) out.push({ s: String(m.symbol).toUpperCase(), up: true });
     });
+    (movers.losers || []).forEach(function (m) {
+      if (m && m.symbol) out.push({ s: String(m.symbol).toUpperCase(), up: false });
+    });
+    return out;
+  }
+
+  function caricaTickerOffline() {
+    if (mqOfflineTickers && mqOfflineTickers.length) return Promise.resolve(mqOfflineTickers);
+    return fetch("live.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        var live = tickerDaLive(d);
+        mqOfflineTickers = live.length >= 8 ? live.concat(MQ_TICKER_FALLBACK) : MQ_TICKER_FALLBACK;
+        return mqOfflineTickers;
+      })
+      .catch(function () {
+        mqOfflineTickers = MQ_TICKER_FALLBACK;
+        return mqOfflineTickers;
+      });
+  }
+
+  function disegnaAnelliOffline(ctx, w, h, dpr, t, tickers) {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = "#000";
+    ctx.fillRect(0, 0, w, h);
+    var cx = w / 2, cy = h / 2;
+    var maxR = Math.hypot(w, h) * 0.58;
+    var rings = Math.max(11, Math.round(Math.min(w, h) / 38));
+    var lista = tickers && tickers.length ? tickers : MQ_TICKER_FALLBACK;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    for (var i = 0; i < rings; i++) {
+      var r = 52 + i * ((maxR - 52) / Math.max(1, rings - 1));
+      var fs = Math.max(8, Math.min(22, r * 0.048));
+      var n = Math.max(7, Math.round((Math.PI * 2 * r) / (fs * 3.6)));
+      var dir = (i % 2) ? 1 : -1;
+      var rot = t * dir * (0.07 + i * 0.0035) + i * 0.37;
+      var innerFade = Math.min(1, Math.max(0, (r - 46) / 70));
+      var outerFade = r > maxR * 0.9 ? 0.42 : 1;
+      ctx.font = "700 " + fs.toFixed(1) + "px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
+      for (var j = 0; j < n; j++) {
+        var a = rot + j * (Math.PI * 2 / n);
+        var item = lista[(i * 5 + j) % lista.length];
+        var x = cx + Math.cos(a) * r;
+        var y = cy + Math.sin(a) * r;
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(a + Math.PI / 2);
+        ctx.globalAlpha = innerFade * outerFade * (0.38 + 0.62 * ((i + 1) / rings));
+        ctx.fillStyle = item.up ? "#3ddc84" : "#ff4d55";
+        ctx.fillText(item.s, 0, 0);
+        ctx.restore();
+      }
+    }
+    var hole = Math.min(w, h) * 0.26;
+    var g = ctx.createRadialGradient(cx, cy, hole * 0.15, cx, cy, hole * 1.35);
+    g.addColorStop(0, "rgba(0,0,0,.96)");
+    g.addColorStop(0.55, "rgba(0,0,0,.72)");
+    g.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+  }
+
+  function avviaAnelliOffline() {
+    if (!mqOfflineCanvas) return;
+    var ctx = mqOfflineCanvas.getContext("2d");
+    if (!ctx) return;
+    var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var start = performance.now();
+    function frame(now) {
+      if (!mqOffline || !mqOffline.classList.contains("open")) return;
+      var w = mqOffline.clientWidth || window.innerWidth;
+      var h = mqOffline.clientHeight || window.innerHeight;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var W = Math.round(w * dpr), H = Math.round(h * dpr);
+      if (mqOfflineCanvas.width !== W) mqOfflineCanvas.width = W;
+      if (mqOfflineCanvas.height !== H) mqOfflineCanvas.height = H;
+      disegnaAnelliOffline(ctx, w, h, dpr, still ? 0 : (now - start) / 1000, mqOfflineTickers);
+      if (!still) mqOfflineRaf = requestAnimationFrame(frame);
+    }
+    cancelAnimationFrame(mqOfflineRaf);
+    mqOfflineRaf = requestAnimationFrame(frame);
+  }
+
+  function mostraOffline() {
+    if (!mqOffline) return;
+    mqOffline.hidden = false;
+    mqOffline.classList.add("open");
+    caricaTickerOffline().then(function () { avviaAnelliOffline(); });
+    avviaAnelliOffline();
+    var back = document.getElementById("mqOfflineBack");
+    if (back) back.focus();
+  }
+
+  function chiudiOffline() {
+    if (!mqOffline) return;
+    mqOffline.classList.remove("open");
+    mqOffline.hidden = true;
+    if (mqOfflineRaf) { cancelAnimationFrame(mqOfflineRaf); mqOfflineRaf = 0; }
   }
 
   /* --- rientrare da un altro dispositivo ---------------------------------- */
@@ -2444,7 +2631,13 @@ renderDayByDay();
   if (subsBtn) subsBtn.addEventListener("click", openSubsFull);
   var subsCloseBtn = document.getElementById("subsCloseBtn");
   if (subsCloseBtn) subsCloseBtn.addEventListener("click", function () { closeSubsFull(); goEdition(); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeSubsFull(); });
+  var mqOfflineBack = document.getElementById("mqOfflineBack");
+  if (mqOfflineBack) mqOfflineBack.addEventListener("click", chiudiOffline);
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    if (mqOffline && mqOffline.classList.contains("open")) { chiudiOffline(); return; }
+    closeSubsFull();
+  });
   // Passando a un'altra sezione dalla nav l'overlay si chiude da se'. E' un listener
   // AGGIUNTIVO sugli stessi pulsanti, non una modifica a goLive/goEdition/openArchive:
   // quelle funzioni restano intatte.

@@ -1304,7 +1304,10 @@ renderDayByDay();
     subsFull.classList.add("open");
     verificaAccesso();
   }
-  function closeSubsFull() { if (subsFull) subsFull.classList.remove("open"); }
+  function closeSubsFull() {
+    chiudiOffline();
+    if (subsFull) subsFull.classList.remove("open");
+  }
 
   /* Si richiede lo stato A OGNI APERTURA, non una volta per sessione. Il token
      dura trenta giorni: fidarsi solo di lui vorrebbe dire che una disdetta ha
@@ -1340,29 +1343,41 @@ renderDayByDay();
 
     /* I prezzi NON sono scritti qui: li chiede al Worker, che li legge da
        Stripe. Scritti in due posti prima o poi divergono, e quello sbagliato
-       sarebbe sempre quello letto dal cliente. */
+       sarebbe sempre quello letto dal cliente. Se il Worker non risponde,
+       restano comunque i tre nomi (Weekly / Monthly / Yearly): il clic non
+       apre piu' un pagamento, quindi un prezzo mancante non puo' far pagare
+       la cifra sbagliata. */
     fetch(CASSA + "/piani").then(function (r) { return r.json(); }).then(function (d) {
-      var piani = (d && d.piani) || [];
-      var box = document.getElementById("piani");
-      if (!box) return;
-      if (!piani.length) { box.innerHTML = '<div class="subs-note">Plans are not available right now.</div>'; return; }
-      box.innerHTML = piani.map(function (p) {
-        return '<div class="piano">' +
-          '<div class="p-nome">' + esc(p.etichetta || p.piano) + '</div>' +
-          '<div class="p-prezzo">' + esc(prezzoLeggibile(p.importo, p.valuta)) + '</div>' +
-          '<div class="p-cadenza">' + esc(cadenza(p.intervallo)) + '</div>' +
-          '<button type="button" class="btn ghost" data-piano="' + esc(p.piano) + '">Choose</button>' +
-          '</div>';
-      }).join("");
-      /* Un listener sul contenitore, non sui bottoni: se la vetrina viene
-         ridisegnata, i listener appesi ai bottoni morirebbero con loro. */
-      box.addEventListener("click", function (e) {
-        var b = e.target.closest("button[data-piano]");
-        if (b) vaiAPagare(b.getAttribute("data-piano"), b);
-      });
+      disegnaPiani((d && d.piani) || []);
     }).catch(function () {
-      var box = document.getElementById("piani");
-      if (box) box.innerHTML = '<div class="subs-note">Cannot load the plans right now.</div>';
+      disegnaPiani([]);
+    });
+  }
+
+  var PIANI_RISERVA = [
+    { piano: "settimana", etichetta: "Weekly", intervallo: "week" },
+    { piano: "mese", etichetta: "Monthly", intervallo: "month" },
+    { piano: "anno", etichetta: "Yearly", intervallo: "year" }
+  ];
+
+  function disegnaPiani(piani) {
+    var box = document.getElementById("piani");
+    if (!box) return;
+    var lista = (piani && piani.length) ? piani : PIANI_RISERVA;
+    box.innerHTML = lista.map(function (p) {
+      var prezzo = (p.importo == null) ? "—" : prezzoLeggibile(p.importo, p.valuta);
+      return '<button type="button" class="piano" data-piano="' + esc(p.piano) + '">' +
+        '<div class="p-nome">' + esc(p.etichetta || p.piano) + '</div>' +
+        '<div class="p-prezzo">' + esc(prezzo) + '</div>' +
+        '<div class="p-cadenza">' + esc(cadenza(p.intervallo)) + '</div>' +
+        '<span class="btn ghost">Choose</span>' +
+        '</button>';
+    }).join("");
+    /* Un listener sul contenitore, non sui bottoni: se la vetrina viene
+       ridisegnata, i listener appesi ai bottoni morirebbero con loro. */
+    box.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-piano]");
+      if (b) mostraOffline();
     });
   }
 
@@ -1378,24 +1393,135 @@ renderDayByDay();
     return i === "week" ? "every week" : i === "month" ? "every month" : i === "year" ? "every year" : "";
   }
 
-  function vaiAPagare(piano, bottone) {
-    bottone.disabled = true;
-    bottone.textContent = "Opening checkout…";
-    fetch(CASSA + "/checkout", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ piano: piano }),
-    }).then(function (r) { return r.json(); }).then(function (d) {
-      /* La carta non passa da qui: si va sul dominio di Stripe, che e' l'unico
-         posto in cui quel numero viene digitato. Questo sito non lo vede, non
-         lo tocca e non potrebbe conservarlo nemmeno volendo. */
-      if (d && d.url) { location.href = d.url; return; }
-      throw new Error("nessun indirizzo di pagamento");
-    }).catch(function () {
-      bottone.disabled = false;
-      bottone.textContent = "Choose";
-      messaggio("Could not open the payment page. Please try again.", "ko");
+  /* Il checkout Stripe e' spento: un clic su un piano apre lo schermo Offline
+     (Coming soon... in 2027) e non manda nessuno sulla pagina di pagamento. */
+  var mqOffline = document.getElementById("mqOffline");
+  var mqOfflineCanvas = document.getElementById("mqOfflineCanvas");
+  var mqOfflineRaf = 0;
+  var mqOfflineTickers = null;
+  var MQ_TICKER_FALLBACK = [
+    { s: "MRK", up: false }, { s: "TJX", up: true }, { s: "SMCI", up: true },
+    { s: "HPE", up: true }, { s: "NKE", up: false }, { s: "VIK", up: true },
+    { s: "TXN", up: true }, { s: "GOOGL", up: true }, { s: "APH", up: true },
+    { s: "MSFT", up: true }, { s: "MDLZ", up: true }, { s: "COIN", up: true },
+    { s: "ANET", up: true }, { s: "AMZN", up: true }, { s: "AAPL", up: true },
+    { s: "NVDA", up: true }, { s: "META", up: true }, { s: "TSLA", up: false },
+    { s: "NFLX", up: true }, { s: "AMD", up: false }, { s: "AVGO", up: true },
+    { s: "CRM", up: false }, { s: "ORCL", up: true }, { s: "ADBE", up: true },
+    { s: "INTC", up: false }, { s: "QCOM", up: true }, { s: "COST", up: true },
+    { s: "PEP", up: true }, { s: "KO", up: true }, { s: "JPM", up: true },
+    { s: "V", up: true }, { s: "MA", up: true }, { s: "UNH", up: false },
+    { s: "XOM", up: true }, { s: "CVX", up: false }, { s: "BA", up: false },
+    { s: "DIS", up: true }, { s: "NKE", up: false }, { s: "WMT", up: true },
+    { s: "PG", up: true }, { s: "HD", up: true }, { s: "CAT", up: true }
+  ];
+
+  function tickerDaLive(d) {
+    var out = [];
+    var movers = (d && d.movers) || {};
+    (movers.gainers || []).forEach(function (m) {
+      if (m && m.symbol) out.push({ s: String(m.symbol).toUpperCase(), up: true });
     });
+    (movers.losers || []).forEach(function (m) {
+      if (m && m.symbol) out.push({ s: String(m.symbol).toUpperCase(), up: false });
+    });
+    return out;
+  }
+
+  function caricaTickerOffline() {
+    if (mqOfflineTickers && mqOfflineTickers.length) return Promise.resolve(mqOfflineTickers);
+    return fetch("live.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        var live = tickerDaLive(d);
+        mqOfflineTickers = live.length >= 8 ? live.concat(MQ_TICKER_FALLBACK) : MQ_TICKER_FALLBACK;
+        return mqOfflineTickers;
+      })
+      .catch(function () {
+        mqOfflineTickers = MQ_TICKER_FALLBACK;
+        return mqOfflineTickers;
+      });
+  }
+
+  function disegnaAnelliOffline(ctx, w, h, dpr, t, tickers) {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = "#000";
+    ctx.fillRect(0, 0, w, h);
+    var cx = w / 2, cy = h / 2;
+    var maxR = Math.hypot(w, h) * 0.58;
+    var rings = Math.max(11, Math.round(Math.min(w, h) / 38));
+    var lista = tickers && tickers.length ? tickers : MQ_TICKER_FALLBACK;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    for (var i = 0; i < rings; i++) {
+      var r = 52 + i * ((maxR - 52) / Math.max(1, rings - 1));
+      var fs = Math.max(8, Math.min(22, r * 0.048));
+      var n = Math.max(7, Math.round((Math.PI * 2 * r) / (fs * 3.6)));
+      var dir = (i % 2) ? 1 : -1;
+      var rot = t * dir * (0.07 + i * 0.0035) + i * 0.37;
+      var innerFade = Math.min(1, Math.max(0, (r - 46) / 70));
+      var outerFade = r > maxR * 0.9 ? 0.42 : 1;
+      ctx.font = "700 " + fs.toFixed(1) + "px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
+      for (var j = 0; j < n; j++) {
+        var a = rot + j * (Math.PI * 2 / n);
+        var item = lista[(i * 5 + j) % lista.length];
+        var x = cx + Math.cos(a) * r;
+        var y = cy + Math.sin(a) * r;
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(a + Math.PI / 2);
+        ctx.globalAlpha = innerFade * outerFade * (0.38 + 0.62 * ((i + 1) / rings));
+        ctx.fillStyle = item.up ? "#3ddc84" : "#ff4d55";
+        ctx.fillText(item.s, 0, 0);
+        ctx.restore();
+      }
+    }
+    var hole = Math.min(w, h) * 0.26;
+    var g = ctx.createRadialGradient(cx, cy, hole * 0.15, cx, cy, hole * 1.35);
+    g.addColorStop(0, "rgba(0,0,0,.96)");
+    g.addColorStop(0.55, "rgba(0,0,0,.72)");
+    g.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+  }
+
+  function avviaAnelliOffline() {
+    if (!mqOfflineCanvas) return;
+    var ctx = mqOfflineCanvas.getContext("2d");
+    if (!ctx) return;
+    var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var start = performance.now();
+    function frame(now) {
+      if (!mqOffline || !mqOffline.classList.contains("open")) return;
+      var w = mqOffline.clientWidth || window.innerWidth;
+      var h = mqOffline.clientHeight || window.innerHeight;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var W = Math.round(w * dpr), H = Math.round(h * dpr);
+      if (mqOfflineCanvas.width !== W) mqOfflineCanvas.width = W;
+      if (mqOfflineCanvas.height !== H) mqOfflineCanvas.height = H;
+      disegnaAnelliOffline(ctx, w, h, dpr, still ? 0 : (now - start) / 1000, mqOfflineTickers);
+      if (!still) mqOfflineRaf = requestAnimationFrame(frame);
+    }
+    cancelAnimationFrame(mqOfflineRaf);
+    mqOfflineRaf = requestAnimationFrame(frame);
+  }
+
+  function mostraOffline() {
+    if (!mqOffline) return;
+    mqOffline.hidden = false;
+    mqOffline.classList.add("open");
+    caricaTickerOffline().then(function () { avviaAnelliOffline(); });
+    avviaAnelliOffline();
+    var back = document.getElementById("mqOfflineBack");
+    if (back) back.focus();
+  }
+
+  function chiudiOffline() {
+    if (!mqOffline) return;
+    mqOffline.classList.remove("open");
+    mqOffline.hidden = true;
+    if (mqOfflineRaf) { cancelAnimationFrame(mqOfflineRaf); mqOfflineRaf = 0; }
   }
 
   /* --- rientrare da un altro dispositivo ---------------------------------- */
@@ -1551,7 +1677,13 @@ renderDayByDay();
   if (subsBtn) subsBtn.addEventListener("click", openSubsFull);
   var subsCloseBtn = document.getElementById("subsCloseBtn");
   if (subsCloseBtn) subsCloseBtn.addEventListener("click", function () { closeSubsFull(); goEdition(); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeSubsFull(); });
+  var mqOfflineBack = document.getElementById("mqOfflineBack");
+  if (mqOfflineBack) mqOfflineBack.addEventListener("click", chiudiOffline);
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    if (mqOffline && mqOffline.classList.contains("open")) { chiudiOffline(); return; }
+    closeSubsFull();
+  });
   // Passando a un'altra sezione dalla nav l'overlay si chiude da se'. E' un listener
   // AGGIUNTIVO sugli stessi pulsanti, non una modifica a goLive/goEdition/openArchive:
   // quelle funzioni restano intatte.
