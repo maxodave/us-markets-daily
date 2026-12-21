@@ -1,24 +1,24 @@
 {
-  "updated": "2026-12-21T19:01:52Z",
+  "updated": "2026-12-21T19:11:09Z",
   "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": 0.44,
-      "last": 7335.11
+      "pct": 0.42,
+      "last": 7333.83
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": -0.1,
-      "last": 27801.3
+      "pct": -0.12,
+      "last": 27794.76
     },
     {
       "key": "dow",
       "label": "Dow Jones",
       "pct": 0.27,
-      "last": 49728.86
+      "last": 49729.09
     },
     {
       "key": "ftsemib",
@@ -30,106 +30,106 @@
   "movers": {
     "gainers": [
       {
-        "symbol": "ASTS",
-        "name": "AST SpaceMobile, Inc.",
-        "pct": 16.54
-      },
-      {
         "symbol": "NAVI",
         "name": "Navient Holdings, Inc.",
-        "pct": 15.57
+        "pct": 16.03
+      },
+      {
+        "symbol": "ASTS",
+        "name": "AST SpaceMobile, Inc.",
+        "pct": 16.0
       },
       {
         "symbol": "AGLT",
         "name": "Agility Robotics, Inc.",
-        "pct": 13.27
+        "pct": 13.81
       },
       {
         "symbol": "HAWK",
         "name": "HawkEye 360, Inc.",
-        "pct": 9.7
+        "pct": 9.79
       },
       {
         "symbol": "RIVN",
         "name": "Rivian Automotive, Inc.",
-        "pct": 9.11
-      },
-      {
-        "symbol": "MLYS",
-        "name": "Mineralys Therapeutics, Inc.",
-        "pct": 8.78
+        "pct": 8.71
       },
       {
         "symbol": "RBLX",
         "name": "Roblox Corporation",
-        "pct": 8.65
+        "pct": 8.62
       },
       {
-        "symbol": "XE",
-        "name": "X-Energy, Inc.",
-        "pct": 7.78
+        "symbol": "MLYS",
+        "name": "Mineralys Therapeutics, Inc.",
+        "pct": 8.07
       },
       {
         "symbol": "PBLS",
         "name": "Parabilis Medicines, Inc.",
-        "pct": 7.43
+        "pct": 7.5
+      },
+      {
+        "symbol": "XE",
+        "name": "X-Energy, Inc.",
+        "pct": 7.15
       },
       {
         "symbol": "NOVT",
         "name": "Novanta Inc.",
-        "pct": 7.42
+        "pct": 7.12
       }
     ],
     "losers": [
       {
         "symbol": "VKTX",
         "name": "Viking Therapeutics, Inc.",
-        "pct": -27.17
-      },
-      {
-        "symbol": "PSQL",
-        "name": "Pasqal Holding SA",
-        "pct": -11.21
-      },
-      {
-        "symbol": "NUAI",
-        "name": "New Era Energy & Digital, Inc.",
-        "pct": -11.16
+        "pct": -26.99
       },
       {
         "symbol": "COCO",
         "name": "The Vita Coco Company, Inc.",
-        "pct": -10.83
+        "pct": -10.2
+      },
+      {
+        "symbol": "NUAI",
+        "name": "New Era Energy & Digital, Inc.",
+        "pct": -10.15
+      },
+      {
+        "symbol": "PSQL",
+        "name": "Pasqal Holding SA",
+        "pct": -10.13
       },
       {
         "symbol": "MBX",
         "name": "MBX Biosciences, Inc.",
-        "pct": -9.47
+        "pct": -9.49
       },
       {
         "symbol": "ALAB",
         "name": "Astera Labs, Inc.",
-        "pct": -9.15
+        "pct": -9.39
       },
       {
         "symbol": "ELF",
         "name": "e.l.f. Beauty, Inc.",
-        "pct": -8.08
+        "pct": -7.92
       },
       {
         "symbol": "WOLF",
         "name": "Wolfspeed, Inc.",
-        "pct": -7.83
-      },
-      {
-        "symbol": "ANT",
-        "name": "Anthropic, PBC",
-        "pct": -6.96
+        "pct": -7.63
       },
       {
         "symbol": "MARA",
         "name": "MARA Holdings, Inc.",
-        "pct": -6.85
+        "pct": -7.14
+      },
+      {
+        "symbol": "ANT",
+        "name": "Anthropic, PBC",
+        "pct": -7.05
       }
     ],
     "universe": 1695
