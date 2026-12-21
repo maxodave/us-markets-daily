@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T21:21:06Z",
+  "updated": "2026-12-21T14:01:36Z",
   "market_open": false,
   "indices": [
     {
@@ -24,11 +24,21 @@
       "key": "ftsemib",
       "label": "FTSE MIB",
       "pct": 1.07,
-      "last": 49773.77
+      "last": 50372.92
     }
   ],
   "movers": {
     "gainers": [
+      {
+        "symbol": "ARQQ",
+        "name": "Arqit Quantum Inc.",
+        "pct": 25.55
+      },
+      {
+        "symbol": "VOYG",
+        "name": "Voyager Technologies, Inc.",
+        "pct": 19.13
+      },
       {
         "symbol": "RGTI",
         "name": "Rigetti Computing, Inc.",
@@ -45,9 +55,19 @@
         "pct": 15.47
       },
       {
+        "symbol": "AMPX",
+        "name": "Amprius Technologies, Inc.",
+        "pct": 13.86
+      },
+      {
         "symbol": "ANT",
         "name": "Anthropic, PBC",
         "pct": 12.78
+      },
+      {
+        "symbol": "REAL",
+        "name": "The RealReal, Inc.",
+        "pct": 12.75
       },
       {
         "symbol": "FLY",
@@ -58,29 +78,29 @@
         "symbol": "QBTS",
         "name": "D-Wave Quantum Inc.",
         "pct": 11.8
-      },
-      {
-        "symbol": "IONQ",
-        "name": "IonQ, Inc.",
-        "pct": 11.1
-      },
-      {
-        "symbol": "RBRK",
-        "name": "Rubrik, Inc.",
-        "pct": 9.67
-      },
-      {
-        "symbol": "APP",
-        "name": "Applovin Corporation",
-        "pct": 9.25
-      },
-      {
-        "symbol": "ATEN",
-        "name": "A10 Networks, Inc.",
-        "pct": 9.08
       }
     ],
     "losers": [
+      {
+        "symbol": "PRGS",
+        "name": "Progress Software Corporation",
+        "pct": -21.74
+      },
+      {
+        "symbol": "TRLV",
+        "name": "Trulieve Cannabis Corp. Subordinate Voting S",
+        "pct": -19.33
+      },
+      {
+        "symbol": "PWP",
+        "name": "Perella Weinberg Partners",
+        "pct": -16.84
+      },
+      {
+        "symbol": "OBX",
+        "name": "Obsidian Therapeutics, Inc.",
+        "pct": -15.59
+      },
       {
         "symbol": "PRAX",
         "name": "Praxis Precision Medicines, Inc.",
@@ -90,6 +110,11 @@
         "symbol": "KOD",
         "name": "Kodiak Sciences Inc",
         "pct": -9.91
+      },
+      {
+        "symbol": "FRNM",
+        "name": "Freenome, Inc.",
+        "pct": -8.06
       },
       {
         "symbol": "UPBD",
@@ -102,36 +127,11 @@
         "pct": -7.17
       },
       {
-        "symbol": "NKE",
-        "name": "Nike, Inc.",
-        "pct": -6.65
-      },
-      {
-        "symbol": "FCEL",
-        "name": "FuelCell Energy, Inc.",
-        "pct": -6.6
-      },
-      {
-        "symbol": "MU",
-        "name": "Micron Technology, Inc.",
-        "pct": -6.22
-      },
-      {
-        "symbol": "RHP",
-        "name": "Ryman Hospitality Properties, Inc. (REIT)",
-        "pct": -6.2
-      },
-      {
-        "symbol": "SLS",
-        "name": "SELLAS Life Sciences Group, Inc.",
-        "pct": -5.67
-      },
-      {
-        "symbol": "CELC",
-        "name": "Celcuity Inc.",
-        "pct": -5.43
+        "symbol": "BRVE",
+        "name": "Braveheart Bio, Inc.",
+        "pct": -7.14
       }
     ],
-    "universe": 1347
+    "universe": 1695
   }
 }
