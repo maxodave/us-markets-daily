@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-20T21:24:57Z",
+  "updated": "2026-12-21T00:42:49Z",
   "session_date": "2026-12-18",
   "universe": 558,
   "up": {
-    "count": 450,
+    "count": 449,
     "by_length": {
       "1": 78,
       "2": 150,
-      "3": 174,
-      "4": 31,
+      "3": 173,
+      "4": 30,
       "5": 13,
-      "6": 4
+      "6": 5
     },
     "top": [
       {
@@ -21,6 +21,15 @@
         ],
         "days": 6,
         "cum_pct": 35.45
+      },
+      {
+        "symbol": "ANT",
+        "name": "Anthropic",
+        "indices": [
+          "nasdaq100"
+        ],
+        "days": 6,
+        "cum_pct": 33.45
       },
       {
         "symbol": "FLEX",
@@ -139,22 +148,13 @@
         ],
         "days": 5,
         "cum_pct": 10.73
-      },
-      {
-        "symbol": "UNI.MI",
-        "name": "Unipol",
-        "indices": [
-          "ftsemib"
-        ],
-        "days": 5,
-        "cum_pct": 6.81
       }
     ]
   },
   "down": {
-    "count": 106,
+    "count": 107,
     "by_length": {
-      "1": 86,
+      "1": 87,
       "2": 8,
       "3": 3,
       "4": 1,
