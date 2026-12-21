@@ -1,30 +1,30 @@
 {
-  "updated": "2026-12-21T15:11:08Z",
+  "updated": "2026-12-21T15:21:04Z",
   "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": 0.3,
-      "last": 7324.9
+      "pct": 0.43,
+      "last": 7334.0
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": -0.41,
-      "last": 27716.28
+      "pct": -0.28,
+      "last": 27750.65
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": 0.21,
-      "last": 49697.51
+      "pct": 0.25,
+      "last": 49720.04
     },
     {
       "key": "ftsemib",
       "label": "FTSE MIB",
-      "pct": 0.93,
-      "last": 50303.21
+      "pct": 0.79,
+      "last": 50232.35
     }
   ],
   "movers": {
@@ -32,104 +32,104 @@
       {
         "symbol": "ASTS",
         "name": "AST SpaceMobile, Inc.",
-        "pct": 22.83
+        "pct": 22.33
       },
       {
         "symbol": "NAVI",
         "name": "Navient Holdings, Inc.",
-        "pct": 11.63
-      },
-      {
-        "symbol": "XE",
-        "name": "X-Energy, Inc.",
-        "pct": 9.94
-      },
-      {
-        "symbol": "PRAX",
-        "name": "Praxis Precision Medicines, Inc.",
-        "pct": 8.94
-      },
-      {
-        "symbol": "KRMN",
-        "name": "Karman Holdings Inc.",
-        "pct": 8.88
-      },
-      {
-        "symbol": "MLYS",
-        "name": "Mineralys Therapeutics, Inc.",
-        "pct": 7.99
-      },
-      {
-        "symbol": "RBLX",
-        "name": "Roblox Corporation",
-        "pct": 7.79
+        "pct": 12.73
       },
       {
         "symbol": "AGLT",
         "name": "Agility Robotics, Inc.",
-        "pct": 7.73
+        "pct": 9.19
       },
       {
-        "symbol": "HAWK",
-        "name": "HawkEye 360, Inc.",
-        "pct": 6.17
+        "symbol": "XE",
+        "name": "X-Energy, Inc.",
+        "pct": 8.73
+      },
+      {
+        "symbol": "PRAX",
+        "name": "Praxis Precision Medicines, Inc.",
+        "pct": 8.58
+      },
+      {
+        "symbol": "KRMN",
+        "name": "Karman Holdings Inc.",
+        "pct": 7.83
+      },
+      {
+        "symbol": "RBLX",
+        "name": "Roblox Corporation",
+        "pct": 7.1
       },
       {
         "symbol": "RIVN",
         "name": "Rivian Automotive, Inc.",
-        "pct": 6.12
+        "pct": 6.4
+      },
+      {
+        "symbol": "MLYS",
+        "name": "Mineralys Therapeutics, Inc.",
+        "pct": 6.17
+      },
+      {
+        "symbol": "TEM",
+        "name": "Tempus AI, Inc.",
+        "pct": 6.11
       }
     ],
     "losers": [
       {
         "symbol": "VKTX",
         "name": "Viking Therapeutics, Inc.",
-        "pct": -22.18
+        "pct": -23.07
       },
       {
         "symbol": "PSQL",
         "name": "Pasqal Holding SA",
-        "pct": -14.64
+        "pct": -15.51
       },
       {
         "symbol": "ANT",
         "name": "Anthropic, PBC",
-        "pct": -9.66
+        "pct": -10.31
       },
       {
         "symbol": "COCO",
         "name": "The Vita Coco Company, Inc.",
-        "pct": -9.35
-      },
-      {
-        "symbol": "KSS",
-        "name": "Kohl's Corporation",
-        "pct": -7.65
+        "pct": -10.29
       },
       {
         "symbol": "FIVE",
         "name": "Five Below, Inc.",
-        "pct": -7.45
+        "pct": -8.13
       },
       {
         "symbol": "ALAB",
         "name": "Astera Labs, Inc.",
-        "pct": -7.43
+        "pct": -7.51
       },
       {
-        "symbol": "UCTT",
-        "name": "Ultra Clean Holdings, Inc.",
-        "pct": -7.15
+        "symbol": "NUAI",
+        "name": "New Era Energy & Digital, Inc.",
+        "pct": -7.26
+      },
+      {
+        "symbol": "KSS",
+        "name": "Kohl's Corporation",
+        "pct": -6.95
       },
       {
         "symbol": "AXTI",
         "name": "AXT Inc",
-        "pct": -6.99
+        "pct": -6.7
       },
       {
         "symbol": "BOOT",
         "name": "Boot Barn Holdings, Inc.",
-        "pct": -6.34
+        "pct": -6.43
       }
     ],
     "universe": 1695
