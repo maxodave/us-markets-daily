@@ -1439,6 +1439,44 @@ renderDayByDay();
     });
   }
 
+  /* --- l'accesso del proprietario ----------------------------------------- */
+  /* Chi possiede il sito entra senza pagare se stesso, da qualunque dispositivo,
+     con la chiave che sta solo nel Worker (segreto CHIAVE_PROPRIETARIO) e nel
+     suo gestore di password. Il campo non compare da nessuna parte: si apre
+     solo con l'indirizzo che finisce in #proprietario, e il frammento non
+     arriva mai al server. Nasconderlo non e' la protezione — quella e' la
+     lunghezza della chiave, verificata dal Worker — ma evita di mettere sotto
+     gli occhi di tutti una porta che riguarda una persona sola. */
+  function mostraProprietario() {
+    scrivi(
+      '<div class="subs-note">Owner access.</div>' +
+      '<form class="subs-form" id="formProprietario" novalidate>' +
+        '<input type="text" name="username" value="proprietario" autocomplete="username" hidden>' +
+        '<input type="password" id="chiaveProprietario" placeholder="Owner key" autocomplete="current-password" required>' +
+        '<button class="btn ghost" type="submit">Enter</button>' +
+      '</form>' +
+      '<div class="subs-riga"><button type="button" class="subs-link" id="tornaPiani">Back to the plans</button></div>' +
+      '<div class="subs-msg" id="subsMsg"></div>'
+    );
+    document.getElementById("tornaPiani").addEventListener("click", function () { mostraVetrina(); });
+    document.getElementById("formProprietario").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var chiave = document.getElementById("chiaveProprietario").value || "";
+      if (!chiave) return messaggio("Enter the key.", "ko");
+      messaggio("Checking…", "");
+      fetch(CASSA + "/proprietario", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ chiave: chiave }),
+      }).then(function (r) { return r.json().then(function (d) { d.__http = r.status; return d; }); })
+        .then(function (d) {
+          if (d.__http === 200 && d.t) { salvaToken(d.t); return verificaAccesso(); }
+          if (d.__http === 503) return messaggio("Owner access is not switched on in the Worker yet.", "ko");
+          messaggio("Wrong key.", "ko");
+        }).catch(function () { messaggio("Cannot reach the service right now.", "ko"); });
+    });
+  }
+
   /* --- lo strumento, per chi e' dentro ------------------------------------ */
   function mostraStrumento(stato) {
     scrivi(
@@ -1484,6 +1522,15 @@ renderDayByDay();
      lo togliamo dalla barra degli indirizzi, cosi' non resta in cronologia. */
   (function raccogliRitorno() {
     var h = location.hash || "";
+    if (h === "#proprietario") {
+      history.replaceState(null, "", location.pathname + location.search);
+      if (!subsFull) return;
+      closeMcFull();
+      subsFull.classList.add("open");
+      /* Gia' dentro? Allora lo strumento, non il campo della chiave. */
+      if (leggiToken()) return verificaAccesso();
+      return mostraProprietario();
+    }
     if (h.indexOf("accesso=") < 0) return;
     var p = new URLSearchParams(h.slice(1));
     var esito = p.get("accesso"), t = p.get("t");
