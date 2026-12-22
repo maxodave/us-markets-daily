@@ -318,14 +318,17 @@ __STYLE_CSS__
         <button type="button" class="rc-torna" data-torna>Back to the plans</button>
         <p class="rc-nota">Scores and signals, not investment advice.</p>
       </section>
+
+      <!-- Dentro il palco, non accanto: cosi' la rotella scorre il racconto anche
+           quando il puntatore e' fermo sopra questi pulsanti. -->
+      <button class="mq-offline-back" id="mqOfflineBack" type="button" data-torna>Back to the plans</button>
+      <nav class="rc-capitoli" id="rcCapitoli" aria-label="Tools">
+        <button type="button" data-vai="1.4" data-fino="6.2">Maxoquantic</button>
+        <button type="button" data-vai="7" data-fino="14.1">Watchlist Review</button>
+      </nav>
     </div>
     <div class="rc-corsa" aria-hidden="true"></div>
   </div>
-  <button class="mq-offline-back" id="mqOfflineBack" type="button" data-torna>Back to the plans</button>
-  <nav class="rc-capitoli" id="rcCapitoli" aria-label="Tools">
-    <button type="button" data-vai="1.4" data-fino="6.2">Maxoquantic</button>
-    <button type="button" data-vai="7" data-fino="14.1">Watchlist Review</button>
-  </nav>
 </div>
 
 <!-- SCHERMO INTERO per lo scatto di una giornata. Overlay come .mc-full e

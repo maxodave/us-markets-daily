@@ -605,7 +605,11 @@
      schermo, e un flex centrato che sborda taglia la PARTE ALTA, quella che non
      si raggiunge scrollando. Per questo il contenuto sta in un figlio con
      margin:auto: centrato quando ci sta, scorrevole quando non ci sta. */
-  .subs-full { overflow-y: auto; justify-content: flex-start; }
+  .subs-full { overflow-y: auto; justify-content: flex-start; overscroll-behavior: contain; }
+  /* Finche' l'area abbonati e' aperta il sito dietro sta fermo. Senza, arrivati in
+     fondo ai piani il gesto passava alla pagina nascosta e ci restava agganciato:
+     quella davanti sembrava bloccata (segnalato da Maxime il 22/12/2026). */
+  html:has(.subs-full.open) { overflow: hidden; }
   .subs-scroll { margin: auto; width: 100%; max-width: 1180px; display: flex;
     flex-direction: column; align-items: center; }
   .subs-body { width: 100%; margin-top: 18px; }

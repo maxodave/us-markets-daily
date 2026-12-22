@@ -173,6 +173,7 @@
 
   /* "Riduci movimento": niente palco fisso, le scene stanno una sotto l'altra. */
   .rc-fermo .rc-palco { position: static; height: auto; overflow: visible; }
+  .rc-fermo .mq-offline-back { position: fixed; }
   .rc-fermo .rc-corsa, .rc-fermo .rc-invito { display: none; }
   .rc-fermo .rc-scena { position: relative; min-height: 100%; min-height: 100svh; visibility: visible; background: rgba(0,0,0,.72); }
   .rc-fermo .rc-scena.rc-casa { background: none; }
