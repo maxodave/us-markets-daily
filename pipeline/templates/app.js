@@ -1252,6 +1252,10 @@ renderDayByDay();
      stesso, quindi la vista sotto (LIVE o edizione) resta dov'era. --- */
   var subsFull = document.getElementById("subsFull");
   var subsBody = document.getElementById("subsBody");
+  /* La vetrina com'e' scritta in page.html, messa da parte prima che qualcuno la
+     sostituisca: titolo, strumenti e piani si modificano la' e in nessun altro posto. */
+  var VETRINA = subsBody ? subsBody.innerHTML : "";
+  var TITOLO_VETRINA = (document.getElementById("subsFullTitle") || {}).textContent || "";
 
   /* L'indirizzo del Worker non e' un segreto, e va bene che si veda: cio' che
      protegge l'area non e' l'indirizzo, e' la firma del token. */
@@ -1425,16 +1429,9 @@ renderDayByDay();
   }
 
   function mostraVetrina(avviso) {
-    titoloArea("Maxoquantic");
-    scrivi(
-      '<div class="subs-note">Daily fundamental scores for the 150 most traded U.S. stocks, ' +
-        'rebuilt after every close. Choose how long you want in.</div>' +
-      '<div class="piani" id="piani">' + htmlPiani(pianiCorrenti) + '</div>' +
-      '<div class="subs-riga">' +
-        '<button type="button" class="subs-link" id="giaAbbonato">Already a subscriber? Sign in</button>' +
-      '</div>' +
-      '<div class="subs-msg" id="subsMsg"></div>'
-    );
+    titoloArea(TITOLO_VETRINA);
+    scrivi(VETRINA);
+    aggiornaPianiSeCambiati(pianiCorrenti);
     collegaVetrina();
     if (avviso) messaggio(avviso, "");
     caricaPiani();

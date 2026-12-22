@@ -610,6 +610,21 @@
     flex-direction: column; align-items: center; }
   .subs-body { width: 100%; margin-top: 18px; }
 
+  /* Su iPhone titolo e frase vanno a capo a meta', senza una parola sola in fondo. */
+  .subs-full h2, .subs-full .subs-note { text-wrap: balance; }
+
+  /* Cosa comprende l'abbonamento: due colonne senza riquadro, perche' i riquadri
+     qui sotto (i piani) si cliccano e queste no. */
+  .offerta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 28px;
+    margin: 26px auto 0; max-width: 780px; text-align: left; }
+  @media (max-width: 720px) { .offerta { grid-template-columns: minmax(0, 1fr); gap: 22px; } }
+  .offerta section { border-top: 1px solid var(--cat-scienza); padding-top: 14px; }
+  .offerta h3 { font-family: var(--mono); font-size: 1.05rem; font-weight: 700; margin: 0; color: var(--text); }
+  .offerta p { margin: 4px 0 0; font-size: .92rem; line-height: 1.45; color: var(--text); }
+  .offerta ul { margin: 10px 0 0; padding: 0 0 0 1.1em; font-size: .88rem; line-height: 1.45; color: var(--muted); }
+  .offerta li { margin-top: 5px; }
+  .offerta li::marker { color: var(--cat-scienza); }
+
   /* I tre piani. Gli importi di listino stanno gia' nel markup, cosi' la
      vetrina si apre senza aspettare /piani. Il Worker resta la fonte viva:
      se Stripe cambia un prezzo, app.js aggiorna solo il testo, senza

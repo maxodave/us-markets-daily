@@ -123,7 +123,7 @@ __STYLE_CSS__
 <div class="subs-full" id="subsFull" role="dialog" aria-modal="true" aria-labelledby="subsFullTitle">
   <div class="subs-scroll">
     <div class="subs-badge"><span class="dot"></span>Only for subscribers</div>
-    <h2 id="subsFullTitle">MAXOQUANTIC</h2>
+    <h2 id="subsFullTitle">ONE PLAN, TWO TOOLS</h2>
 
     <!-- QUI DENTRO NON C'E' UN SOLO NUMERO DEL PRODOTTO, ED E' LA REGOLA PIU'
          IMPORTANTE DI QUESTA PAGINA. index.html e' statico su GitHub Pages: viene
@@ -138,7 +138,33 @@ __STYLE_CSS__
          localStorage vede "Checking your access" al posto della vetrina,
          perche' per lui la schermata giusta e' lo strumento, non i piani. -->
     <div class="subs-body" id="subsBody">
-      <div class="subs-note">Daily fundamental scores for the 150 most traded U.S. stocks, rebuilt after every close. Choose how long you want in.</div>
+      <!-- Cosa si compra. Si scrive QUI e basta: app.js rilegge questo pezzo quando
+           la vetrina va ridisegnata. Solo cio' che un abbonato trova davvero:
+           Maxonda, Maxocoerenza e Maxoleva si aggiungono il giorno in cui la
+           cassa consegna anche i loro dati. -->
+      <div class="subs-note">Every plan includes both. Choose how long you want in.</div>
+      <div class="offerta">
+        <section>
+          <h3>Maxoquantic</h3>
+          <p>Scores for the 150 most traded U.S. stocks.</p>
+          <ul>
+            <li>A new score for every stock after each trading day</li>
+            <li>What each score is made of, metric by metric</li>
+            <li>Six rankings, from top gainers to unusual volume</li>
+            <li>Filters, and score weights you can change</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Watchlist Review</h3>
+          <p>Your own stocks, before and after the bell.</p>
+          <ul>
+            <li>Your list by category, saved only in your browser</li>
+            <li>Losing streaks, pre-market and after-hours</li>
+            <li>Which of your categories are up or down</li>
+            <li>More stocks from the same industries</li>
+          </ul>
+        </section>
+      </div>
       <div class="piani" id="piani">
         <button type="button" class="piano" data-piano="settimana">
           <div class="p-nome">Weekly</div>
