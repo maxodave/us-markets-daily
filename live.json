@@ -1,24 +1,24 @@
 {
-  "updated": "2026-12-22T18:41:12Z",
+  "updated": "2026-12-22T18:51:14Z",
   "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": -0.53,
-      "last": 7309.69
+      "pct": -0.46,
+      "last": 7314.96
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": -1.54,
-      "last": 27464.79
+      "pct": -1.48,
+      "last": 27481.42
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": -0.08,
-      "last": 49759.74
+      "pct": -0.01,
+      "last": 49797.5
     },
     {
       "key": "ftsemib",
@@ -32,64 +32,64 @@
       {
         "symbol": "MP",
         "name": "MP Materials Corp.",
-        "pct": 14.35
+        "pct": 15.74
       },
       {
         "symbol": "USAR",
         "name": "USA Rare Earth, Inc.",
-        "pct": 6.63
+        "pct": 9.04
       },
       {
         "symbol": "ASST",
         "name": "Strive, Inc.",
-        "pct": 5.96
+        "pct": 6.49
       },
       {
         "symbol": "KBR",
         "name": "KBR, Inc.",
-        "pct": 5.56
-      },
-      {
-        "symbol": "DHT",
-        "name": "DHT Holdings, Inc.",
-        "pct": 4.5
-      },
-      {
-        "symbol": "AMRZ",
-        "name": "Amrize Ltd",
-        "pct": 4.22
+        "pct": 5.84
       },
       {
         "symbol": "UUUU",
         "name": "Energy Fuels Inc",
-        "pct": 4.21
+        "pct": 5.15
       },
       {
-        "symbol": "FRO",
-        "name": "Frontline Plc",
-        "pct": 4.05
+        "symbol": "VSNT",
+        "name": "Versant Media Group, Inc.",
+        "pct": 4.53
+      },
+      {
+        "symbol": "AMRZ",
+        "name": "Amrize Ltd",
+        "pct": 4.37
+      },
+      {
+        "symbol": "DHT",
+        "name": "DHT Holdings, Inc.",
+        "pct": 4.37
       },
       {
         "symbol": "EXE",
         "name": "Expand Energy Corporation",
-        "pct": 4.04
+        "pct": 4.26
       },
       {
-        "symbol": "GILD",
-        "name": "Gilead Sciences, Inc.",
-        "pct": 3.99
+        "symbol": "RRC",
+        "name": "Range Resources Corporation",
+        "pct": 4.12
       }
     ],
     "losers": [
       {
         "symbol": "AXTI",
         "name": "AXT Inc",
-        "pct": -14.52
+        "pct": -14.42
       },
       {
         "symbol": "COHR",
         "name": "Coherent Corp.",
-        "pct": -13.45
+        "pct": -13.23
       },
       {
         "symbol": "CDNS",
@@ -99,37 +99,37 @@
       {
         "symbol": "CSBR",
         "name": "Champions Oncology, Inc.",
-        "pct": -12.2
-      },
-      {
-        "symbol": "GLXY",
-        "name": "Galaxy Digital Inc.",
-        "pct": -10.23
-      },
-      {
-        "symbol": "CIFR",
-        "name": "Cipher Digital Inc.",
-        "pct": -10.2
+        "pct": -12.18
       },
       {
         "symbol": "SNPS",
         "name": "Synopsys, Inc.",
-        "pct": -10.18
-      },
-      {
-        "symbol": "IREN",
-        "name": "IREN Limited",
-        "pct": -9.96
+        "pct": -10.2
       },
       {
         "symbol": "AEHR",
         "name": "Aehr Test Systems",
-        "pct": -9.85
+        "pct": -9.46
       },
       {
         "symbol": "CBRS",
         "name": "Cerebras Systems Inc.",
-        "pct": -9.84
+        "pct": -9.28
+      },
+      {
+        "symbol": "IREN",
+        "name": "IREN Limited",
+        "pct": -9.15
+      },
+      {
+        "symbol": "RGTI",
+        "name": "Rigetti Computing, Inc.",
+        "pct": -9.07
+      },
+      {
+        "symbol": "IONQ",
+        "name": "IonQ, Inc.",
+        "pct": -8.92
       }
     ],
     "universe": 1294
