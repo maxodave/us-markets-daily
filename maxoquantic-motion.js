@@ -197,7 +197,7 @@
     document.documentElement.setAttribute("data-tone", TONE[nome] || "white");
   }
   function syncLabels() {
-    var map = { chiusura: "nav-chiusura", premarket: "nav-premarket", maxocoerenza: "nav-coerenza" };
+    var map = { chiusura: "nav-chiusura", premarket: "nav-premarket", maxocoerenza: "nav-coerenza", maxoleva: "nav-leva" };
     document.querySelectorAll("[data-home]").forEach(function (b) {
       var n = document.getElementById(map[b.getAttribute("data-home")]);
       if (n && n.textContent.trim()) b.textContent = n.textContent.trim();
@@ -387,6 +387,13 @@
     pointer.x = (ev.clientX / window.innerWidth) * 2 - 1;
     pointer.y = (ev.clientY / window.innerHeight) * 2 - 1;
   }, { passive: true });
+
+  // La pagina autonoma ha gia' i dati quando questo file parte: la richiesta
+  // di rete, sul pannello, arriva dopo. Senza questa riga gli anelli restano
+  // sui nomi delle sezioni invece dei ticker.
+  if (window.__DATI__ && window.__DATI__.chiusura && window.__DATI__.chiusura.rows) {
+    window.MaxoHome.words(window.__DATI__.chiusura.rows);
+  }
 
   cover(true);
   syncLabels();

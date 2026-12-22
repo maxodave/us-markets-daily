@@ -2,8 +2,17 @@
 <html lang="it" data-tone="black">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Maxoquantic</title>
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Maxoquantic">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="description" content="Maxoquantic: Maxomisura, Maxonda e Maxocoerenza.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -43,7 +52,7 @@ body{ margin:0; padding-bottom:24px;
 
 /* barra in alto, a filo di pagina, come nella sorgente */
 .site-nav{ position:sticky; top:0; z-index:40; display:flex; align-items:center;
-  justify-content:space-between; gap:20px; padding:14px clamp(16px,4vw,48px);
+  justify-content:space-between; gap:20px; padding:max(14px, env(safe-area-inset-top)) clamp(16px,4vw,48px) 14px;
   margin:0 0 8px; width:100%;
   background:var(--background, #000); color:var(--foreground, #fff);
   border-bottom:1px solid var(--border, #333); }
@@ -330,6 +339,7 @@ details.sk-fold>summary{cursor:pointer; color:var(--ink2); font-size:13px; paddi
     <button type="button" data-home="chiusura">Maxomisura</button>
     <button type="button" data-home="premarket">Maxonda</button>
     <button type="button" data-home="maxocoerenza">Maxocoerenza</button>
+    <button type="button" data-home="maxoleva">Maxoleva</button>
   </nav>
 </section>
 
@@ -855,11 +865,9 @@ details.sk-fold>summary{cursor:pointer; color:var(--ink2); font-size:13px; paddi
         "dal file, e da lì i comandi non possono funzionare: è la stessa pagina, ma a un indirizzo " +
         "diverso, e il browser non lascia parlare le due origini. La versione collegata è qui:",
       apri_collegata: "Apri la pagina con i comandi attivi",
-      nopanel_pubblica: "<b>Questa pagina si aggiorna da sola.</b> I prezzi vengono riscaricati da " +
-        "un’automazione che gira su GitHub — dopo la chiusura di New York e prima dell’apertura — " +
-        "e la pagina viene ricostruita con i dati dentro: non c’è nessun programma da tenere acceso " +
-        "e funziona anche senza rete una volta caricata. La data e l’ora dei prezzi sono dichiarate " +
-        "qui sopra: sono quelle che contano, non il momento in cui apri la pagina.",
+      nopanel_pubblica: "<b>Questa copia porta i dati dentro la pagina.</b> I comandi restano spenti: " +
+        "non c’è un pannello dietro. La data e l’ora dei prezzi sono dichiarate qui sopra: sono quelle " +
+        "che contano, non il momento in cui apri la pagina.",
       nopanel: "I comandi sono spenti perché questa pagina non è servita dal pannello: un file HTML " +
         "aperto con doppio clic non può eseguire programmi sul computer, e per fortuna. Per accenderli " +
         "fai doppio clic su <b>pannello.command</b>: si riapre la stessa pagina, con i pulsanti attivi.",
@@ -941,11 +949,9 @@ details.sk-fold>summary{cursor:pointer; color:var(--ink2); font-size:13px; paddi
         "the file, and the commands cannot work from there: it is the same page at a different " +
         "address, and the browser will not let the two origins talk. The connected version is here:",
       apri_collegata: "Open the page with the commands live",
-      nopanel_pubblica: "<b>This page updates itself.</b> Prices are re-downloaded by an automation " +
-        "running on GitHub — after the New York close and before the open — and the page is rebuilt " +
-        "with the data inside it: nothing has to stay running, and it works offline once loaded. The " +
-        "date and time of the prices are stated above: those are the ones that matter, not the moment " +
-        "you open the page.",
+      nopanel_pubblica: "<b>This copy carries the data inside the page.</b> The commands stay off: " +
+        "there is no panel behind it. The date and time of the prices are stated above: those are the " +
+        "ones that matter, not the moment you open the page.",
       nopanel: "The commands are off because this page is not served by the panel: an HTML file opened " +
         "with a double click cannot run programs on your computer, and that is a good thing. To turn " +
         "them on, double-click <b>pannello.command</b>: the same page reopens with the buttons live.",
@@ -2280,6 +2286,12 @@ details.sk-fold>summary{cursor:pointer; color:var(--ink2); font-size:13px; paddi
     }).join("");
   }
 
+  // X non mostra piu' le letture (dicembre 2026): quando mancano si dicono le
+  // reazioni, non «0 letture».
+  function seguito(m) {
+    return m.viste ? num(m.viste) + " letture" : num(m.interazioni || 0) + " reazioni";
+  }
+
   function disegnaTemi(temi) {
     var max = temi.length ? temi[0].punteggio : 100;
     el("mq-temi-n").textContent = temi.length + (temi.length === 1 ? " tema" : " temi");
@@ -2294,7 +2306,7 @@ details.sk-fold>summary{cursor:pointer; color:var(--ink2); font-size:13px; paddi
         '<span class="sk-note">' + t.quota + "% del feed</span></div>" +
         '<div class="mq-barra" style="width:' + Math.max(4, 100 * t.punteggio / max) + '%"></div>' +
         '<div class="sk-note"><b>' + t.voci + " voci</b> su " + t.post + " post" + eco +
-        " · " + num(t.viste) + " letture · " + esc(t.dalle) + "–" + esc(t.alle) + soloUna + "</div>" +
+        " · " + seguito(t) + " · " + esc(t.dalle) + "–" + esc(t.alle) + soloUna + "</div>" +
         '<div class="mq-voci">' + t.autori.slice(0, 9).map(function (a) { return "@" + esc(a); }).join(", ") +
         (t.autori.length > 9 ? " …" : "") + "</div></div>";
     }).join("");
@@ -2307,7 +2319,7 @@ details.sk-fold>summary{cursor:pointer; color:var(--ink2); font-size:13px; paddi
         '<div class="mq-riga1"><span class="mq-punti">' + f.punteggio.toFixed(1) + "</span>" +
         "<span>" + esc(f.titolo) + "</span></div>" +
         '<div class="sk-note"><b>' + f.voci + " voci</b> su " + f.post + " post · " +
-        num(f.viste) + " letture · " + f.ore + "h</div>" +
+        seguito(f) + " · " + f.ore + "h</div>" +
         '<div class="mq-voci">' + f.autori.map(function (a) { return "@" + esc(a); }).join(", ") +
         " · tiene insieme: " + esc((f.termini || []).join(", ")) + "</div></div>";
     }).join("") : '<p class="sk-note">Nessun fatto raccontato da più di una testata.</p>';
@@ -3211,14 +3223,23 @@ details.sk-fold>summary{cursor:pointer; color:var(--ink2); font-size:13px; paddi
     el("ml-p-costi").addEventListener("change", function () { P.costi = el("ml-p-costi").checked; salvaRegole(); disegnaRisultati(); });
   }
 
-  // Sul sito pubblico (https) Maxoleva non ha un motore dietro: la scheda non
-  // si mostra nemmeno. Vive solo nel pannello locale.
-  if (location.protocol === "https:" || window.__DATI__) {
-    var nb = document.getElementById("nav-leva");
-    if (nb) nb.hidden = true;
+  // Fuori dal pannello (il sito in https, la pagina autonoma) Maxoleva non ha un
+  // motore dietro ne' dati suoi. Fino al 22/12/2026 la scheda si nascondeva; ora
+  // si apre come Maxonda e Maxocoerenza e dice come stanno le cose. Liste e
+  // comandi restano nascosti: senza /api non farebbero niente. Quando la cassa
+  // consegnera' anche questi risultati, e' qui che si tolgono la frase e il blocco.
+  var SENZA_MOTORE = location.protocol === "https:" || !!window.__DATI__;
+  function soloAvviso() {
+    el("ml-root").querySelectorAll(".sk-card, .sk-grid").forEach(function (x) { x.hidden = true; });
+    el("ml-meta").textContent = document.documentElement.lang === "en"
+      ? "Maxoleva's results are not online yet: they are not among the data delivered to subscribers. " +
+        "It is a simulation, not investment advice."
+      : "I risultati di Maxoleva non sono ancora online: non sono fra i dati consegnati agli abbonati. " +
+        "È una simulazione, non un consiglio di investimento.";
   }
 
   window.mlCarica = function () {
+    if (SENZA_MOTORE) return soloAvviso();
     if (!avviato) { avviato = true; ST = leggi(); leggiRegole(); collega(); }
     aggiorna();
   };
