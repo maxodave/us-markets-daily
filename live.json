@@ -1,30 +1,30 @@
 {
-  "updated": "2026-12-22T20:11:11Z",
+  "updated": "2026-12-22T20:21:06Z",
   "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
       "pct": -0.63,
-      "last": 7302.11
+      "last": 7302.39
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": -1.67,
-      "last": 27430.78
+      "pct": -1.72,
+      "last": 27414.44
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": -0.18,
-      "last": 49711.75
+      "pct": -0.13,
+      "last": 49735.19
     },
     {
       "key": "ftsemib",
       "label": "FTSE MIB",
-      "pct": -0.06,
-      "last": 50336.0
+      "pct": 0.53,
+      "last": 50635.37
     }
   ],
   "movers": {
@@ -32,51 +32,51 @@
       {
         "symbol": "MP",
         "name": "MP Materials Corp.",
-        "pct": 14.0
+        "pct": 13.82
       },
       {
         "symbol": "ASST",
         "name": "Strive, Inc.",
-        "pct": 8.78
+        "pct": 9.31
       },
       {
         "symbol": "USAR",
         "name": "USA Rare Earth, Inc.",
-        "pct": 7.21
+        "pct": 7.49
       },
       {
         "symbol": "KBR",
         "name": "KBR, Inc.",
-        "pct": 5.63
-      },
-      {
-        "symbol": "RRC",
-        "name": "Range Resources Corporation",
-        "pct": 4.68
+        "pct": 6.04
       },
       {
         "symbol": "EXE",
         "name": "Expand Energy Corporation",
-        "pct": 4.61
+        "pct": 4.96
+      },
+      {
+        "symbol": "RRC",
+        "name": "Range Resources Corporation",
+        "pct": 4.77
       },
       {
         "symbol": "EQT",
         "name": "EQT Corporation",
-        "pct": 4.41
-      },
-      {
-        "symbol": "AMRZ",
-        "name": "Amrize Ltd",
-        "pct": 4.33
+        "pct": 4.61
       },
       {
         "symbol": "VSNT",
         "name": "Versant Media Group, Inc.",
-        "pct": 4.02
+        "pct": 4.44
       },
       {
-        "symbol": "DHT",
-        "name": "DHT Holdings, Inc.",
+        "symbol": "AMRZ",
+        "name": "Amrize Ltd",
+        "pct": 4.38
+      },
+      {
+        "symbol": "TARS",
+        "name": "Tarsus Pharmaceuticals, Inc.",
         "pct": 3.93
       }
     ],
@@ -84,52 +84,52 @@
       {
         "symbol": "AXTI",
         "name": "AXT Inc",
-        "pct": -15.1
+        "pct": -15.53
       },
       {
         "symbol": "CSBR",
         "name": "Champions Oncology, Inc.",
-        "pct": -13.28
+        "pct": -13.97
       },
       {
         "symbol": "COHR",
         "name": "Coherent Corp.",
-        "pct": -13.28
+        "pct": -13.64
       },
       {
         "symbol": "CDNS",
         "name": "Cadence Design Systems, Inc.",
-        "pct": -13.0
+        "pct": -12.98
       },
       {
         "symbol": "AEHR",
         "name": "Aehr Test Systems",
-        "pct": -10.31
+        "pct": -10.76
       },
       {
         "symbol": "SNPS",
         "name": "Synopsys, Inc.",
-        "pct": -10.2
+        "pct": -10.51
       },
       {
         "symbol": "CBRS",
         "name": "Cerebras Systems Inc.",
-        "pct": -9.82
-      },
-      {
-        "symbol": "IREN",
-        "name": "IREN Limited",
-        "pct": -9.63
+        "pct": -10.2
       },
       {
         "symbol": "QBTS",
         "name": "D-Wave Quantum Inc.",
-        "pct": -9.53
+        "pct": -10.15
+      },
+      {
+        "symbol": "RGTI",
+        "name": "Rigetti Computing, Inc.",
+        "pct": -10.12
       },
       {
         "symbol": "IONQ",
         "name": "IonQ, Inc.",
-        "pct": -9.52
+        "pct": -9.99
       }
     ],
     "universe": 1294
