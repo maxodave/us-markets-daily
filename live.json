@@ -1,30 +1,30 @@
 {
-  "updated": "2026-12-22T15:31:32Z",
+  "updated": "2026-12-22T15:41:18Z",
   "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": -0.43,
-      "last": 7316.76
+      "pct": -0.54,
+      "last": 7309.17
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": -1.4,
-      "last": 27503.68
+      "pct": -1.58,
+      "last": 27454.06
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": 0.04,
-      "last": 49822.21
+      "pct": 0.0,
+      "last": 49802.87
     },
     {
       "key": "ftsemib",
       "label": "FTSE MIB",
-      "pct": 0.88,
-      "last": 50809.23
+      "pct": 0.98,
+      "last": 50860.81
     }
   ],
   "movers": {
@@ -32,104 +32,104 @@
       {
         "symbol": "MP",
         "name": "MP Materials Corp.",
-        "pct": 13.54
+        "pct": 13.33
       },
       {
         "symbol": "USAR",
         "name": "USA Rare Earth, Inc.",
-        "pct": 12.31
+        "pct": 9.13
       },
       {
         "symbol": "UUUU",
         "name": "Energy Fuels Inc",
-        "pct": 9.28
+        "pct": 7.82
       },
       {
         "symbol": "KBR",
         "name": "KBR, Inc.",
-        "pct": 5.8
-      },
-      {
-        "symbol": "RRC",
-        "name": "Range Resources Corporation",
-        "pct": 4.55
-      },
-      {
-        "symbol": "AMRZ",
-        "name": "Amrize Ltd",
-        "pct": 4.5
-      },
-      {
-        "symbol": "EQT",
-        "name": "EQT Corporation",
-        "pct": 4.44
+        "pct": 5.56
       },
       {
         "symbol": "ASST",
         "name": "Strive, Inc.",
-        "pct": 4.41
+        "pct": 4.68
+      },
+      {
+        "symbol": "RRC",
+        "name": "Range Resources Corporation",
+        "pct": 4.46
+      },
+      {
+        "symbol": "EQT",
+        "name": "EQT Corporation",
+        "pct": 4.34
       },
       {
         "symbol": "EXE",
         "name": "Expand Energy Corporation",
-        "pct": 4.35
+        "pct": 4.3
       },
       {
-        "symbol": "SM",
-        "name": "SM Energy Company",
-        "pct": 4.28
+        "symbol": "AMRZ",
+        "name": "Amrize Ltd",
+        "pct": 4.29
+      },
+      {
+        "symbol": "VG",
+        "name": "Venture Global, Inc.",
+        "pct": 4.11
       }
     ],
     "losers": [
       {
         "symbol": "CSBR",
         "name": "Champions Oncology, Inc.",
-        "pct": -17.19
+        "pct": -16.26
       },
       {
         "symbol": "AXTI",
         "name": "AXT Inc",
-        "pct": -14.93
+        "pct": -14.3
       },
       {
         "symbol": "COHR",
         "name": "Coherent Corp.",
-        "pct": -13.7
+        "pct": -13.6
       },
       {
         "symbol": "MXL",
         "name": "MaxLinear, Inc",
-        "pct": -11.0
+        "pct": -11.22
       },
       {
         "symbol": "AEHR",
         "name": "Aehr Test Systems",
-        "pct": -9.86
-      },
-      {
-        "symbol": "LITE",
-        "name": "Lumentum Holdings Inc.",
-        "pct": -8.97
-      },
-      {
-        "symbol": "AAOI",
-        "name": "Applied Optoelectronics, Inc.",
-        "pct": -8.95
-      },
-      {
-        "symbol": "MPWR",
-        "name": "Monolithic Power Systems, Inc.",
-        "pct": -8.78
-      },
-      {
-        "symbol": "CBRS",
-        "name": "Cerebras Systems Inc.",
-        "pct": -8.6
+        "pct": -10.38
       },
       {
         "symbol": "CDNS",
         "name": "Cadence Design Systems, Inc.",
-        "pct": -8.59
+        "pct": -9.62
+      },
+      {
+        "symbol": "CBRS",
+        "name": "Cerebras Systems Inc.",
+        "pct": -9.57
+      },
+      {
+        "symbol": "LITE",
+        "name": "Lumentum Holdings Inc.",
+        "pct": -9.49
+      },
+      {
+        "symbol": "AAOI",
+        "name": "Applied Optoelectronics, Inc.",
+        "pct": -9.29
+      },
+      {
+        "symbol": "MRVL",
+        "name": "Marvell Technology, Inc.",
+        "pct": -9.18
       }
     ],
     "universe": 1294
