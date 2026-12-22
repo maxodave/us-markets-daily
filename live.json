@@ -1,24 +1,24 @@
 {
-  "updated": "2026-12-22T17:51:12Z",
+  "updated": "2026-12-22T18:01:46Z",
   "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": -0.78,
-      "last": 7291.27
+      "pct": -0.77,
+      "last": 7291.82
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": -1.9,
-      "last": 27366.58
+      "pct": -1.89,
+      "last": 27369.36
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": -0.29,
-      "last": 49656.47
+      "pct": -0.31,
+      "last": 49645.73
     },
     {
       "key": "ftsemib",
@@ -32,17 +32,17 @@
       {
         "symbol": "MP",
         "name": "MP Materials Corp.",
-        "pct": 12.39
-      },
-      {
-        "symbol": "USAR",
-        "name": "USA Rare Earth, Inc.",
-        "pct": 6.15
+        "pct": 12.45
       },
       {
         "symbol": "KBR",
         "name": "KBR, Inc.",
-        "pct": 5.2
+        "pct": 5.39
+      },
+      {
+        "symbol": "USAR",
+        "name": "USA Rare Earth, Inc.",
+        "pct": 5.35
       },
       {
         "symbol": "DHT",
@@ -50,86 +50,86 @@
         "pct": 4.57
       },
       {
+        "symbol": "AMRZ",
+        "name": "Amrize Ltd",
+        "pct": 4.24
+      },
+      {
         "symbol": "EXE",
         "name": "Expand Energy Corporation",
         "pct": 4.23
       },
       {
-        "symbol": "AMRZ",
-        "name": "Amrize Ltd",
-        "pct": 4.19
-      },
-      {
-        "symbol": "ASST",
-        "name": "Strive, Inc.",
-        "pct": 4.04
-      },
-      {
         "symbol": "GILD",
         "name": "Gilead Sciences, Inc.",
-        "pct": 3.96
-      },
-      {
-        "symbol": "RRC",
-        "name": "Range Resources Corporation",
-        "pct": 3.76
+        "pct": 4.06
       },
       {
         "symbol": "FRO",
         "name": "Frontline Plc",
-        "pct": 3.74
+        "pct": 3.84
+      },
+      {
+        "symbol": "GDDY",
+        "name": "GoDaddy Inc.",
+        "pct": 3.76
+      },
+      {
+        "symbol": "ASST",
+        "name": "Strive, Inc.",
+        "pct": 3.62
       }
     ],
     "losers": [
       {
         "symbol": "AXTI",
         "name": "AXT Inc",
-        "pct": -15.52
-      },
-      {
-        "symbol": "COHR",
-        "name": "Coherent Corp.",
-        "pct": -14.33
+        "pct": -15.54
       },
       {
         "symbol": "CSBR",
         "name": "Champions Oncology, Inc.",
-        "pct": -14.12
+        "pct": -15.11
+      },
+      {
+        "symbol": "COHR",
+        "name": "Coherent Corp.",
+        "pct": -14.54
       },
       {
         "symbol": "CDNS",
         "name": "Cadence Design Systems, Inc.",
-        "pct": -12.49
+        "pct": -12.45
       },
       {
         "symbol": "GLXY",
         "name": "Galaxy Digital Inc.",
-        "pct": -11.1
-      },
-      {
-        "symbol": "SNPS",
-        "name": "Synopsys, Inc.",
-        "pct": -10.52
-      },
-      {
-        "symbol": "CIFR",
-        "name": "Cipher Digital Inc.",
-        "pct": -10.45
+        "pct": -11.34
       },
       {
         "symbol": "CBRS",
         "name": "Cerebras Systems Inc.",
-        "pct": -10.45
+        "pct": -10.55
       },
       {
-        "symbol": "IREN",
-        "name": "IREN Limited",
-        "pct": -10.19
+        "symbol": "CIFR",
+        "name": "Cipher Digital Inc.",
+        "pct": -10.41
+      },
+      {
+        "symbol": "SNPS",
+        "name": "Synopsys, Inc.",
+        "pct": -10.23
       },
       {
         "symbol": "AAOI",
         "name": "Applied Optoelectronics, Inc.",
-        "pct": -10.15
+        "pct": -10.22
+      },
+      {
+        "symbol": "IREN",
+        "name": "IREN Limited",
+        "pct": -10.17
       }
     ],
     "universe": 1294
