@@ -15,7 +15,7 @@
 <link rel="icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Martian+Mono:wdth,wght@75..112.5,400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap" rel="stylesheet">
 <style>
 /* ==========================================================================
    SCREENER — la pagina che usa tutto il motore.
@@ -326,6 +326,15 @@ table.sk-pesi input[type=number]{width:68px; padding:3px 6px}
 details.sk-fold>summary{cursor:pointer; color:var(--ink2); font-size:13px; padding:4px 0}
 </style>
 <link rel="stylesheet" href="maxoquantic-motion.css">
+<script>
+/* Respiro: il nome si allarga se il valore sale, si stringe se scende. «pieno» e'
+   il valore che porta all'estremo. Torna un pezzo di style="". */
+window.respiro = function (v, pieno) {
+  v = Number(v) || 0;
+  var q = Math.sqrt(Math.min(1, Math.abs(v) / pieno));
+  return "font-stretch:" + Math.round(93 + (v < 0 ? -31 : 32) * q) + "%";
+};
+</script>
 </head>
 <body>
 
@@ -360,16 +369,17 @@ details.sk-fold>summary{cursor:pointer; color:var(--ink2); font-size:13px; paddi
 <!-- ===================== INIZIO PEZZO DA INCOLLARE ===================== -->
 <section class="sk-root" id="sk-root" aria-labelledby="sk-title">
 
-  <div class="sk-top">
+  <div class="sk-top rs-capo">
+    <h1 id="sk-title" data-i18n="titolo">Maxomisura</h1>
     <div class="t">
-      <h1 id="sk-title" data-i18n="titolo">I titoli più attivi — per denaro scambiato, con punteggio</h1>
+      <p class="rs-frase" id="sk-frase" data-i18n="frase">I titoli più attivi per denaro scambiato, con punteggio.</p>
       <p class="sk-sub" id="sk-seduta" data-i18n="caricamento">Caricamento…</p>
       <p class="sk-note" id="sk-meta" style="margin-top:3px"></p>
       <div class="sk-badges" id="sk-badges"></div>
-    </div>
-    <div style="display:flex; gap:7px; align-items:center">
-      <button class="sk-btn sm" id="sk-csv" type="button" data-i18n="csv">Scarica CSV</button>
-      <button class="sk-btn sm" id="sk-theme" type="button" data-i18n="tema">Tema</button>
+      <div class="rs-azioni">
+        <button class="sk-btn sm" id="sk-csv" type="button" data-i18n="csv">Scarica CSV</button>
+        <button class="sk-btn sm" id="sk-theme" type="button" data-i18n="tema">Tema</button>
+      </div>
     </div>
   </div>
 
@@ -528,10 +538,10 @@ details.sk-fold>summary{cursor:pointer; color:var(--ink2); font-size:13px; paddi
 </style>
 
 <section class="sk-root" id="mq-root" aria-labelledby="mq-title" hidden>
-  <div class="sk-top mq-hero">
+  <div class="sk-top rs-capo">
+    <h1 id="mq-title">Maxocoerenza</h1>
     <div class="t">
-      <h1 id="mq-title">Maxocoerenza</h1>
-      <p class="sk-sub mq-lead" id="mq-lead">
+      <p class="rs-frase" id="mq-lead">
         In fisica la coerenza è quando più onde indipendenti vanno in fase e il segnale si
         rinforza; quando perdono la fase resta rumore. Qui è lo stesso: più voci indipendenti
         fanno una notizia sostenuta, una voce ripetuta cinque volte fa eco.
@@ -628,10 +638,10 @@ details.sk-fold>summary{cursor:pointer; color:var(--ink2); font-size:13px; paddi
 </style>
 
 <section class="sk-root" id="ml-root" aria-labelledby="ml-title" hidden>
-  <div class="sk-top">
+  <div class="sk-top rs-capo">
+    <h1 id="ml-title">Maxoleva</h1>
     <div class="t">
-      <h1 id="ml-title">Maxoleva</h1>
-      <p class="sk-sub mq-lead">
+      <p class="rs-frase">
         La leva è il braccio di Archimede: uno spostamento piccolo da una parte diventa grande
         dall'altra. Qui il braccio è 5. Ogni sera, alla chiusura della sua borsa, ogni titolo viene
         comprato o venduto per 100&nbsp;€ a leva 5 e chiuso la sera dopo, dal 1° gennaio 2026 a
@@ -800,8 +810,8 @@ details.sk-fold>summary{cursor:pointer; color:var(--ink2); font-size:13px; paddi
 
   var T = {
     it: {
-      titolo: "Maxomisura — i titoli più attivi per denaro scambiato, con punteggio",
-      titolo_pre: "Maxonda — prima che New York apra, i prezzi non sono ancora definitivi",
+      titolo: "Maxomisura", frase: "I titoli più attivi per denaro scambiato, con punteggio.",
+      titolo_pre: "Maxonda", frase_pre: "Prima che New York apra. I prezzi non sono ancora definitivi.",
       caricamento: "Caricamento…", csv: "Scarica CSV", tema: "Tema",
       comandi: "Comandi", pannello_no: "pannello non collegato",
       pannello_si: "pannello collegato", ferma: "Ferma",
@@ -884,8 +894,8 @@ details.sk-fold>summary{cursor:pointer; color:var(--ink2); font-size:13px; paddi
       no_pre_titolo: "Nessun dato di pre-mercato.", no_dati_titolo: "Dati non caricati."
     },
     en: {
-      titolo: "Maxomisura — the most active stocks by money traded, with a score",
-      titolo_pre: "Maxonda — before New York opens, prices are not settled yet",
+      titolo: "Maxomisura", frase: "The most active stocks by money traded, with a score.",
+      titolo_pre: "Maxonda", frase_pre: "Before New York opens. Prices are not settled yet.",
       caricamento: "Loading…", csv: "Download CSV", tema: "Theme",
       comandi: "Commands", pannello_no: "panel not connected",
       pannello_si: "panel connected", ferma: "Stop",
@@ -1136,8 +1146,15 @@ details.sk-fold>summary{cursor:pointer; color:var(--ink2); font-size:13px; paddi
       });
   }
 
+  // Il titolo cambia subito, prima che arrivino i dati: il passaggio fra le
+  // sezioni fa atterrare le lettere proprio li'.
+  function testaPagina(pre) {
+    document.getElementById("sk-title").textContent = t(pre ? "titolo_pre" : "titolo");
+    document.getElementById("sk-frase").textContent = t(pre ? "frase_pre" : "frase");
+  }
   function vaiA(nome) {
     VISTA = nome;
+    if (nome === "chiusura" || nome === "premarket") testaPagina(nome === "premarket");
     if (window.MaxoHome) window.MaxoHome.tone(nome);
     document.querySelectorAll("[data-vista]").forEach(function (b) {
       b.classList.toggle("active", b.getAttribute("data-vista") === nome);
@@ -1605,6 +1622,10 @@ details.sk-fold>summary{cursor:pointer; color:var(--ink2); font-size:13px; paddi
         if (k === "symbol") cls = "l p2";
         else if (k === "name" || (m.direction === "context" && !m.unit)) cls = "l";
         var testo = esc(fmt(v, m));
+        // il ticker si allarga se il titolo sale e si stringe se scende
+        if (k === "symbol")
+          testo = '<span class="rs-sigla" style="' +
+            respiro(D.meta.premarket ? r.premarket_change_pct : r.change_pct, 0.06) + '">' + testo + "</span>";
         if ((k === "change_pct" || k === "week52_change" || k === "premarket_change_pct")
             && typeof v === "number")
           testo = '<span class="' + (v >= 0 ? "sk-pos" : "sk-neg") + '">' +
@@ -2101,7 +2122,7 @@ details.sk-fold>summary{cursor:pointer; color:var(--ink2); font-size:13px; paddi
       secs.sort().map(function (s) { return '<option value="' + esc(s) + '">' + esc(s) + "</option>"; }).join("");
     el("sk-sector").value = cur;
 
-    el("sk-title").textContent = t(D.meta.premarket ? "titolo_pre" : "titolo");
+    testaPagina(!!D.meta.premarket);
     // La scheda porta il nome del prodotto, non il titolo della vista aperta:
     // con piu' sezioni (Chiusura, Pre-mercato, Maxocoerenza) il titolo della
     // vista dice solo dove sei adesso, non che cosa e' questa pagina.
@@ -2302,7 +2323,7 @@ details.sk-fold>summary{cursor:pointer; color:var(--ink2); font-size:13px; paddi
         ? ' <span class="mq-eco">— una voce sola: è ripetizione, non conferma</span>' : "";
       return '<div class="mq-tema">' +
         '<div class="mq-riga1"><span class="mq-punti">' + t.punteggio.toFixed(1) + "</span>" +
-        '<span class="mq-nome">' + esc(t.titolo) + "</span>" +
+        '<span class="mq-nome" style="' + respiro(t.punteggio - 50, 25) + '">' + esc(t.titolo) + "</span>" +
         '<span class="sk-note">' + t.quota + "% del feed</span></div>" +
         '<div class="mq-barra" style="width:' + Math.max(4, 100 * t.punteggio / max) + '%"></div>' +
         '<div class="sk-note"><b>' + t.voci + " voci</b> su " + t.post + " post" + eco +
@@ -3054,7 +3075,7 @@ details.sk-fold>summary{cursor:pointer; color:var(--ink2); font-size:13px; paddi
           '<td class="' + segno(c.short.tot) + '">' + eur(c.short.tot) + "</td>" +
           "<td>" + (c.ts.liq || "") + "</td>" + (conStop ? "<td>" + (c.ts.stop || "") + "</td>" : "");
       return '<tr data-t="' + esc(r.ticker) + '"' + (r.ticker === scelto ? ' class="sel"' : "") + ">" +
-        '<td class="l"><b>' + esc(r.ticker) + "</b></td>" +
+        '<td class="l rs-sigla" style="' + respiro(c.ts.escluso ? 0 : c.ts.tot, 800) + '">' + esc(r.ticker) + "</td>" +
         '<td class="l" style="max-width:22ch;overflow:hidden;text-overflow:ellipsis">' + esc(r.nome || "") + "</td>" +
         "<td>" + c.sedute + "</td>" +
         '<td class="' + (c.azz > 0.5 ? "sk-pos" : c.azz < 0.5 ? "sk-neg" : "") + '">' + pct(c.azz) + "</td>" +

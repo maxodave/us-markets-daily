@@ -1,7 +1,10 @@
-/* Pagina iniziale e cambio scheda, stesso disegno del pacchetto Deep Drive.
+/* Pagina iniziale, sfondo e cambio scheda, nello stile «Respiro» (kit "4 STILI
+   SITO", 22/12/2026): lettere che si allargano e si stringono, cerchio di titoli
+   sfuocato dietro, titolo che riempie lo schermo e atterra al suo posto.
    I dati restano quelli del motore: data.json, data-premarket.json, notizie.json. */
 (function () {
-  var TONE = { chiusura: "white", premarket: "black", maxocoerenza: "white", maxoleva: "black" };
+  var TONE = { chiusura: "black", premarket: "black", maxocoerenza: "black", maxoleva: "black" };
+  var SEZIONE = { chiusura: "sk-root", premarket: "sk-root", maxocoerenza: "mq-root", maxoleva: "ml-root" };
   var ORDER = ["chiusura", "premarket", "maxocoerenza", "maxoleva"];
   var root = document.getElementById("mq-home");
   var canvas = document.getElementById("mq-home-canvas");
@@ -11,7 +14,7 @@
   var CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,+-%&/^=()'·ÀÈÉÌÒÙ".split("");
   var INDEX = {};
   CHARS.forEach(function (c, i) { INDEX[c] = i; });
-  var FONT = '"JetBrains Mono", ui-monospace, monospace';
+  var FONT = '"Martian Mono", ui-monospace, monospace';
   var sheets = {};
   var fontAsked = false;
   var FS = 0.052;
@@ -52,18 +55,10 @@
       primary: v("--primary", "#fff")
     };
   }
-  function themeOf(tone) {
-    var probe = document.createElement("div");
-    probe.setAttribute("data-tone", tone);
-    document.body.appendChild(probe);
-    var theme = readTheme(probe);
-    probe.remove();
-    return theme;
-  }
   function sheet(color, size) {
     if (!fontAsked && document.fonts) {
       fontAsked = true;
-      document.fonts.load("600 20px " + FONT).then(function () { sheets = {}; }, function () {});
+      document.fonts.load("condensed 600 20px " + FONT).then(function () { sheets = {}; }, function () {});
     }
     var key = color + "|" + size;
     if (sheets[key]) return sheets[key];
@@ -74,7 +69,7 @@
     c.height = gh;
     var x = c.getContext("2d");
     if (x) {
-      x.font = "600 " + size + "px " + FONT;
+      x.font = "condensed 600 " + size + "px " + FONT;
       x.textAlign = "center";
       x.textBaseline = "middle";
       x.fillStyle = color;
@@ -90,7 +85,8 @@
     var list = words && words.length ? words : [
       { text: "MAXONDA", tone: 0 },
       { text: "MAXOMISURA", tone: 0 },
-      { text: "MAXOCOERENZA", tone: 0 }
+      { text: "MAXOCOERENZA", tone: 0 },
+      { text: "MAXOLEVA", tone: 0 }
     ];
     var out = [];
     while (out.length < 120) {
@@ -171,6 +167,47 @@
     }
   }
 
+  // Le lettere vicine al puntatore si allargano, le altre si stringono; la riga
+  // resta larga uguale. Senza puntatore l'onda va e viene da sola.
+  var titolo = document.querySelector("#home-title span");
+  var parola = titolo ? titolo.textContent.trim() : "";
+  if (titolo) {
+    titolo.parentNode.setAttribute("aria-label", parola);
+    titolo.setAttribute("aria-hidden", "true");
+    titolo.innerHTML = parola.split("").map(function (l) { return "<i>" + l + "</i>"; }).join("");
+  }
+  var lettere = titolo ? [].slice.call(titolo.children) : [];
+  var onda = 0.5, mouse = null;
+  function respiraTitolo(t) {
+    if (!lettere.length) return;
+    onda += ((mouse === null ? 0.5 + Math.sin(t * 0.8) * 0.5 : mouse) - onda) * 0.12;
+    var g = lettere.map(function (_, i) {
+      return Math.exp(-Math.pow(((i + 0.5) / lettere.length - onda) / 0.17, 2));
+    });
+    var somma = g.reduce(function (a, b) { return a + b; }, 0) || 1;
+    lettere.forEach(function (e, i) {
+      e.style.fontStretch = clamp(64 + (g[i] / somma) * lettere.length * 21, 62, 125).toFixed(1) + "%";
+    });
+  }
+
+  // Dietro alle sezioni: lo stesso cerchio di titoli, sfuocato. Si disegna UNA
+  // volta e lo gira il CSS: ridisegnarlo a ogni fotogramma peserebbe sul Mac.
+  var sfondo = document.createElement("canvas");
+  sfondo.id = "rs-sfondo";
+  sfondo.setAttribute("aria-hidden", "true");
+  document.body.insertBefore(sfondo, document.body.firstChild);
+  function disegnaSfondo() {
+    var lato = Math.ceil(Math.hypot(window.innerWidth, window.innerHeight));
+    var x = sfondo.getContext("2d");
+    if (!x || !lato) return;
+    sfondo.width = sfondo.height = Math.round(lato * 0.6);     // e' sfuocato: basta meno
+    sfondo.style.width = sfondo.style.height = lato + "px";
+    drawTunnel(x, { w: lato, h: lato, dpr: 0.6, z: 0, t: 0, cells: cells, theme: readTheme(document.documentElement),
+      cx: lato / 2, cy: lato / 2, hole: 0 });
+  }
+  var attesa = 0;
+  window.addEventListener("resize", function () { clearTimeout(attesa); attesa = setTimeout(disegnaSfondo, 250); });
+
   var words = [];
   var cells = toCells(words);
   var state = "open";
@@ -227,9 +264,10 @@
     z += dt * (0.34 + boost * 1.5 + e * 8) * (leaving || p === 0 ? 1 : -1);
     turn += dt * (1.7 + boost * 2.2);
     root.dataset.live = "";
+    if (!leaving) respiraTitolo(now / 1000);
     block.style.opacity = String(clamp(1 - p * 3.2));
     if (ctx && w && h) {
-      var r = Math.hypot(block.offsetWidth, block.offsetHeight) / 2;
+      var r = Math.min(Math.hypot(block.offsetWidth, block.offsetHeight) / 2, Math.min(w, h) * 0.5);
       drawTunnel(ctx, {
         w: w, h: h, dpr: fitCanvas(canvas, w, h), z: z, t: turn, cells: cells,
         theme: readTheme(root),
@@ -274,71 +312,81 @@
   seam.setAttribute("aria-hidden", "true");
   document.body.appendChild(seam);
   var seaming = false;
+  // Il passaggio (1050 ms): il nome della sezione riempie lo schermo e poi ogni
+  // lettera atterra al suo posto nel titolo. Dal kit, Respiro/respiro.js.
+  var FACCIA = "extra-condensed 900 100px Archivo, Impact, sans-serif";
+  function lesto(t) { return 1 - Math.pow(1 - t, 3); }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function mete(x, testo, alta) {
+    var nodo = testo.firstChild, corpo = parseFloat(getComputedStyle(testo).fontSize) / 100;
+    var m = x.measureText("H"), r = document.createRange();
+    var su = m.fontBoundingBoxAscent / (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent);
+    return nodo.data.split("").map(function (_, i) {
+      r.setStart(nodo, i); r.setEnd(nodo, i + 1);
+      var b = r.getBoundingClientRect();
+      return { x: b.left, w: b.width, y: b.top + b.height * su - alta * corpo, h: alta * corpo };
+    });
+  }
   function playSeam(nome) {
-    if (state !== "gone" || still || seaming || nome === current) {
-      current = nome;
-      return;
-    }
-    var from = ORDER.indexOf(current);
-    var to = ORDER.indexOf(nome);
+    var prima = current;
     current = nome;
-    if (from < 0 || to < 0) return;
+    if (state !== "gone" || still || seaming || nome === prima) return;
+    var da = ORDER.indexOf(prima), a = ORDER.indexOf(nome);
+    var sezione = document.getElementById(SEZIONE[nome]);
+    var testo = sezione && sezione.querySelector("h1");
+    var x = seam.getContext("2d");
+    if (da < 0 || a < 0 || !testo || !x) return;
     seaming = true;
     seam.hidden = false;
-    var sctx = seam.getContext("2d");
-    var dir = to > from ? 1 : -1;
-    var theme = themeOf(TONE[nome] || "white");
-    var seed = Math.floor(Math.random() * 1000);
-    var t0 = performance.now();
+    sezione.style.visibility = "hidden";
+    var verso = a > da ? 1 : -1, L = null, alta = 70, mostrata = false, finito = false, t0 = 0;
+    function chiudi() {
+      if (finito) return;
+      finito = true;
+      shells().forEach(function (s) { s.style.visibility = ""; });
+      testo.style.visibility = "";
+      seam.hidden = true;
+      seaming = false;
+    }
+    // se la scheda del browser va in secondo piano i fotogrammi si fermano: la
+    // sezione non deve restare nascosta
+    setTimeout(chiudi, 1600);
+    function prepara(W, H) {
+      window.scrollTo(0, 0);
+      x.font = FACCIA;
+      alta = x.measureText("H").actualBoundingBoxAscent || 70;
+      var arrivo = mete(x, testo, alta), P = testo.textContent.toUpperCase().split("");
+      var pesi = P.map(function (l) { return Math.sqrt(x.measureText(l).width); });
+      var tot = pesi.reduce(function (p, q) { return p + q; }, 0), sx = 0;
+      L = P.map(function (l, i) {
+        var w = pesi[i] / tot * W;
+        var o = { l: l, x: sx + 2, w: w - 4, y: 6, h: H - 12, basso: i % 2, meta: arrivo[i],
+                  ritardo: (verso > 0 ? i : P.length - 1 - i) / P.length * 0.2 };
+        sx += w;
+        return o;
+      });
+    }
     function frame(now) {
-      var u = (now - t0) / 540;
-      var lead = clamp(u / 0.37);
-      var tail = clamp((u - 0.37) / 0.63);
-      var w = window.innerWidth;
-      var h = window.innerHeight;
-      var dpr = fitCanvas(seam, w, h);
-      var cw = 9, ch = 15;
-      var cols = Math.ceil(w / cw);
-      var rows = Math.ceil(h / ch);
-      var rough = 0.16;
-      var reach = rough + 0.06;
-      var L = -reach + lead * (1 + reach * 2);
-      var T = -reach + tail * (1 + reach * 2);
-      sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      sctx.clearRect(0, 0, w, h);
-      sctx.globalAlpha = 1;
-      sctx.fillStyle = theme.bg;
-      var glyphs = [];
-      for (var y = 0; y < rows; y++) {
-        var edge = (noise(y * 0.16, seed) - 0.5) * rough * 1.5;
-        var run = -1;
-        for (var x = 0; x <= cols; x++) {
-          var on = false;
-          if (x < cols) {
-            var uu = dir > 0 ? 1 - (x + 0.5) / cols : (x + 0.5) / cols;
-            var v = uu + edge;
-            on = v < L && (tail <= 0 || v > T);
-            var dist = Math.min(Math.abs(v - L), tail > 0 ? Math.abs(v - T) : 1);
-            if (dist < 0.13 && hash(x >> 2, y * 13 + seed) > 0.2 + dist * 5) glyphs.push(x, y, dist);
-          }
-          if (on && run < 0) run = x;
-          if (!on && run >= 0) {
-            sctx.fillRect(run * cw, y * ch, (x - run) * cw + 0.5, ch + 0.5);
-            run = -1;
-          }
-        }
-      }
-      var text = sheet(theme.muted, 22);
-      for (var i = 0; i < glyphs.length; i += 3) {
-        var gx = glyphs[i], gy = glyphs[i + 1];
-        var c = cells[(gx + gy * 41) % cells.length];
-        var g = c && INDEX[c.ch];
-        if (!c || g === undefined) continue;
-        sctx.globalAlpha = clamp(1 - glyphs[i + 2] * 6);
-        sctx.drawImage(text.canvas, g * text.gw, 0, text.gw, text.gh, gx * cw, gy * ch, cw, ch);
-      }
-      if (u < 1) requestAnimationFrame(frame);
-      else { seam.hidden = true; seaming = false; }
+      if (finito) return;
+      var W = window.innerWidth, H = window.innerHeight, dpr = fitCanvas(seam, W, H);
+      x.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (!L) { prepara(W, H); t0 = now; }
+      var t = clamp((now - t0) / 1050);
+      x.clearRect(0, 0, W, H);
+      if (t >= 0.5 && !mostrata) { mostrata = true; sezione.style.visibility = ""; testo.style.visibility = "hidden"; }
+      x.fillStyle = "#fff";
+      x.font = FACCIA;
+      L.forEach(function (o) {
+        var su = lesto(clamp((t - o.ritardo) / 0.3)), giu = easeInOut(clamp((t - 0.4 - o.ritardo) / 0.4));
+        if (su <= 0) return;
+        var h = o.h * su, y = o.basso ? o.y + o.h - h : o.y;
+        x.save();
+        x.translate(lerp(o.x, o.meta.x, giu), lerp(y, o.meta.y, giu) + lerp(h, o.meta.h, giu));
+        x.scale(lerp(o.w, o.meta.w, giu) / x.measureText(o.l).width, lerp(h, o.meta.h, giu) / alta);
+        x.fillText(o.l, 0, 0);
+        x.restore();
+      });
+      if (t < 1) requestAnimationFrame(frame); else chiudi();
     }
     requestAnimationFrame(frame);
   }
@@ -359,6 +407,7 @@
         return { text: r.symbol || "", tone: !ch ? 0 : ch > 0 ? 1 : -1 };
       }).filter(function (w) { return w.text; });
       cells = toCells(words);
+      disegnaSfondo();
     },
     syncLabels: syncLabels,
     show: show,
@@ -384,6 +433,7 @@
   });
   window.addEventListener("pointermove", function (ev) {
     if (ev.pointerType !== "mouse") return;
+    mouse = ev.clientX / window.innerWidth;
     pointer.x = (ev.clientX / window.innerWidth) * 2 - 1;
     pointer.y = (ev.clientY / window.innerHeight) * 2 - 1;
   }, { passive: true });
@@ -395,6 +445,7 @@
     window.MaxoHome.words(window.__DATI__.chiusura.rows);
   }
 
+  if (!sfondo.width || sfondo.width === 300) disegnaSfondo();
   cover(true);
   syncLabels();
   if (still) {
