@@ -695,6 +695,13 @@
      scorre il telaio, non l'overlay. */
   .mq-telaio { width: 100%; height: min(78vh, 900px); min-height: 460px; border: 1px solid var(--border);
     border-radius: 12px; margin-top: 14px; background: var(--panel); display: block; }
+  .mq-telaio[hidden] { display: none; }
+  .mq-scelta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
+  .mq-scelta button { font-family: var(--mono); font-size: .8rem; padding: 10px 16px; min-height: 44px; cursor: pointer;
+    border: 1px solid var(--border-strong); border-radius: 10px; background: none; color: var(--muted); }
+  .mq-scelta button:hover { border-color: var(--cat-scienza); color: var(--text); }
+  .mq-scelta button[aria-selected="true"] { border-color: var(--cat-scienza); color: var(--text); background: rgba(167,139,250,.14); }
+  .mq-scelta .subs-link { margin-left: auto; padding: 12px 0; }
 
   .modal-backdrop { position: fixed; inset: 0; z-index: 130; background: rgba(3,4,8,.74); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 20px; opacity: 0; pointer-events: none; transition: opacity .25s ease; }
   .modal-backdrop.open { opacity: 1; pointer-events: auto; }

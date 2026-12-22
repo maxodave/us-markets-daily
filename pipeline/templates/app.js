@@ -1281,6 +1281,10 @@ renderDayByDay();
   function salvaToken(t) { try { localStorage.setItem(CHIAVE_ACCESSO, t); } catch (e) {} }
   function scordaToken() { try { localStorage.removeItem(CHIAVE_ACCESSO); } catch (e) {} }
 
+  function titoloArea(nome) {
+    var t = document.getElementById("subsFullTitle");
+    if (t) t.textContent = nome.toUpperCase();
+  }
   function scrivi(html) { if (subsBody) subsBody.innerHTML = html; }
   function messaggio(testo, classe) {
     var m = document.getElementById("subsMsg");
@@ -1421,6 +1425,7 @@ renderDayByDay();
   }
 
   function mostraVetrina(avviso) {
+    titoloArea("Maxoquantic");
     scrivi(
       '<div class="subs-note">Daily fundamental scores for the 150 most traded U.S. stocks, ' +
         'rebuilt after every close. Choose how long you want in.</div>' +
@@ -1676,14 +1681,58 @@ renderDayByDay();
          Stessa origine del sito, quindi il gettone se lo legge da sola: non
          glielo passiamo per indirizzo (finirebbe in cronologia) ne' per
          messaggio (codice in piu' per niente). */
-      '<iframe class="mq-telaio" id="mqTelaio" src="maxoquantic.html" title="Maxoquantic Scoring"></iframe>'
+      '<div class="mq-scelta" role="tablist" aria-label="Subscriber tools">' +
+        STRUMENTI.map(function (s, i) {
+          return '<button type="button" role="tab" id="mqTab' + i + '" data-strumento="' + i + '" aria-controls="mqTelai" aria-selected="false">' + s.nome + '</button>';
+        }).join("") +
+        '<a class="subs-link" id="mqIntero" target="_blank" rel="noopener">Open full screen</a>' +
+      '</div>' +
+      '<div id="mqTelai"></div>'
     );
     document.getElementById("esciAbbonato").addEventListener("click", esciDaAbbonato);
+    document.querySelector(".mq-scelta").addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-strumento]");
+      if (b) apriStrumento(Number(b.getAttribute("data-strumento")));
+    });
+    var ultimo = 0;
+    try { ultimo = Number(localStorage.getItem("abbonati.strumento")) || 0; } catch (e) {}
+    apriStrumento(STRUMENTI[ultimo] ? ultimo : 0);
   }
 
-  /* Uscire deve voler dire uscire. Si butta il gettone E si smonta il telaio:
-     mostraVetrina() riscrive il corpo del pannello, quindi l'iframe sparisce
-     dal documento con dentro tutto cio' che aveva scaricato. Lasciarlo a video
+  /* Gli strumenti dell'area abbonati. Per aggiungerne uno: una riga qui, la sua
+     pagina accanto a index.html, e la riga che ce la copia nei DUE script
+     ("Pubblica sito.command" e update_all.sh). */
+  var STRUMENTI = [
+    { nome: "Maxoquantic", pagina: "maxoquantic.html", titolo: "Maxoquantic Scoring" },
+    { nome: "Watchlist Review", pagina: "watchlist.html", titolo: "Watchlist Review" }
+  ];
+
+  /* Ogni strumento si carica la prima volta che lo si apre, poi resta montato:
+     passando dall'uno all'altro si ritrova dove lo si era lasciato. */
+  function apriStrumento(n) {
+    var telai = document.getElementById("mqTelai"), scelto = STRUMENTI[n];
+    if (!telai || !scelto) return;
+    var telaio = document.getElementById("mqTelaio" + n);
+    if (!telaio) {
+      telaio = document.createElement("iframe");
+      telaio.className = "mq-telaio";
+      telaio.id = "mqTelaio" + n;
+      telaio.title = scelto.titolo;
+      telaio.src = scelto.pagina;
+      telai.appendChild(telaio);
+    }
+    Array.prototype.forEach.call(telai.children, function (t) { t.hidden = t !== telaio; });
+    document.querySelectorAll(".mq-scelta [data-strumento]").forEach(function (b) {
+      b.setAttribute("aria-selected", String(Number(b.getAttribute("data-strumento")) === n));
+    });
+    document.getElementById("mqIntero").href = scelto.pagina;
+    titoloArea(scelto.nome);
+    try { localStorage.setItem("abbonati.strumento", String(n)); } catch (e) {}
+  }
+
+  /* Uscire deve voler dire uscire. Si butta il gettone E si smontano i telai:
+     mostraVetrina() riscrive il corpo del pannello, quindi gli iframe spariscono
+     dal documento con dentro tutto cio' che avevano scaricato. Lasciarli a video
      dopo il logout, su un portatile condiviso, vanificherebbe il cancello. */
   function esciDaAbbonato() {
     scordaToken();
