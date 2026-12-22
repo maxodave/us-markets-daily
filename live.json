@@ -1,30 +1,30 @@
 {
-  "updated": "2026-12-22T14:51:16Z",
+  "updated": "2026-12-22T15:01:51Z",
   "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": -0.52,
-      "last": 7309.99
+      "pct": -0.72,
+      "last": 7295.55
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": -1.53,
-      "last": 27468.87
+      "pct": -1.71,
+      "last": 27418.8
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": 0.09,
-      "last": 49843.87
+      "pct": -0.14,
+      "last": 49730.23
     },
     {
       "key": "ftsemib",
       "label": "FTSE MIB",
-      "pct": 0.78,
-      "last": 50761.37
+      "pct": 0.75,
+      "last": 50746.03
     }
   ],
   "movers": {
@@ -32,104 +32,104 @@
       {
         "symbol": "MP",
         "name": "MP Materials Corp.",
-        "pct": 8.99
-      },
-      {
-        "symbol": "AMRZ",
-        "name": "Amrize Ltd",
-        "pct": 4.82
-      },
-      {
-        "symbol": "IRTC",
-        "name": "iRhythm Holdings, Inc.",
-        "pct": 4.08
-      },
-      {
-        "symbol": "GILD",
-        "name": "Gilead Sciences, Inc.",
-        "pct": 3.99
-      },
-      {
-        "symbol": "KBR",
-        "name": "KBR, Inc.",
-        "pct": 3.44
-      },
-      {
-        "symbol": "VG",
-        "name": "Venture Global, Inc.",
-        "pct": 3.4
-      },
-      {
-        "symbol": "CHRD",
-        "name": "Chord Energy Corporation",
-        "pct": 3.4
+        "pct": 11.81
       },
       {
         "symbol": "USAR",
         "name": "USA Rare Earth, Inc.",
-        "pct": 3.37
+        "pct": 5.96
+      },
+      {
+        "symbol": "AMRZ",
+        "name": "Amrize Ltd",
+        "pct": 4.36
+      },
+      {
+        "symbol": "KBR",
+        "name": "KBR, Inc.",
+        "pct": 4.14
+      },
+      {
+        "symbol": "GILD",
+        "name": "Gilead Sciences, Inc.",
+        "pct": 3.96
+      },
+      {
+        "symbol": "UUUU",
+        "name": "Energy Fuels Inc",
+        "pct": 3.87
+      },
+      {
+        "symbol": "IRTC",
+        "name": "iRhythm Holdings, Inc.",
+        "pct": 3.58
+      },
+      {
+        "symbol": "CHRD",
+        "name": "Chord Energy Corporation",
+        "pct": 3.44
       },
       {
         "symbol": "RRC",
         "name": "Range Resources Corporation",
-        "pct": 3.08
+        "pct": 3.34
       },
       {
-        "symbol": "HPQ",
-        "name": "HP Inc.",
-        "pct": 3.04
+        "symbol": "EQT",
+        "name": "EQT Corporation",
+        "pct": 3.29
       }
     ],
     "losers": [
       {
         "symbol": "CSBR",
         "name": "Champions Oncology, Inc.",
-        "pct": -22.75
+        "pct": -25.9
       },
       {
         "symbol": "AXTI",
         "name": "AXT Inc",
-        "pct": -14.15
+        "pct": -15.77
       },
       {
         "symbol": "COHR",
         "name": "Coherent Corp.",
-        "pct": -11.44
+        "pct": -12.21
       },
       {
         "symbol": "MXL",
         "name": "MaxLinear, Inc",
-        "pct": -9.75
-      },
-      {
-        "symbol": "AEHR",
-        "name": "Aehr Test Systems",
-        "pct": -9.69
+        "pct": -10.84
       },
       {
         "symbol": "TSEM",
         "name": "Tower Semiconductor Ltd.",
-        "pct": -8.06
+        "pct": -9.64
       },
       {
-        "symbol": "TER",
-        "name": "Teradyne, Inc.",
-        "pct": -7.85
-      },
-      {
-        "symbol": "LITE",
-        "name": "Lumentum Holdings Inc.",
-        "pct": -7.75
-      },
-      {
-        "symbol": "AAOI",
-        "name": "Applied Optoelectronics, Inc.",
-        "pct": -7.72
+        "symbol": "AEHR",
+        "name": "Aehr Test Systems",
+        "pct": -9.3
       },
       {
         "symbol": "ALAB",
         "name": "Astera Labs, Inc.",
-        "pct": -7.69
+        "pct": -9.25
+      },
+      {
+        "symbol": "AAOI",
+        "name": "Applied Optoelectronics, Inc.",
+        "pct": -8.83
+      },
+      {
+        "symbol": "TER",
+        "name": "Teradyne, Inc.",
+        "pct": -8.53
+      },
+      {
+        "symbol": "MPWR",
+        "name": "Monolithic Power Systems, Inc.",
+        "pct": -8.5
       }
     ],
     "universe": 1294
