@@ -351,8 +351,8 @@ def read_template(name: str) -> str:
     except FileNotFoundError:
         raise TemplateError(
             f"manca il file {path}\n"
-            f"  I tre template (page.html, style.css, app.js) devono stare nella\n"
-            f"  cartella templates/ accanto a build_public_page.py."
+            f"  I template (page.html, style.css, app.js, racconto.css, racconto.js)\n"
+            f"  devono stare nella cartella templates/ accanto a build_public_page.py."
         )
 
 
@@ -380,7 +380,7 @@ def check_js_syntax(js: str) -> None:
         if "script error" in r.stderr and "SyntaxError" in r.stderr:
             msg = r.stderr.strip().split("\n")[0]
             raise TemplateError(
-                f"errore di sintassi in templates/app.js\n  {msg}\n"
+                f"errore di sintassi in templates/racconto.js o templates/app.js\n  {msg}\n"
                 f"  La pagina non viene generata. Correggi e riprova."
             )
     except subprocess.TimeoutExpired:
@@ -417,8 +417,9 @@ def check_templates(page: str, js: str) -> None:
 
 def build(editions: list[dict]) -> str:
     page = read_template("page.html")
-    css = read_template("style.css")
-    js = read_template("app.js")
+    css = read_template("style.css") + read_template("racconto.css")
+    # racconto.js prima di app.js, che lo apre e lo chiude.
+    js = read_template("racconto.js") + "\n" + read_template("app.js")
     check_templates(page, js)
 
     # "<" scritto <: un titolo di giornale che contenesse "</script" chiuderebbe

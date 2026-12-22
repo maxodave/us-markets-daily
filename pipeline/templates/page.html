@@ -195,23 +195,137 @@ __STYLE_CSS__
   </div>
 </div>
 
-<!-- Schermo Offline: si apre al clic su un piano, al posto del checkout Stripe.
-     Stesso disegno della pagina iniziale di Maxoquantic (anelli di ticker su
-     fondo nero), con "Offline" e "Coming soon... in 2027" al posto di Entra.
-     Il disegno degli anelli sta in app.js; qui c'e' solo il palco. -->
+<!-- IL RACCONTO DOPO "CHOOSE" (racconto.js e racconto.css). Il checkout e'
+     spento: un clic su un piano apre questo. La prima scena e' la pagina
+     iniziale di Maxoquantic con "Offline" e "Coming soon... in 2027"; scorrendo
+     si spiegano i due strumenti, e a meta' gli anelli si aprono sulla pagina
+     iniziale di Watchlist Review.
+     data-da / data-a: da quale a quale schermata di scorrimento vive la scena.
+     Si racconta solo cio' che un abbonato trova davvero, e nessun numero del
+     prodotto: titoli e voti degli esempi sono inventati, e c'e' scritto. -->
 <div class="mq-offline" id="mqOffline" role="dialog" aria-modal="true" aria-labelledby="mqOfflineTitle" hidden>
   <canvas id="mqOfflineCanvas" aria-hidden="true"></canvas>
-  <button class="mq-offline-back" id="mqOfflineBack" type="button">Back to the plans</button>
-  <div class="mq-offline-block">
-    <h2 id="mqOfflineTitle">Maxoquantic</h2>
-    <div class="mq-offline-status">Offline</div>
-    <p class="mq-offline-soon">Coming soon... in 2027</p>
+  <div class="rc-scorre" id="rcScorre" tabindex="0" role="region" aria-label="The two tools in the plan">
+    <div class="rc-palco">
+
+      <section class="rc-scena rc-casa" data-da="0" data-a="0.95">
+        <div class="mq-offline-block">
+          <h2 id="mqOfflineTitle">Maxoquantic</h2>
+          <div class="mq-offline-status">Offline</div>
+          <p class="mq-offline-soon">Coming soon... in 2027</p>
+        </div>
+        <button type="button" class="rc-invito" data-vai="1.75">Scroll to see both tools</button>
+        <div class="mq-offline-foot" aria-hidden="true">
+          <span>MAXOMISURA</span>
+          <span>MAXONDA</span>
+          <span>MAXOCOERENZA</span>
+        </div>
+      </section>
+
+      <section class="rc-scena" data-da="0.95" data-a="2.35">
+        <div class="rc-numero" id="rcNumero" aria-hidden="true">150</div>
+        <p>The 150 most traded U.S. stocks, chosen by money traded and not by number of shares.</p>
+        <p>After every trading day, each one gets a new score from 0 to 100.</p>
+      </section>
+
+      <section class="rc-scena" data-da="2.35" data-a="4.15">
+        <h3 data-parole>Choose what counts</h3>
+        <p>A score weighs several metrics, each compared with companies in the same sector. Change the weights and the ranking moves.</p>
+        <div class="rc-scelte" id="rcPesi" role="group" aria-label="Weights">
+          <button type="button" data-pesi="25,25,25,25">Balanced</button>
+          <button type="button" data-pesi="55,15,15,15">Value</button>
+          <button type="button" data-pesi="15,55,15,15">Quality</button>
+          <button type="button" data-pesi="15,15,55,15">Growth</button>
+        </div>
+        <ol class="rc-classifica" id="rcClassifica">
+          <li data-voti="90,40,30,60"><span>Stock A</span><i></i><b></b></li>
+          <li data-voti="35,88,55,80"><span>Stock B</span><i></i><b></b></li>
+          <li data-voti="20,60,95,35"><span>Stock C</span><i></i><b></b></li>
+          <li data-voti="70,65,60,50"><span>Stock D</span><i></i><b></b></li>
+          <li data-voti="50,30,75,92"><span>Stock E</span><i></i><b></b></li>
+        </ol>
+        <p class="rc-nota">Invented stocks, to show how it works.</p>
+      </section>
+
+      <section class="rc-scena" data-da="4.15" data-a="5.6">
+        <h3 data-parole>Six ways to sort them</h3>
+        <ul class="rc-sei" id="rcSei">
+          <li><b>Most active</b><small><span>The most money traded in the session</span></small></li>
+          <li data-solo="1"><b>Top gainers</b><small><span>The biggest rises of the day</span></small></li>
+          <li data-solo="-1"><b>Top losers</b><small><span>The biggest falls of the day</span></small></li>
+          <li><b>Unusual volume</b><small><span>Trading far above the three-month average</span></small></li>
+          <li><b>Highest score</b><small><span>Best first, with your weights</span></small></li>
+          <li><b>Largest</b><small><span>By market value</span></small></li>
+        </ul>
+      </section>
+
+      <section class="rc-scena rc-watch rc-inizio" data-da="6.3" data-a="7.8">
+        <p class="rc-nome">Watchlist Review</p>
+        <h3 id="rcTitolo" aria-label="Deep Drive and Discoveries"><span data-respiro>Deep Drive</span><em>and</em><span data-respiro>Discoveries</span></h3>
+        <div class="mq-offline-status">Offline</div>
+        <p class="mq-offline-soon">Coming soon... in 2027</p>
+      </section>
+
+      <section class="rc-scena rc-watch" data-da="7.8" data-a="9.2">
+        <h3 data-parole>The spiral is made of your stocks</h3>
+        <p>Add a ticker and watch the rings change.</p>
+        <form class="rc-prova" id="rcProva" novalidate>
+          <input id="rcTicker" type="text" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" placeholder="AAPL" aria-label="Ticker">
+          <button type="submit">Add</button>
+        </form>
+        <div class="rc-scelte" id="rcEsempi" role="group" aria-label="Examples">
+          <button type="button">AAPL</button><button type="button">RACE.MI</button><button type="button">BTC-USD</button>
+        </div>
+        <p class="rc-nota">In the tool your list stays in your browser. Here nothing is saved.</p>
+      </section>
+
+      <section class="rc-scena rc-watch rc-orologio" data-da="9.2" data-a="12.4">
+        <h3 data-parole>One day with your list</h3>
+        <div class="rc-giornata" id="rcGiornata">
+          <svg viewBox="0 0 400 400" aria-hidden="true"></svg>
+          <p class="rc-ora" aria-hidden="true"><b id="rcOra">1:00 am</b><small>New York time</small></p>
+          <ol class="rc-momenti">
+            <li style="--tinta:#ff4d9d"><b>Daily ideas</b><span>The weakest stocks in the same industries as yours, at the last close.</span></li>
+            <li style="--tinta:#ffe23d"><b>Opportunities</b><span>Your categories on the move, and stocks down three days in a row or more.</span></li>
+            <li style="--tinta:#ff9a3d"><b>Pre-market</b><span>Falling stocks that are rising before the open.</span></li>
+            <li style="--tinta:#4fd8ff"><b>Market report</b><span>Last close and current streak, category by category.</span></li>
+            <li style="--tinta:#7d9bff"><b>After-hours</b><span>How your falling stocks move once the market has closed.</span></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="rc-scena rc-watch" data-da="12.4" data-a="14.1">
+        <h3 data-parole>Same data, four looks</h3>
+        <ul class="rc-look" id="rcLook" data-look="respiro">
+          <li class="giu" style="--st:125%"><b>Chips</b><i>&minus;4.2%</i></li>
+          <li style="--st:106%"><b>Energy</b><i>+2.6%</i></li>
+          <li class="giu" style="--st:86%"><b>Software</b><i>&minus;1.8%</i></li>
+          <li style="--st:70%"><b>Banks</b><i>+1.1%</i></li>
+        </ul>
+        <div class="rc-banda" id="rcBanda" role="group" aria-label="Looks">
+          <button type="button" data-look="respiro"><b>Respiro</b><small>Names stretch with the market</small></button>
+          <button type="button" data-look="prima"><b>Prima pagina</b><small>The main story first, like a newspaper</small></button>
+          <button type="button" data-look="nastro"><b>Nastro</b><small>Every line on a receipt</small></button>
+          <button type="button" data-look="mosaico"><b>Mosaico</b><small>The bigger the move, the bigger the tile</small></button>
+        </div>
+        <p class="rc-nota">Example figures.</p>
+      </section>
+
+      <section class="rc-scena rc-fine" data-da="14.1" data-a="15">
+        <h3 data-parole>One plan, two tools</h3>
+        <p>Maxoquantic for the 150 most traded stocks. Watchlist Review for the ones you follow.</p>
+        <div class="mq-offline-status">Coming soon... in 2027</div>
+        <button type="button" class="rc-torna" data-torna>Back to the plans</button>
+        <p class="rc-nota">Scores and signals, not investment advice.</p>
+      </section>
+    </div>
+    <div class="rc-corsa" aria-hidden="true"></div>
   </div>
-  <div class="mq-offline-foot" aria-hidden="true">
-    <span>MAXOMISURA</span>
-    <span>MAXONDA</span>
-    <span>MAXOCOERENZA</span>
-  </div>
+  <button class="mq-offline-back" id="mqOfflineBack" type="button" data-torna>Back to the plans</button>
+  <nav class="rc-capitoli" id="rcCapitoli" aria-label="Tools">
+    <button type="button" data-vai="1.4" data-fino="6.2">Maxoquantic</button>
+    <button type="button" data-vai="7" data-fino="14.1">Watchlist Review</button>
+  </nav>
 </div>
 
 <!-- SCHERMO INTERO per lo scatto di una giornata. Overlay come .mc-full e

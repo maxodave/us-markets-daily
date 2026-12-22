@@ -769,6 +769,190 @@
   @keyframes v2ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
   @media (prefers-reduced-motion: reduce) { .hero-eyebrow,.hero-sub,.hero-actions,.hero-scroll,.market-closed{ animation: none; opacity: 1; } .hero-title .type-cursor,.scroll-dot::after,.ticker-track,.live-dot{ animation: none; } }
 
+  /* ==== IL RACCONTO DOPO "CHOOSE" (22/12/2026) ===============================
+     Un palco solo, fermo, e una corsa lunga da scorrere: racconto.js traduce lo
+     scorrimento in scene. Si parte dagli anelli di Maxoquantic, il centro si apre
+     e dentro c'e' la spirale di Watchlist Review. Testi e tempi stanno in
+     page.html (data-da / data-a, in schermate). Il palco .mq-offline e' in
+     style.css. Con "riduci movimento" le scene stanno una sotto l'altra, ferme. */
+  .rc-scorre { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch; scrollbar-width: none; outline: none; }
+  .rc-scorre::-webkit-scrollbar { display: none; }
+  .rc-palco { position: sticky; top: 0; height: 100%; overflow: hidden; }
+  .rc-corsa { height: calc(var(--corsa, 15) * 100%); }
+  .rc-scena { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: center;
+    padding: 64px 20px 84px; text-align: center; visibility: hidden; will-change: transform, opacity; }
+  .rc-scena h3 { margin: 0; max-width: 17ch; font-size: clamp(2rem, min(6.4vw, 8.4vh), 4.4rem); font-weight: 700;
+    line-height: 1; letter-spacing: -.035em; color: #fff; text-wrap: balance; }
+  .rc-scena h3 > span { display: inline-block; opacity: clamp(.08, (var(--q, 1) - var(--i) * .035) * 12, 1); }
+  .rc-scena p { margin: 18px 0 0; max-width: 40ch; font-size: clamp(1rem, 2.1vh + .3rem, 1.3rem); line-height: 1.45;
+    color: rgba(255,255,255,.86); text-wrap: balance; }
+  .rc-scena .rc-nota { margin-top: 20px; font-size: .86rem; color: rgba(255,255,255,.62); }
+  .rc-scena button, .rc-capitoli button { font: inherit; cursor: pointer; }
+  .mq-offline :is(button, input):focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+  /* Invito a scorrere, sotto il titolo di apertura. */
+  .rc-invito { position: absolute; left: 50%; bottom: max(76px, calc(56px + env(safe-area-inset-bottom)));
+    transform: translateX(-50%); display: grid; justify-items: center; gap: 6px; padding: 12px 22px 16px; border: 0; border-radius: 24px;
+    background: radial-gradient(closest-side, #000 55%, transparent); color: #fff; white-space: nowrap; font-size: 1.05rem !important; }
+  .rc-invito::after { content: ""; width: 11px; height: 11px; border: solid #fff; border-width: 0 2px 2px 0;
+    rotate: 45deg; animation: rc-invito 1.7s ease-in-out infinite; }
+  @keyframes rc-invito { 0%, 100% { translate: 0 -3px; opacity: .5; } 50% { translate: 0 4px; opacity: 1; } }
+
+  /* 150: il numero sale con lo scorrimento. */
+  .rc-numero { font-size: min(44vw, 46vh); font-weight: 800; line-height: .8; letter-spacing: -.06em;
+    font-variant-numeric: tabular-nums; color: #fff; }
+
+  /* Bottoni a scelta (pesi e titoli di prova). */
+  .rc-scelte { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 24px; }
+  .rc-scelte button { min-height: 44px; padding: 0 18px; border: 1px solid rgba(255,255,255,.45); border-radius: 999px;
+    background: rgba(0,0,0,.55); color: #fff; font-size: .95rem; transition: background-color .2s, color .2s; }
+  .rc-scelte button:hover { border-color: #fff; }
+  .rc-scelte button[aria-pressed="true"] { background: #fff; color: #000; }
+
+  /* La classifica che si riordina: ogni riga vola al suo nuovo posto. */
+  .rc-classifica { position: relative; width: min(560px, 100%); height: calc(5 * var(--riga)); margin: 26px 0 0; padding: 0;
+    list-style: none; --riga: clamp(38px, 6.2vh, 52px); }
+  .rc-classifica li { position: absolute; left: 0; right: 0; top: 0; height: var(--riga); display: grid;
+    grid-template-columns: 5.4em 1fr 2.2em; align-items: center; gap: 14px; text-align: left;
+    border-bottom: 1px solid rgba(255,255,255,.2); transform: translateY(calc(var(--posto) * var(--riga)));
+    transition: transform .6s cubic-bezier(.2,.7,.1,1); }
+  .rc-classifica i { height: 8px; background: #3ddc84; transform-origin: left; transform: scaleX(calc(var(--voto) / 100));
+    transition: transform .6s cubic-bezier(.2,.7,.1,1); }
+  .rc-classifica b { text-align: right; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+
+  /* Le sei classifiche: si accende quella a cui si e' arrivati. */
+  .rc-sei { margin: 26px 0 0; padding: 0; list-style: none; display: grid; gap: clamp(2px, .7vh, 8px); }
+  .rc-sei li { opacity: .3; transition: opacity .3s; }
+  .rc-sei li.on { opacity: 1; }
+  .rc-sei b { display: block; font-size: clamp(1.5rem, min(6.6vw, 5.6vh), 2.9rem); font-weight: 700; line-height: 1.08; letter-spacing: -.03em; }
+  .rc-sei small { display: grid; grid-template-rows: 0fr; font-size: 1rem; line-height: 1.4; color: rgba(255,255,255,.86);
+    transition: grid-template-rows .3s; }
+  .rc-sei small > span { overflow: hidden; }
+  .rc-sei li.on small { grid-template-rows: 1fr; }
+
+  /* L'inizio di Watchlist Review, com'e' nell'area abbonati. */
+  .rc-watch { font-family: Archivo, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  .rc-watch h3 { font-weight: 900; font-stretch: 75%; text-transform: uppercase; letter-spacing: -.012em; line-height: .92; max-width: 20ch; }
+  .rc-watch p { font: 400 clamp(1.1rem, 2.4vh + .3rem, 1.45rem)/1.35 Newsreader, Georgia, serif; }
+  .rc-watch .rc-nota { font: 400 .9rem/1.4 Archivo, sans-serif; }
+  .rc-watch .rc-scelte button { border-radius: 0; font-weight: 600; }
+  .rc-inizio .rc-nome { margin: 0 0 clamp(14px, 2.6vh, 26px); font: 600 clamp(1rem, 2.6vh, 1.35rem)/1 Archivo, sans-serif; color: #fff; }
+  .rc-inizio h3 { max-width: none; font: 900 min(14.2vw, 21vh)/.8 Archivo, Impact, sans-serif; font-stretch: 85%; white-space: nowrap; letter-spacing: -.012em; }
+  .rc-inizio h3 > span { display: block; opacity: 1; }
+  .rc-inizio h3 i { display: inline-block; font-style: normal; }
+  .rc-inizio h3 em { display: block; font: italic 400 min(5.4vw, 8vh)/1.2 Newsreader, Georgia, serif; text-transform: none; letter-spacing: 0; }
+  .rc-inizio .mq-offline-status { margin-top: clamp(20px, 3.4vh, 34px); border-radius: 0; }
+  .rc-inizio .mq-offline-soon { margin-top: 14px; font: 400 clamp(1rem, 2.4vw, 1.2rem)/1.3 Newsreader, Georgia, serif; }
+
+  .rc-prova { display: flex; margin: 28px 0 0; width: min(440px, 100%); }
+  .rc-prova input { flex: 1; min-width: 0; height: 58px; padding: 0 16px; border: 2px solid #fff; border-right: 0; border-radius: 0;
+    background: #000; color: #fff; font: 600 1.35rem/1 "Martian Mono", ui-monospace, Menlo, monospace; text-transform: uppercase; }
+  .rc-prova input::placeholder { color: rgba(255,255,255,.5); }
+  .rc-prova button { height: 58px; padding: 0 26px; border: 0; background: #fff; color: #000; font: 900 1.4rem/1 Archivo, sans-serif;
+    font-stretch: 62%; text-transform: uppercase; transition: font-stretch .25s; }
+  .rc-prova button:hover { font-stretch: 110%; }
+
+  /* La giornata di New York: un cerchio di 24 ore, la lancetta la muove il dito. */
+  .rc-giornata { position: relative; width: min(92vw, 70vh, 640px); aspect-ratio: 1; margin-top: clamp(12px, 2.4vh, 26px); }
+  .rc-giornata svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .rc-giornata line { stroke: rgba(255,255,255,.55); stroke-width: 1.5; }
+  .rc-giornata path { fill: none; stroke-width: 7; stroke: rgba(255,255,255,.22); transition: stroke .25s; }
+  .rc-giornata path.on { stroke: var(--tinta); }
+  .rc-giornata circle { fill: #fff; }
+  .rc-orologio h3 { max-width: none; font-size: clamp(1.7rem, min(6.4vw, 5.4vh), 3rem); }
+  .rc-ora { position: absolute; left: 0; right: 0; top: 21%; margin: 0 !important; max-width: none !important; }
+  .rc-ora b { display: block; font: 700 clamp(2rem, min(9vw, 7vh), 3.8rem)/1 "Martian Mono", ui-monospace, Menlo, monospace; letter-spacing: -.06em; color: #fff; }
+  .rc-ora small { display: block; margin-top: 8px; font: 500 .82rem/1 Archivo, sans-serif; color: rgba(255,255,255,.7); }
+  .rc-momenti { position: absolute; left: 15%; right: 15%; top: 44%; margin: 0; padding: 0; list-style: none; }
+  .rc-momenti li { position: absolute; inset: 0 0 auto; opacity: 0; translate: 0 14px; transition: opacity .25s, translate .35s cubic-bezier(.2,.7,.1,1); }
+  .rc-momenti li.on { opacity: 1; translate: 0 0; }
+  .rc-momenti b { display: block; font: 900 clamp(1.7rem, min(7.6vw, 5.6vh), 3rem)/.95 Archivo, sans-serif; font-stretch: 75%; text-transform: uppercase; color: var(--tinta); }
+  .rc-momenti span { display: block; margin-top: 10px; font: 400 clamp(1rem, 2.1vh + .1rem, 1.3rem)/1.3 Newsreader, Georgia, serif; text-wrap: balance; }
+
+  /* Gli stessi quattro numeri nei quattro stili: cambia solo data-look. */
+  .rc-look { width: min(760px, 100%); height: clamp(230px, 40vh, 340px); margin: 24px 0 0; padding: 0; list-style: none; text-align: left; }
+  .rc-look li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; min-width: 0; }
+  .rc-look b, .rc-look i { font-style: normal; white-space: nowrap; }
+  .rc-look i { color: #3ddc84; } .rc-look .giu i { color: #ff4d55; }
+  .rc-look[data-look="respiro"] { display: grid; }
+  .rc-look[data-look="respiro"] li { align-items: center; border-top: 4px solid #fff; }
+  .rc-look[data-look="respiro"] :is(b, i) { font: 900 clamp(1.5rem, 5.4vw, 2.7rem)/1 Archivo, sans-serif; font-stretch: var(--st); text-transform: uppercase; letter-spacing: -.01em; }
+  .rc-look[data-look="respiro"] i { font-stretch: 62%; }
+  .rc-look[data-look="prima"] { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: 1fr auto; gap: 14px 0; }
+  .rc-look[data-look="prima"] :is(b, i) { font: 900 clamp(1.25rem, 4vw, 1.9rem)/.95 "Sofia Sans Extra Condensed", Impact, sans-serif; white-space: normal; }
+  .rc-look[data-look="prima"] li { flex-direction: column; justify-content: flex-start; gap: 4px; padding: 8px 12px 0; border-top: 3px solid #fff; }
+  .rc-look[data-look="prima"] li + li + li { border-left: 1px solid rgba(255,255,255,.3); }
+  .rc-look[data-look="prima"] li:first-child { grid-column: 1 / -1; justify-content: center; padding: 14px 20px; border: 0; background: #ff4d9d; }
+  .rc-look[data-look="prima"] li:first-child :is(b, i) { font-size: clamp(3rem, 12vw, 5.6rem); line-height: .84; color: #000; }
+  .rc-look[data-look="nastro"] { display: grid; align-content: space-evenly; padding: 14px 18px; border: 1px dashed #999; background: rgba(16,16,16,.88); }
+  .rc-look[data-look="nastro"] :is(b, i) { font: 600 clamp(.95rem, 3.6vw, 1.3rem)/1.4 "Martian Mono", ui-monospace, Menlo, monospace; font-stretch: 80%; }
+  .rc-look[data-look="nastro"] li::before { content: ""; order: 1; flex: 1; border-bottom: 2px dotted #888; }
+  .rc-look[data-look="nastro"] i { order: 2; }
+  .rc-look[data-look="mosaico"] { display: grid; grid-template: 1.5fr 1fr / 1.7fr 1fr .72fr; grid-template-areas: "a b b" "a c d"; }
+  .rc-look[data-look="mosaico"] li { flex-direction: column; border: 2px solid #000; padding: 10px 12px; background: #0a7f46; }
+  .rc-look[data-look="mosaico"] .giu { background: #c91f29; }
+  .rc-look[data-look="mosaico"] li:nth-child(1) { grid-area: a; } .rc-look[data-look="mosaico"] li:nth-child(2) { grid-area: b; }
+  .rc-look[data-look="mosaico"] li:nth-child(3) { grid-area: c; } .rc-look[data-look="mosaico"] li:nth-child(4) { grid-area: d; }
+  .rc-look[data-look="mosaico"] :is(b, i) { font: 800 clamp(1.1rem, 4vw, 1.7rem)/.95 "Big Shoulders Display", Impact, sans-serif; color: #fff; }
+  .rc-look[data-look="mosaico"] li:first-child :is(b, i) { font-size: clamp(1.7rem, 7vw, 3.4rem); }
+  .rc-banda { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: min(980px, 100%); margin-top: 22px; background: #fff; color: #000; }
+  .rc-banda button { display: grid; align-content: space-between; gap: 6px; min-height: 92px; padding: 14px 16px 12px; border: 0; border-left: 1px solid rgba(0,0,0,.18); background: none; color: inherit; text-align: left; }
+  .rc-banda button[aria-pressed="true"] { background: #000; color: #fff; box-shadow: inset 0 0 0 3px #fff; }
+  .rc-banda b { white-space: nowrap; }
+  .rc-banda small { font: 400 .86rem/1.3 Archivo, sans-serif; opacity: .8; }
+  .rc-banda [data-look="respiro"] b { font: 900 1.8rem/.95 Archivo, sans-serif; font-stretch: 62%; text-transform: uppercase; }
+  .rc-banda [data-look="prima"] b { font: 900 2.1rem/.8 "Sofia Sans Extra Condensed", Impact, sans-serif; }
+  .rc-banda [data-look="nastro"] b { font: 700 1.2rem/1.3 "Martian Mono", ui-monospace, monospace; letter-spacing: -.04em; }
+  .rc-banda [data-look="mosaico"] b { font: 800 1.9rem/.92 "Big Shoulders Display", Impact, sans-serif; }
+
+  .rc-fine .mq-offline-status { margin-top: 28px; }
+  .rc-fine .rc-torna { min-height: 48px; margin-top: 22px; padding: 0 26px; border: 1px solid #fff; border-radius: 999px; background: #000; color: #fff; }
+  .rc-fine .rc-torna:hover { background: #fff; color: #000; }
+
+  /* Dove si e', e come saltare all'altro strumento. */
+  .rc-capitoli { position: absolute; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); z-index: 2; transform: translateX(-50%);
+    display: flex; background: rgba(0,0,0,.72); border-radius: 999px; opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
+  .rc-capitoli.on { opacity: 1; visibility: visible; transition: opacity .3s; }
+  .rc-capitoli button { position: relative; min-height: 44px; padding: 0 16px; border: 0; background: none; color: rgba(255,255,255,.7); font-size: .86rem; white-space: nowrap; }
+  .rc-capitoli button::after { content: ""; position: absolute; left: 16px; right: 16px; bottom: 9px; height: 2px; background: #fff;
+    transform: scaleX(var(--fatto, 0)); transform-origin: left; }
+  .rc-capitoli button[aria-current] { color: #fff; }
+
+  @media (max-width: 720px) {
+    .rc-scelte { gap: 6px; }
+    .rc-scelte button { padding: 0 13px; }
+    .rc-banda { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .rc-banda button { min-height: 66px; padding: 10px 12px; }
+    .rc-banda button:nth-child(odd) { border-left: 0; }
+    .rc-banda button:nth-child(n+3) { border-top: 1px solid rgba(0,0,0,.18); }
+    .rc-banda small { font-size: .78rem; line-height: 1.2; }
+    .rc-look { height: clamp(200px, 32vh, 280px); }
+  }
+  /* Schermi bassi (telefono di traverso): si toglie cio' che non sta. */
+  @media (max-height: 520px) {
+    .rc-scena { padding: 44px 20px 58px; }
+    .rc-banda small, .rc-scena .rc-nota, .mq-offline-foot, .rc-ora small { display: none; }
+    .rc-banda button { min-height: 44px; }
+    .rc-look { height: 34vh; margin-top: 10px; } .rc-banda { margin-top: 10px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .rc-classifica { --riga: 28px; margin-top: 10px; } .rc-scelte { margin-top: 10px; }
+    .rc-giornata { width: min(92vw, 78vh); margin-top: 0; } .rc-orologio h3 { display: none; }
+    .rc-invito { bottom: 14px; } .rc-scena h3 { font-size: 1.7rem; } .rc-scena p { margin-top: 8px; font-size: .95rem; }
+    .rc-inizio h3 { font-size: min(14.2vw, 21vh); }
+  }
+
+  /* "Riduci movimento": niente palco fisso, le scene stanno una sotto l'altra. */
+  .rc-fermo .rc-palco { position: static; height: auto; overflow: visible; }
+  .rc-fermo .rc-corsa, .rc-fermo .rc-invito { display: none; }
+  .rc-fermo .rc-scena { position: relative; min-height: 100%; min-height: 100svh; visibility: visible; background: rgba(0,0,0,.72); }
+  .rc-fermo .rc-scena.rc-casa { background: none; }
+  .rc-fermo .rc-sei li { opacity: 1; } .rc-fermo .rc-sei small { grid-template-rows: 1fr; }
+  .rc-fermo .rc-giornata { width: min(560px, 100%); aspect-ratio: auto; }
+  .rc-fermo :is(.rc-giornata svg, .rc-ora) { display: none; }
+  .rc-fermo .rc-momenti, .rc-fermo .rc-momenti li { position: static; opacity: 1; translate: none; }
+  .rc-fermo .rc-momenti li { margin-top: 26px; }
+  .rc-fermo :is(.rc-classifica li, .rc-classifica i, .rc-capitoli) { transition: none; }
+
 </style>
 </head>
 <body>
@@ -942,23 +1126,137 @@
   </div>
 </div>
 
-<!-- Schermo Offline: si apre al clic su un piano, al posto del checkout Stripe.
-     Stesso disegno della pagina iniziale di Maxoquantic (anelli di ticker su
-     fondo nero), con "Offline" e "Coming soon... in 2027" al posto di Entra.
-     Il disegno degli anelli sta in app.js; qui c'e' solo il palco. -->
+<!-- IL RACCONTO DOPO "CHOOSE" (racconto.js e racconto.css). Il checkout e'
+     spento: un clic su un piano apre questo. La prima scena e' la pagina
+     iniziale di Maxoquantic con "Offline" e "Coming soon... in 2027"; scorrendo
+     si spiegano i due strumenti, e a meta' gli anelli si aprono sulla pagina
+     iniziale di Watchlist Review.
+     data-da / data-a: da quale a quale schermata di scorrimento vive la scena.
+     Si racconta solo cio' che un abbonato trova davvero, e nessun numero del
+     prodotto: titoli e voti degli esempi sono inventati, e c'e' scritto. -->
 <div class="mq-offline" id="mqOffline" role="dialog" aria-modal="true" aria-labelledby="mqOfflineTitle" hidden>
   <canvas id="mqOfflineCanvas" aria-hidden="true"></canvas>
-  <button class="mq-offline-back" id="mqOfflineBack" type="button">Back to the plans</button>
-  <div class="mq-offline-block">
-    <h2 id="mqOfflineTitle">Maxoquantic</h2>
-    <div class="mq-offline-status">Offline</div>
-    <p class="mq-offline-soon">Coming soon... in 2027</p>
+  <div class="rc-scorre" id="rcScorre" tabindex="0" role="region" aria-label="The two tools in the plan">
+    <div class="rc-palco">
+
+      <section class="rc-scena rc-casa" data-da="0" data-a="0.95">
+        <div class="mq-offline-block">
+          <h2 id="mqOfflineTitle">Maxoquantic</h2>
+          <div class="mq-offline-status">Offline</div>
+          <p class="mq-offline-soon">Coming soon... in 2027</p>
+        </div>
+        <button type="button" class="rc-invito" data-vai="1.75">Scroll to see both tools</button>
+        <div class="mq-offline-foot" aria-hidden="true">
+          <span>MAXOMISURA</span>
+          <span>MAXONDA</span>
+          <span>MAXOCOERENZA</span>
+        </div>
+      </section>
+
+      <section class="rc-scena" data-da="0.95" data-a="2.35">
+        <div class="rc-numero" id="rcNumero" aria-hidden="true">150</div>
+        <p>The 150 most traded U.S. stocks, chosen by money traded and not by number of shares.</p>
+        <p>After every trading day, each one gets a new score from 0 to 100.</p>
+      </section>
+
+      <section class="rc-scena" data-da="2.35" data-a="4.15">
+        <h3 data-parole>Choose what counts</h3>
+        <p>A score weighs several metrics, each compared with companies in the same sector. Change the weights and the ranking moves.</p>
+        <div class="rc-scelte" id="rcPesi" role="group" aria-label="Weights">
+          <button type="button" data-pesi="25,25,25,25">Balanced</button>
+          <button type="button" data-pesi="55,15,15,15">Value</button>
+          <button type="button" data-pesi="15,55,15,15">Quality</button>
+          <button type="button" data-pesi="15,15,55,15">Growth</button>
+        </div>
+        <ol class="rc-classifica" id="rcClassifica">
+          <li data-voti="90,40,30,60"><span>Stock A</span><i></i><b></b></li>
+          <li data-voti="35,88,55,80"><span>Stock B</span><i></i><b></b></li>
+          <li data-voti="20,60,95,35"><span>Stock C</span><i></i><b></b></li>
+          <li data-voti="70,65,60,50"><span>Stock D</span><i></i><b></b></li>
+          <li data-voti="50,30,75,92"><span>Stock E</span><i></i><b></b></li>
+        </ol>
+        <p class="rc-nota">Invented stocks, to show how it works.</p>
+      </section>
+
+      <section class="rc-scena" data-da="4.15" data-a="5.6">
+        <h3 data-parole>Six ways to sort them</h3>
+        <ul class="rc-sei" id="rcSei">
+          <li><b>Most active</b><small><span>The most money traded in the session</span></small></li>
+          <li data-solo="1"><b>Top gainers</b><small><span>The biggest rises of the day</span></small></li>
+          <li data-solo="-1"><b>Top losers</b><small><span>The biggest falls of the day</span></small></li>
+          <li><b>Unusual volume</b><small><span>Trading far above the three-month average</span></small></li>
+          <li><b>Highest score</b><small><span>Best first, with your weights</span></small></li>
+          <li><b>Largest</b><small><span>By market value</span></small></li>
+        </ul>
+      </section>
+
+      <section class="rc-scena rc-watch rc-inizio" data-da="6.3" data-a="7.8">
+        <p class="rc-nome">Watchlist Review</p>
+        <h3 id="rcTitolo" aria-label="Deep Drive and Discoveries"><span data-respiro>Deep Drive</span><em>and</em><span data-respiro>Discoveries</span></h3>
+        <div class="mq-offline-status">Offline</div>
+        <p class="mq-offline-soon">Coming soon... in 2027</p>
+      </section>
+
+      <section class="rc-scena rc-watch" data-da="7.8" data-a="9.2">
+        <h3 data-parole>The spiral is made of your stocks</h3>
+        <p>Add a ticker and watch the rings change.</p>
+        <form class="rc-prova" id="rcProva" novalidate>
+          <input id="rcTicker" type="text" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" placeholder="AAPL" aria-label="Ticker">
+          <button type="submit">Add</button>
+        </form>
+        <div class="rc-scelte" id="rcEsempi" role="group" aria-label="Examples">
+          <button type="button">AAPL</button><button type="button">RACE.MI</button><button type="button">BTC-USD</button>
+        </div>
+        <p class="rc-nota">In the tool your list stays in your browser. Here nothing is saved.</p>
+      </section>
+
+      <section class="rc-scena rc-watch rc-orologio" data-da="9.2" data-a="12.4">
+        <h3 data-parole>One day with your list</h3>
+        <div class="rc-giornata" id="rcGiornata">
+          <svg viewBox="0 0 400 400" aria-hidden="true"></svg>
+          <p class="rc-ora" aria-hidden="true"><b id="rcOra">1:00 am</b><small>New York time</small></p>
+          <ol class="rc-momenti">
+            <li style="--tinta:#ff4d9d"><b>Daily ideas</b><span>The weakest stocks in the same industries as yours, at the last close.</span></li>
+            <li style="--tinta:#ffe23d"><b>Opportunities</b><span>Your categories on the move, and stocks down three days in a row or more.</span></li>
+            <li style="--tinta:#ff9a3d"><b>Pre-market</b><span>Falling stocks that are rising before the open.</span></li>
+            <li style="--tinta:#4fd8ff"><b>Market report</b><span>Last close and current streak, category by category.</span></li>
+            <li style="--tinta:#7d9bff"><b>After-hours</b><span>How your falling stocks move once the market has closed.</span></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="rc-scena rc-watch" data-da="12.4" data-a="14.1">
+        <h3 data-parole>Same data, four looks</h3>
+        <ul class="rc-look" id="rcLook" data-look="respiro">
+          <li class="giu" style="--st:125%"><b>Chips</b><i>&minus;4.2%</i></li>
+          <li style="--st:106%"><b>Energy</b><i>+2.6%</i></li>
+          <li class="giu" style="--st:86%"><b>Software</b><i>&minus;1.8%</i></li>
+          <li style="--st:70%"><b>Banks</b><i>+1.1%</i></li>
+        </ul>
+        <div class="rc-banda" id="rcBanda" role="group" aria-label="Looks">
+          <button type="button" data-look="respiro"><b>Respiro</b><small>Names stretch with the market</small></button>
+          <button type="button" data-look="prima"><b>Prima pagina</b><small>The main story first, like a newspaper</small></button>
+          <button type="button" data-look="nastro"><b>Nastro</b><small>Every line on a receipt</small></button>
+          <button type="button" data-look="mosaico"><b>Mosaico</b><small>The bigger the move, the bigger the tile</small></button>
+        </div>
+        <p class="rc-nota">Example figures.</p>
+      </section>
+
+      <section class="rc-scena rc-fine" data-da="14.1" data-a="15">
+        <h3 data-parole>One plan, two tools</h3>
+        <p>Maxoquantic for the 150 most traded stocks. Watchlist Review for the ones you follow.</p>
+        <div class="mq-offline-status">Coming soon... in 2027</div>
+        <button type="button" class="rc-torna" data-torna>Back to the plans</button>
+        <p class="rc-nota">Scores and signals, not investment advice.</p>
+      </section>
+    </div>
+    <div class="rc-corsa" aria-hidden="true"></div>
   </div>
-  <div class="mq-offline-foot" aria-hidden="true">
-    <span>MAXOMISURA</span>
-    <span>MAXONDA</span>
-    <span>MAXOCOERENZA</span>
-  </div>
+  <button class="mq-offline-back" id="mqOfflineBack" type="button" data-torna>Back to the plans</button>
+  <nav class="rc-capitoli" id="rcCapitoli" aria-label="Tools">
+    <button type="button" data-vai="1.4" data-fino="6.2">Maxoquantic</button>
+    <button type="button" data-vai="7" data-fino="14.1">Watchlist Review</button>
+  </nav>
 </div>
 
 <!-- SCHERMO INTERO per lo scatto di una giornata. Overlay come .mc-full e
@@ -1034,6 +1332,413 @@ const SHOTS = ["2026-09-04", "2026-09-05", "2026-09-06", "2026-09-07", "2026-09-
 const SHOTS_FULL = ["2026-09-04"];
 </script>
 <script>
+/* IL RACCONTO DOPO "CHOOSE": cosa comprano i lettori, spiegato scorrendo.
+   Il palco e' fermo, la pagina scorre dietro: ogni fotogramma traduce lo
+   scorrimento in una posizione sola, "dove", misurata in schermate. Le scene
+   (page.html, data-da / data-a) e i due disegni sul canvas leggono tutti quella,
+   quindi tornando indietro il racconto si riavvolge da solo.
+
+   I disegni sono quelli veri dei due strumenti: gli anelli di titoli di
+   Maxoquantic, che scorrendo girano come una ghiera, e la spirale di Watchlist
+   Review (dip-driven-discoveries/src/motion/canvas.ts), in cui si vola dentro.
+   In mezzo i primi si aprono e nel buco c'e' la seconda.
+
+   Sta in un file a parte e va messo prima di app.js, che lo apre e lo chiude. */
+var Racconto = (function () {
+  "use strict";
+  var palco = document.getElementById("mqOffline");
+  var niente = function () {};
+  if (!palco) return { apri: niente, chiudi: niente, aperto: function () { return false; } };
+
+  function el(id) { return document.getElementById(id); }
+  function tutti(sel, dentro) { return Array.prototype.slice.call((dentro || palco).querySelectorAll(sel)); }
+  function tra(v, a, b) { return Math.min(b, Math.max(a, v)); }
+  function quota(v, a, b) { return tra((v - a) / (b - a), 0, 1); }
+  function morbido(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+
+  var tela = el("mqOfflineCanvas"), ctx = tela.getContext("2d");
+  var scorre = el("rcScorre"), capitoli = el("rcCapitoli");
+  var CORSA = 14.75;              // schermate da scorrere: l'ultima scena (14.1) deve arrivarci intera
+  var APRE = 5.45, APERTO = 6.75; // da dove a dove gli anelli si aprono sulla spirale
+  var ENTRA = .34;                // quanto dura l'ingresso e l'uscita di una scena
+  palco.style.setProperty("--corsa", CORSA);
+
+  var scene = tutti(".rc-scena").map(function (n, i, l) {
+    return { n: n, da: +n.getAttribute("data-da"), a: +n.getAttribute("data-a"), prima: i === 0, ultima: i === l.length - 1,
+      casa: n.classList.contains("rc-casa") || n.classList.contains("rc-inizio"), prec: "" };
+  });
+
+  /* ---------------------------------------------------------- i titoli in giro */
+  var RISERVA = ("MRK- TJX+ SMCI+ HPE+ NKE- VIK+ TXN+ GOOGL+ APH+ MSFT+ MDLZ+ COIN+ ANET+ AMZN+ AAPL+ NVDA+ META+ TSLA- NFLX+ " +
+    "AMD- AVGO+ CRM- ORCL+ ADBE+ INTC- QCOM+ COST+ PEP+ KO+ JPM+ V+ MA+ UNH- XOM+ CVX- BA- DIS+ WMT+ PG+ HD+ CAT+")
+    .split(" ").map(function (t) { return { s: t.slice(0, -1), v: t.slice(-1) === "+" ? 1 : -1 }; });
+  var titoli = RISERVA, celle = [], miei = [];
+
+  function caricaTitoli() {
+    if (titoli !== RISERVA) return;
+    fetch("live.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      var m = (d && d.movers) || {}, out = [];
+      [["gainers", 1], ["losers", -1]].forEach(function (k) {
+        (m[k[0]] || []).forEach(function (x) { if (x && x.symbol) out.push({ s: String(x.symbol).toUpperCase(), v: k[1] }); });
+      });
+      if (out.length >= 8) { titoli = out.concat(RISERVA); rifaiCelle(); }
+    }).catch(niente);
+  }
+  /* Nella spirale le parole sono in fila, lettera per lettera. */
+  function rifaiCelle() {
+    var lista = miei.length ? miei : titoli;
+    celle = [];
+    while (celle.length < 120) lista.forEach(function (w) {
+      for (var i = 0; i < w.s.length; i++) celle.push({ c: w.s[i], v: w.v });
+      celle.push({ c: " ", v: 0 }, { c: " ", v: 0 });
+    });
+  }
+  rifaiCelle();
+
+  /* ------------------------------------------- gli anelli di Maxoquantic */
+  /* zoom e buco servono solo mentre si apre; solo = 1 o -1 accende i soli
+     rialzi o i soli ribassi. */
+  function anelli(w, h, dpr, t, zoom, buco, luce, solo) {
+    var cx = w / 2, cy = h / 2, maxR = Math.hypot(w, h) * .58;
+    var quanti = Math.max(11, Math.round(Math.min(w, h) / 38));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    for (var i = 0; i < quanti; i++) {
+      var r = 52 + i * ((maxR - 52) / (quanti - 1));
+      var fs = tra(r * .048, 8, 22);
+      var n = Math.max(7, Math.round((Math.PI * 2 * r) / (fs * 3.6)));
+      var R = r * zoom, F = fs * zoom;
+      if (R < buco - F || R > maxR + F) continue;
+      var gira = t * (i % 2 ? 1 : -1) * (.07 + i * .0035) + i * .37;
+      var a0 = quota(r, 46, 116) * (r > maxR * .9 ? .42 : 1) * (.38 + .62 * ((i + 1) / quanti)) * luce;
+      if (buco) a0 = Math.max(a0, luce * .8) * quota(R, buco - F, buco + 40);
+      ctx.font = "700 " + F.toFixed(1) + "px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
+      for (var j = 0; j < n; j++) {
+        var a = gira + j * (Math.PI * 2 / n), x = cx + Math.cos(a) * R, y = cy + Math.sin(a) * R;
+        if (x < -F * 3 || x > w + F * 3 || y < -F * 3 || y > h + F * 3) continue;
+        var tk = titoli[(i * 5 + j) % titoli.length];
+        ctx.globalAlpha = solo && tk.v !== solo ? a0 * .12 : solo ? Math.min(1, a0 * 1.8) : a0;
+        ctx.fillStyle = tk.v > 0 ? "#3ddc84" : "#ff4d55";
+        ctx.setTransform(-Math.sin(a) * dpr, Math.cos(a) * dpr, -Math.cos(a) * dpr, -Math.sin(a) * dpr, x * dpr, y * dpr);
+        ctx.fillText(tk.s, 0, 0);
+      }
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.globalAlpha = 1;
+  }
+
+  /* ------------------------------------------ la spirale di Watchlist Review */
+  function caso(x, y) {
+    var h = Math.imul(x | 0, 374761393) ^ Math.imul(y | 0, 668265263);
+    h = Math.imul(h ^ (h >>> 13), 1274126177);
+    return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+  }
+  function rumore(x, s) {
+    var i = Math.floor(x), f = x - i;
+    return caso(i, s) + (caso(i + 1, s) - caso(i, s)) * f * f * (3 - 2 * f);
+  }
+  var SEGNI = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,+-%&/^=";
+  var MONO = '"Martian Mono", ui-monospace, Menlo, monospace';
+  var FS = .052, PER_ANELLO = Math.round((Math.PI * 2) / (FS * .68)), PASSO = (Math.PI * 2) / PER_ANELLO;
+  var fogli = {};
+  /* Un foglio di lettere gia' disegnate per colore e misura: copiarle costa
+     molto meno che scriverle, e qui sono migliaia per fotogramma. */
+  function foglio(colore, px) {
+    var k = colore + px;
+    if (fogli[k]) return fogli[k];
+    var c = document.createElement("canvas"), gw = Math.ceil(px * .72), gh = Math.ceil(px * 1.3);
+    c.width = gw * SEGNI.length; c.height = gh;
+    var x = c.getContext("2d");
+    x.font = "semi-condensed 600 " + px + "px " + MONO; x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = colore;
+    for (var i = 0; i < SEGNI.length; i++) x.fillText(SEGNI[i], gw * (i + .5), gh / 2);
+    return (fogli[k] = { c: c, px: px, gw: gw, gh: gh });
+  }
+  function spirale(w, h, dpr, z, t, luce, vuotoDa, vuotoA, cx, cy, limite) {
+    var lontano = Math.min(limite || 1e9, Math.hypot(Math.max(cx, w - cx), Math.max(cy, h - cy)));
+    var kz = Math.floor(z);
+    for (var i = 0; i < 60; i++) {
+      var r = 24 * Math.pow(1.175, i + z - kz), fs = r * FS;
+      if (r > lontano + fs) break;
+      var f = quota(r, vuotoDa, vuotoA) * tra(i / 5, 0, 1) * luce;
+      if (f <= 0) continue;
+      var k = i - kz, gira = t * (caso(k, 1) > .5 ? 1 : -1) * (.03 + caso(k, 2) * .06) + caso(k, 3) * 6.283;
+      var via = Math.floor(caso(k, 4) * celle.length), rado = .24 + caso(k, 5) * .3;
+      var px = fs * dpr <= 14 ? 14 : fs * dpr <= 28 ? 28 : 56;
+      ctx.globalAlpha = f;
+      for (var j = 0; j < PER_ANELLO; j++) {
+        var a = gira + j * PASSO, co = Math.cos(a), si = Math.sin(a), x = cx + co * r, y = cy + si * r;
+        if (x < -fs || x > w + fs || y < -fs || y > h + fs) continue;
+        if (fs < 4.2 || rumore(j * .11, k * 7 + 11) < rado) {
+          if (j % 3) continue;
+          var d = tra(fs * .09, .8, 2.2) * dpr;
+          ctx.setTransform(1, 0, 0, 1, 0, 0);
+          ctx.fillStyle = "#8f99a6"; ctx.fillRect(x * dpr - d / 2, y * dpr - d / 2, d, d);
+          continue;
+        }
+        var cella = celle[(via + j) % celle.length], g = SEGNI.indexOf(cella.c);
+        if (g < 0) continue;
+        var fo = foglio(cella.v > 0 ? "#6fd08c" : cella.v < 0 ? "#f0716a" : "#e9edf2", px), s = fs * dpr / px;
+        ctx.setTransform(-si * s, co * s, -co * s, -si * s, x * dpr, y * dpr);
+        ctx.drawImage(fo.c, g * fo.gw, 0, fo.gw, fo.gh, -fo.gw / 2, -fo.gh / 2, fo.gw, fo.gh);
+      }
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.globalAlpha = 1;
+  }
+
+  function buio(w, h, cx, cy, r, quanto) {
+    var g = ctx.createRadialGradient(cx, cy, r * .11, cx, cy, r);
+    g.addColorStop(0, "rgba(0,0,0," + .96 * quanto + ")"); g.addColorStop(.42, "rgba(0,0,0," + .72 * quanto + ")"); g.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+  }
+
+  /* ------------------------------------------------------------- le scene */
+  /* I titoli arrivano una parola per volta. */
+  tutti("[data-parole]").forEach(function (h) {
+    var i = 0;
+    h.innerHTML = h.textContent.trim().split(/\s+/).map(function (p) { return '<span style="--i:' + (i++) + '">' + p + "</span>"; }).join(" ");
+  });
+
+  /* 1 a 150 */
+  var numero = el("rcNumero");
+  function scenaNumero(q) { numero.textContent = Math.max(1, Math.round(150 * tra(q * 2.1, 0, 1))); }
+
+  /* I pesi: finche' non si tocca niente li cambia lo scorrimento. */
+  var pesi = tutti("button", el("rcPesi")), righe = tutti("li", el("rcClassifica")), pesiMiei = false, pesoOra = -1;
+  function mettiPesi(n) {
+    if (n === pesoOra) return;
+    pesoOra = n;
+    var w = pesi[n].getAttribute("data-pesi").split(",").map(Number);
+    pesi.forEach(function (b, i) { b.setAttribute("aria-pressed", String(i === n)); });
+    righe.map(function (r) {
+      var v = r.getAttribute("data-voti").split(",").reduce(function (s, x, i) { return s + x * w[i] / 100; }, 0);
+      return { r: r, v: Math.round(v) };
+    }).sort(function (a, b) { return b.v - a.v; }).forEach(function (o, i) {
+      o.r.style.setProperty("--posto", i); o.r.style.setProperty("--voto", o.v);
+      o.r.querySelector("b").textContent = o.v;
+    });
+  }
+  pesi.forEach(function (b, i) { b.addEventListener("click", function () { pesiMiei = true; mettiPesi(i); }); });
+  function scenaPesi(q) { if (!pesiMiei) mettiPesi(Math.min(3, Math.floor(quota(q, .14, .94) * 4))); }
+
+  /* Le sei classifiche: con rialzi e ribassi si spengono anche gli altri titoli. */
+  var sei = tutti("li", el("rcSei")), seiOra = -1, soloOra = 0;
+  function scenaSei(q) {
+    var n = Math.min(5, Math.floor(quota(q, .1, .92) * 6));
+    if (n === seiOra) return;
+    seiOra = n;
+    sei.forEach(function (l, i) { l.classList.toggle("on", i === n); });
+    soloOra = Number(sei[n].getAttribute("data-solo")) || 0;
+  }
+
+  /* Il titolo che respira, come nella pagina vera: le lettere vicine al
+     puntatore si allargano; senza mouse l'onda va avanti e indietro da sola. */
+  var titolo = el("rcTitolo");
+  var respiri = tutti("[data-respiro]", titolo).map(function (s) {
+    s.innerHTML = Array.prototype.map.call(s.textContent, function (c) { return "<i>" + (c === " " ? "&nbsp;" : c) + "</i>"; }).join("");
+    return Array.prototype.slice.call(s.children);
+  });
+  var mouse = null, onda = .5;
+  function respira(now) {
+    onda += ((mouse == null ? .5 + Math.sin(now * .0008) * .5 : mouse) - onda) * .12;
+    respiri.forEach(function (riga) {
+      var vicino = riga.map(function (_, i) { return Math.exp(-Math.pow(((i + .5) / riga.length - onda) / .17, 2)); });
+      var somma = vicino.reduce(function (a, b) { return a + b; }, 0) || 1;
+      riga.forEach(function (l, i) { l.style.fontStretch = tra(64 + vicino[i] / somma * riga.length * 21, 62, 125).toFixed(1) + "%"; });
+    });
+  }
+
+  /* Il titolo che scrive chi legge entra nella spirale. Non parte nessuna
+     richiesta e non si salva niente. */
+  var spinta = 0, campo = el("rcTicker");
+  function aggiungi(testo) {
+    var s = String(testo).toUpperCase().replace(/[^A-Z0-9.\-^=]/g, "").slice(0, 9);
+    if (!s) { campo.focus(); return; }
+    miei = miei.filter(function (m) { return m.s !== s; }).concat({ s: s, v: 0 }).slice(-12);
+    rifaiCelle(); spinta = 1; campo.value = "";
+    if (fermo) { dove = 8; disegna(0, .4); }   // senza movimento la spirale si mostra qui
+  }
+  el("rcProva").addEventListener("submit", function (e) { e.preventDefault(); aggiungi(campo.value || campo.placeholder); });
+  el("rcEsempi").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) aggiungi(b.textContent); });
+
+  /* La giornata: a quale ora di New York si e', e quale scheda serve allora. */
+  var ORE = [[0, 1], [.2, 4], [.4, 7], [.58, 9.5], [.64, 16], [.8, 17], [.98, 20]];
+  var MOMENTI = [[1, 4], [4, 7], [7, 9.5], [16, 17], [17, 20]];
+  var quadrante = el("rcGiornata").querySelector("svg"), momenti = tutti("li", el("rcGiornata")), oraEl = el("rcOra"), momentoOra = -1;
+  function punto(o, r) { var a = o / 24 * Math.PI * 2 - Math.PI / 2; return [(200 + Math.cos(a) * r).toFixed(2), (200 + Math.sin(a) * r).toFixed(2)]; }
+  (function () {
+    var s = "";
+    for (var o = 0; o < 24; o++) {
+      var a = punto(o, o % 6 ? 186 : 180), b = punto(o, 193);
+      s += '<line x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '"/>';
+    }
+    MOMENTI.forEach(function (m, i) {
+      var a = punto(m[0] + .07, 170), b = punto(m[1] - .07, 170);
+      s += '<path style="--tinta:' + momenti[i].style.getPropertyValue("--tinta") + '" d="M' + a + "A170 170 0 0 1 " + b + '"/>';
+    });
+    quadrante.innerHTML = s + '<circle r="9"/>';
+  })();
+  var archi = tutti("path", quadrante), lancetta = quadrante.querySelector("circle");
+  function scenaOre(q) {
+    q = quota(q, .1, .9);
+    var i = 1; while (i < ORE.length - 1 && q > ORE[i][0]) i++;
+    var ora = ORE[i - 1][1] + (ORE[i][1] - ORE[i - 1][1]) * quota(q, ORE[i - 1][0], ORE[i][0]);
+    var qui = punto(ora, 170);
+    lancetta.setAttribute("cx", qui[0]); lancetta.setAttribute("cy", qui[1]);
+    var minuti = Math.round(ora * 12) * 5, hh = Math.floor(minuti / 60);
+    oraEl.textContent = (hh % 12 || 12) + ":" + ("0" + minuti % 60).slice(-2) + (hh < 12 ? " am" : " pm");
+    var m = ora < 4 ? 0 : ora < 7 ? 1 : ora < 12.75 ? 2 : ora < 17 ? 3 : 4;
+    if (m === momentoOra) return;
+    momentoOra = m;
+    momenti.forEach(function (l, k) { l.classList.toggle("on", k === m); });
+    archi.forEach(function (p, k) { p.classList.toggle("on", k === m); });
+  }
+
+  /* I quattro stili */
+  var banda = tutti("button", el("rcBanda")), look = el("rcLook"), lookMio = false, lookOra = -1;
+  function mettiLook(n) {
+    if (n === lookOra) return;
+    lookOra = n;
+    look.setAttribute("data-look", banda[n].getAttribute("data-look"));
+    banda.forEach(function (b, i) { b.setAttribute("aria-pressed", String(i === n)); });
+    if (!fermo && look.animate) look.animate([{ opacity: 0, transform: "scale(.96)" }, { opacity: 1, transform: "none" }], { duration: 320, easing: "cubic-bezier(.2,.7,.1,1)" });
+  }
+  banda.forEach(function (b, i) { b.addEventListener("click", function () { lookMio = true; mettiLook(i); }); });
+  function scenaLook(q) { if (!lookMio) mettiLook(Math.min(3, Math.floor(quota(q, .12, .94) * 4))); }
+
+  var COPIONE = { 1: scenaNumero, 2: scenaPesi, 3: scenaSei, 5: niente, 6: scenaOre, 7: scenaLook };
+
+  function muoviScene(now) {
+    var coperto = 0;
+    scene.forEach(function (s, i) {
+      var dentro = s.prima ? 1 : quota(dove, s.da, s.da + ENTRA), fuori = s.ultima ? 0 : quota(dove, s.a - ENTRA, s.a);
+      var luce = Math.min(dentro, 1 - fuori);
+      if (!s.casa) coperto = Math.max(coperto, Math.min(1, luce * 2.4));
+      var q = quota(dove, s.da, s.a);
+      if (luce > 0 && COPIONE[i]) COPIONE[i](q);
+      if (luce > 0 && s.n === titolo.parentNode) respira(now);
+      var chiave = luce ? dentro.toFixed(3) + fuori.toFixed(3) + q.toFixed(4) : "";
+      if (chiave === s.prec) return;
+      s.prec = chiave;
+      /* Una scena arriva dal fondo degli anelli e se ne va verso chi guarda. */
+      s.n.style.visibility = luce ? "visible" : "hidden";
+      s.n.style.opacity = luce;
+      s.n.style.transform = "scale(" + ((.8 + .2 * (1 - Math.pow(1 - dentro, 3))) * (1 + .3 * fuori * fuori)).toFixed(4) + ")";
+      s.n.style.setProperty("--q", s.prima ? 1 : tra(q * 2.4, 0, 1).toFixed(4));
+      s.n.inert = luce < .5;
+    });
+    var bottoni = capitoli.children, qui = dove < (APRE + APERTO) / 2 ? 0 : 1;
+    capitoli.classList.toggle("on", dove > .6 && dove < 14.2);
+    [0, 1].forEach(function (i) {
+      bottoni[i].style.setProperty("--fatto", quota(dove, i ? APERTO - .4 : 0, +bottoni[i].getAttribute("data-fino")).toFixed(3));
+      if (i === qui) bottoni[i].setAttribute("aria-current", "true"); else bottoni[i].removeAttribute("aria-current");
+    });
+    return coperto;
+  }
+
+  /* --------------------------------------------------------- il fotogramma */
+  var fermo = false, vivo = false, raf = 0, prima = 0, dove = 0, giro = 0, zeta = 0, voltaggio = 0, ombra = 0, larghezza = 0, altezza = 0;
+
+  function disegna(now, coperto) {
+    var w = larghezza, h = altezza, cx = w / 2, cy = h / 2, corto = Math.min(w, h);
+    var apre = quota(dove, APRE, APERTO);
+    var dpr = Math.min(window.devicePixelRatio || 1, apre > 0 ? 1.5 : 2);
+    var W = Math.round(w * dpr), H = Math.round(h * dpr);
+    if (tela.width !== W) tela.width = W;
+    if (tela.height !== H) tela.height = H;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.globalAlpha = 1; ctx.fillStyle = "#000"; ctx.fillRect(0, 0, w, h);
+    ombra += (coperto - ombra) * (fermo ? 1 : .2);
+    var luce = 1 - .62 * ombra;
+    if (apre < 1) {
+      var buco = apre ? Math.pow(apre, 1.7) * Math.hypot(w, h) * .56 : 0;
+      if (buco > 2) {
+        ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, buco, 0, Math.PI * 2); ctx.clip();
+        spirale(w, h, dpr, zeta, voltaggio, .8, corto * .18 * apre, corto * .36 * apre + 1, cx, cy, buco);
+        ctx.restore();
+      }
+      anelli(w, h, dpr, giro, 1 + 2.6 * apre * apre, buco, luce, soloOra * (ombra > .5 && dove > 4 && dove < 5.6 ? 1 : 0));
+      if (buco > 2) {
+        ctx.beginPath(); ctx.arc(cx, cy, buco, 0, Math.PI * 2); ctx.lineWidth = 2;
+        ctx.strokeStyle = "rgba(255,255,255," + (.9 * (1 - apre)).toFixed(3) + ")"; ctx.stroke();
+      } else buio(w, h, cx, cy, corto * .351, 1);
+    } else {
+      spirale(w, h, dpr, zeta, voltaggio, .8 * luce, corto * .18, corto * .36 + 1, cx, cy);
+    }
+    if (ombra > .01) buio(w, h, cx, cy, Math.max(w * .62, h * .5), ombra);
+  }
+
+  function fotogramma(now) {
+    if (!vivo) return;
+    raf = requestAnimationFrame(fotogramma);
+    var dt = Math.min(.05, (now - prima) / 1000); prima = now;
+    larghezza = palco.clientWidth; altezza = palco.clientHeight;
+    var meta = scorre.scrollTop / (scorre.clientHeight || 1), ieri = dove;
+    dove += (meta - dove) * (1 - Math.exp(-dt * 11));
+    if (Math.abs(meta - dove) < .0005) dove = meta;
+    var passo = dove - ieri;
+    spinta *= Math.exp(-dt * 2.6);
+    giro += dt + passo * 7;
+    zeta += dt * (.34 + spinta * 5) + passo * 2.2;
+    voltaggio += dt * 1.7 + passo * 2;
+    disegna(now, muoviScene(now));
+  }
+
+  /* Con "riduci movimento" non c'e' ne' palco ne' fotogrammi: tutto in vista. */
+  function tuttoFermo() {
+    larghezza = palco.clientWidth; altezza = palco.clientHeight; dove = 0;
+    scene.forEach(function (s) { s.n.removeAttribute("style"); s.n.inert = false; });
+    numero.textContent = "150"; mettiPesi(Math.max(0, pesoOra)); mettiLook(Math.max(0, lookOra));
+    capitoli.classList.remove("on");
+    disegna(0, 0);
+  }
+
+  function caratteri() {
+    if (el("rcCaratteri")) return;
+    var l = document.createElement("link");
+    l.id = "rcCaratteri"; l.rel = "stylesheet";
+    /* Gli stessi della Watchlist Review vera; si scaricano solo a chi apre il racconto. */
+    l.href = "https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Big+Shoulders+Display:wght@500..900" +
+      "&family=Martian+Mono:wdth,wght@75..112.5,400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600" +
+      "&family=Sofia+Sans+Extra+Condensed:wght@500..900&display=swap";
+    l.onload = function () {
+      if (document.fonts) document.fonts.load("semi-condensed 600 20px " + MONO).then(function () { fogli = {}; if (fermo && vivo) tuttoFermo(); }, niente);
+    };
+    document.head.appendChild(l);
+  }
+
+  var tornaA = null, sotto = document.getElementById("subsFull");
+  function apri() {
+    if (vivo) return;
+    vivo = true; tornaA = document.activeElement;
+    fermo = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    palco.classList.toggle("rc-fermo", fermo);
+    palco.hidden = false; palco.classList.add("open");
+    if (sotto) sotto.inert = true;
+    scorre.scrollTop = 0; dove = 0; ombra = 0; pesiMiei = lookMio = false;
+    caratteri(); caricaTitoli();
+    scorre.focus({ preventScroll: true });
+    if (fermo) return tuttoFermo();
+    prima = performance.now(); raf = requestAnimationFrame(fotogramma);
+  }
+  function chiudi() {
+    if (!vivo) return;
+    vivo = false; cancelAnimationFrame(raf);
+    palco.classList.remove("open"); palco.hidden = true;
+    if (sotto) sotto.inert = false;
+    if (tornaA && tornaA.isConnected) tornaA.focus({ preventScroll: true });
+  }
+
+  tutti("[data-torna]").forEach(function (b) { b.addEventListener("click", chiudi); });
+  tutti("[data-vai]").forEach(function (b) {
+    b.addEventListener("click", function () { scorre.scrollTo({ top: +b.getAttribute("data-vai") * scorre.clientHeight, behavior: "smooth" }); });
+  });
+  palco.addEventListener("pointermove", function (e) { mouse = e.pointerType === "mouse" ? e.clientX / window.innerWidth : null; }, { passive: true });
+  window.addEventListener("resize", function () { if (vivo && fermo) tuttoFermo(); });
+
+  return { apri: apri, chiudi: chiudi, aperto: function () { return vivo; } };
+})();
+
 const CATEGORIES = [
   { key: "mercati", label: { it: "Mercati", en: "Markets" } },
   { key: "italia", label: { it: "Italia", en: "Italy" } },
@@ -2359,7 +3064,7 @@ renderDayByDay();
     subsFull.classList.add("open");
   }
   function closeSubsFull() {
-    chiudiOffline();
+    Racconto.chiudi();
     if (subsFull) subsFull.classList.remove("open");
   }
 
@@ -2483,137 +3188,6 @@ renderDayByDay();
   }
   function cadenza(i) {
     return i === "week" ? "every week" : i === "month" ? "every month" : i === "year" ? "every year" : "";
-  }
-
-  /* Il checkout Stripe e' spento: un clic su un piano apre lo schermo Offline
-     (Coming soon... in 2027) e non manda nessuno sulla pagina di pagamento. */
-  var mqOffline = document.getElementById("mqOffline");
-  var mqOfflineCanvas = document.getElementById("mqOfflineCanvas");
-  var mqOfflineRaf = 0;
-  var mqOfflineTickers = null;
-  var MQ_TICKER_FALLBACK = [
-    { s: "MRK", up: false }, { s: "TJX", up: true }, { s: "SMCI", up: true },
-    { s: "HPE", up: true }, { s: "NKE", up: false }, { s: "VIK", up: true },
-    { s: "TXN", up: true }, { s: "GOOGL", up: true }, { s: "APH", up: true },
-    { s: "MSFT", up: true }, { s: "MDLZ", up: true }, { s: "COIN", up: true },
-    { s: "ANET", up: true }, { s: "AMZN", up: true }, { s: "AAPL", up: true },
-    { s: "NVDA", up: true }, { s: "META", up: true }, { s: "TSLA", up: false },
-    { s: "NFLX", up: true }, { s: "AMD", up: false }, { s: "AVGO", up: true },
-    { s: "CRM", up: false }, { s: "ORCL", up: true }, { s: "ADBE", up: true },
-    { s: "INTC", up: false }, { s: "QCOM", up: true }, { s: "COST", up: true },
-    { s: "PEP", up: true }, { s: "KO", up: true }, { s: "JPM", up: true },
-    { s: "V", up: true }, { s: "MA", up: true }, { s: "UNH", up: false },
-    { s: "XOM", up: true }, { s: "CVX", up: false }, { s: "BA", up: false },
-    { s: "DIS", up: true }, { s: "NKE", up: false }, { s: "WMT", up: true },
-    { s: "PG", up: true }, { s: "HD", up: true }, { s: "CAT", up: true }
-  ];
-
-  function tickerDaLive(d) {
-    var out = [];
-    var movers = (d && d.movers) || {};
-    (movers.gainers || []).forEach(function (m) {
-      if (m && m.symbol) out.push({ s: String(m.symbol).toUpperCase(), up: true });
-    });
-    (movers.losers || []).forEach(function (m) {
-      if (m && m.symbol) out.push({ s: String(m.symbol).toUpperCase(), up: false });
-    });
-    return out;
-  }
-
-  function caricaTickerOffline() {
-    if (mqOfflineTickers && mqOfflineTickers.length) return Promise.resolve(mqOfflineTickers);
-    return fetch("live.json?t=" + Date.now(), { cache: "no-store" })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) {
-        var live = tickerDaLive(d);
-        mqOfflineTickers = live.length >= 8 ? live.concat(MQ_TICKER_FALLBACK) : MQ_TICKER_FALLBACK;
-        return mqOfflineTickers;
-      })
-      .catch(function () {
-        mqOfflineTickers = MQ_TICKER_FALLBACK;
-        return mqOfflineTickers;
-      });
-  }
-
-  function disegnaAnelliOffline(ctx, w, h, dpr, t, tickers) {
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.fillStyle = "#000";
-    ctx.fillRect(0, 0, w, h);
-    var cx = w / 2, cy = h / 2;
-    var maxR = Math.hypot(w, h) * 0.58;
-    var rings = Math.max(11, Math.round(Math.min(w, h) / 38));
-    var lista = tickers && tickers.length ? tickers : MQ_TICKER_FALLBACK;
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    for (var i = 0; i < rings; i++) {
-      var r = 52 + i * ((maxR - 52) / Math.max(1, rings - 1));
-      var fs = Math.max(8, Math.min(22, r * 0.048));
-      var n = Math.max(7, Math.round((Math.PI * 2 * r) / (fs * 3.6)));
-      var dir = (i % 2) ? 1 : -1;
-      var rot = t * dir * (0.07 + i * 0.0035) + i * 0.37;
-      var innerFade = Math.min(1, Math.max(0, (r - 46) / 70));
-      var outerFade = r > maxR * 0.9 ? 0.42 : 1;
-      ctx.font = "700 " + fs.toFixed(1) + "px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
-      for (var j = 0; j < n; j++) {
-        var a = rot + j * (Math.PI * 2 / n);
-        var item = lista[(i * 5 + j) % lista.length];
-        var x = cx + Math.cos(a) * r;
-        var y = cy + Math.sin(a) * r;
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.rotate(a + Math.PI / 2);
-        ctx.globalAlpha = innerFade * outerFade * (0.38 + 0.62 * ((i + 1) / rings));
-        ctx.fillStyle = item.up ? "#3ddc84" : "#ff4d55";
-        ctx.fillText(item.s, 0, 0);
-        ctx.restore();
-      }
-    }
-    var hole = Math.min(w, h) * 0.26;
-    var g = ctx.createRadialGradient(cx, cy, hole * 0.15, cx, cy, hole * 1.35);
-    g.addColorStop(0, "rgba(0,0,0,.96)");
-    g.addColorStop(0.55, "rgba(0,0,0,.72)");
-    g.addColorStop(1, "rgba(0,0,0,0)");
-    ctx.globalAlpha = 1;
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, w, h);
-  }
-
-  function avviaAnelliOffline() {
-    if (!mqOfflineCanvas) return;
-    var ctx = mqOfflineCanvas.getContext("2d");
-    if (!ctx) return;
-    var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var start = performance.now();
-    function frame(now) {
-      if (!mqOffline || !mqOffline.classList.contains("open")) return;
-      var w = mqOffline.clientWidth || window.innerWidth;
-      var h = mqOffline.clientHeight || window.innerHeight;
-      var dpr = Math.min(window.devicePixelRatio || 1, 2);
-      var W = Math.round(w * dpr), H = Math.round(h * dpr);
-      if (mqOfflineCanvas.width !== W) mqOfflineCanvas.width = W;
-      if (mqOfflineCanvas.height !== H) mqOfflineCanvas.height = H;
-      disegnaAnelliOffline(ctx, w, h, dpr, still ? 0 : (now - start) / 1000, mqOfflineTickers);
-      if (!still) mqOfflineRaf = requestAnimationFrame(frame);
-    }
-    cancelAnimationFrame(mqOfflineRaf);
-    mqOfflineRaf = requestAnimationFrame(frame);
-  }
-
-  function mostraOffline() {
-    if (!mqOffline) return;
-    mqOffline.hidden = false;
-    mqOffline.classList.add("open");
-    caricaTickerOffline().then(function () { avviaAnelliOffline(); });
-    avviaAnelliOffline();
-    var back = document.getElementById("mqOfflineBack");
-    if (back) back.focus();
-  }
-
-  function chiudiOffline() {
-    if (!mqOffline) return;
-    mqOffline.classList.remove("open");
-    mqOffline.hidden = true;
-    if (mqOfflineRaf) { cancelAnimationFrame(mqOfflineRaf); mqOfflineRaf = 0; }
   }
 
   /* --- rientrare da un altro dispositivo ---------------------------------- */
@@ -2818,7 +3392,9 @@ renderDayByDay();
   if (subsBody) {
     subsBody.addEventListener("click", function (e) {
       var b = e.target.closest("[data-piano]");
-      if (b) mostraOffline();
+      /* Il checkout Stripe e' spento: un piano apre il racconto dei due
+         strumenti (racconto.js) e non manda nessuno a pagare. */
+      if (b) Racconto.apri();
     });
   }
   if (leggiToken()) {
@@ -2827,11 +3403,9 @@ renderDayByDay();
     collegaVetrina();
   }
   caricaPiani();
-  var mqOfflineBack = document.getElementById("mqOfflineBack");
-  if (mqOfflineBack) mqOfflineBack.addEventListener("click", chiudiOffline);
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Escape") return;
-    if (mqOffline && mqOffline.classList.contains("open")) { chiudiOffline(); return; }
+    if (Racconto.aperto()) { Racconto.chiudi(); return; }
     closeSubsFull();
   });
   // Passando a un'altra sezione dalla nav l'overlay si chiude da se'. E' un listener

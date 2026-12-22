@@ -1,0 +1,184 @@
+
+  /* ==== IL RACCONTO DOPO "CHOOSE" (22/12/2026) ===============================
+     Un palco solo, fermo, e una corsa lunga da scorrere: racconto.js traduce lo
+     scorrimento in scene. Si parte dagli anelli di Maxoquantic, il centro si apre
+     e dentro c'e' la spirale di Watchlist Review. Testi e tempi stanno in
+     page.html (data-da / data-a, in schermate). Il palco .mq-offline e' in
+     style.css. Con "riduci movimento" le scene stanno una sotto l'altra, ferme. */
+  .rc-scorre { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch; scrollbar-width: none; outline: none; }
+  .rc-scorre::-webkit-scrollbar { display: none; }
+  .rc-palco { position: sticky; top: 0; height: 100%; overflow: hidden; }
+  .rc-corsa { height: calc(var(--corsa, 15) * 100%); }
+  .rc-scena { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: center;
+    padding: 64px 20px 84px; text-align: center; visibility: hidden; will-change: transform, opacity; }
+  .rc-scena h3 { margin: 0; max-width: 17ch; font-size: clamp(2rem, min(6.4vw, 8.4vh), 4.4rem); font-weight: 700;
+    line-height: 1; letter-spacing: -.035em; color: #fff; text-wrap: balance; }
+  .rc-scena h3 > span { display: inline-block; opacity: clamp(.08, (var(--q, 1) - var(--i) * .035) * 12, 1); }
+  .rc-scena p { margin: 18px 0 0; max-width: 40ch; font-size: clamp(1rem, 2.1vh + .3rem, 1.3rem); line-height: 1.45;
+    color: rgba(255,255,255,.86); text-wrap: balance; }
+  .rc-scena .rc-nota { margin-top: 20px; font-size: .86rem; color: rgba(255,255,255,.62); }
+  .rc-scena button, .rc-capitoli button { font: inherit; cursor: pointer; }
+  .mq-offline :is(button, input):focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+  /* Invito a scorrere, sotto il titolo di apertura. */
+  .rc-invito { position: absolute; left: 50%; bottom: max(76px, calc(56px + env(safe-area-inset-bottom)));
+    transform: translateX(-50%); display: grid; justify-items: center; gap: 6px; padding: 12px 22px 16px; border: 0; border-radius: 24px;
+    background: radial-gradient(closest-side, #000 55%, transparent); color: #fff; white-space: nowrap; font-size: 1.05rem !important; }
+  .rc-invito::after { content: ""; width: 11px; height: 11px; border: solid #fff; border-width: 0 2px 2px 0;
+    rotate: 45deg; animation: rc-invito 1.7s ease-in-out infinite; }
+  @keyframes rc-invito { 0%, 100% { translate: 0 -3px; opacity: .5; } 50% { translate: 0 4px; opacity: 1; } }
+
+  /* 150: il numero sale con lo scorrimento. */
+  .rc-numero { font-size: min(44vw, 46vh); font-weight: 800; line-height: .8; letter-spacing: -.06em;
+    font-variant-numeric: tabular-nums; color: #fff; }
+
+  /* Bottoni a scelta (pesi e titoli di prova). */
+  .rc-scelte { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 24px; }
+  .rc-scelte button { min-height: 44px; padding: 0 18px; border: 1px solid rgba(255,255,255,.45); border-radius: 999px;
+    background: rgba(0,0,0,.55); color: #fff; font-size: .95rem; transition: background-color .2s, color .2s; }
+  .rc-scelte button:hover { border-color: #fff; }
+  .rc-scelte button[aria-pressed="true"] { background: #fff; color: #000; }
+
+  /* La classifica che si riordina: ogni riga vola al suo nuovo posto. */
+  .rc-classifica { position: relative; width: min(560px, 100%); height: calc(5 * var(--riga)); margin: 26px 0 0; padding: 0;
+    list-style: none; --riga: clamp(38px, 6.2vh, 52px); }
+  .rc-classifica li { position: absolute; left: 0; right: 0; top: 0; height: var(--riga); display: grid;
+    grid-template-columns: 5.4em 1fr 2.2em; align-items: center; gap: 14px; text-align: left;
+    border-bottom: 1px solid rgba(255,255,255,.2); transform: translateY(calc(var(--posto) * var(--riga)));
+    transition: transform .6s cubic-bezier(.2,.7,.1,1); }
+  .rc-classifica i { height: 8px; background: #3ddc84; transform-origin: left; transform: scaleX(calc(var(--voto) / 100));
+    transition: transform .6s cubic-bezier(.2,.7,.1,1); }
+  .rc-classifica b { text-align: right; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+
+  /* Le sei classifiche: si accende quella a cui si e' arrivati. */
+  .rc-sei { margin: 26px 0 0; padding: 0; list-style: none; display: grid; gap: clamp(2px, .7vh, 8px); }
+  .rc-sei li { opacity: .3; transition: opacity .3s; }
+  .rc-sei li.on { opacity: 1; }
+  .rc-sei b { display: block; font-size: clamp(1.5rem, min(6.6vw, 5.6vh), 2.9rem); font-weight: 700; line-height: 1.08; letter-spacing: -.03em; }
+  .rc-sei small { display: grid; grid-template-rows: 0fr; font-size: 1rem; line-height: 1.4; color: rgba(255,255,255,.86);
+    transition: grid-template-rows .3s; }
+  .rc-sei small > span { overflow: hidden; }
+  .rc-sei li.on small { grid-template-rows: 1fr; }
+
+  /* L'inizio di Watchlist Review, com'e' nell'area abbonati. */
+  .rc-watch { font-family: Archivo, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  .rc-watch h3 { font-weight: 900; font-stretch: 75%; text-transform: uppercase; letter-spacing: -.012em; line-height: .92; max-width: 20ch; }
+  .rc-watch p { font: 400 clamp(1.1rem, 2.4vh + .3rem, 1.45rem)/1.35 Newsreader, Georgia, serif; }
+  .rc-watch .rc-nota { font: 400 .9rem/1.4 Archivo, sans-serif; }
+  .rc-watch .rc-scelte button { border-radius: 0; font-weight: 600; }
+  .rc-inizio .rc-nome { margin: 0 0 clamp(14px, 2.6vh, 26px); font: 600 clamp(1rem, 2.6vh, 1.35rem)/1 Archivo, sans-serif; color: #fff; }
+  .rc-inizio h3 { max-width: none; font: 900 min(14.2vw, 21vh)/.8 Archivo, Impact, sans-serif; font-stretch: 85%; white-space: nowrap; letter-spacing: -.012em; }
+  .rc-inizio h3 > span { display: block; opacity: 1; }
+  .rc-inizio h3 i { display: inline-block; font-style: normal; }
+  .rc-inizio h3 em { display: block; font: italic 400 min(5.4vw, 8vh)/1.2 Newsreader, Georgia, serif; text-transform: none; letter-spacing: 0; }
+  .rc-inizio .mq-offline-status { margin-top: clamp(20px, 3.4vh, 34px); border-radius: 0; }
+  .rc-inizio .mq-offline-soon { margin-top: 14px; font: 400 clamp(1rem, 2.4vw, 1.2rem)/1.3 Newsreader, Georgia, serif; }
+
+  .rc-prova { display: flex; margin: 28px 0 0; width: min(440px, 100%); }
+  .rc-prova input { flex: 1; min-width: 0; height: 58px; padding: 0 16px; border: 2px solid #fff; border-right: 0; border-radius: 0;
+    background: #000; color: #fff; font: 600 1.35rem/1 "Martian Mono", ui-monospace, Menlo, monospace; text-transform: uppercase; }
+  .rc-prova input::placeholder { color: rgba(255,255,255,.5); }
+  .rc-prova button { height: 58px; padding: 0 26px; border: 0; background: #fff; color: #000; font: 900 1.4rem/1 Archivo, sans-serif;
+    font-stretch: 62%; text-transform: uppercase; transition: font-stretch .25s; }
+  .rc-prova button:hover { font-stretch: 110%; }
+
+  /* La giornata di New York: un cerchio di 24 ore, la lancetta la muove il dito. */
+  .rc-giornata { position: relative; width: min(92vw, 70vh, 640px); aspect-ratio: 1; margin-top: clamp(12px, 2.4vh, 26px); }
+  .rc-giornata svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .rc-giornata line { stroke: rgba(255,255,255,.55); stroke-width: 1.5; }
+  .rc-giornata path { fill: none; stroke-width: 7; stroke: rgba(255,255,255,.22); transition: stroke .25s; }
+  .rc-giornata path.on { stroke: var(--tinta); }
+  .rc-giornata circle { fill: #fff; }
+  .rc-orologio h3 { max-width: none; font-size: clamp(1.7rem, min(6.4vw, 5.4vh), 3rem); }
+  .rc-ora { position: absolute; left: 0; right: 0; top: 21%; margin: 0 !important; max-width: none !important; }
+  .rc-ora b { display: block; font: 700 clamp(2rem, min(9vw, 7vh), 3.8rem)/1 "Martian Mono", ui-monospace, Menlo, monospace; letter-spacing: -.06em; color: #fff; }
+  .rc-ora small { display: block; margin-top: 8px; font: 500 .82rem/1 Archivo, sans-serif; color: rgba(255,255,255,.7); }
+  .rc-momenti { position: absolute; left: 15%; right: 15%; top: 44%; margin: 0; padding: 0; list-style: none; }
+  .rc-momenti li { position: absolute; inset: 0 0 auto; opacity: 0; translate: 0 14px; transition: opacity .25s, translate .35s cubic-bezier(.2,.7,.1,1); }
+  .rc-momenti li.on { opacity: 1; translate: 0 0; }
+  .rc-momenti b { display: block; font: 900 clamp(1.7rem, min(7.6vw, 5.6vh), 3rem)/.95 Archivo, sans-serif; font-stretch: 75%; text-transform: uppercase; color: var(--tinta); }
+  .rc-momenti span { display: block; margin-top: 10px; font: 400 clamp(1rem, 2.1vh + .1rem, 1.3rem)/1.3 Newsreader, Georgia, serif; text-wrap: balance; }
+
+  /* Gli stessi quattro numeri nei quattro stili: cambia solo data-look. */
+  .rc-look { width: min(760px, 100%); height: clamp(230px, 40vh, 340px); margin: 24px 0 0; padding: 0; list-style: none; text-align: left; }
+  .rc-look li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; min-width: 0; }
+  .rc-look b, .rc-look i { font-style: normal; white-space: nowrap; }
+  .rc-look i { color: #3ddc84; } .rc-look .giu i { color: #ff4d55; }
+  .rc-look[data-look="respiro"] { display: grid; }
+  .rc-look[data-look="respiro"] li { align-items: center; border-top: 4px solid #fff; }
+  .rc-look[data-look="respiro"] :is(b, i) { font: 900 clamp(1.5rem, 5.4vw, 2.7rem)/1 Archivo, sans-serif; font-stretch: var(--st); text-transform: uppercase; letter-spacing: -.01em; }
+  .rc-look[data-look="respiro"] i { font-stretch: 62%; }
+  .rc-look[data-look="prima"] { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: 1fr auto; gap: 14px 0; }
+  .rc-look[data-look="prima"] :is(b, i) { font: 900 clamp(1.25rem, 4vw, 1.9rem)/.95 "Sofia Sans Extra Condensed", Impact, sans-serif; white-space: normal; }
+  .rc-look[data-look="prima"] li { flex-direction: column; justify-content: flex-start; gap: 4px; padding: 8px 12px 0; border-top: 3px solid #fff; }
+  .rc-look[data-look="prima"] li + li + li { border-left: 1px solid rgba(255,255,255,.3); }
+  .rc-look[data-look="prima"] li:first-child { grid-column: 1 / -1; justify-content: center; padding: 14px 20px; border: 0; background: #ff4d9d; }
+  .rc-look[data-look="prima"] li:first-child :is(b, i) { font-size: clamp(3rem, 12vw, 5.6rem); line-height: .84; color: #000; }
+  .rc-look[data-look="nastro"] { display: grid; align-content: space-evenly; padding: 14px 18px; border: 1px dashed #999; background: rgba(16,16,16,.88); }
+  .rc-look[data-look="nastro"] :is(b, i) { font: 600 clamp(.95rem, 3.6vw, 1.3rem)/1.4 "Martian Mono", ui-monospace, Menlo, monospace; font-stretch: 80%; }
+  .rc-look[data-look="nastro"] li::before { content: ""; order: 1; flex: 1; border-bottom: 2px dotted #888; }
+  .rc-look[data-look="nastro"] i { order: 2; }
+  .rc-look[data-look="mosaico"] { display: grid; grid-template: 1.5fr 1fr / 1.7fr 1fr .72fr; grid-template-areas: "a b b" "a c d"; }
+  .rc-look[data-look="mosaico"] li { flex-direction: column; border: 2px solid #000; padding: 10px 12px; background: #0a7f46; }
+  .rc-look[data-look="mosaico"] .giu { background: #c91f29; }
+  .rc-look[data-look="mosaico"] li:nth-child(1) { grid-area: a; } .rc-look[data-look="mosaico"] li:nth-child(2) { grid-area: b; }
+  .rc-look[data-look="mosaico"] li:nth-child(3) { grid-area: c; } .rc-look[data-look="mosaico"] li:nth-child(4) { grid-area: d; }
+  .rc-look[data-look="mosaico"] :is(b, i) { font: 800 clamp(1.1rem, 4vw, 1.7rem)/.95 "Big Shoulders Display", Impact, sans-serif; color: #fff; }
+  .rc-look[data-look="mosaico"] li:first-child :is(b, i) { font-size: clamp(1.7rem, 7vw, 3.4rem); }
+  .rc-banda { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: min(980px, 100%); margin-top: 22px; background: #fff; color: #000; }
+  .rc-banda button { display: grid; align-content: space-between; gap: 6px; min-height: 92px; padding: 14px 16px 12px; border: 0; border-left: 1px solid rgba(0,0,0,.18); background: none; color: inherit; text-align: left; }
+  .rc-banda button[aria-pressed="true"] { background: #000; color: #fff; box-shadow: inset 0 0 0 3px #fff; }
+  .rc-banda b { white-space: nowrap; }
+  .rc-banda small { font: 400 .86rem/1.3 Archivo, sans-serif; opacity: .8; }
+  .rc-banda [data-look="respiro"] b { font: 900 1.8rem/.95 Archivo, sans-serif; font-stretch: 62%; text-transform: uppercase; }
+  .rc-banda [data-look="prima"] b { font: 900 2.1rem/.8 "Sofia Sans Extra Condensed", Impact, sans-serif; }
+  .rc-banda [data-look="nastro"] b { font: 700 1.2rem/1.3 "Martian Mono", ui-monospace, monospace; letter-spacing: -.04em; }
+  .rc-banda [data-look="mosaico"] b { font: 800 1.9rem/.92 "Big Shoulders Display", Impact, sans-serif; }
+
+  .rc-fine .mq-offline-status { margin-top: 28px; }
+  .rc-fine .rc-torna { min-height: 48px; margin-top: 22px; padding: 0 26px; border: 1px solid #fff; border-radius: 999px; background: #000; color: #fff; }
+  .rc-fine .rc-torna:hover { background: #fff; color: #000; }
+
+  /* Dove si e', e come saltare all'altro strumento. */
+  .rc-capitoli { position: absolute; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); z-index: 2; transform: translateX(-50%);
+    display: flex; background: rgba(0,0,0,.72); border-radius: 999px; opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
+  .rc-capitoli.on { opacity: 1; visibility: visible; transition: opacity .3s; }
+  .rc-capitoli button { position: relative; min-height: 44px; padding: 0 16px; border: 0; background: none; color: rgba(255,255,255,.7); font-size: .86rem; white-space: nowrap; }
+  .rc-capitoli button::after { content: ""; position: absolute; left: 16px; right: 16px; bottom: 9px; height: 2px; background: #fff;
+    transform: scaleX(var(--fatto, 0)); transform-origin: left; }
+  .rc-capitoli button[aria-current] { color: #fff; }
+
+  @media (max-width: 720px) {
+    .rc-scelte { gap: 6px; }
+    .rc-scelte button { padding: 0 13px; }
+    .rc-banda { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .rc-banda button { min-height: 66px; padding: 10px 12px; }
+    .rc-banda button:nth-child(odd) { border-left: 0; }
+    .rc-banda button:nth-child(n+3) { border-top: 1px solid rgba(0,0,0,.18); }
+    .rc-banda small { font-size: .78rem; line-height: 1.2; }
+    .rc-look { height: clamp(200px, 32vh, 280px); }
+  }
+  /* Schermi bassi (telefono di traverso): si toglie cio' che non sta. */
+  @media (max-height: 520px) {
+    .rc-scena { padding: 44px 20px 58px; }
+    .rc-banda small, .rc-scena .rc-nota, .mq-offline-foot, .rc-ora small { display: none; }
+    .rc-banda button { min-height: 44px; }
+    .rc-look { height: 34vh; margin-top: 10px; } .rc-banda { margin-top: 10px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .rc-classifica { --riga: 28px; margin-top: 10px; } .rc-scelte { margin-top: 10px; }
+    .rc-giornata { width: min(92vw, 78vh); margin-top: 0; } .rc-orologio h3 { display: none; }
+    .rc-invito { bottom: 14px; } .rc-scena h3 { font-size: 1.7rem; } .rc-scena p { margin-top: 8px; font-size: .95rem; }
+    .rc-inizio h3 { font-size: min(14.2vw, 21vh); }
+  }
+
+  /* "Riduci movimento": niente palco fisso, le scene stanno una sotto l'altra. */
+  .rc-fermo .rc-palco { position: static; height: auto; overflow: visible; }
+  .rc-fermo .rc-corsa, .rc-fermo .rc-invito { display: none; }
+  .rc-fermo .rc-scena { position: relative; min-height: 100%; min-height: 100svh; visibility: visible; background: rgba(0,0,0,.72); }
+  .rc-fermo .rc-scena.rc-casa { background: none; }
+  .rc-fermo .rc-sei li { opacity: 1; } .rc-fermo .rc-sei small { grid-template-rows: 1fr; }
+  .rc-fermo .rc-giornata { width: min(560px, 100%); aspect-ratio: auto; }
+  .rc-fermo :is(.rc-giornata svg, .rc-ora) { display: none; }
+  .rc-fermo .rc-momenti, .rc-fermo .rc-momenti li { position: static; opacity: 1; translate: none; }
+  .rc-fermo .rc-momenti li { margin-top: 26px; }
+  .rc-fermo :is(.rc-classifica li, .rc-classifica i, .rc-capitoli) { transition: none; }
