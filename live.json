@@ -1,30 +1,30 @@
 {
-  "updated": "2026-12-22T14:41:17Z",
+  "updated": "2026-12-22T14:51:16Z",
   "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": -0.58,
-      "last": 7306.16
+      "pct": -0.52,
+      "last": 7309.99
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": -1.55,
-      "last": 27463.45
+      "pct": -1.53,
+      "last": 27468.87
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": -0.0,
-      "last": 49799.82
+      "pct": 0.09,
+      "last": 49843.87
     },
     {
       "key": "ftsemib",
       "label": "FTSE MIB",
-      "pct": 0.74,
-      "last": 50739.45
+      "pct": 0.78,
+      "last": 50761.37
     }
   ],
   "movers": {
@@ -32,106 +32,106 @@
       {
         "symbol": "MP",
         "name": "MP Materials Corp.",
-        "pct": 9.36
+        "pct": 8.99
       },
       {
         "symbol": "AMRZ",
         "name": "Amrize Ltd",
-        "pct": 4.36
-      },
-      {
-        "symbol": "GILD",
-        "name": "Gilead Sciences, Inc.",
-        "pct": 4.26
+        "pct": 4.82
       },
       {
         "symbol": "IRTC",
         "name": "iRhythm Holdings, Inc.",
-        "pct": 4.26
+        "pct": 4.08
       },
       {
-        "symbol": "HPQ",
-        "name": "HP Inc.",
-        "pct": 3.28
+        "symbol": "GILD",
+        "name": "Gilead Sciences, Inc.",
+        "pct": 3.99
+      },
+      {
+        "symbol": "KBR",
+        "name": "KBR, Inc.",
+        "pct": 3.44
       },
       {
         "symbol": "VG",
         "name": "Venture Global, Inc.",
-        "pct": 3.13
-      },
-      {
-        "symbol": "PAYX",
-        "name": "Paychex, Inc.",
-        "pct": 2.94
+        "pct": 3.4
       },
       {
         "symbol": "CHRD",
         "name": "Chord Energy Corporation",
-        "pct": 2.75
+        "pct": 3.4
       },
       {
-        "symbol": "IMO",
-        "name": "Imperial Oil Limited",
-        "pct": 2.7
+        "symbol": "USAR",
+        "name": "USA Rare Earth, Inc.",
+        "pct": 3.37
       },
       {
-        "symbol": "MGY",
-        "name": "Magnolia Oil & Gas Corporation",
-        "pct": 2.47
+        "symbol": "RRC",
+        "name": "Range Resources Corporation",
+        "pct": 3.08
+      },
+      {
+        "symbol": "HPQ",
+        "name": "HP Inc.",
+        "pct": 3.04
       }
     ],
     "losers": [
       {
         "symbol": "CSBR",
         "name": "Champions Oncology, Inc.",
-        "pct": -15.35
+        "pct": -22.75
       },
       {
         "symbol": "AXTI",
         "name": "AXT Inc",
-        "pct": -14.63
+        "pct": -14.15
       },
       {
         "symbol": "COHR",
         "name": "Coherent Corp.",
-        "pct": -11.91
+        "pct": -11.44
       },
       {
         "symbol": "MXL",
         "name": "MaxLinear, Inc",
-        "pct": -8.75
+        "pct": -9.75
       },
       {
         "symbol": "AEHR",
         "name": "Aehr Test Systems",
-        "pct": -8.56
+        "pct": -9.69
       },
       {
-        "symbol": "AAOI",
-        "name": "Applied Optoelectronics, Inc.",
-        "pct": -8.14
+        "symbol": "TSEM",
+        "name": "Tower Semiconductor Ltd.",
+        "pct": -8.06
       },
       {
-        "symbol": "ALAB",
-        "name": "Astera Labs, Inc.",
-        "pct": -8.07
-      },
-      {
-        "symbol": "SNDK",
-        "name": "Sandisk Corporation",
-        "pct": -7.93
+        "symbol": "TER",
+        "name": "Teradyne, Inc.",
+        "pct": -7.85
       },
       {
         "symbol": "LITE",
         "name": "Lumentum Holdings Inc.",
-        "pct": -7.5
+        "pct": -7.75
       },
       {
-        "symbol": "MRVL",
-        "name": "Marvell Technology, Inc.",
-        "pct": -7.46
+        "symbol": "AAOI",
+        "name": "Applied Optoelectronics, Inc.",
+        "pct": -7.72
+      },
+      {
+        "symbol": "ALAB",
+        "name": "Astera Labs, Inc.",
+        "pct": -7.69
       }
     ],
-    "universe": 1292
+    "universe": 1294
   }
 }
