@@ -1,55 +1,28 @@
 {
-  "updated": "2026-12-23T01:42:27Z",
-  "session_date": "2026-12-21",
+  "updated": "2026-12-23T21:00:37Z",
+  "session_date": "2026-12-22",
   "universe": 558,
   "up": {
-    "count": 347,
+    "count": 351,
     "by_length": {
-      "1": 67,
-      "2": 38,
-      "3": 94,
-      "4": 116,
-      "5": 20,
-      "6": 10,
-      "7": 2
+      "1": 132,
+      "2": 44,
+      "3": 26,
+      "4": 71,
+      "5": 66,
+      "6": 8,
+      "7": 3,
+      "8+": 1
     },
     "top": [
-      {
-        "symbol": "ORCL",
-        "name": "Oracle Corporation",
-        "indices": [
-          "sp500"
-        ],
-        "days": 7,
-        "cum_pct": 25.03
-      },
       {
         "symbol": "AMT",
         "name": "American Tower",
         "indices": [
           "sp500"
         ],
-        "days": 7,
-        "cum_pct": 5.88
-      },
-      {
-        "symbol": "P",
-        "name": "Everpure",
-        "indices": [
-          "sp500"
-        ],
-        "days": 6,
-        "cum_pct": 30.35
-      },
-      {
-        "symbol": "CEG",
-        "name": "Constellation Energy",
-        "indices": [
-          "sp500",
-          "nasdaq100"
-        ],
-        "days": 6,
-        "cum_pct": 24.26
+        "days": 8,
+        "cum_pct": 6.72
       },
       {
         "symbol": "NTAP",
@@ -57,35 +30,8 @@
         "indices": [
           "sp500"
         ],
-        "days": 6,
-        "cum_pct": 20.88
-      },
-      {
-        "symbol": "GEV",
-        "name": "GE Vernova",
-        "indices": [
-          "sp500"
-        ],
-        "days": 6,
-        "cum_pct": 20.04
-      },
-      {
-        "symbol": "ILMN",
-        "name": "Illumina, Inc.",
-        "indices": [
-          "sp500"
-        ],
-        "days": 6,
-        "cum_pct": 19.72
-      },
-      {
-        "symbol": "VST",
-        "name": "Vistra Corp.",
-        "indices": [
-          "sp500"
-        ],
-        "days": 6,
-        "cum_pct": 18.69
+        "days": 7,
+        "cum_pct": 22.01
       },
       {
         "symbol": "OKTA",
@@ -93,17 +39,8 @@
         "indices": [
           "sp500"
         ],
-        "days": 6,
-        "cum_pct": 14.7
-      },
-      {
-        "symbol": "NRG",
-        "name": "NRG Energy",
-        "indices": [
-          "sp500"
-        ],
-        "days": 6,
-        "cum_pct": 12.72
+        "days": 7,
+        "cum_pct": 15.58
       },
       {
         "symbol": "UNI.MI",
@@ -111,36 +48,8 @@
         "indices": [
           "ftsemib"
         ],
-        "days": 6,
-        "cum_pct": 9.26
-      },
-      {
-        "symbol": "HONA",
-        "name": "Honeywell Aerospace",
-        "indices": [
-          "sp500",
-          "nasdaq100"
-        ],
-        "days": 6,
-        "cum_pct": 5.88
-      },
-      {
-        "symbol": "ARM",
-        "name": "Arm Holdings",
-        "indices": [
-          "nasdaq100"
-        ],
-        "days": 5,
-        "cum_pct": 29.82
-      },
-      {
-        "symbol": "ANET",
-        "name": "Arista Networks",
-        "indices": [
-          "sp500"
-        ],
-        "days": 5,
-        "cum_pct": 21.9
+        "days": 7,
+        "cum_pct": 10.66
       },
       {
         "symbol": "RDDT",
@@ -148,18 +57,111 @@
         "indices": [
           "sp500"
         ],
+        "days": 6,
+        "cum_pct": 21.38
+      },
+      {
+        "symbol": "HPE",
+        "name": "Hewlett Packard Enterprise",
+        "indices": [
+          "sp500"
+        ],
+        "days": 6,
+        "cum_pct": 17.08
+      },
+      {
+        "symbol": "FTNT",
+        "name": "Fortinet",
+        "indices": [
+          "sp500",
+          "nasdaq100"
+        ],
+        "days": 6,
+        "cum_pct": 16.84
+      },
+      {
+        "symbol": "MCHP",
+        "name": "Microchip Technology",
+        "indices": [
+          "sp500"
+        ],
+        "days": 6,
+        "cum_pct": 16.73
+      },
+      {
+        "symbol": "APP",
+        "name": "AppLovin",
+        "indices": [
+          "sp500",
+          "nasdaq100"
+        ],
+        "days": 6,
+        "cum_pct": 15.2
+      },
+      {
+        "symbol": "HAL",
+        "name": "Halliburton",
+        "indices": [
+          "sp500"
+        ],
+        "days": 6,
+        "cum_pct": 13.21
+      },
+      {
+        "symbol": "IRM",
+        "name": "Iron Mountain",
+        "indices": [
+          "sp500"
+        ],
+        "days": 6,
+        "cum_pct": 11.08
+      },
+      {
+        "symbol": "TEN.MI",
+        "name": "Tenaris",
+        "indices": [
+          "ftsemib"
+        ],
+        "days": 6,
+        "cum_pct": 9.81
+      },
+      {
+        "symbol": "HOOD",
+        "name": "Robinhood Markets",
+        "indices": [
+          "sp500"
+        ],
         "days": 5,
-        "cum_pct": 20.54
+        "cum_pct": 17.8
+      },
+      {
+        "symbol": "HPQ",
+        "name": "HP Inc.",
+        "indices": [
+          "sp500"
+        ],
+        "days": 5,
+        "cum_pct": 16.24
+      },
+      {
+        "symbol": "VLO",
+        "name": "Valero Energy",
+        "indices": [
+          "sp500"
+        ],
+        "days": 5,
+        "cum_pct": 11.76
       }
     ]
   },
   "down": {
-    "count": 208,
+    "count": 207,
     "by_length": {
-      "1": 168,
-      "2": 30,
-      "3": 4,
-      "6": 6
+      "1": 128,
+      "2": 59,
+      "3": 16,
+      "4": 2,
+      "7": 2
     },
     "top": [
       {
@@ -168,26 +170,8 @@
         "indices": [
           "sp500"
         ],
-        "days": -6,
-        "cum_pct": -17.17
-      },
-      {
-        "symbol": "DHI",
-        "name": "D. R. Horton",
-        "indices": [
-          "sp500"
-        ],
-        "days": -6,
-        "cum_pct": -10.75
-      },
-      {
-        "symbol": "WY",
-        "name": "Weyerhaeuser",
-        "indices": [
-          "sp500"
-        ],
-        "days": -6,
-        "cum_pct": -7.74
+        "days": -7,
+        "cum_pct": -17.32
       },
       {
         "symbol": "PKG",
@@ -195,44 +179,8 @@
         "indices": [
           "sp500"
         ],
-        "days": -6,
+        "days": -7,
         "cum_pct": -5.51
-      },
-      {
-        "symbol": "LLY",
-        "name": "Lilly (Eli)",
-        "indices": [
-          "sp500"
-        ],
-        "days": -6,
-        "cum_pct": -4.39
-      },
-      {
-        "symbol": "ZBH",
-        "name": "Zimmer Biomet",
-        "indices": [
-          "sp500"
-        ],
-        "days": -6,
-        "cum_pct": -3.57
-      },
-      {
-        "symbol": "HAS",
-        "name": "Hasbro",
-        "indices": [
-          "sp500"
-        ],
-        "days": -3,
-        "cum_pct": -10.88
-      },
-      {
-        "symbol": "CCEP",
-        "name": "Coca-Cola Europacific Partners",
-        "indices": [
-          "nasdaq100"
-        ],
-        "days": -3,
-        "cum_pct": -2.92
       },
       {
         "symbol": "MDT",
@@ -240,8 +188,8 @@
         "indices": [
           "sp500"
         ],
-        "days": -3,
-        "cum_pct": -1.85
+        "days": -4,
+        "cum_pct": -2.19
       },
       {
         "symbol": "EW",
@@ -249,38 +197,8 @@
         "indices": [
           "sp500"
         ],
-        "days": -3,
-        "cum_pct": -0.79
-      },
-      {
-        "symbol": "MU",
-        "name": "Micron Technology",
-        "indices": [
-          "sp500",
-          "nasdaq100"
-        ],
-        "days": -2,
-        "cum_pct": -6.96
-      },
-      {
-        "symbol": "SNDK",
-        "name": "Sandisk",
-        "indices": [
-          "sp500",
-          "nasdaq100"
-        ],
-        "days": -2,
-        "cum_pct": -4.87
-      },
-      {
-        "symbol": "LRCX",
-        "name": "Lam Research",
-        "indices": [
-          "sp500",
-          "nasdaq100"
-        ],
-        "days": -2,
-        "cum_pct": -4.27
+        "days": -4,
+        "cum_pct": -0.84
       },
       {
         "symbol": "TER",
@@ -289,21 +207,109 @@
           "sp500",
           "nasdaq100"
         ],
-        "days": -2,
-        "cum_pct": -4.27
+        "days": -3,
+        "cum_pct": -12.26
       },
       {
-        "symbol": "NVR",
-        "name": "NVR, Inc.",
+        "symbol": "SNDK",
+        "name": "Sandisk",
+        "indices": [
+          "sp500",
+          "nasdaq100"
+        ],
+        "days": -3,
+        "cum_pct": -10.57
+      },
+      {
+        "symbol": "MU",
+        "name": "Micron Technology",
+        "indices": [
+          "sp500",
+          "nasdaq100"
+        ],
+        "days": -3,
+        "cum_pct": -9.99
+      },
+      {
+        "symbol": "LRCX",
+        "name": "Lam Research",
+        "indices": [
+          "sp500",
+          "nasdaq100"
+        ],
+        "days": -3,
+        "cum_pct": -9.8
+      },
+      {
+        "symbol": "LITE",
+        "name": "Lumentum",
+        "indices": [
+          "sp500",
+          "nasdaq100"
+        ],
+        "days": -3,
+        "cum_pct": -9.52
+      },
+      {
+        "symbol": "MRVL",
+        "name": "Marvell Technology",
+        "indices": [
+          "sp500",
+          "nasdaq100"
+        ],
+        "days": -3,
+        "cum_pct": -8.58
+      },
+      {
+        "symbol": "MPWR",
+        "name": "Monolithic Power Systems",
+        "indices": [
+          "sp500",
+          "nasdaq100"
+        ],
+        "days": -3,
+        "cum_pct": -7.9
+      },
+      {
+        "symbol": "STX",
+        "name": "Seagate Technology",
+        "indices": [
+          "sp500",
+          "nasdaq100"
+        ],
+        "days": -3,
+        "cum_pct": -6.75
+      },
+      {
+        "symbol": "Q",
+        "name": "Qnity Electronics",
         "indices": [
           "sp500"
         ],
-        "days": -2,
-        "cum_pct": -3.61
+        "days": -3,
+        "cum_pct": -5.9
+      },
+      {
+        "symbol": "MGM",
+        "name": "MGM Resorts",
+        "indices": [
+          "sp500"
+        ],
+        "days": -3,
+        "cum_pct": -4.72
+      },
+      {
+        "symbol": "GLW",
+        "name": "Corning Inc.",
+        "indices": [
+          "sp500"
+        ],
+        "days": -3,
+        "cum_pct": -4.46
       }
     ]
   },
   "flat": {
-    "count": 3
+    "count": 0
   }
 }

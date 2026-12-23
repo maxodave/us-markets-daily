@@ -2,32 +2,26 @@ name: Edizione giornaliera
 
 # Aggiorna il sito da solo, senza dipendere dal Mac dell'autore.
 #
-# 21:30 UTC = SUBITO DOPO la chiusura di Wall Street (20:00 UTC d'estate, 21:00
-# d'inverno), e ancora SERA in Italia (23:30 d'estate, 22:30 d'inverno). Due cose
-# in una: il riepilogo e' pronto gia' la sera con i dati di CHIUSURA (non un
-# intraday di meta' giornata), e — poiche' build_edition.py data l'edizione con
-# datetime.now() in ora italiana, cioe' ancora lo stesso giorno della seduta —
-# esce come "Edition of <oggi> · session of <oggi>", una sola edizione per seduta.
-# (Prima girava alle 22:00 UTC = mezzanotte italiana d'estate: aggiornava tardi e
-# datava l'edizione al giorno DOPO solo d'estate — un'incoerenza stagionale.)
+# L'edizione esce la MATTINA DOPO la seduta, alle 8:00 Europe/Rome.
+# Data edizione = quella mattina. Seduta = ultima chiusura USA (venerdi' il
+# sabato mattina; venerdi' anche il lunedi', che diventa un recap se il
+# resoconto di venerdi' e' gia' uscito). build_edition.py data con l'ora di
+# Roma, quindi il cambio dell'ora legale non sposta il giorno.
 #
-# Ricontrollato il 3 dicembre 2026. 21:30 UTC, ora solare, sono le 22:30 in
-# Italia e le 16:30 a New York: mezz'ora dopo la campana, cinque minuti dopo
-# la finestra LIVE (16:25 ET), e ancora lo stesso giorno italiano. D'estate
-# sono le 23:30 in Italia (ancora oggi) e le 17:30 a New York. Un orario piu'
-# tardi cadrebbe dopo la mezzanotte italiana d'estate e daterebbe l'edizione
-# al giorno dopo. L'orario resta questo.
+# GitHub consegna gli schedule con ore di ritardo. L'orario affidabile e' un
+# dispatch esterno (cron-job.org) alle 8:00 Europe/Rome, tutti i giorni,
+# POST workflow daily.yml con {"ref":"main"}. Lo schedule GitHub sotto e'
+# solo una rete: 07:00 UTC = 8:00 d'inverno / 9:00 d'estate, spesso in ritardo.
+# Un secondo lancio nella stessa mattina rigenera lo stesso file; se la
+# seduta e' gia' stata raccontata ieri, esce un recap e non un doppione.
 #
-# Nel FINE SETTIMANA (sabato e domenica) non c'e' una seduta nuova, ma le notizie
-# continuano ad arrivare: si rigenera ogni 6 ore (00/06/12/18 UTC) cosi' il digest
-# "Mercati" e la riga laterale "Top Mercati" restano freschi — sabato con le
-# notizie del sabato, domenica con le ultime della domenica. Questi run saltano il
-# fetch pesante delle notizie per singolo titolo (vedi lo step gated sotto): a
-# Wall Street chiusa non c'e' nulla di nuovo da spiegare per i mover.
+# La domenica le notizie si rinfrescano ogni 6 ore. Il sabato mattina e' il
+# primo racconto della seduta di venerdi', quindi non si tratta piu' come
+# un recap solo perche' e' weekend.
 on:
   schedule:
-    - cron: "30 21 * * *"
-    - cron: "0 */6 * * 6,0"
+    - cron: "0 7 * * *"
+    - cron: "0 */6 * * 0"
   workflow_dispatch:
 
 # Il workflow scrive nel repo in cui vive, quindi basta il GITHUB_TOKEN
@@ -71,36 +65,38 @@ jobs:
 
       - run: pip install -r requirements.txt
 
-      # Giorno della settimana in UTC (1=lun .. 7=dom): decide se questo e' un run
-      # feriale (seduta nuova) o del fine settimana (solo notizie). Il run delle
-      # 22:00 UTC di venerdi' e' un run FERIALE (weekday=5) e raccoglie la seduta di
-      # venerdi'; sabato e domenica (6,7) saltano il fetch pesante.
-      - name: Giorno della settimana (UTC)
-        id: cal
-        run: echo "weekday=$(date -u +%u)" >> "$GITHUB_OUTPUT"
-
       - name: Dati di mercato S&P 500
         run: python pipeline/fetch_data.py
+
+      # Recap o resoconto: dipende dalla seduta in data.json e da cio' che e'
+      # gia' in archivio, non dal giorno UTC. Sabato alle 8 racconta venerdi'.
+      - name: Piano dell'edizione
+        id: plan
+        run: |
+          set -o pipefail
+          python pipeline/edition_plan.py | tee /tmp/edition_plan.txt
+          grep -E '^(recap|session|edition)=' /tmp/edition_plan.txt >> "$GITHUB_OUTPUT"
+          echo "Piano edizione:"
+          cat /tmp/edition_plan.txt
 
       # Universo dei mover LIVE: tutto il mercato USA (NYSE + Nasdaq + NYSE
       # American) filtrato per liquidita'. Serve al job live.yml, che ogni 15 min
       # quota SOLO queste ~850 societa' (un minuto) invece delle 5.500 del listino
       # (cinque minuti, insostenibile a quella frequenza). Si rifa' una volta al
-      # giorno perche' la liquidita' cambia lentamente. Nel fine settimana si
-      # salta: i volumi sarebbero ancora quelli di venerdi'. Non fatale — se
+      # giorno perche' la liquidita' cambia lentamente. Nei recap si salta: i
+      # volumi sarebbero ancora quelli dell'ultima seduta. Non fatale — se
       # fallisce, live.yml continua con l'universo del giorno prima.
       - name: Universo LIVE (mercato USA liquido)
-        if: steps.cal.outputs.weekday != '6' && steps.cal.outputs.weekday != '7'
+        if: steps.plan.outputs.recap != '1'
         run: python pipeline/build_live_universe.py .
         continue-on-error: true
 
       # Solo i titoli agli estremi della seduta: sono i soli che finiscono
       # nell'edizione, e ~1000 richieste a Google News da un IP di datacenter
-      # verrebbero probabilmente limitate. Nel fine settimana (weekday 6/7) si
-      # salta: Wall Street e' chiusa, non ci sono nuovi mover da spiegare e
-      # l'edizione diventa un riassunto di notizie (vedi weekend_edition.py).
+      # verrebbero probabilmente limitate. Nei recap si salta: non c'e' una
+      # seduta nuova da spiegare (vedi weekend_edition.py).
       - name: Notizie dei mover
-        if: steps.cal.outputs.weekday != '6' && steps.cal.outputs.weekday != '7'
+        if: steps.plan.outputs.recap != '1'
         run: python pipeline/fetch_news.py --movers-only
 
       - name: Feed notizie con immagini
@@ -138,11 +134,14 @@ jobs:
 
       # Serie in corso per societa' (da quanti giorni di fila ogni titolo sale o
       # scende), per la vista "Day by day". Deve girare PRIMA della pagina, che
-      # inserisce streaks.json al momento della build. Non fatale: se salta, la
-      # vista dice che le serie non ci sono ancora e il resto esce comunque.
+      # inserisce streaks.json al momento della build. Allinea le barre alla
+      # seduta dell'edizione: se Yahoo ha la riga nulla, non si pubblica una
+      # Day by day di ieri.
       - name: Serie in corso (Day by day)
         run: python pipeline/fetch_streaks.py .
-        continue-on-error: true
+
+      - name: Controllo seduta Day by day
+        run: python pipeline/check_daybyday.py
 
       - name: Pagina pubblica
         run: python pipeline/build_public_page.py .
@@ -186,7 +185,7 @@ jobs:
             return 1
           }
 
-          git add index.html editions universe.json universe_live.json streaks.json
+          git add index.html editions universe.json universe_live.json streaks.json session_closes.json
           if git diff --cached --quiet; then
             echo "Nessuna modifica rispetto all'ultima pubblicazione."
           else
