@@ -29,6 +29,13 @@ import pandas as pd
 import requests
 import yfinance as yf
 
+from session_align import (
+    completed_session_date,
+    load_session_closes,
+    merge_close_series,
+    write_session_closes,
+)
+
 SP500_URL = "https://en.wikipedia.org/wiki/List_of_S%26P_500_companies"
 # NON la pagina "Dow Jones Industrial Average" (dal 2026 non ha piu' la tabella dei 30
 # titoli, solo la storia dell'indice): la tabella con Symbol/Sector vive nella pagina
@@ -236,8 +243,18 @@ def chunked(seq, size):
         yield seq[i : i + size]
 
 
+def _punti_chiusura(closes) -> list[tuple[str, float]]:
+    punti = []
+    for idx, val in closes.items():
+        try:
+            punti.append((str(idx.date()), float(val)))
+        except Exception:
+            continue
+    return punti
+
+
 def fetch_prices(yf_symbols: list[str]) -> dict:
-    """Ritorna {yf_symbol: {'prev_close':.., 'last_close':.., 'pct_change':.., 'date': 'YYYY-MM-DD'}}"""
+    """Ritorna {yf_symbol: {'prev_close':.., 'last_close':.., 'pct_change':.., 'date': 'YYYY-MM-DD', 'closes': [...]}}"""
     results: dict[str, dict] = {}
     chunks = list(chunked(yf_symbols, CHUNK_SIZE))
     for idx, chunk in enumerate(chunks, 1):
@@ -256,16 +273,18 @@ def fetch_prices(yf_symbols: list[str]) -> dict:
                     closes = data["Close"].dropna()
                 else:
                     closes = data[sym]["Close"].dropna()
-                if len(closes) < 2:
+                punti = _punti_chiusura(closes)
+                if len(punti) < 2:
                     continue
-                last_close = float(closes.iloc[-1])
-                prev_close = float(closes.iloc[-2])
+                last_close = punti[-1][1]
+                prev_close = punti[-2][1]
                 pct = (last_close - prev_close) / prev_close * 100
                 results[sym] = {
                     "prev_close": round(prev_close, 2),
                     "last_close": round(last_close, 2),
                     "pct_change": round(pct, 2),
-                    "date": str(closes.index[-1].date()),
+                    "date": punti[-1][0],
+                    "closes": punti,
                 }
             except Exception:
                 continue
@@ -399,54 +418,98 @@ def guardiano_seduta(prices: dict, yf_symbols: list[str]) -> dict:
         esito["azione"] = "quotazioni_mute"
         return prices, esito
     attesa = max(attese)
+    storia_date = sorted({p["date"] for p in prices.values() if p.get("date")})
+    chiusa = completed_session_date(attesa, storia_date)
+    if chiusa and chiusa != attesa:
+        print(f"Seduta {attesa} non ancora chiusa a New York: uso l'ultima completa ({chiusa}).")
+        attesa = chiusa
     esito["riferimento"] = attesa
     print(f"Seduta di riferimento (quotazioni {'/'.join(RIFERIMENTO_SEDUTA)}): {attesa}")
 
-    if moda is not None and moda >= attesa:
-        print(f"Guardiano: seduta {moda}, coincide con il riferimento.")
-        esito["azione"] = "coincide"
-        return prices, esito
-
-    print(f"Guardiano: la storia giornaliera e' indietro ({moda} contro {attesa}): "
-          f"riparo con le quotazioni.")
-    # La chiusura precedente si prende dalla STORIA GIORNALIERA quando si puo', non
-    # dalle quotazioni. Il giorno dello stacco del dividendo l'endpoint delle
-    # quotazioni la rettifica (sottrae il dividendo): misurato il 30 settembre 2026,
-    # 12 titoli su 558 — quasi tutti fondi immobiliari a fine trimestre, con la
-    # differenza pari al centesimo al dividendo trimestrale. La storia giornaliera
-    # (auto_adjust=False) da' invece la chiusura vera, ed e' quella che fetch_prices
-    # usa in tutte le altre notti. Quando la storia e' indietro di UNA seduta — il
-    # guasto tipico — la sua ultima chiusura E' la chiusura precedente: usarla tiene
-    # identico il metodo fra una notte riparata e una no. Solo se la storia manca, o
-    # e' indietro di piu' di una seduta, si ripiega sulla chiusura delle quotazioni.
-    seduta_prima = moda
-    riparati = 0
-    for sym in yf_symbols:
-        q = quotes.get(sym)
-        p = prices.get(sym)
-        if not q or q["date"] > attesa:
-            continue
-        if p is not None and p["date"] >= q["date"]:
-            continue
-        prev = p["last_close"] if (p is not None and p["date"] == seduta_prima) else q["prev"]
-        prices[sym] = {
-            "prev_close": round(prev, 2),
-            "last_close": round(q["price"], 2),
-            "pct_change": round((q["price"] - prev) / prev * 100, 2),
-            "date": q["date"],
-        }
-        riparati += 1
-
+    # Riallinea ogni titolo alla seduta chiusa: barra mancante, barra nulla in
+    # mezzo (22 dicembre 2026) o barra gia' aperta del giorno dopo.
+    prices, riparati = _allinea_a_seduta(prices, quotes, attesa, yf_symbols)
     moda, counts = moda_delle_date(prices)
-    print(f"  riparati {riparati} titoli su {len(yf_symbols)} · dopo: {_conteggio(counts)}")
+    print(f"  dopo allineamento: {_conteggio(counts)} · ritoccati {riparati} titoli")
     if moda is None or moda < attesa:
         print(f"\nFERMO: anche dopo la riparazione la seduta e' {moda}, l'ultima e' {attesa}.", file=sys.stderr)
         print("Non scrivo un'edizione che racconterebbe la seduta sbagliata: il sito resta",
               "com'e' e il prossimo giro riprova.", file=sys.stderr)
         sys.exit(1)
-    print(f"Guardiano: seduta {moda}, ora coincide con il riferimento.")
-    esito.update(azione="riparato", riparati=riparati, seduta=moda, date_dopo=counts)
+    azione = "coincide" if riparati == 0 else "riparato"
+    print(f"Guardiano: seduta {moda}, coincide con il riferimento.")
+    esito.update(azione=azione, riparati=riparati, seduta=moda, date_dopo=counts)
     return prices, esito
+
+
+def _fills_titolo(sym: str, q: dict | None, attesa: str, store: dict) -> dict:
+    fills = {}
+    for giorno, row in (store.get("sessions") or {}).items():
+        if isinstance(row, dict) and row.get(sym) is not None:
+            fills[giorno] = float(row[sym])
+    if not q:
+        return fills
+    if q.get("date") == attesa and q.get("price") is not None:
+        fills[attesa] = float(q["price"])
+        if q.get("prev") is not None:
+            fills.setdefault(_prev_session_hint(attesa, fills), float(q["prev"]))
+    elif q.get("date") and q["date"] > attesa and q.get("prev") is not None:
+        # Il giorno dopo, previousClose e' la chiusura della seduta attesa.
+        fills[attesa] = float(q["prev"])
+    return fills
+
+
+def _prev_session_hint(attesa: str, fills: dict) -> str:
+    earlier = [d for d in fills if d < attesa]
+    if earlier:
+        return max(earlier)
+    from session_align import previous_weekday
+    return previous_weekday(attesa)
+
+
+def _allinea_a_seduta(prices: dict, quotes: dict, attesa: str, yf_symbols: list[str]) -> tuple[dict, int]:
+    """Ogni titolo esce con last/prev della seduta `attesa`.
+
+    La chiusura precedente si preferisce dalla storia giornaliera (non
+    rettificata per i dividendi). Le quotazioni riempiono solo i buchi.
+    """
+    store = load_session_closes(".")
+    riparati = 0
+    for sym in yf_symbols:
+        p = prices.get(sym) or {}
+        q = quotes.get(sym)
+        fills = _fills_titolo(sym, q, attesa, store)
+        serie = merge_close_series(p.get("closes") or [], attesa, fills)
+        if p.get("date") and p.get("last_close") is not None:
+            serie = merge_close_series(serie, attesa, {p["date"]: p["last_close"]})
+        if p.get("date") and p.get("prev_close") is not None and p.get("closes"):
+            # gia' nella serie
+            pass
+        elif p.get("prev_close") is not None and p.get("date") and p["date"] <= attesa:
+            # Senza la data della barra precedente non si inventa: se la serie
+            # ha gia' due punti va bene; altrimenti le quotazioni sotto.
+            pass
+        if (len(serie) < 2 or serie[-1][0] != attesa) and q and q.get("prev") is not None:
+            if q.get("date") == attesa:
+                serie = merge_close_series(serie, attesa, {
+                    attesa: q.get("price"),
+                    _prev_session_hint(attesa, dict(serie)): q["prev"],
+                })
+        if len(serie) < 2 or serie[-1][0] != attesa:
+            continue
+        prev_close, last_close = serie[-2][1], serie[-1][1]
+        nuovo = {
+            "prev_close": round(prev_close, 2),
+            "last_close": round(last_close, 2),
+            "pct_change": round((last_close - prev_close) / prev_close * 100, 2),
+            "date": attesa,
+            "closes": serie,
+        }
+        if (p.get("date") != attesa or p.get("last_close") != nuovo["last_close"]
+                or p.get("prev_close") != nuovo["prev_close"]):
+            riparati += 1
+        prices[sym] = nuovo
+    return prices, riparati
 
 
 def bucket_for(pct: float) -> str:
@@ -525,6 +588,18 @@ def main():
     }
     with open(OUT_FILE, "w") as f:
         json.dump(out, f, indent=2, ensure_ascii=False)
+
+    # Archivio delle chiusure riparate: se Yahoo tiene la barra nulla anche il
+    # giorno dopo, le streak ritrovano comunque la seduta precedente.
+    if session_date:
+        chiusure = {}
+        for _, row in constituents.iterrows():
+            p = prices.get(row["yf_symbol"])
+            if p and p.get("date") == session_date and p.get("last_close") is not None:
+                chiusure[row["yf_symbol"]] = p["last_close"]
+                chiusure[row["symbol"]] = p["last_close"]
+        path_closes = write_session_closes(session_date, chiusure, ".")
+        print(f"Chiusure della seduta {session_date} salvate in {path_closes} ({len(chiusure)} chiavi).")
 
     # universe.json: l'elenco SNELLO (simbolo Yahoo + indici) di tutto l'universo,
     # committato nel repo. Serve al job LIVE (fetch_live_quotes.py, ogni 15 min):

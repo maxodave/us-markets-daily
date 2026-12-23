@@ -56,6 +56,7 @@ from zoneinfo import ZoneInfo
 
 import weekend_edition
 from mover_reason import pick_reason
+from session_align import rome_today, should_write_recap
 
 # Il fuso della borsa. Una seduta ha una data sola solo se la si guarda da New
 # York: in UTC la chiusura estiva cade alle 20:00 e quella invernale alle 21:00,
@@ -598,7 +599,9 @@ def main():
         data = json.load(f)
     companies = data["companies"]
     session_date = data.get("generated_at")
-    edition_date = datetime.now().strftime("%Y-%m-%d")
+    # Sempre il giorno di Roma: un dispatch alle 8 data l'edizione a quella
+    # mattina, anche se il runner e' in UTC. La seduta resta l'ultima chiusa.
+    edition_date = rome_today()
 
     os.makedirs(EDITIONS_DIR, exist_ok=True)
     out_path = os.path.join(EDITIONS_DIR, f"{edition_date}.json")
@@ -643,8 +646,11 @@ def main():
         )
         return
 
-    is_weekend_day = datetime.strptime(edition_date, "%Y-%m-%d").weekday() >= 5  # 5=sabato, 6=domenica
-    is_recap = is_weekend_day and weekend_edition.is_recap_edition(session_date, prev)
+    # Recap quando questa seduta e' gia' stata raccontata in un giorno prima:
+    # domenica, lunedi' mattina, giorno dopo una festa. Sabato mattina, se
+    # venerdi' non e' ancora uscito, e' il primo resoconto di quella seduta.
+    # Un secondo dispatch nella stessa mattina rigenera lo stesso file.
+    is_recap = should_write_recap(session_date, edition_date, EDITIONS_DIR)
 
     # Un recap non deve MAI ereditare il commento della seduta: quel testo parla
     # dei mover di venerdi', che qui non compaiono. Il suo commento e' un altro
