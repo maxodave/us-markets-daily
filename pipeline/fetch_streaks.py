@@ -1,7 +1,7 @@
 """Scrive streaks.json: da quanti giorni di fila ogni societa' chiude in rialzo
 o in ribasso, piu' i conteggi d'insieme.
 
-A cosa serve. L'edizione racconta UNA seduta: chi e' salito e chi e' scceso ieri.
+A cosa serve. L'edizione racconta UNA seduta: chi e' salito e chi e' sceso ieri.
 Questo file racconta la PERSISTENZA, che e' un'altra domanda e non si legge nella
 tabella del giorno: quante societa' stanno salendo da tre giorni di fila, quante
 scendono da cinque, e chi ha la serie piu' lunga in corso.
@@ -10,21 +10,21 @@ DA DOVE VENGONO I DATI, e perche' non dall'archivio. Le edizioni in editions/
 conservano solo i primi e gli ultimi dieci titoli piu' le statistiche
 d'insieme: non c'e' la variazione giornaliera di OGNI societa', quindi le serie
 non si possono ricostruire da li'. Si ricalcolano dalle barre giornaliere di
-Yahoo, che e' anche meglio: la storia disponibile non e' limitata ai giorni in
-cui il sito e' esistito.
+Yahoo, allineate alla seduta dell'edizione. Se Yahoo omette quella barra (Close
+nullo, riga scartata), si riempie con data.json, session_closes.json o le
+quotazioni: Day by day non puo' restare una seduta indietro rispetto al
+resoconto.
 
 COME SI CONTA UNA SERIE. Chiusura contro chiusura precedente, partendo
 dall'ultima barra e andando indietro:
   - chiusura piu' alta della precedente  -> giorno "su"
   - piu' bassa                            -> giorno "giu'"
   - identica                              -> la serie si INTERROMPE
-Una chiusura identica al centesimo e' raria e non e' ne' un rialzo ne' un
+Una chiusura identica al centesimo e' rara e non e' ne' un rialzo ne' un
 ribasso: contarla come uno dei due allungherebbe una serie che non c'e'.
 
 La serie e' quella IN CORSO, cioe' quella che finisce sull'ultima seduta
-disponibile. Non e' la serie piu' lunga mai fatta dalla societa': quella
-risponderebbe a una domanda diversa ("il record storico") e si confonderebbe con
-questa nella stessa tabella.
+dell'edizione. Non e' la serie piu' lunga mai fatta dalla societa'.
 
 Uso:  python3 fetch_streaks.py [cartella_output]
       (default: cartella corrente -> streaks.json)
@@ -37,16 +37,18 @@ from datetime import datetime, timezone
 
 import yfinance as yf
 
+from fetch_data import fetch_quotes
+from session_align import (
+    data_closes,
+    load_session_closes,
+    merge_close_series,
+    target_session,
+)
+
 UNIVERSE_FILE = "universe.json"
-# Quanto passato scaricare. Tre mesi sono ~62 sedute: abbondano per qualsiasi
-# serie plausibile (oltre i dieci giorni di fila si entra nell'aneddotico) e
-# restano leggeri da scaricare per 558 titoli.
 PERIOD = "3mo"
-CHUNK_SIZE = 80          # come fetch_data.py: batch per non farsi limitare da Yahoo
-TOP_N = 15               # quante societa' mostrare in ciascuna delle due classifiche
-# Sotto questa copertura il quadro d'insieme sarebbe fuorviante (i conteggi
-# sembrerebbero piccoli solo perche' meta' dei titoli non ha risposto): meglio
-# non scrivere il file che pubblicare numeri che non descrivono il mercato.
+CHUNK_SIZE = 80
+TOP_N = 15
 MIN_COVERAGE = 0.7
 
 
@@ -69,9 +71,6 @@ def load_universe(base_dir: str) -> list[dict]:
                     "yf_symbol": c.get("yf_symbol") or c["symbol"],
                     "symbol": c["symbol"],
                     "name": c.get("name", ""),
-                    # Serve alla pagina per marcare le righe della borsa di Milano:
-                    # universe.json tiene insieme i tre indici USA e il FTSE MIB, e
-                    # una classifica che li mescola senza dirlo si legge male.
                     "indices": c.get("indices") or [],
                 }
                 for c in companies
@@ -80,12 +79,7 @@ def load_universe(base_dir: str) -> list[dict]:
 
 
 def streak_of(closes) -> tuple[int, float] | None:
-    """La serie IN CORSO: (giorni, variazione % cumulata sulla serie).
-
-    Segno positivo = giorni di rialzo consecutivi, negativo = di ribasso.
-    None se non ci sono almeno due chiusure, o se l'ultima seduta e' invariata
-    (nessuna serie in corso, vedi il docstring del modulo).
-    """
+    """La serie IN CORSO: (giorni, variazione % cumulata sulla serie)."""
     v = [float(x) for x in closes]
     if len(v) < 2:
         return None
@@ -108,10 +102,32 @@ def streak_of(closes) -> tuple[int, float] | None:
             break
         i -= 1
 
-    # Variazione cumulata: dalla chiusura PRIMA che la serie iniziasse a oggi.
     partenza = v[len(v) - 1 - giorni]
     cumulata = (v[-1] / partenza - 1) * 100 if partenza else 0.0
     return (giorni * verso, round(cumulata, 2))
+
+
+def _fills_for(sym: str, symbol: str, target: str, store: dict, data_map: dict,
+               quotes: dict) -> dict:
+    fills = {}
+    for giorno, row in (store.get("sessions") or {}).items():
+        if not isinstance(row, dict):
+            continue
+        if row.get(sym) is not None:
+            fills[giorno] = float(row[sym])
+        elif row.get(symbol) is not None:
+            fills[giorno] = float(row[symbol])
+    if data_map.get(sym) is not None:
+        fills[target] = float(data_map[sym])
+    elif data_map.get(symbol) is not None:
+        fills[target] = float(data_map[symbol])
+    q = quotes.get(sym) or quotes.get(symbol)
+    if q:
+        if q.get("date") == target and q.get("price") is not None:
+            fills[target] = float(q["price"])
+        elif q.get("date") and q["date"] > target and q.get("prev") is not None:
+            fills[target] = float(q["prev"])
+    return fills
 
 
 def main():
@@ -122,10 +138,25 @@ def main():
         return 1
     print(f"  universo: {len(universe)} societa' dei tre indici.")
 
+    target = target_session(out_dir)
+    if not target:
+        print("Seduta obiettivo sconosciuta: manca data.json e l'edizione.", file=sys.stderr)
+        return 1
+    print(f"  seduta obiettivo (edizione): {target}")
+
+    store = load_session_closes(out_dir)
+    data_session, data_map = data_closes(out_dir)
+    if data_session and data_session != target:
+        print(f"  ! data.json e' sulla seduta {data_session}, obiettivo {target}.")
+
     by_symbol = {c["yf_symbol"]: c for c in universe}
     simboli = list(by_symbol)
+    quotes = fetch_quotes(simboli)
+    print(f"  quotazioni ricevute: {len(quotes)}/{len(simboli)}")
+
     righe = []
     ultima_barra = []
+    riempite = 0
 
     for chunk in chunked(simboli, CHUNK_SIZE):
         try:
@@ -139,9 +170,17 @@ def main():
         for sym in chunk:
             try:
                 serie = (data["Close"] if len(chunk) == 1 else data[sym]["Close"]).dropna()
-                if len(serie) < 2:
+                punti = [(str(idx.date()), float(val)) for idx, val in serie.items()]
+                fills = _fills_for(sym, by_symbol[sym]["symbol"], target, store, data_map, quotes)
+                allineata = merge_close_series(punti, target, fills)
+                if not allineata or allineata[-1][0] != target:
                     continue
-                s = streak_of(serie.values)
+                if not punti or punti[-1][0] != target:
+                    riempite += 1
+                closes = [c for _, c in allineata]
+                if len(closes) < 2:
+                    continue
+                s = streak_of(closes)
                 if s is None:
                     righe.append({"symbol": by_symbol[sym]["symbol"], "name": by_symbol[sym]["name"],
                                   "indices": by_symbol[sym]["indices"], "days": 0, "cum_pct": 0.0})
@@ -149,29 +188,28 @@ def main():
                     giorni, cum = s
                     righe.append({"symbol": by_symbol[sym]["symbol"], "name": by_symbol[sym]["name"],
                                   "indices": by_symbol[sym]["indices"], "days": giorni, "cum_pct": cum})
-                ultima_barra.append(serie.index[-1].strftime("%Y-%m-%d"))
+                ultima_barra.append(allineata[-1][0])
             except Exception:
                 continue
 
     coverage = len(righe) / max(1, len(simboli))
     print(f"  serie calcolate: {len(righe)}/{len(simboli)} ({coverage:.0%} di copertura).")
+    print(f"  barre riempite o tagliate per arrivare a {target}: {riempite}")
     if coverage < MIN_COVERAGE:
         print("  ! copertura troppo bassa: non scrivo il file (i conteggi sarebbero fuorvianti).",
               file=sys.stderr)
         return 1
 
-    # La seduta di riferimento e' la data piu' RICORRENTE fra le ultime barre, non
-    # quella di un singolo titolo: come in fetch_data.py, un titolo con la barra
-    # vecchia non deve decidere la data di tutti.
     session_date = Counter(ultima_barra).most_common(1)[0][0] if ultima_barra else None
+    if session_date != target:
+        print(f"::error::Serie sulla seduta {session_date}, edizione sulla {target}.", file=sys.stderr)
+        return 1
 
     su = [r for r in righe if r["days"] > 0]
     giu = [r for r in righe if r["days"] < 0]
     fermi = [r for r in righe if r["days"] == 0]
 
     def distribuzione(gruppo):
-        """Quante societa' per lunghezza di serie. Le serie molto lunghe si
-        raccolgono in "8+": tenerle separate darebbe righe da una societa'."""
         c = Counter(min(abs(r["days"]), 8) for r in gruppo)
         return {("8+" if k == 8 else str(k)): c[k] for k in sorted(c)}
 
