@@ -61,8 +61,7 @@ body :focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
   top: 50%;
   z-index: 0;
   pointer-events: none;
-  opacity: .36;
-  filter: blur(7px);
+  opacity: .36;            /* la sfocatura e' gia' nel disegno (motion.js): qui costerebbe a ogni fotogramma */
   translate: -50% -50%;
   animation: rs-gira 420s linear infinite;
   will-change: transform;
@@ -238,6 +237,13 @@ body .sk-count, body .sk-pag { font: 500 12px/1.4 var(--mono); font-stretch: 75%
 
 body .sk-scroll { border: 0; border-top: 4px solid #fff; border-radius: 0; background: var(--surface); scrollbar-width: thin; scrollbar-color: #555 transparent; }
 body .sk-card .sk-scroll { border-top-width: 1px; border-top-color: var(--border); background: none; }
+/* La tabella scorre con la pagina: con un'altezza sua catturava la rotella e la
+   pagina si fermava di colpo. Di lato scorre da sola. */
+body .sk-scroll { max-height: none; overflow-x: auto; overflow-y: hidden; }
+/* I nomi delle colonne che seguono la pagina: li copia motion.js. */
+.rs-segue { position: sticky; top: var(--rs-barra, 56px); z-index: 5; overflow: hidden; visibility: hidden; border-bottom: 1px solid var(--border); }
+.rs-segue[data-on] { visibility: visible; }
+body .rs-segue .sk-table { table-layout: fixed; }
 body .sk-table th, body .sk-table td { padding: 10px 14px; border-bottom: 1px solid var(--border); }
 body .sk-table th { font: 500 11.5px/1.25 var(--mono); font-stretch: 75%; text-transform: uppercase; color: var(--mutedc); }
 body .sk-table th.sorted { color: #fff; }
@@ -307,6 +313,23 @@ body .ml-leg { font: 500 12px/1.5 var(--mono); font-stretch: 75%; }
 body .ml-svg text { font: 500 9px/1 var(--mono); font-stretch: 75%; }
 body .ml-det-g .ml-svg text { font-size: 15px; }
 body .ml-long, body .ml-short { font-weight: 600; }
+
+/* se entrassi adesso */
+body #me-card { padding-bottom: 22px; }
+body #me-input { flex: 0 1 340px; min-height: 48px; font: 900 24px/1 var(--font-sans); font-stretch: 75%; text-transform: uppercase; }
+body #me-input::placeholder { font: 400 15px/1 var(--font-sans); text-transform: none; }
+body #me-vai { min-height: 48px; padding: 0 24px; font-size: 13px; }
+body .me-testa { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; margin: 24px 0 14px; font-size: 17px; }
+body .me-testa .rs-sigla { font-size: 40px; }
+body .me-tappe { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+body .me-tappe > div { border-top: 4px solid #fff; }
+body .me-tappe b { font-size: clamp(56px, 6vw, 92px); }
+body .me-tappe dl { margin: 14px 0 0; }
+body .me-tappe dt { padding-top: 8px; border-top: 1px solid var(--border); font: 500 11.5px/1.3 var(--mono); font-stretch: 75%; text-transform: uppercase; color: var(--mutedc); }
+body .me-tappe dd { margin: 3px 0 9px; font-size: 15px; line-height: 1.35; }
+body .me-tappe em { display: inline-block; margin-top: 3px; font-style: normal; color: var(--yellowc); }
+body .me-tappe em b { display: inline; margin: 0; font: inherit; font-weight: 700; }
+body .me-fine { max-width: 80ch; margin: 6px 0 0; font: 400 18px/1.4 var(--serif); color: #e6e6e6; }
 
 /* ------------------------------------------------------- pagina iniziale */
 .motion-home { position: fixed; inset: 0; z-index: 70; overflow: hidden; color: #fff; font-family: var(--font-sans); }
@@ -391,5 +414,5 @@ body .ml-long, body .ml-short { font-weight: 600; }
   .motion-home-block button, body .sk-act, body .sk-act b { transition: none; }
 }
 @media print {
-  .motion-home, .motion-seam, #rs-sfondo { display: none; }
+  .motion-home, .motion-seam, #rs-sfondo, .rs-segue { display: none; }
 }

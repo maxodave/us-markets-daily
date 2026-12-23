@@ -191,19 +191,36 @@
   }
 
   // Dietro alle sezioni: lo stesso cerchio di titoli, sfuocato. Si disegna UNA
-  // volta e lo gira il CSS: ridisegnarlo a ogni fotogramma peserebbe sul Mac.
+  // volta, sfocatura compresa, e lo gira il CSS: con filter: blur() il browser
+  // rifaceva la sfocatura a ogni fotogramma e lo scorrimento andava a scatti.
   var sfondo = document.createElement("canvas");
   sfondo.id = "rs-sfondo";
   sfondo.setAttribute("aria-hidden", "true");
   document.body.insertBefore(sfondo, document.body.firstChild);
+  function ridotto(da, lato) {
+    var c = document.createElement("canvas");
+    c.width = c.height = lato;
+    var x = c.getContext("2d");
+    x.imageSmoothingQuality = "high";
+    x.drawImage(da, 0, 0, lato, lato);
+    return c;
+  }
   function disegnaSfondo() {
     var lato = Math.ceil(Math.hypot(window.innerWidth, window.innerHeight));
-    var x = sfondo.getContext("2d");
+    var c = document.createElement("canvas"), x = c.getContext("2d");
     if (!x || !lato) return;
-    sfondo.width = sfondo.height = Math.round(lato * 0.6);     // e' sfuocato: basta meno
-    sfondo.style.width = sfondo.style.height = lato + "px";
+    c.width = c.height = Math.round(lato * 0.6);
     drawTunnel(x, { w: lato, h: lato, dpr: 0.6, z: 0, t: 0, cells: cells, theme: readTheme(document.documentElement),
       cx: lato / 2, cy: lato / 2, hole: 0 });
+    // Rimpicciolire a meta' per volta e poi riallargare E' una sfocatura, e
+    // funziona anche su Safari, che non sfoca dentro il disegno.
+    var fine = Math.max(8, Math.round(lato / 13));
+    while (c.width > fine * 2) c = ridotto(c, Math.round(c.width / 2));
+    c = ridotto(c, fine);
+    while (c.width < lato / 4) c = ridotto(c, c.width * 2);
+    sfondo.width = sfondo.height = c.width;
+    sfondo.style.width = sfondo.style.height = lato + "px";
+    sfondo.getContext("2d").drawImage(c, 0, 0);
   }
   var attesa = 0;
   window.addEventListener("resize", function () { clearTimeout(attesa); attesa = setTimeout(disegnaSfondo, 250); });
@@ -437,6 +454,61 @@
     pointer.x = (ev.clientX / window.innerWidth) * 2 - 1;
     pointer.y = (ev.clientY / window.innerHeight) * 2 - 1;
   }, { passive: true });
+
+  // I nomi delle colonne restano in vista mentre la tabella scorre con la pagina.
+  // La testata vera sta in un riquadro che scorre di lato e li' "sticky" non
+  // puo' seguire la pagina: se ne mostra una copia, che passa i tocchi a quella vera.
+  function testataCheSegue(tab) {
+    var riquadro = tab && tab.parentNode, testa = tab && tab.tHead;
+    if (!testa || typeof ResizeObserver === "undefined") return;
+    var guscio = document.createElement("div"), segue = document.createElement("div"), copia = document.createElement("table");
+    segue.className = "rs-segue";
+    segue.setAttribute("aria-hidden", "true");
+    copia.className = tab.className;
+    segue.appendChild(copia);
+    riquadro.parentNode.insertBefore(guscio, riquadro);
+    guscio.appendChild(segue);
+    guscio.appendChild(riquadro);
+    var barra = document.getElementById("siteNav"), prossima = 0;
+    function posto() {
+      var su = barra ? barra.offsetHeight : 0;
+      var r = testa.getBoundingClientRect(), g = guscio.getBoundingClientRect();
+      segue.toggleAttribute("data-on", r.height > 0 && r.top < su && g.bottom > su + r.height);
+    }
+    function ricopia() {
+      prossima = 0;
+      if (!tab.offsetWidth) { segue.removeAttribute("data-on"); return; }
+      var t = testa.cloneNode(true);
+      t.querySelectorAll("[id]").forEach(function (n) { n.removeAttribute("id"); });
+      t.querySelectorAll("button").forEach(function (n) { n.tabIndex = -1; });
+      var vere = testa.querySelectorAll("th");
+      t.querySelectorAll("th").forEach(function (th, i) { th.style.width = vere[i].getBoundingClientRect().width + "px"; });
+      copia.replaceChildren(t);
+      copia.style.width = tab.offsetWidth + "px";
+      segue.style.marginBottom = -segue.offsetHeight + "px";
+      if (barra) document.documentElement.style.setProperty("--rs-barra", barra.offsetHeight + "px");
+      segue.scrollLeft = riquadro.scrollLeft;
+      posto();
+    }
+    function presto() { if (!prossima) prossima = requestAnimationFrame(ricopia); }
+    new ResizeObserver(presto).observe(tab);
+    if (barra) new ResizeObserver(presto).observe(barra);
+    new MutationObserver(presto).observe(testa, { childList: true, subtree: true, attributes: true });
+    riquadro.addEventListener("scroll", function () { segue.scrollLeft = riquadro.scrollLeft; }, { passive: true });
+    window.addEventListener("scroll", posto, { passive: true });
+    segue.addEventListener("click", function (ev) {
+      var th = ev.target.closest("th"), i = th ? [].indexOf.call(th.parentNode.children, th) : -1;
+      var vera = i < 0 ? null : testa.querySelectorAll("th")[i];
+      if (!vera) return;
+      var info = ev.target.closest("button");
+      if (!info) { vera.click(); return; }
+      // La spiegazione si apre in cima alla tabella: ci si torna, o non si vedrebbe.
+      vera.querySelector("button").click();
+      window.scrollTo(0, window.scrollY + guscio.getBoundingClientRect().top - (barra ? barra.offsetHeight : 0));
+    });
+  }
+  testataCheSegue(document.getElementById("sk-table"));
+  testataCheSegue(document.getElementById("ml-tab"));
 
   // La pagina autonoma ha gia' i dati quando questo file parte: la richiesta
   // di rete, sul pannello, arriva dopo. Senza questa riga gli anelli restano
