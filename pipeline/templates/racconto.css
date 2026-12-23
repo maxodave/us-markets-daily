@@ -21,8 +21,13 @@
   .rc-scena button, .rc-capitoli button { font: inherit; cursor: pointer; }
   .mq-offline :is(button, input):focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 
-  /* La pagina iniziale di Maxoquantic, uguale a quella vera (motion.css di quel
-     progetto, .motion-home): se cambia la', si cambia anche qui. */
+  /* La pagina iniziale di Maxoquantic e' quella vera, in un riquadro. */
+  .rc-vera { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; pointer-events: none; opacity: 0; transition: opacity .3s; }
+  .rc-vera[hidden] { display: none; }
+  .rc-con-vera .rc-vera { opacity: 1; }
+  .rc-con-vera:not(.rc-fermo) .rc-casa :is(.mq-offline-block, .mq-offline-foot) { display: none; }
+  .rc-fermo .rc-vera { display: none; }
+  /* La copia: si vede finche' il riquadro si carica, e con "riduci movimento". */
   .rc-casa .mq-offline-block { gap: clamp(22px, 4.4vh, 44px); max-width: 100vw; }
   .rc-casa h2 { font: 900 min(12.2vw, 30vh)/.8 Archivo, Impact, sans-serif; letter-spacing: -.012em; text-transform: uppercase; white-space: nowrap; }
   .rc-casa h2 span { display: block; }

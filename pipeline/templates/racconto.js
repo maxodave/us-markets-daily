@@ -4,8 +4,8 @@
    (page.html, data-da / data-a) e i due disegni sul canvas leggono tutti quella,
    quindi tornando indietro il racconto si riavvolge da solo.
 
-   Si comincia dalla pagina iniziale vera di Maxoquantic (motion.js di quel
-   progetto): la spirale di titoli e la scritta che si allarga sotto il mouse.
+   Si comincia dalla pagina iniziale VERA di Maxoquantic: maxoquantic.html in un
+   riquadro (vedi "la pagina vera"), cosi' quando cambia la' cambia anche qui.
    Scorrendo la spirale lascia il posto agli anelli, che girano come una ghiera;
    poi gli anelli si aprono e nel buco c'e' la spirale di Watchlist Review
    (dip-driven-discoveries/src/motion/canvas.ts), in cui si vola dentro.
@@ -63,6 +63,7 @@ var Racconto = (function () {
   function rifaiCelle() {
     celleMq = inFila(titoli); celle = miei.length ? inFila(miei) : celleMq;
     targhe = {};
+    titoliAllaVera();
   }
 
   /* I titoli degli anelli gia' scritti, tutti su un foglio per misura: scriverli
@@ -82,6 +83,42 @@ var Racconto = (function () {
     return (targhe[px] = { c: c, px: px, gw: gw, gh: gh, col: col });
   }
   rifaiCelle();
+
+  /* ------------------------------------------------------- la pagina vera */
+  /* La prima scena e' la pagina iniziale di Maxoquantic cosi' com'e' nel sito,
+     non una sua copia. Qui si aggiunge solo cio' che serve a chi non e' abbonato:
+     "Offline" al posto del pulsante e nessun modo di entrare (il riquadro non
+     riceve ne' tocchi ne' tasti; il mouse glielo si racconta, per le lettere).
+     Di Maxoquantic si usano #mq-home, #mq-enter e MaxoHome.words: se un giorno
+     mancano resta in vista la copia che sta in page.html. */
+  var vera = null, veraPronta = false;
+  function titoliAllaVera() {
+    var m = veraPronta && vera.contentWindow.MaxoHome;
+    if (m && m.words) m.words(titoli.map(function (x) { return { symbol: x.s, change_pct: x.v }; }));
+  }
+  function caricaVera() {
+    if (vera) return;
+    vera = document.createElement("iframe");
+    vera.className = "rc-vera"; vera.src = "maxoquantic.html"; vera.title = "Maxoquantic";
+    vera.tabIndex = -1; vera.inert = true; vera.setAttribute("aria-hidden", "true");
+    vera.addEventListener("load", function () {
+      try {
+        var d = vera.contentDocument, entra = d.getElementById("mq-enter");
+        if (!entra || !d.getElementById("mq-home")) return;
+        var stile = d.createElement("style"), presto = d.createElement("p");
+        stile.textContent = "html,body{background:#000;overflow:hidden}body>:not(#mq-home){display:none!important}#mq-enter{color:#e11d2e!important}" +
+          ".rc-presto{margin:-.4em 0 0;font:400 clamp(1rem,2.4vw,1.2rem)/1.3 Newsreader,Georgia,serif;color:rgba(255,255,255,.86)}";
+        d.head.appendChild(stile);
+        presto.className = "rc-presto"; presto.textContent = palco.querySelector(".rc-casa .mq-offline-soon").textContent;
+        entra.parentNode.insertBefore(presto, entra.nextSibling);
+        var offline = function () { if (entra.textContent !== "Offline") entra.textContent = "Offline"; };
+        offline(); new MutationObserver(offline).observe(entra, { childList: true, characterData: true, subtree: true });
+        veraPronta = true; titoliAllaVera();
+        palco.classList.add("rc-con-vera");
+      } catch (e) { /* resta la copia */ }
+    });
+    palco.querySelector(".rc-casa").insertBefore(vera, palco.querySelector(".rc-casa").firstChild);
+  }
 
   /* ------------------------------------------- gli anelli di Maxoquantic */
   /* zoom e buco servono solo mentre si apre; solo = 1 o -1 accende i soli
@@ -307,7 +344,7 @@ var Racconto = (function () {
       if (!s.casa) coperto = Math.max(coperto, Math.min(1, luce * 2.4));
       var q = quota(dove, s.da, s.a);
       if (luce > 0 && COPIONE[i]) COPIONE[i](q);
-      if (luce > 0 && s.respiri.length) respira(now, s.respiri);
+      if (luce > 0 && s.respiri.length && !(s.prima && veraPronta)) respira(now, s.respiri);
       var chiave = luce ? dentro.toFixed(3) + fuori.toFixed(3) + q.toFixed(4) : "";
       if (chiave === s.prec) return;
       s.prec = chiave;
@@ -357,7 +394,7 @@ var Racconto = (function () {
     ctx.globalAlpha = 1; ctx.fillStyle = "#000"; ctx.fillRect(0, 0, w, h);
     ombra += (coperto - ombra) * (fermo ? 1 : .2);
     var luce = 1 - .62 * ombra;
-    if (casa > 0) {
+    if (casa > 0 && !(veraPronta && !fermo)) {
       var r = Math.min(Math.hypot(blocco.offsetWidth, blocco.offsetHeight) / 2, corto * .5);
       spirale(vesteMq(), w, h, dpr, zeta, voltaggio, casa, r * .9, r * 1.4 + 1, cx + spostaX * 26, cy + spostaY * 26);
     }
@@ -383,6 +420,7 @@ var Racconto = (function () {
     if (!vivo) return;
     raf = requestAnimationFrame(fotogramma);
     misura(now - prima);
+    if (vera && vera.hidden !== (dove > 1)) vera.hidden = dove > 1;   // fuori scena smette anche di disegnare
     var dt = Math.min(.05, (now - prima) / 1000); prima = now;
     larghezza = palco.clientWidth; altezza = palco.clientHeight;
     var meta = scorre.scrollTop / (scorre.clientHeight || 1), ieri = dove;
@@ -422,16 +460,19 @@ var Racconto = (function () {
     document.head.appendChild(l);
   }
 
+  function menoMovimento() { return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); }
+  function prepara() { caratteri(); if (!menoMovimento()) caricaVera(); }
+
   var tornaA = null, sotto = document.getElementById("subsFull");
   function apri() {
     if (vivo) return;
     vivo = true; tornaA = document.activeElement;
-    fermo = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    fermo = menoMovimento();
     palco.classList.toggle("rc-fermo", fermo);
     palco.hidden = false; palco.classList.add("open");
     if (sotto) sotto.inert = true;
     scorre.scrollTop = 0; dove = 0; ombra = 0; pesiMiei = lookMio = false;
-    caratteri(); caricaTitoli();
+    prepara(); caricaTitoli();
     scorre.focus({ preventScroll: true });
     if (fermo) return tuttoFermo();
     prima = performance.now(); raf = requestAnimationFrame(fotogramma);
@@ -450,8 +491,9 @@ var Racconto = (function () {
   });
   palco.addEventListener("pointermove", function (e) { 
     var m = e.pointerType === "mouse"; mouse = m ? e.clientX / window.innerWidth : null; mouseY = m ? e.clientY / window.innerHeight : null;
+    if (m && veraPronta && !vera.hidden) vera.contentWindow.dispatchEvent(new PointerEvent("pointermove", { clientX: e.clientX, clientY: e.clientY, pointerType: "mouse" }));
   }, { passive: true });
   window.addEventListener("resize", function () { if (vivo && fermo) tuttoFermo(); });
 
-  return { apri: apri, chiudi: chiudi, prepara: caratteri, aperto: function () { return vivo; } };
+  return { apri: apri, chiudi: chiudi, prepara: prepara, aperto: function () { return vivo; } };
 })();
