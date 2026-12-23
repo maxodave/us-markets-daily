@@ -653,6 +653,21 @@ window.respiro = function (v, pieno) {
     </div>
   </div>
 
+  <div class="sk-card" id="me-card">
+    <header><h2>Se entrassi adesso</h2><span class="sk-badge">un titolo alla volta · prezzo di questo momento</span></header>
+    <p class="rs-frase" style="max-width:70ch">
+      Scrivi un titolo: con che probabilità, comprando adesso, saresti in positivo domani, fra una
+      settimana, due settimane e un mese.
+    </p>
+    <form class="ml-add" id="me-form" autocomplete="off">
+      <input type="text" id="me-input" list="me-lista" spellcheck="false" placeholder="IONQ, STM, ENI.MI, BTC-USD…" aria-label="Titolo">
+      <datalist id="me-lista"></datalist>
+      <button class="sk-btn primary" type="submit" id="me-vai">Calcola</button>
+    </form>
+    <p class="sk-note" id="me-stato" style="margin-top:9px" role="status"></p>
+    <div id="me-out" hidden></div>
+  </div>
+
   <div class="sk-card">
     <header><h2>Le tue watchlist</h2><span class="sk-badge">salvate solo in questo browser</span></header>
     <div class="ml-liste" id="ml-liste" role="tablist"></div>
@@ -3191,11 +3206,100 @@ window.respiro = function (v, pieno) {
     disegnaListe();
     disegnaChips();
     var l = lista();
+    el("me-lista").innerHTML = l.ticker.map(function (t) { return '<option value="' + esc(t) + '">'; }).join("");
     var serve = rifai ? l.ticker.slice() : l.ticker.filter(function (t) { return !RIS[t]; });
     return chiedi(serve).then(disegnaRisultati);
   }
 
+  // -------------------------------------------------- se entrassi adesso
+  // Due percentuali accanto, perche' dicono cose diverse: quella di Timestral, che
+  // guarda tutto l'andamento, e quella del passato, cioe' che cosa e' successo a
+  // questo titolo dopo giornate come oggi. Sotto, quanto valgono: misurate, non
+  // promesse.
+  var ME_NOMI = { 1: "Domani", 5: "Fra una settimana", 10: "Fra due settimane", 20: "Fra un mese" };
+  function meStato(m, male) {
+    el("me-stato").textContent = m || "";
+    el("me-stato").style.color = male ? "var(--redc)" : "";
+  }
+  function prezzo(v, val) {
+    return v.toLocaleString("it-IT", { minimumFractionDigits: 2, maximumFractionDigits: v < 5 ? 4 : 2 }) + (val ? " " + val : "");
+  }
+  function conSegno(v) { return (v > 0 ? "+" : v < 0 ? "−" : "") + pct(Math.abs(v)); }
+  // Quando in passato la percentuale stava in questa fascia, com'e' andata davvero?
+  function fascia(tar, h, p, quale) {
+    var f = tar && tar.tappe && tar.tappe[h];
+    return f && f[quale].filter(function (x) { return p >= x.da && p < x.a; })[0];
+  }
+  function allaProva(f) {
+    if (!f) return "";
+    var quando = f.da === 0 ? "meno di " + pct(f.a, 0) : f.a > 1 ? "più di " + pct(f.da, 0) : pct(f.da, 0) + "–" + pct(f.a, 0);
+    return '<em>quando diceva ' + quando + ", è andata bene il <b>" + pct(f.su, 0) + "</b> delle volte</em>";
+  }
+  function meDisegna(d, tar) {
+    var out = el("me-out");
+    if (!d || d.errore) { out.hidden = true; return meStato(d ? d.errore : "Nessun risultato.", true); }
+    var oggi = Math.abs(d.variazione) < 0.01 ? null : d.simili;
+    var come = oggi ? "dopo " + (oggi.verso === "calo" ? "cali" : "rialzi") + " di almeno " + pct(oggi.soglia) : "in tutte le giornate";
+    var provate = 0, staccate = [];
+    out.innerHTML =
+      '<div class="me-testa"><b class="rs-sigla" style="' + respiro(d.variazione, 0.06) + '">' + esc(d.ticker) + "</b>" +
+      "<span>" + esc(d.nome || "") + "</span><span>" + prezzo(d.prezzo, d.valuta) + "</span>" +
+      '<span class="' + segno(d.variazione) + '">' + conSegno(d.variazione) + (d.aperta ? " oggi" : " nell'ultima seduta") + "</span>" +
+      '<span class="sk-note">' + (d.aperta ? "borsa aperta, prezzo delle " + d.calcolato.slice(11, 16)
+                                            : "borsa chiusa: si entra all'ultima chiusura, " + gma(d.giorno)) + "</span></div>" +
+      '<div class="ml-kpi me-tappe">' + d.tappe.map(function (x) {
+        var f = fascia(tar, x.h, x.p, "fasce"), g = x.simili.n && fascia(tar, x.h, x.simili.su, "simili");
+        // «staccata» = lontana da un'entrata qualunque piu' del margine d'errore
+        var base = tar && tar.tappe && tar.tappe[x.h] && tar.tappe[x.h].sempre;
+        if (f) { provate++; if (Math.abs(f.su - base) > (f.margine || 1)) staccate.push(ME_NOMI[x.h].toLowerCase()); }
+        return "<div><span>" + ME_NOMI[x.h] + " · " + gm(x.data) + "</span>" +
+          '<b style="' + respiro(x.p - 0.5, 0.15) + '">' + pct(x.p, 0) + "</b>" +
+          "<small>di essere in positivo, secondo Timestral" + (f ? "<br>" + allaProva(f) : "") + "</small>" +
+          "<dl><dt>Dopo giornate così</dt><dd>" + (x.simili.n ? pct(x.simili.su, 0) + " in positivo " + come + ", " + x.simili.n + " casi" +
+             (x.simili.n < 30 ? " (pochi)" : "") + (g ? "<br>" + allaProva(g) : "") : "mai successo") + "</dd>" +
+          "<dt>In un giorno qualunque</dt><dd>" + pct(x.sempre.su, 0) + "</dd>" +
+          "<dt>Otto casi su dieci</dt><dd>da " + conSegno(x.q10 / d.prezzo - 1) + " a " + conSegno(x.q90 / d.prezzo - 1) + "</dd></dl></div>";
+      }).join("") + "</div>" + '<p class="me-fine" id="me-fine"></p>';
+    el("me-fine").textContent = (!provate ? "" : staccate.length
+        ? "Alla prova del passato ha fatto un po' meglio di un'entrata a caso solo qui: " + staccate.join(", ") +
+          ". Con tante prove, qualcuna riesce anche per fortuna. "
+        : "Alla prova del passato, nessuna di queste percentuali ha fatto meglio di un'entrata a caso. ") +
+      (tar ? tar.previsioni.toLocaleString("it-IT") + " prove su " + tar.titoli + " titoli, dal " + gma(tar.dal) + ". " : "") +
+      "Prima di commissioni e costo notturno. È una statistica, non un consiglio di investimento.";
+    out.hidden = false;
+    meStato("");
+  }
+  function meCarica(t) {
+    return fetch("/api/entrata?t=" + encodeURIComponent(t), { cache: "no-store" })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { meDisegna(j.entrata, j.taratura); });
+  }
+  function meCalcola(t) {
+    t = String(t || "").trim().toUpperCase();
+    if (!TICK.test(t)) return meStato("Scrivi un ticker di Yahoo, per esempio IONQ o ENI.MI.", true);
+    el("me-input").value = t;
+    el("me-vai").disabled = true;
+    meStato("Scarico i prezzi di " + t + " e chiedo a Timestral: una quindicina di secondi…");
+    function fine(m) { el("me-vai").disabled = false; if (m) meStato(m, true); }
+    fetch("/api/avvia", { method: "POST", headers: { "Content-Type": "application/json" },
+                          body: JSON.stringify({ cmd: "entrata", args: { tickers: [t] } }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (j.errore) throw new Error(j.errore);
+        (function guarda() {
+          fetch("/api/log?id=" + encodeURIComponent(j.id) + "&da=0", { cache: "no-store" })
+            .then(function (r) { return r.json(); })
+            .then(function (g) {
+              if (!g.finito) return setTimeout(guarda, 900);
+              return meCarica(t).then(function () { fine(); });
+            }).catch(function (e) { fine("Ho perso il calcolo: " + e.message); });
+        })();
+      })
+      .catch(function (e) { fine("Non partito: " + e.message); });
+  }
+
   function collega() {
+    el("me-form").addEventListener("submit", function (e) { e.preventDefault(); meCalcola(el("me-input").value); });
     el("ml-form").addEventListener("submit", function (e) {
       e.preventDefault(); aggiungi(el("ml-input").value); el("ml-input").value = "";
     });
