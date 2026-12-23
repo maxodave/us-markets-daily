@@ -4,17 +4,18 @@
    (page.html, data-da / data-a) e i due disegni sul canvas leggono tutti quella,
    quindi tornando indietro il racconto si riavvolge da solo.
 
-   I disegni sono quelli veri dei due strumenti: gli anelli di titoli di
-   Maxoquantic, che scorrendo girano come una ghiera, e la spirale di Watchlist
-   Review (dip-driven-discoveries/src/motion/canvas.ts), in cui si vola dentro.
-   In mezzo i primi si aprono e nel buco c'e' la seconda.
+   Si comincia dalla pagina iniziale vera di Maxoquantic (motion.js di quel
+   progetto): la spirale di titoli e la scritta che si allarga sotto il mouse.
+   Scorrendo la spirale lascia il posto agli anelli, che girano come una ghiera;
+   poi gli anelli si aprono e nel buco c'e' la spirale di Watchlist Review
+   (dip-driven-discoveries/src/motion/canvas.ts), in cui si vola dentro.
 
    Sta in un file a parte e va messo prima di app.js, che lo apre e lo chiude. */
 var Racconto = (function () {
   "use strict";
   var palco = document.getElementById("mqOffline");
   var niente = function () {};
-  if (!palco) return { apri: niente, chiudi: niente, aperto: function () { return false; } };
+  if (!palco) return { apri: niente, chiudi: niente, prepara: niente, aperto: function () { return false; } };
 
   function el(id) { return document.getElementById(id); }
   function tutti(sel, dentro) { return Array.prototype.slice.call((dentro || palco).querySelectorAll(sel)); }
@@ -38,7 +39,7 @@ var Racconto = (function () {
   var RISERVA = ("MRK- TJX+ SMCI+ HPE+ NKE- VIK+ TXN+ GOOGL+ APH+ MSFT+ MDLZ+ COIN+ ANET+ AMZN+ AAPL+ NVDA+ META+ TSLA- NFLX+ " +
     "AMD- AVGO+ CRM- ORCL+ ADBE+ INTC- QCOM+ COST+ PEP+ KO+ JPM+ V+ MA+ UNH- XOM+ CVX- BA- DIS+ WMT+ PG+ HD+ CAT+")
     .split(" ").map(function (t) { return { s: t.slice(0, -1), v: t.slice(-1) === "+" ? 1 : -1 }; });
-  var titoli = RISERVA, celle = [], miei = [];
+  var titoli = RISERVA, celle = [], celleMq = [], miei = [];
 
   function caricaTitoli() {
     if (titoli !== RISERVA) return;
@@ -51,13 +52,34 @@ var Racconto = (function () {
     }).catch(niente);
   }
   /* Nella spirale le parole sono in fila, lettera per lettera. */
-  function rifaiCelle() {
-    var lista = miei.length ? miei : titoli;
-    celle = [];
-    while (celle.length < 120) lista.forEach(function (w) {
-      for (var i = 0; i < w.s.length; i++) celle.push({ c: w.s[i], v: w.v });
-      celle.push({ c: " ", v: 0 }, { c: " ", v: 0 });
+  function inFila(lista) {
+    var fila = [];
+    while (fila.length < 120) lista.forEach(function (w) {
+      for (var i = 0; i < w.s.length; i++) fila.push({ c: w.s[i], v: w.v });
+      fila.push({ c: " ", v: 0 }, { c: " ", v: 0 });
     });
+    return fila;
+  }
+  function rifaiCelle() {
+    celleMq = inFila(titoli); celle = miei.length ? inFila(miei) : celleMq;
+    targhe = {};
+  }
+
+  /* I titoli degli anelli gia' scritti, tutti su un foglio per misura: scriverli
+     da capo, ruotati, a ogni fotogramma portava anche un buon Mac a 16 al secondo. */
+  var targhe = {}, MISURE = [14, 20, 28, 40, 56, 80];
+  function targa(px) {
+    if (targhe[px]) return targhe[px];
+    var lungo = titoli.reduce(function (m, w) { return Math.max(m, w.s.length); }, 1);
+    var gw = Math.ceil(px * (.62 * lungo + .3)), gh = Math.ceil(px * 1.3), col = Math.max(1, Math.floor(2048 / gw));
+    var c = document.createElement("canvas"); c.width = gw * col; c.height = gh * Math.ceil(titoli.length / col);
+    var x = c.getContext("2d");
+    x.font = "700 " + px + "px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"; x.textAlign = "center"; x.textBaseline = "middle";
+    titoli.forEach(function (w, i) {
+      x.fillStyle = w.v > 0 ? "#3ddc84" : "#ff4d55";
+      x.fillText(w.s, gw * (i % col + .5), gh * (Math.floor(i / col) + .5));
+    });
+    return (targhe[px] = { c: c, px: px, gw: gw, gh: gh, col: col });
   }
   rifaiCelle();
 
@@ -67,8 +89,6 @@ var Racconto = (function () {
   function anelli(w, h, dpr, t, zoom, buco, luce, solo) {
     var cx = w / 2, cy = h / 2, maxR = Math.hypot(w, h) * .58;
     var quanti = Math.max(11, Math.round(Math.min(w, h) / 38));
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.textAlign = "center"; ctx.textBaseline = "middle";
     for (var i = 0; i < quanti; i++) {
       var r = 52 + i * ((maxR - 52) / (quanti - 1));
       var fs = tra(r * .048, 8, 22);
@@ -78,22 +98,22 @@ var Racconto = (function () {
       var gira = t * (i % 2 ? 1 : -1) * (.07 + i * .0035) + i * .37;
       var a0 = quota(r, 46, 116) * (r > maxR * .9 ? .42 : 1) * (.38 + .62 * ((i + 1) / quanti)) * luce;
       if (buco) a0 = Math.max(a0, luce * .8) * quota(R, buco - F, buco + 40);
-      ctx.font = "700 " + F.toFixed(1) + "px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
+      if (a0 < .01) continue;
+      var fo = targa(MISURE.filter(function (m) { return m >= F * dpr; })[0] || 80), s = F * dpr / fo.px;
       for (var j = 0; j < n; j++) {
         var a = gira + j * (Math.PI * 2 / n), x = cx + Math.cos(a) * R, y = cy + Math.sin(a) * R;
         if (x < -F * 3 || x > w + F * 3 || y < -F * 3 || y > h + F * 3) continue;
-        var tk = titoli[(i * 5 + j) % titoli.length];
+        var chi = (i * 5 + j) % titoli.length, tk = titoli[chi], co = Math.cos(a) * s, si = Math.sin(a) * s;
         ctx.globalAlpha = solo && tk.v !== solo ? a0 * .12 : solo ? Math.min(1, a0 * 1.8) : a0;
-        ctx.fillStyle = tk.v > 0 ? "#3ddc84" : "#ff4d55";
-        ctx.setTransform(-Math.sin(a) * dpr, Math.cos(a) * dpr, -Math.cos(a) * dpr, -Math.sin(a) * dpr, x * dpr, y * dpr);
-        ctx.fillText(tk.s, 0, 0);
+        ctx.setTransform(-si, co, -co, -si, x * dpr, y * dpr);
+        ctx.drawImage(fo.c, chi % fo.col * fo.gw, Math.floor(chi / fo.col) * fo.gh, fo.gw, fo.gh, -fo.gw / 2, -fo.gh / 2, fo.gw, fo.gh);
       }
     }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.globalAlpha = 1;
   }
 
-  /* ------------------------------------------ la spirale di Watchlist Review */
+  /* ------------------------------ la spirale: la stessa nei due strumenti */
   function caso(x, y) {
     var h = Math.imul(x | 0, 374761393) ^ Math.imul(y | 0, 668265263);
     h = Math.imul(h ^ (h >>> 13), 1274126177);
@@ -119,7 +139,11 @@ var Racconto = (function () {
     for (var i = 0; i < SEGNI.length; i++) x.fillText(SEGNI[i], gw * (i + .5), gh / 2);
     return (fogli[k] = { c: c, px: px, gw: gw, gh: gh });
   }
-  function spirale(w, h, dpr, z, t, luce, vuotoDa, vuotoA, cx, cy, limite) {
+  /* Cambiano solo i titoli e un filo le tinte. */
+  function vesteMq() { return { celle: celleMq, su: "#3fdc86", giu: "#ff5d55", niente: "#ffffff", punti: "#bdbdbd" }; }
+  function vesteWr() { return { celle: celle, su: "#6fd08c", giu: "#f0716a", niente: "#e9edf2", punti: "#8f99a6" }; }
+  function spirale(veste, w, h, dpr, z, t, luce, vuotoDa, vuotoA, cx, cy, limite) {
+    var celle = veste.celle;
     var lontano = Math.min(limite || 1e9, Math.hypot(Math.max(cx, w - cx), Math.max(cy, h - cy)));
     var kz = Math.floor(z);
     for (var i = 0; i < 60; i++) {
@@ -138,12 +162,12 @@ var Racconto = (function () {
           if (j % 3) continue;
           var d = tra(fs * .09, .8, 2.2) * dpr;
           ctx.setTransform(1, 0, 0, 1, 0, 0);
-          ctx.fillStyle = "#8f99a6"; ctx.fillRect(x * dpr - d / 2, y * dpr - d / 2, d, d);
+          ctx.fillStyle = veste.punti; ctx.fillRect(x * dpr - d / 2, y * dpr - d / 2, d, d);
           continue;
         }
         var cella = celle[(via + j) % celle.length], g = SEGNI.indexOf(cella.c);
         if (g < 0) continue;
-        var fo = foglio(cella.v > 0 ? "#6fd08c" : cella.v < 0 ? "#f0716a" : "#e9edf2", px), s = fs * dpr / px;
+        var fo = foglio(cella.v > 0 ? veste.su : cella.v < 0 ? veste.giu : veste.niente, px), s = fs * dpr / px;
         ctx.setTransform(-si * s, co * s, -co * s, -si * s, x * dpr, y * dpr);
         ctx.drawImage(fo.c, g * fo.gw, 0, fo.gw, fo.gh, -fo.gw / 2, -fo.gh / 2, fo.gw, fo.gh);
       }
@@ -199,13 +223,14 @@ var Racconto = (function () {
 
   /* Il titolo che respira, come nella pagina vera: le lettere vicine al
      puntatore si allargano; senza mouse l'onda va avanti e indietro da sola. */
-  var titolo = el("rcTitolo");
-  var respiri = tutti("[data-respiro]", titolo).map(function (s) {
-    s.innerHTML = Array.prototype.map.call(s.textContent, function (c) { return "<i>" + (c === " " ? "&nbsp;" : c) + "</i>"; }).join("");
-    return Array.prototype.slice.call(s.children);
+  scene.forEach(function (sc) {
+    sc.respiri = tutti("[data-respiro]", sc.n).map(function (s) {
+      s.innerHTML = Array.prototype.map.call(s.textContent, function (c) { return "<i>" + (c === " " ? "&nbsp;" : c) + "</i>"; }).join("");
+      return Array.prototype.slice.call(s.children);
+    });
   });
-  var mouse = null, onda = .5;
-  function respira(now) {
+  var mouse = null, mouseY = null, onda = .5;
+  function respira(now, respiri) {
     onda += ((mouse == null ? .5 + Math.sin(now * .0008) * .5 : mouse) - onda) * .12;
     respiri.forEach(function (riga) {
       var vicino = riga.map(function (_, i) { return Math.exp(-Math.pow(((i + .5) / riga.length - onda) / .17, 2)); });
@@ -282,19 +307,20 @@ var Racconto = (function () {
       if (!s.casa) coperto = Math.max(coperto, Math.min(1, luce * 2.4));
       var q = quota(dove, s.da, s.a);
       if (luce > 0 && COPIONE[i]) COPIONE[i](q);
-      if (luce > 0 && s.n === titolo.parentNode) respira(now);
+      if (luce > 0 && s.respiri.length) respira(now, s.respiri);
       var chiave = luce ? dentro.toFixed(3) + fuori.toFixed(3) + q.toFixed(4) : "";
       if (chiave === s.prec) return;
       s.prec = chiave;
       /* Una scena arriva dal fondo degli anelli e se ne va verso chi guarda. */
       s.n.style.visibility = luce ? "visible" : "hidden";
+      s.n.style.willChange = luce ? "transform, opacity" : "auto";   // solo chi si vede tiene occupata la memoria
       s.n.style.opacity = luce;
       s.n.style.transform = "scale(" + ((.8 + .2 * (1 - Math.pow(1 - dentro, 3))) * (1 + .3 * fuori * fuori)).toFixed(4) + ")";
       s.n.style.setProperty("--q", s.prima ? 1 : tra(q * 2.4, 0, 1).toFixed(4));
       s.n.inert = luce < .5;
     });
     var bottoni = capitoli.children, qui = dove < (APRE + APERTO) / 2 ? 0 : 1;
-    capitoli.classList.toggle("on", dove > .6 && dove < 14.2);
+    capitoli.classList.toggle("on", dove > .9 && dove < 14.2);
     [0, 1].forEach(function (i) {
       bottoni[i].style.setProperty("--fatto", quota(dove, i ? APERTO - .4 : 0, +bottoni[i].getAttribute("data-fino")).toFixed(3));
       if (i === qui) bottoni[i].setAttribute("aria-current", "true"); else bottoni[i].removeAttribute("aria-current");
@@ -304,11 +330,26 @@ var Racconto = (function () {
 
   /* --------------------------------------------------------- il fotogramma */
   var fermo = false, vivo = false, raf = 0, prima = 0, dove = 0, giro = 0, zeta = 0, voltaggio = 0, ombra = 0, larghezza = 0, altezza = 0;
+  var blocco = palco.querySelector(".rc-casa .mq-offline-block"), spostaX = 0, spostaY = 0;
+
+  /* Sui computer lenti si disegna con meno pixel. Se non serve (il limite sta
+     altrove, o lo schermo va a 30 di suo) si torna indietro e non si riprova. */
+  var pixel = 1, media = 16, contati = 0, primaDi = 0;
+  function misura(ms) {
+    if (primaDi < 0 || ms > 400) return;
+    media += (ms - media) * .08;
+    if (++contati < 40) return;
+    if (primaDi && media > primaDi * .88) { pixel = Math.min(1, pixel / .7); primaDi = -1; return; }
+    if (media > 22 && pixel > .5) { primaDi = media; pixel *= .7; }
+    else primaDi = 0;
+    contati = 0;
+  }
 
   function disegna(now, coperto) {
     var w = larghezza, h = altezza, cx = w / 2, cy = h / 2, corto = Math.min(w, h);
     var apre = quota(dove, APRE, APERTO);
-    var dpr = Math.min(window.devicePixelRatio || 1, apre > 0 ? 1.5 : 2);
+    var casa = 1 - quota(dove, .5, 1.1);   // 1 sulla pagina iniziale, 0 quando restano gli anelli
+    var dpr = Math.min(window.devicePixelRatio || 1, 1.5) * pixel;
     var W = Math.round(w * dpr), H = Math.round(h * dpr);
     if (tela.width !== W) tela.width = W;
     if (tela.height !== H) tela.height = H;
@@ -316,20 +357,24 @@ var Racconto = (function () {
     ctx.globalAlpha = 1; ctx.fillStyle = "#000"; ctx.fillRect(0, 0, w, h);
     ombra += (coperto - ombra) * (fermo ? 1 : .2);
     var luce = 1 - .62 * ombra;
-    if (apre < 1) {
+    if (casa > 0) {
+      var r = Math.min(Math.hypot(blocco.offsetWidth, blocco.offsetHeight) / 2, corto * .5);
+      spirale(vesteMq(), w, h, dpr, zeta, voltaggio, casa, r * .9, r * 1.4 + 1, cx + spostaX * 26, cy + spostaY * 26);
+    }
+    if (casa < 1 && apre < 1) {
       var buco = apre ? Math.pow(apre, 1.7) * Math.hypot(w, h) * .56 : 0;
       if (buco > 2) {
         ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, buco, 0, Math.PI * 2); ctx.clip();
-        spirale(w, h, dpr, zeta, voltaggio, .8, corto * .18 * apre, corto * .36 * apre + 1, cx, cy, buco);
+        spirale(vesteWr(), w, h, dpr, zeta, voltaggio, .8, corto * .18 * apre, corto * .36 * apre + 1, cx, cy, buco);
         ctx.restore();
       }
-      anelli(w, h, dpr, giro, 1 + 2.6 * apre * apre, buco, luce, soloOra * (ombra > .5 && dove > 4 && dove < 5.6 ? 1 : 0));
+      anelli(w, h, dpr, giro, 1 + 2.6 * apre * apre, buco, luce * (1 - casa), soloOra * (ombra > .5 && dove > 4 && dove < 5.6 ? 1 : 0));
       if (buco > 2) {
         ctx.beginPath(); ctx.arc(cx, cy, buco, 0, Math.PI * 2); ctx.lineWidth = 2;
         ctx.strokeStyle = "rgba(255,255,255," + (.9 * (1 - apre)).toFixed(3) + ")"; ctx.stroke();
-      } else buio(w, h, cx, cy, corto * .351, 1);
-    } else {
-      spirale(w, h, dpr, zeta, voltaggio, .8 * luce, corto * .18, corto * .36 + 1, cx, cy);
+      } else buio(w, h, cx, cy, corto * .351, 1 - casa);
+    } else if (apre >= 1) {
+      spirale(vesteWr(), w, h, dpr, zeta, voltaggio, .8 * luce, corto * .18, corto * .36 + 1, cx, cy);
     }
     if (ombra > .01) buio(w, h, cx, cy, Math.max(w * .62, h * .5), ombra);
   }
@@ -337,6 +382,7 @@ var Racconto = (function () {
   function fotogramma(now) {
     if (!vivo) return;
     raf = requestAnimationFrame(fotogramma);
+    misura(now - prima);
     var dt = Math.min(.05, (now - prima) / 1000); prima = now;
     larghezza = palco.clientWidth; altezza = palco.clientHeight;
     var meta = scorre.scrollTop / (scorre.clientHeight || 1), ieri = dove;
@@ -347,6 +393,9 @@ var Racconto = (function () {
     giro += dt + passo * 7;
     zeta += dt * (.34 + spinta * 5) + passo * 2.2;
     voltaggio += dt * 1.7 + passo * 2;
+    var piano = 1 - Math.exp(-dt * 3);
+    spostaX += ((mouse == null ? 0 : mouse * 2 - 1) - spostaX) * piano;
+    spostaY += ((mouseY == null ? 0 : mouseY * 2 - 1) - spostaY) * piano;
     disegna(now, muoviScene(now));
   }
 
@@ -363,7 +412,7 @@ var Racconto = (function () {
     if (el("rcCaratteri")) return;
     var l = document.createElement("link");
     l.id = "rcCaratteri"; l.rel = "stylesheet";
-    /* Gli stessi della Watchlist Review vera; si scaricano solo a chi apre il racconto. */
+    /* Gli stessi dei due strumenti veri; si scaricano solo a chi apre i piani. */
     l.href = "https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Big+Shoulders+Display:wght@500..900" +
       "&family=Martian+Mono:wdth,wght@75..112.5,400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600" +
       "&family=Sofia+Sans+Extra+Condensed:wght@500..900&display=swap";
@@ -399,8 +448,10 @@ var Racconto = (function () {
   tutti("[data-vai]").forEach(function (b) {
     b.addEventListener("click", function () { scorre.scrollTo({ top: +b.getAttribute("data-vai") * scorre.clientHeight, behavior: "smooth" }); });
   });
-  palco.addEventListener("pointermove", function (e) { mouse = e.pointerType === "mouse" ? e.clientX / window.innerWidth : null; }, { passive: true });
+  palco.addEventListener("pointermove", function (e) { 
+    var m = e.pointerType === "mouse"; mouse = m ? e.clientX / window.innerWidth : null; mouseY = m ? e.clientY / window.innerHeight : null;
+  }, { passive: true });
   window.addEventListener("resize", function () { if (vivo && fermo) tuttoFermo(); });
 
-  return { apri: apri, chiudi: chiudi, aperto: function () { return vivo; } };
+  return { apri: apri, chiudi: chiudi, prepara: caratteri, aperto: function () { return vivo; } };
 })();

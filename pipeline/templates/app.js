@@ -1317,6 +1317,7 @@ renderDayByDay();
         collegaVetrina();
         caricaPiani();
       }
+      Racconto.prepara();   // i caratteri del racconto, pronti prima che si scelga un piano
     } else {
       verificaAccesso();
     }
