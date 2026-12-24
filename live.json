@@ -1,24 +1,24 @@
 {
-  "updated": "2026-12-24T16:20:36Z",
+  "updated": "2026-12-24T16:30:44Z",
   "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": 0.73,
-      "last": 7431.68
+      "pct": 0.78,
+      "last": 7435.7
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": 0.85,
-      "last": 28095.95
+      "pct": 0.86,
+      "last": 28098.21
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": 0.8,
-      "last": 50502.41
+      "pct": 0.87,
+      "last": 50535.47
     },
     {
       "key": "ftsemib",
@@ -32,94 +32,84 @@
       {
         "symbol": "AGLT",
         "name": "Agility Robotics, Inc.",
-        "pct": 22.9
+        "pct": 21.73
       },
       {
         "symbol": "XE",
         "name": "X-Energy, Inc.",
-        "pct": 9.84
+        "pct": 10.84
       },
       {
         "symbol": "ASST",
         "name": "Strive, Inc.",
-        "pct": 8.83
+        "pct": 9.98
       },
       {
         "symbol": "IREN",
         "name": "IREN Limited",
-        "pct": 8.3
+        "pct": 8.06
       },
       {
         "symbol": "MSTR",
         "name": "Strategy Inc",
-        "pct": 7.35
+        "pct": 7.44
       },
       {
         "symbol": "GNRC",
         "name": "Generac Holdlings Inc.",
-        "pct": 6.93
+        "pct": 6.94
       },
       {
         "symbol": "TPR",
         "name": "Tapestry, Inc.",
-        "pct": 6.04
+        "pct": 6.27
       },
       {
         "symbol": "CMPS",
         "name": "COMPASS Pathways Plc - American Depository S",
-        "pct": 5.81
+        "pct": 6.17
       },
       {
         "symbol": "AXON",
         "name": "Axon Enterprise, Inc.",
-        "pct": 5.54
+        "pct": 5.68
       },
       {
         "symbol": "MGNI",
         "name": "Magnite, Inc.",
-        "pct": 5.51
+        "pct": 5.49
       }
     ],
     "losers": [
       {
         "symbol": "RETO",
         "name": "ReTo Eco-Solutions, Inc. - Class A Shares",
-        "pct": -92.2
+        "pct": -91.97
       },
       {
         "symbol": "CLRO",
         "name": "ClearOne, Inc.",
-        "pct": -19.82
+        "pct": -17.28
       },
       {
         "symbol": "VSAT",
         "name": "ViaSat, Inc.",
-        "pct": -3.75
+        "pct": -3.1
       },
       {
         "symbol": "FIVE",
         "name": "Five Below, Inc.",
-        "pct": -3.7
+        "pct": -3.08
       },
       {
         "symbol": "GEO",
         "name": "Geo Group Inc (The) REIT",
-        "pct": -3.38
+        "pct": -2.79
       },
       {
         "symbol": "BOOT",
         "name": "Boot Barn Holdings, Inc.",
-        "pct": -3.15
-      },
-      {
-        "symbol": "CAVA",
-        "name": "CAVA Group, Inc.",
-        "pct": -2.64
-      },
-      {
-        "symbol": "KSS",
-        "name": "Kohl's Corporation",
-        "pct": -2.6
+        "pct": -2.67
       },
       {
         "symbol": "LUMN",
@@ -127,9 +117,19 @@
         "pct": -2.43
       },
       {
-        "symbol": "KTB",
-        "name": "Kontoor Brands, Inc.",
-        "pct": -2.17
+        "symbol": "CAVA",
+        "name": "CAVA Group, Inc.",
+        "pct": -2.36
+      },
+      {
+        "symbol": "SA",
+        "name": "Seabridge Gold, Inc.",
+        "pct": -2.27
+      },
+      {
+        "symbol": "TSEM",
+        "name": "Tower Semiconductor Ltd.",
+        "pct": -2.24
       }
     ],
     "universe": 1109
