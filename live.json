@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T21:11:16Z",
+  "updated": "2026-12-24T14:00:44Z",
   "market_open": false,
   "indices": [
     {
@@ -24,7 +24,114 @@
       "key": "ftsemib",
       "label": "FTSE MIB",
       "pct": 0.98,
-      "last": 51192.94
+      "last": 51193.0
     }
-  ]
+  ],
+  "movers": {
+    "gainers": [
+      {
+        "symbol": "CLRO",
+        "name": "ClearOne, Inc.",
+        "pct": 37.03
+      },
+      {
+        "symbol": "SA",
+        "name": "Seabridge Gold, Inc.",
+        "pct": 14.54
+      },
+      {
+        "symbol": "NUAI",
+        "name": "New Era Energy & Digital, Inc.",
+        "pct": 11.94
+      },
+      {
+        "symbol": "ANT",
+        "name": "Anthropic, PBC",
+        "pct": 10.92
+      },
+      {
+        "symbol": "ALM",
+        "name": "Almonty Industries Inc.",
+        "pct": 10.3
+      },
+      {
+        "symbol": "APLD",
+        "name": "Applied Digital Corporation",
+        "pct": 8.43
+      },
+      {
+        "symbol": "ERAS",
+        "name": "Erasca, Inc.",
+        "pct": 7.73
+      },
+      {
+        "symbol": "UUUU",
+        "name": "Energy Fuels Inc",
+        "pct": 7.55
+      },
+      {
+        "symbol": "WING",
+        "name": "Wingstop Inc.",
+        "pct": 7.15
+      },
+      {
+        "symbol": "SHAZ",
+        "name": "SharonAI Holdings, Inc.",
+        "pct": 6.66
+      }
+    ],
+    "losers": [
+      {
+        "symbol": "HUBG",
+        "name": "Hub Group, Inc.",
+        "pct": -11.59
+      },
+      {
+        "symbol": "AGLT",
+        "name": "Agility Robotics, Inc.",
+        "pct": -8.09
+      },
+      {
+        "symbol": "RGTI",
+        "name": "Rigetti Computing, Inc.",
+        "pct": -6.41
+      },
+      {
+        "symbol": "YOU",
+        "name": "Clear Secure, Inc.",
+        "pct": -5.92
+      },
+      {
+        "symbol": "KBR",
+        "name": "KBR, Inc.",
+        "pct": -5.39
+      },
+      {
+        "symbol": "ASTS",
+        "name": "AST SpaceMobile, Inc.",
+        "pct": -5.18
+      },
+      {
+        "symbol": "IONQ",
+        "name": "IonQ, Inc.",
+        "pct": -4.56
+      },
+      {
+        "symbol": "QBTS",
+        "name": "D-Wave Quantum Inc.",
+        "pct": -4.42
+      },
+      {
+        "symbol": "CDNA",
+        "name": "CareDx, Inc.",
+        "pct": -4.05
+      },
+      {
+        "symbol": "SEZL",
+        "name": "Sezzle Inc.",
+        "pct": -3.94
+      }
+    ],
+    "universe": 1110
+  }
 }
