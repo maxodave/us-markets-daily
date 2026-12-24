@@ -1,24 +1,24 @@
 {
-  "updated": "2026-12-24T14:00:44Z",
-  "market_open": false,
+  "updated": "2026-12-24T14:30:51Z",
+  "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": 0.86,
-      "last": 7378.44
+      "pct": 0.27,
+      "last": 7397.81
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": 1.25,
-      "last": 27865.04
+      "pct": 0.31,
+      "last": 27945.41
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": 0.68,
-      "last": 50106.46
+      "pct": 0.36,
+      "last": 50277.36
     },
     {
       "key": "ftsemib",
@@ -30,108 +30,108 @@
   "movers": {
     "gainers": [
       {
-        "symbol": "CLRO",
-        "name": "ClearOne, Inc.",
-        "pct": 37.03
+        "symbol": "AGLT",
+        "name": "Agility Robotics, Inc.",
+        "pct": 7.5
       },
       {
-        "symbol": "SA",
-        "name": "Seabridge Gold, Inc.",
-        "pct": 14.54
+        "symbol": "ASST",
+        "name": "Strive, Inc.",
+        "pct": 4.33
       },
       {
-        "symbol": "NUAI",
-        "name": "New Era Energy & Digital, Inc.",
-        "pct": 11.94
+        "symbol": "GLNG",
+        "name": "Golar LNG Limited",
+        "pct": 3.75
       },
       {
         "symbol": "ANT",
         "name": "Anthropic, PBC",
-        "pct": 10.92
+        "pct": 3.01
       },
       {
-        "symbol": "ALM",
-        "name": "Almonty Industries Inc.",
-        "pct": 10.3
+        "symbol": "JEF",
+        "name": "Jefferies Financial Group Inc.",
+        "pct": 2.77
       },
       {
-        "symbol": "APLD",
-        "name": "Applied Digital Corporation",
-        "pct": 8.43
+        "symbol": "MSTR",
+        "name": "Strategy Inc",
+        "pct": 2.62
       },
       {
-        "symbol": "ERAS",
-        "name": "Erasca, Inc.",
-        "pct": 7.73
+        "symbol": "GNRC",
+        "name": "Generac Holdlings Inc.",
+        "pct": 2.6
       },
       {
-        "symbol": "UUUU",
-        "name": "Energy Fuels Inc",
-        "pct": 7.55
+        "symbol": "ORA",
+        "name": "Ormat Technologies, Inc.",
+        "pct": 2.52
       },
       {
-        "symbol": "WING",
-        "name": "Wingstop Inc.",
-        "pct": 7.15
+        "symbol": "CRCL",
+        "name": "Circle Internet Group, Inc.",
+        "pct": 2.43
       },
       {
-        "symbol": "SHAZ",
-        "name": "SharonAI Holdings, Inc.",
-        "pct": 6.66
+        "symbol": "ANF",
+        "name": "Abercrombie & Fitch Company",
+        "pct": 2.41
       }
     ],
     "losers": [
       {
-        "symbol": "HUBG",
-        "name": "Hub Group, Inc.",
-        "pct": -11.59
+        "symbol": "RETO",
+        "name": "ReTo Eco-Solutions, Inc. - Class A Shares",
+        "pct": -92.81
       },
       {
-        "symbol": "AGLT",
-        "name": "Agility Robotics, Inc.",
-        "pct": -8.09
+        "symbol": "USAR",
+        "name": "USA Rare Earth, Inc.",
+        "pct": -9.28
       },
       {
-        "symbol": "RGTI",
-        "name": "Rigetti Computing, Inc.",
+        "symbol": "MP",
+        "name": "MP Materials Corp.",
+        "pct": -6.56
+      },
+      {
+        "symbol": "ALM",
+        "name": "Almonty Industries Inc.",
         "pct": -6.41
       },
       {
-        "symbol": "YOU",
-        "name": "Clear Secure, Inc.",
-        "pct": -5.92
+        "symbol": "CLRO",
+        "name": "ClearOne, Inc.",
+        "pct": -4.96
       },
       {
-        "symbol": "KBR",
-        "name": "KBR, Inc.",
-        "pct": -5.39
+        "symbol": "UUUU",
+        "name": "Energy Fuels Inc",
+        "pct": -3.01
       },
       {
-        "symbol": "ASTS",
-        "name": "AST SpaceMobile, Inc.",
-        "pct": -5.18
+        "symbol": "AAOI",
+        "name": "Applied Optoelectronics, Inc.",
+        "pct": -2.37
       },
       {
-        "symbol": "IONQ",
-        "name": "IonQ, Inc.",
-        "pct": -4.56
+        "symbol": "COHR",
+        "name": "Coherent Corp.",
+        "pct": -2.36
       },
       {
-        "symbol": "QBTS",
-        "name": "D-Wave Quantum Inc.",
-        "pct": -4.42
+        "symbol": "CRDO",
+        "name": "Credo Technology Group Holding Ltd",
+        "pct": -2.26
       },
       {
-        "symbol": "CDNA",
-        "name": "CareDx, Inc.",
-        "pct": -4.05
-      },
-      {
-        "symbol": "SEZL",
-        "name": "Sezzle Inc.",
-        "pct": -3.94
+        "symbol": "VSH",
+        "name": "Vishay Intertechnology, Inc.",
+        "pct": -2.1
       }
     ],
-    "universe": 1110
+    "universe": 1017
   }
 }
