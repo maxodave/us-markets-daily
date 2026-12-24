@@ -1,24 +1,24 @@
 {
-  "updated": "2026-12-24T14:40:39Z",
+  "updated": "2026-12-24T14:50:39Z",
   "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": 0.5,
-      "last": 7415.29
+      "pct": 0.54,
+      "last": 7417.63
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": 0.58,
-      "last": 28021.79
+      "pct": 0.7,
+      "last": 28056.19
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": 0.58,
-      "last": 50391.16
+      "pct": 0.52,
+      "last": 50360.33
     },
     {
       "key": "ftsemib",
@@ -32,106 +32,106 @@
       {
         "symbol": "AGLT",
         "name": "Agility Robotics, Inc.",
-        "pct": 15.85
+        "pct": 17.09
       },
       {
         "symbol": "CMPS",
         "name": "COMPASS Pathways Plc - American Depository S",
-        "pct": 4.56
+        "pct": 5.77
       },
       {
         "symbol": "GNRC",
         "name": "Generac Holdlings Inc.",
-        "pct": 4.23
+        "pct": 5.28
       },
       {
-        "symbol": "TPR",
-        "name": "Tapestry, Inc.",
-        "pct": 4.12
+        "symbol": "MSTR",
+        "name": "Strategy Inc",
+        "pct": 4.67
       },
       {
-        "symbol": "GRAL",
-        "name": "GRAIL, Inc.",
-        "pct": 3.79
-      },
-      {
-        "symbol": "XE",
-        "name": "X-Energy, Inc.",
-        "pct": 3.72
-      },
-      {
-        "symbol": "SNDK",
-        "name": "Sandisk Corporation",
-        "pct": 3.62
-      },
-      {
-        "symbol": "YOU",
-        "name": "Clear Secure, Inc.",
-        "pct": 3.61
+        "symbol": "NUAI",
+        "name": "New Era Energy & Digital, Inc.",
+        "pct": 4.55
       },
       {
         "symbol": "ASST",
         "name": "Strive, Inc.",
-        "pct": 3.53
+        "pct": 4.28
       },
       {
-        "symbol": "GLNG",
-        "name": "Golar LNG Limited",
-        "pct": 3.46
+        "symbol": "XE",
+        "name": "X-Energy, Inc.",
+        "pct": 4.15
+      },
+      {
+        "symbol": "ANT",
+        "name": "Anthropic, PBC",
+        "pct": 4.0
+      },
+      {
+        "symbol": "HUBG",
+        "name": "Hub Group, Inc.",
+        "pct": 3.96
+      },
+      {
+        "symbol": "SNDK",
+        "name": "Sandisk Corporation",
+        "pct": 3.87
       }
     ],
     "losers": [
       {
         "symbol": "RETO",
         "name": "ReTo Eco-Solutions, Inc. - Class A Shares",
-        "pct": -91.2
+        "pct": -90.77
       },
       {
         "symbol": "CLRO",
         "name": "ClearOne, Inc.",
-        "pct": -11.38
+        "pct": -16.18
       },
       {
         "symbol": "USAR",
         "name": "USA Rare Earth, Inc.",
-        "pct": -5.93
+        "pct": -7.29
       },
       {
         "symbol": "MP",
         "name": "MP Materials Corp.",
-        "pct": -4.88
-      },
-      {
-        "symbol": "ALM",
-        "name": "Almonty Industries Inc.",
-        "pct": -4.02
+        "pct": -6.87
       },
       {
         "symbol": "VSAT",
         "name": "ViaSat, Inc.",
-        "pct": -2.22
+        "pct": -3.14
+      },
+      {
+        "symbol": "ALM",
+        "name": "Almonty Industries Inc.",
+        "pct": -2.44
       },
       {
         "symbol": "VXX",
         "name": "iPath Series B S&P 500 VIX Short-Term Future",
-        "pct": -2.18
+        "pct": -2.13
+      },
+      {
+        "symbol": "KSS",
+        "name": "Kohl's Corporation",
+        "pct": -1.78
+      },
+      {
+        "symbol": "PL",
+        "name": "Planet Labs PBC",
+        "pct": -1.76
       },
       {
         "symbol": "SMTC",
         "name": "Semtech Corporation",
-        "pct": -2.02
-      },
-      {
-        "symbol": "BIO",
-        "name": "Bio-Rad Laboratories, Inc.",
-        "pct": -1.55
-      },
-      {
-        "symbol": "COHR",
-        "name": "Coherent Corp.",
-        "pct": -1.52
+        "pct": -1.75
       }
     ],
-    "universe": 1107
+    "universe": 1109
   }
 }
