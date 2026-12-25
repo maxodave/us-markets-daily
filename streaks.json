@@ -1,18 +1,18 @@
 {
-  "updated": "2026-12-24T14:54:07Z",
-  "session_date": "2026-12-23",
+  "updated": "2026-12-25T03:06:49Z",
+  "session_date": "2026-12-24",
   "universe": 558,
   "up": {
-    "count": 457,
+    "count": 470,
     "by_length": {
-      "1": 168,
-      "2": 99,
-      "3": 39,
-      "4": 23,
-      "5": 59,
-      "6": 58,
-      "7": 7,
-      "8+": 4
+      "1": 91,
+      "2": 119,
+      "3": 93,
+      "4": 35,
+      "5": 21,
+      "6": 49,
+      "7": 55,
+      "8+": 7
     },
     "top": [
       {
@@ -21,8 +21,8 @@
         "indices": [
           "sp500"
         ],
-        "days": 9,
-        "cum_pct": 7.0
+        "days": 10,
+        "cum_pct": 8.65
       },
       {
         "symbol": "NTAP",
@@ -30,35 +30,8 @@
         "indices": [
           "sp500"
         ],
-        "days": 8,
-        "cum_pct": 23.58
-      },
-      {
-        "symbol": "OKTA",
-        "name": "Okta, Inc.",
-        "indices": [
-          "sp500"
-        ],
-        "days": 8,
-        "cum_pct": 18.19
-      },
-      {
-        "symbol": "UNI.MI",
-        "name": "Unipol",
-        "indices": [
-          "ftsemib"
-        ],
-        "days": 8,
-        "cum_pct": 13.5
-      },
-      {
-        "symbol": "RDDT",
-        "name": "Reddit",
-        "indices": [
-          "sp500"
-        ],
-        "days": 7,
-        "cum_pct": 22.69
+        "days": 9,
+        "cum_pct": 25.62
       },
       {
         "symbol": "HPE",
@@ -66,8 +39,8 @@
         "indices": [
           "sp500"
         ],
-        "days": 7,
-        "cum_pct": 20.51
+        "days": 8,
+        "cum_pct": 22.85
       },
       {
         "symbol": "FTNT",
@@ -76,8 +49,8 @@
           "sp500",
           "nasdaq100"
         ],
-        "days": 7,
-        "cum_pct": 18.44
+        "days": 8,
+        "cum_pct": 20.06
       },
       {
         "symbol": "MCHP",
@@ -85,8 +58,8 @@
         "indices": [
           "sp500"
         ],
-        "days": 7,
-        "cum_pct": 17.98
+        "days": 8,
+        "cum_pct": 18.78
       },
       {
         "symbol": "HAL",
@@ -94,8 +67,8 @@
         "indices": [
           "sp500"
         ],
-        "days": 7,
-        "cum_pct": 13.89
+        "days": 8,
+        "cum_pct": 15.75
       },
       {
         "symbol": "IRM",
@@ -103,26 +76,8 @@
         "indices": [
           "sp500"
         ],
-        "days": 7,
-        "cum_pct": 12.9
-      },
-      {
-        "symbol": "TEN.MI",
-        "name": "Tenaris",
-        "indices": [
-          "ftsemib"
-        ],
-        "days": 7,
-        "cum_pct": 11.5
-      },
-      {
-        "symbol": "HOOD",
-        "name": "Robinhood Markets",
-        "indices": [
-          "sp500"
-        ],
-        "days": 6,
-        "cum_pct": 18.5
+        "days": 8,
+        "cum_pct": 13.39
       },
       {
         "symbol": "HPQ",
@@ -130,17 +85,17 @@
         "indices": [
           "sp500"
         ],
-        "days": 6,
-        "cum_pct": 17.12
+        "days": 7,
+        "cum_pct": 20.48
       },
       {
-        "symbol": "VLO",
-        "name": "Valero Energy",
+        "symbol": "HOOD",
+        "name": "Robinhood Markets",
         "indices": [
           "sp500"
         ],
-        "days": 6,
-        "cum_pct": 12.25
+        "days": 7,
+        "cum_pct": 19.88
       },
       {
         "symbol": "SLB",
@@ -148,30 +103,69 @@
         "indices": [
           "sp500"
         ],
-        "days": 6,
-        "cum_pct": 10.98
+        "days": 7,
+        "cum_pct": 12.54
+      },
+      {
+        "symbol": "F",
+        "name": "Ford Motor Company",
+        "indices": [
+          "sp500"
+        ],
+        "days": 7,
+        "cum_pct": 12.14
+      },
+      {
+        "symbol": "NFLX",
+        "name": "Netflix",
+        "indices": [
+          "sp500",
+          "nasdaq100"
+        ],
+        "days": 7,
+        "cum_pct": 11.99
+      },
+      {
+        "symbol": "COP",
+        "name": "ConocoPhillips",
+        "indices": [
+          "sp500"
+        ],
+        "days": 7,
+        "cum_pct": 10.73
+      },
+      {
+        "symbol": "MSFT",
+        "name": "Microsoft",
+        "indices": [
+          "sp500",
+          "dow",
+          "nasdaq100"
+        ],
+        "days": 7,
+        "cum_pct": 10.5
+      },
+      {
+        "symbol": "KMI",
+        "name": "Kinder Morgan",
+        "indices": [
+          "sp500"
+        ],
+        "days": 7,
+        "cum_pct": 10.44
       }
     ]
   },
   "down": {
-    "count": 100,
+    "count": 87,
     "by_length": {
-      "1": 61,
-      "2": 28,
-      "3": 6,
-      "4": 4,
-      "5": 1
+      "1": 77,
+      "2": 6,
+      "3": 1,
+      "4": 1,
+      "5": 2
     },
     "top": [
-      {
-        "symbol": "EW",
-        "name": "Edwards Lifesciences",
-        "indices": [
-          "sp500"
-        ],
-        "days": -5,
-        "cum_pct": -0.86
-      },
       {
         "symbol": "MU",
         "name": "Micron Technology",
@@ -179,8 +173,8 @@
           "sp500",
           "nasdaq100"
         ],
-        "days": -4,
-        "cum_pct": -10.33
+        "days": -5,
+        "cum_pct": -11.59
       },
       {
         "symbol": "Q",
@@ -188,27 +182,8 @@
         "indices": [
           "sp500"
         ],
-        "days": -4,
-        "cum_pct": -5.99
-      },
-      {
-        "symbol": "WYNN",
-        "name": "Wynn Resorts",
-        "indices": [
-          "sp500"
-        ],
-        "days": -4,
-        "cum_pct": -3.97
-      },
-      {
-        "symbol": "CRM",
-        "name": "Salesforce",
-        "indices": [
-          "sp500",
-          "dow"
-        ],
-        "days": -4,
-        "cum_pct": -3.42
+        "days": -5,
+        "cum_pct": -7.35
       },
       {
         "symbol": "KEYS",
@@ -216,92 +191,119 @@
         "indices": [
           "sp500"
         ],
-        "days": -3,
-        "cum_pct": -5.99
+        "days": -4,
+        "cum_pct": -7.56
       },
       {
-        "symbol": "SWKS",
-        "name": "Skyworks Solutions",
+        "symbol": "FSLR",
+        "name": "First Solar",
         "indices": [
           "sp500"
         ],
         "days": -3,
-        "cum_pct": -3.58
+        "cum_pct": -2.2
       },
       {
-        "symbol": "CCL",
-        "name": "Carnival Corporation",
-        "indices": [
-          "sp500"
-        ],
-        "days": -3,
-        "cum_pct": -2.72
-      },
-      {
-        "symbol": "DOV",
-        "name": "Dover Corporation",
-        "indices": [
-          "sp500"
-        ],
-        "days": -3,
-        "cum_pct": -1.38
-      },
-      {
-        "symbol": "MAR",
-        "name": "Marriott International",
-        "indices": [
-          "sp500",
-          "nasdaq100"
-        ],
-        "days": -3,
-        "cum_pct": -0.97
-      },
-      {
-        "symbol": "TROW",
-        "name": "T. Rowe Price",
-        "indices": [
-          "sp500"
-        ],
-        "days": -3,
-        "cum_pct": -0.17
-      },
-      {
-        "symbol": "CSGP",
-        "name": "CoStar Group",
+        "symbol": "TGT",
+        "name": "Target Corporation",
         "indices": [
           "sp500"
         ],
         "days": -2,
-        "cum_pct": -5.34
+        "cum_pct": -1.67
       },
       {
-        "symbol": "AXON",
-        "name": "Axon Enterprise",
+        "symbol": "TDY",
+        "name": "Teledyne Technologies",
+        "indices": [
+          "sp500"
+        ],
+        "days": -2,
+        "cum_pct": -1.28
+      },
+      {
+        "symbol": "AMP.MI",
+        "name": "Amplifon",
+        "indices": [
+          "ftsemib"
+        ],
+        "days": -2,
+        "cum_pct": -0.64
+      },
+      {
+        "symbol": "HST",
+        "name": "Host Hotels & Resorts",
+        "indices": [
+          "sp500"
+        ],
+        "days": -2,
+        "cum_pct": -0.46
+      },
+      {
+        "symbol": "TTWO",
+        "name": "Take-Two Interactive",
         "indices": [
           "sp500",
           "nasdaq100"
         ],
         "days": -2,
-        "cum_pct": -4.9
+        "cum_pct": -0.44
       },
       {
-        "symbol": "DDOG",
-        "name": "Datadog",
+        "symbol": "INW.MI",
+        "name": "INWIT",
+        "indices": [
+          "ftsemib"
+        ],
+        "days": -2,
+        "cum_pct": -0.13
+      },
+      {
+        "symbol": "TER",
+        "name": "Teradyne",
         "indices": [
           "sp500",
           "nasdaq100"
         ],
-        "days": -2,
-        "cum_pct": -4.38
+        "days": -1,
+        "cum_pct": -2.67
       },
       {
-        "symbol": "RKT",
-        "name": "Rocket Companies",
+        "symbol": "CIEN",
+        "name": "Ciena",
         "indices": [
           "sp500"
         ],
-        "days": -2,
-        "cum_pct": -2.72
+        "days": -1,
+        "cum_pct": -2.56
+      },
+      {
+        "symbol": "MRVL",
+        "name": "Marvell Technology",
+        "indices": [
+          "sp500",
+          "nasdaq100"
+        ],
+        "days": -1,
+        "cum_pct": -2.41
+      },
+      {
+        "symbol": "BE",
+        "name": "Bloom Energy",
+        "indices": [
+          "sp500"
+        ],
+        "days": -1,
+        "cum_pct": -2.34
+      },
+      {
+        "symbol": "ALAB",
+        "name": "Astera Labs",
+        "indices": [
+          "nasdaq100"
+        ],
+        "days": -1,
+        "cum_pct": -2.32
       }
     ]
   },
