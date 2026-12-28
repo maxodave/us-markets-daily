@@ -1,137 +1,137 @@
 {
-  "updated": "2026-12-28T14:22:57Z",
-  "market_open": false,
+  "updated": "2026-12-28T14:31:42Z",
+  "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": 0.72,
-      "last": 7430.93
+      "pct": -0.37,
+      "last": 7403.32
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": 0.52,
-      "last": 28003.51
+      "pct": -0.69,
+      "last": 27811.37
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": 0.88,
-      "last": 50539.15
+      "pct": -0.18,
+      "last": 50449.09
     },
     {
       "key": "ftsemib",
       "label": "FTSE MIB",
-      "pct": 0.23,
-      "last": 51294.36
+      "pct": 0.2,
+      "last": 51277.23
     }
   ],
   "movers": {
     "gainers": [
       {
-        "symbol": "AGLT",
-        "name": "Agility Robotics, Inc.",
-        "pct": 22.83
+        "symbol": "USAR",
+        "name": "USA Rare Earth, Inc.",
+        "pct": 13.05
       },
       {
-        "symbol": "ONDS",
-        "name": "Ondas Inc",
-        "pct": 10.0
+        "symbol": "UUUU",
+        "name": "Energy Fuels Inc",
+        "pct": 5.41
       },
       {
-        "symbol": "GLXY",
-        "name": "Galaxy Digital Inc.",
-        "pct": 8.85
+        "symbol": "MP",
+        "name": "MP Materials Corp.",
+        "pct": 3.24
       },
       {
-        "symbol": "IREN",
-        "name": "IREN Limited",
-        "pct": 8.62
+        "symbol": "TGT",
+        "name": "Target Corporation",
+        "pct": 3.22
       },
       {
-        "symbol": "XE",
-        "name": "X-Energy, Inc.",
-        "pct": 7.39
+        "symbol": "MTZ",
+        "name": "MasTec, Inc.",
+        "pct": 2.78
       },
       {
-        "symbol": "ASST",
-        "name": "Strive, Inc.",
-        "pct": 7.33
+        "symbol": "ANF",
+        "name": "Abercrombie & Fitch Company",
+        "pct": 2.67
       },
       {
-        "symbol": "MSTR",
-        "name": "Strategy Inc",
-        "pct": 7.31
+        "symbol": "DLTR",
+        "name": "Dollar Tree, Inc.",
+        "pct": 2.33
       },
       {
-        "symbol": "CLSK",
-        "name": "CleanSpark, Inc.",
-        "pct": 6.44
+        "symbol": "BJ",
+        "name": "BJ's Wholesale Club Holdings, Inc.",
+        "pct": 2.16
       },
       {
-        "symbol": "GNRC",
-        "name": "Generac Holdlings Inc.",
-        "pct": 6.41
+        "symbol": "URBN",
+        "name": "Urban Outfitters, Inc.",
+        "pct": 2.15
       },
       {
-        "symbol": "TPR",
-        "name": "Tapestry, Inc.",
-        "pct": 5.79
+        "symbol": "AVAV",
+        "name": "AeroVironment, Inc.",
+        "pct": 1.87
       }
     ],
     "losers": [
       {
-        "symbol": "VSAT",
-        "name": "ViaSat, Inc.",
-        "pct": -4.63
+        "symbol": "XE",
+        "name": "X-Energy, Inc.",
+        "pct": -6.42
+      },
+      {
+        "symbol": "CBRS",
+        "name": "Cerebras Systems Inc.",
+        "pct": -5.64
       },
       {
         "symbol": "AXTI",
         "name": "AXT Inc",
-        "pct": -3.8
+        "pct": -5.51
       },
       {
-        "symbol": "SMTC",
-        "name": "Semtech Corporation",
-        "pct": -3.75
+        "symbol": "SNDK",
+        "name": "Sandisk Corporation",
+        "pct": -4.48
       },
       {
-        "symbol": "TSEM",
-        "name": "Tower Semiconductor Ltd.",
-        "pct": -3.71
+        "symbol": "IREN",
+        "name": "IREN Limited",
+        "pct": -4.29
       },
       {
-        "symbol": "BEP",
-        "name": "Brookfield Renewable Partners Inc. Class A S",
-        "pct": -3.59
+        "symbol": "OKLO",
+        "name": "Oklo Inc.",
+        "pct": -4.28
       },
       {
-        "symbol": "CRDO",
-        "name": "Credo Technology Group Holding Ltd",
-        "pct": -2.93
+        "symbol": "AAOI",
+        "name": "Applied Optoelectronics, Inc.",
+        "pct": -4.26
       },
       {
-        "symbol": "CAVA",
-        "name": "CAVA Group, Inc.",
-        "pct": -2.91
+        "symbol": "APLD",
+        "name": "Applied Digital Corporation",
+        "pct": -4.25
       },
       {
-        "symbol": "BOOT",
-        "name": "Boot Barn Holdings, Inc.",
-        "pct": -2.85
+        "symbol": "MRNA",
+        "name": "Moderna, Inc.",
+        "pct": -4.16
       },
       {
-        "symbol": "FIVE",
-        "name": "Five Below, Inc.",
-        "pct": -2.73
-      },
-      {
-        "symbol": "TER",
-        "name": "Teradyne, Inc.",
-        "pct": -2.67
+        "symbol": "MSTR",
+        "name": "Strategy Inc",
+        "pct": -3.98
       }
     ],
-    "universe": 711
+    "universe": 691
   }
 }
