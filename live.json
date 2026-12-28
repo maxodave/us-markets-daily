@@ -1,24 +1,24 @@
 {
-  "updated": "2026-12-28T20:11:11Z",
+  "updated": "2026-12-28T20:21:11Z",
   "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": -0.17,
-      "last": 7418.06
+      "pct": -0.15,
+      "last": 7419.54
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": -0.4,
-      "last": 27892.79
+      "pct": -0.38,
+      "last": 27896.58
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": -0.06,
-      "last": 50510.45
+      "pct": -0.04,
+      "last": 50519.14
     },
     {
       "key": "ftsemib",
@@ -32,32 +32,37 @@
       {
         "symbol": "USAR",
         "name": "USA Rare Earth, Inc.",
-        "pct": 13.32
+        "pct": 15.17
       },
       {
         "symbol": "BOOT",
         "name": "Boot Barn Holdings, Inc.",
-        "pct": 7.4
+        "pct": 6.88
       },
       {
         "symbol": "UUUU",
         "name": "Energy Fuels Inc",
-        "pct": 5.48
+        "pct": 6.22
       },
       {
         "symbol": "DLTR",
         "name": "Dollar Tree, Inc.",
-        "pct": 4.84
+        "pct": 4.83
+      },
+      {
+        "symbol": "CIFR",
+        "name": "Cipher Digital Inc.",
+        "pct": 4.35
       },
       {
         "symbol": "ASO",
         "name": "Academy Sports and Outdoors, Inc.",
-        "pct": 4.15
+        "pct": 4.2
       },
       {
-        "symbol": "ANF",
-        "name": "Abercrombie & Fitch Company",
-        "pct": 4.0
+        "symbol": "HSY",
+        "name": "The Hershey Company",
+        "pct": 4.01
       },
       {
         "symbol": "TXRH",
@@ -65,71 +70,66 @@
         "pct": 3.99
       },
       {
-        "symbol": "HSY",
-        "name": "The Hershey Company",
-        "pct": 3.88
-      },
-      {
         "symbol": "DG",
         "name": "Dollar General Corporation",
-        "pct": 3.76
+        "pct": 3.9
       },
       {
-        "symbol": "OLLI",
-        "name": "Ollie's Bargain Outlet Holdings, Inc.",
-        "pct": 3.73
+        "symbol": "ASML",
+        "name": "ASML Holding N.V. - New York Registry Shares",
+        "pct": 3.82
       }
     ],
     "losers": [
       {
         "symbol": "AGLT",
         "name": "Agility Robotics, Inc.",
-        "pct": -10.36
+        "pct": -10.59
       },
       {
         "symbol": "QNT",
         "name": "Quantinuum Inc.",
-        "pct": -7.42
+        "pct": -7.19
       },
       {
         "symbol": "MRNA",
         "name": "Moderna, Inc.",
-        "pct": -7.41
+        "pct": -7.04
       },
       {
         "symbol": "CBRS",
         "name": "Cerebras Systems Inc.",
-        "pct": -7.02
+        "pct": -6.9
       },
       {
         "symbol": "RGTI",
         "name": "Rigetti Computing, Inc.",
-        "pct": -5.43
+        "pct": -5.84
       },
       {
         "symbol": "IONQ",
         "name": "IonQ, Inc.",
-        "pct": -4.9
-      },
-      {
-        "symbol": "SNAP",
-        "name": "Snap Inc.",
-        "pct": -4.7
+        "pct": -5.25
       },
       {
         "symbol": "QBTS",
         "name": "D-Wave Quantum Inc.",
-        "pct": -4.47
-      },
-      {
-        "symbol": "AXTI",
-        "name": "AXT Inc",
-        "pct": -4.44
+        "pct": -5.07
       },
       {
         "symbol": "ASTS",
         "name": "AST SpaceMobile, Inc.",
-        "pct": -4.26
+        "pct": -4.89
+      },
+      {
+        "symbol": "SNAP",
+        "name": "Snap Inc.",
+        "pct": -4.62
+      },
+      {
+        "symbol": "CELH",
+        "name": "Celsius Holdings, Inc.",
+        "pct": -4.39
       }
     ],
     "universe": 414
