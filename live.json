@@ -1,24 +1,24 @@
 {
-  "updated": "2026-12-28T19:31:49Z",
+  "updated": "2026-12-28T19:41:34Z",
   "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": -0.16,
-      "last": 7418.77
+      "pct": -0.13,
+      "last": 7421.13
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": -0.42,
-      "last": 27886.83
+      "pct": -0.34,
+      "last": 27907.0
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": -0.01,
-      "last": 50533.04
+      "pct": 0.0,
+      "last": 50540.46
     },
     {
       "key": "ftsemib",
@@ -32,84 +32,79 @@
       {
         "symbol": "USAR",
         "name": "USA Rare Earth, Inc.",
-        "pct": 15.34
-      },
-      {
-        "symbol": "BOOT",
-        "name": "Boot Barn Holdings, Inc.",
-        "pct": 6.76
+        "pct": 14.85
       },
       {
         "symbol": "UUUU",
         "name": "Energy Fuels Inc",
-        "pct": 6.37
+        "pct": 6.67
       },
       {
-        "symbol": "ANF",
-        "name": "Abercrombie & Fitch Company",
-        "pct": 4.62
+        "symbol": "BOOT",
+        "name": "Boot Barn Holdings, Inc.",
+        "pct": 6.12
       },
       {
         "symbol": "DLTR",
         "name": "Dollar Tree, Inc.",
-        "pct": 4.31
+        "pct": 4.46
       },
       {
-        "symbol": "OLLI",
-        "name": "Ollie's Bargain Outlet Holdings, Inc.",
+        "symbol": "ANF",
+        "name": "Abercrombie & Fitch Company",
+        "pct": 4.16
+      },
+      {
+        "symbol": "TXRH",
+        "name": "Texas Roadhouse, Inc.",
         "pct": 3.78
       },
       {
         "symbol": "HSY",
         "name": "The Hershey Company",
-        "pct": 3.64
+        "pct": 3.75
       },
       {
-        "symbol": "TXRH",
-        "name": "Texas Roadhouse, Inc.",
-        "pct": 3.58
+        "symbol": "OLLI",
+        "name": "Ollie's Bargain Outlet Holdings, Inc.",
+        "pct": 3.74
       },
       {
         "symbol": "ASO",
         "name": "Academy Sports and Outdoors, Inc.",
-        "pct": 3.5
+        "pct": 3.58
       },
       {
         "symbol": "ASML",
         "name": "ASML Holding N.V. - New York Registry Shares",
-        "pct": 3.26
+        "pct": 3.48
       }
     ],
     "losers": [
       {
         "symbol": "AGLT",
         "name": "Agility Robotics, Inc.",
-        "pct": -10.53
+        "pct": -9.97
       },
       {
         "symbol": "MRNA",
         "name": "Moderna, Inc.",
-        "pct": -7.92
+        "pct": -7.38
       },
       {
         "symbol": "CBRS",
         "name": "Cerebras Systems Inc.",
-        "pct": -7.01
+        "pct": -6.87
       },
       {
         "symbol": "QNT",
         "name": "Quantinuum Inc.",
-        "pct": -6.98
+        "pct": -6.54
       },
       {
         "symbol": "RGTI",
         "name": "Rigetti Computing, Inc.",
-        "pct": -5.24
-      },
-      {
-        "symbol": "QBTS",
-        "name": "D-Wave Quantum Inc.",
-        "pct": -5.07
+        "pct": -5.26
       },
       {
         "symbol": "SNAP",
@@ -117,19 +112,24 @@
         "pct": -5.04
       },
       {
-        "symbol": "AXTI",
-        "name": "AXT Inc",
-        "pct": -4.8
+        "symbol": "QBTS",
+        "name": "D-Wave Quantum Inc.",
+        "pct": -5.01
       },
       {
         "symbol": "IONQ",
         "name": "IonQ, Inc.",
-        "pct": -4.69
+        "pct": -4.67
       },
       {
-        "symbol": "RIVN",
-        "name": "Rivian Automotive, Inc.",
-        "pct": -4.64
+        "symbol": "AXTI",
+        "name": "AXT Inc",
+        "pct": -4.49
+      },
+      {
+        "symbol": "ASTS",
+        "name": "AST SpaceMobile, Inc.",
+        "pct": -4.49
       }
     ],
     "universe": 414
