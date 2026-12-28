@@ -1,30 +1,30 @@
 {
-  "updated": "2026-12-28T16:41:10Z",
+  "updated": "2026-12-28T16:51:13Z",
   "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": -0.47,
-      "last": 7396.31
+      "pct": -0.37,
+      "last": 7403.54
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": -0.83,
-      "last": 27770.41
+      "pct": -0.71,
+      "last": 27803.92
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": -0.2,
-      "last": 50436.45
+      "pct": -0.1,
+      "last": 50487.04
     },
     {
       "key": "ftsemib",
       "label": "FTSE MIB",
-      "pct": 0.35,
-      "last": 51351.81
+      "pct": 0.43,
+      "last": 51396.39
     }
   ],
   "movers": {
@@ -32,17 +32,17 @@
       {
         "symbol": "USAR",
         "name": "USA Rare Earth, Inc.",
-        "pct": 8.04
+        "pct": 8.2
       },
       {
         "symbol": "BOOT",
         "name": "Boot Barn Holdings, Inc.",
-        "pct": 6.04
+        "pct": 6.0
       },
       {
         "symbol": "UUUU",
         "name": "Energy Fuels Inc",
-        "pct": 5.11
+        "pct": 5.41
       },
       {
         "symbol": "DLTR",
@@ -50,86 +50,86 @@
         "pct": 4.18
       },
       {
-        "symbol": "CPB",
-        "name": "The Campbell's Company",
-        "pct": 3.95
-      },
-      {
         "symbol": "ANF",
         "name": "Abercrombie & Fitch Company",
-        "pct": 3.83
+        "pct": 4.13
+      },
+      {
+        "symbol": "CPB",
+        "name": "The Campbell's Company",
+        "pct": 3.81
       },
       {
         "symbol": "HSY",
         "name": "The Hershey Company",
-        "pct": 3.35
+        "pct": 3.26
       },
       {
         "symbol": "TXRH",
         "name": "Texas Roadhouse, Inc.",
-        "pct": 3.12
+        "pct": 3.08
       },
       {
         "symbol": "ASML",
         "name": "ASML Holding N.V. - New York Registry Shares",
-        "pct": 2.89
+        "pct": 3.02
       },
       {
         "symbol": "TGT",
         "name": "Target Corporation",
-        "pct": 2.54
+        "pct": 2.53
       }
     ],
     "losers": [
       {
         "symbol": "MRNA",
         "name": "Moderna, Inc.",
-        "pct": -8.39
-      },
-      {
-        "symbol": "QNT",
-        "name": "Quantinuum Inc.",
-        "pct": -8.15
+        "pct": -8.06
       },
       {
         "symbol": "CBRS",
         "name": "Cerebras Systems Inc.",
-        "pct": -7.98
+        "pct": -7.86
+      },
+      {
+        "symbol": "QNT",
+        "name": "Quantinuum Inc.",
+        "pct": -7.41
       },
       {
         "symbol": "RGTI",
         "name": "Rigetti Computing, Inc.",
-        "pct": -7.05
+        "pct": -6.82
       },
       {
         "symbol": "QBTS",
         "name": "D-Wave Quantum Inc.",
-        "pct": -6.48
+        "pct": -6.19
       },
       {
         "symbol": "AGLT",
         "name": "Agility Robotics, Inc.",
-        "pct": -6.24
-      },
-      {
-        "symbol": "IONQ",
-        "name": "IonQ, Inc.",
-        "pct": -6.14
+        "pct": -6.05
       },
       {
         "symbol": "AXTI",
         "name": "AXT Inc",
-        "pct": -5.94
+        "pct": -5.74
       },
       {
-        "symbol": "ASTS",
-        "name": "AST SpaceMobile, Inc.",
-        "pct": -5.84
+        "symbol": "IONQ",
+        "name": "IonQ, Inc.",
+        "pct": -5.67
       },
       {
         "symbol": "RIVN",
         "name": "Rivian Automotive, Inc.",
-        "pct": -5.51
+        "pct": -5.63
+      },
+      {
+        "symbol": "ASTS",
+        "name": "AST SpaceMobile, Inc.",
+        "pct": -5.32
       }
     ],
     "universe": 710
