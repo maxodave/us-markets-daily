@@ -1,30 +1,30 @@
 {
-  "updated": "2026-12-28T15:41:12Z",
+  "updated": "2026-12-28T15:51:14Z",
   "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": -0.42,
-      "last": 7400.06
+      "pct": -0.49,
+      "last": 7394.75
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": -0.79,
-      "last": 27781.74
+      "pct": -0.85,
+      "last": 27765.22
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": -0.14,
-      "last": 50468.57
+      "pct": -0.21,
+      "last": 50431.46
     },
     {
       "key": "ftsemib",
       "label": "FTSE MIB",
-      "pct": 0.39,
-      "last": 51372.75
+      "pct": 0.37,
+      "last": 51365.94
     }
   ],
   "movers": {
@@ -32,104 +32,104 @@
       {
         "symbol": "USAR",
         "name": "USA Rare Earth, Inc.",
-        "pct": 8.43
-      },
-      {
-        "symbol": "UUUU",
-        "name": "Energy Fuels Inc",
-        "pct": 7.19
+        "pct": 7.55
       },
       {
         "symbol": "BOOT",
         "name": "Boot Barn Holdings, Inc.",
-        "pct": 6.7
+        "pct": 6.23
+      },
+      {
+        "symbol": "UUUU",
+        "name": "Energy Fuels Inc",
+        "pct": 5.85
       },
       {
         "symbol": "ANF",
         "name": "Abercrombie & Fitch Company",
-        "pct": 5.86
+        "pct": 5.72
       },
       {
         "symbol": "DLTR",
         "name": "Dollar Tree, Inc.",
-        "pct": 5.26
+        "pct": 5.12
       },
       {
         "symbol": "CPB",
         "name": "The Campbell's Company",
-        "pct": 3.66
-      },
-      {
-        "symbol": "TXRH",
-        "name": "Texas Roadhouse, Inc.",
-        "pct": 3.26
-      },
-      {
-        "symbol": "TGT",
-        "name": "Target Corporation",
-        "pct": 3.15
-      },
-      {
-        "symbol": "TSCO",
-        "name": "Tractor Supply Company",
-        "pct": 3.01
+        "pct": 4.2
       },
       {
         "symbol": "URBN",
         "name": "Urban Outfitters, Inc.",
-        "pct": 2.97
+        "pct": 3.32
+      },
+      {
+        "symbol": "TXRH",
+        "name": "Texas Roadhouse, Inc.",
+        "pct": 3.22
+      },
+      {
+        "symbol": "TGT",
+        "name": "Target Corporation",
+        "pct": 3.16
+      },
+      {
+        "symbol": "BBY",
+        "name": "Best Buy Co., Inc.",
+        "pct": 2.94
       }
     ],
     "losers": [
       {
         "symbol": "CBRS",
         "name": "Cerebras Systems Inc.",
-        "pct": -9.25
-      },
-      {
-        "symbol": "MRNA",
-        "name": "Moderna, Inc.",
-        "pct": -7.26
-      },
-      {
-        "symbol": "ASTS",
-        "name": "AST SpaceMobile, Inc.",
-        "pct": -6.04
-      },
-      {
-        "symbol": "RGTI",
-        "name": "Rigetti Computing, Inc.",
-        "pct": -5.94
-      },
-      {
-        "symbol": "AGLT",
-        "name": "Agility Robotics, Inc.",
-        "pct": -5.94
-      },
-      {
-        "symbol": "IONQ",
-        "name": "IonQ, Inc.",
-        "pct": -5.74
-      },
-      {
-        "symbol": "QBTS",
-        "name": "D-Wave Quantum Inc.",
-        "pct": -5.29
+        "pct": -8.97
       },
       {
         "symbol": "QNT",
         "name": "Quantinuum Inc.",
-        "pct": -5.26
+        "pct": -8.76
       },
       {
-        "symbol": "RIVN",
-        "name": "Rivian Automotive, Inc.",
-        "pct": -4.83
+        "symbol": "MRNA",
+        "name": "Moderna, Inc.",
+        "pct": -7.96
+      },
+      {
+        "symbol": "IONQ",
+        "name": "IonQ, Inc.",
+        "pct": -6.51
+      },
+      {
+        "symbol": "RGTI",
+        "name": "Rigetti Computing, Inc.",
+        "pct": -6.45
+      },
+      {
+        "symbol": "ASTS",
+        "name": "AST SpaceMobile, Inc.",
+        "pct": -6.0
+      },
+      {
+        "symbol": "AGLT",
+        "name": "Agility Robotics, Inc.",
+        "pct": -5.99
+      },
+      {
+        "symbol": "QBTS",
+        "name": "D-Wave Quantum Inc.",
+        "pct": -5.88
       },
       {
         "symbol": "AXTI",
         "name": "AXT Inc",
-        "pct": -4.73
+        "pct": -5.55
+      },
+      {
+        "symbol": "RIVN",
+        "name": "Rivian Automotive, Inc.",
+        "pct": -5.13
       }
     ],
     "universe": 710
