@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T21:21:28Z",
+  "updated": "2026-12-29T14:01:47Z",
   "market_open": false,
   "indices": [
     {
@@ -23,8 +23,8 @@
     {
       "key": "ftsemib",
       "label": "FTSE MIB",
-      "pct": 0.43,
-      "last": 51396.54
+      "pct": 0.13,
+      "last": 51427.97
     }
   ],
   "movers": {
@@ -33,6 +33,16 @@
         "symbol": "USAR",
         "name": "USA Rare Earth, Inc.",
         "pct": 13.13
+      },
+      {
+        "symbol": "WHR",
+        "name": "Whirlpool Corporation",
+        "pct": 6.9
+      },
+      {
+        "symbol": "YOU",
+        "name": "Clear Secure, Inc.",
+        "pct": 6.54
       },
       {
         "symbol": "UUUU",
@@ -60,24 +70,14 @@
         "pct": 4.26
       },
       {
+        "symbol": "BSP",
+        "name": "Bending Spoons S.p.A.",
+        "pct": 4.16
+      },
+      {
         "symbol": "LRCX",
         "name": "Lam Research Corporation",
         "pct": 3.84
-      },
-      {
-        "symbol": "ASO",
-        "name": "Academy Sports and Outdoors, Inc.",
-        "pct": 3.65
-      },
-      {
-        "symbol": "GFS",
-        "name": "GlobalFoundries Inc.",
-        "pct": 3.64
-      },
-      {
-        "symbol": "ANF",
-        "name": "Abercrombie & Fitch Company",
-        "pct": 3.57
       }
     ],
     "losers": [
@@ -92,9 +92,19 @@
         "pct": -7.28
       },
       {
+        "symbol": "DAVE",
+        "name": "Dave Inc.",
+        "pct": -6.59
+      },
+      {
         "symbol": "MRNA",
         "name": "Moderna, Inc.",
         "pct": -6.39
+      },
+      {
+        "symbol": "LUNR",
+        "name": "Intuitive Machines, Inc.",
+        "pct": -5.56
       },
       {
         "symbol": "CBRS",
@@ -112,26 +122,16 @@
         "pct": -5.01
       },
       {
-        "symbol": "ASTS",
-        "name": "AST SpaceMobile, Inc.",
-        "pct": -4.78
+        "symbol": "SLS",
+        "name": "SELLAS Life Sciences Group, Inc.",
+        "pct": -4.96
       },
       {
-        "symbol": "IONQ",
-        "name": "IonQ, Inc.",
-        "pct": -4.67
-      },
-      {
-        "symbol": "EXE",
-        "name": "Expand Energy Corporation",
-        "pct": -4.39
-      },
-      {
-        "symbol": "RKLB",
-        "name": "Rocket Lab Corporation",
-        "pct": -3.96
+        "symbol": "AGX",
+        "name": "Argan, Inc.",
+        "pct": -4.8
       }
     ],
-    "universe": 414
+    "universe": 1028
   }
 }
