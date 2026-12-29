@@ -1,30 +1,30 @@
 {
-  "updated": "2026-12-29T16:01:45Z",
+  "updated": "2026-12-29T16:11:16Z",
   "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
       "pct": -0.33,
-      "last": 7394.92
+      "last": 7394.53
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": -0.16,
-      "last": 27882.98
+      "pct": -0.25,
+      "last": 27859.1
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": -0.18,
-      "last": 50391.74
+      "pct": -0.14,
+      "last": 50411.72
     },
     {
       "key": "ftsemib",
       "label": "FTSE MIB",
-      "pct": 0.4,
-      "last": 51566.51
+      "pct": 0.42,
+      "last": 51578.38
     }
   ],
   "movers": {
@@ -32,104 +32,104 @@
       {
         "symbol": "SGLY",
         "name": "Compower Ltd.",
-        "pct": 33.0
+        "pct": 31.14
       },
       {
         "symbol": "IONQ",
         "name": "IonQ, Inc.",
-        "pct": 11.62
-      },
-      {
-        "symbol": "RGTI",
-        "name": "Rigetti Computing, Inc.",
-        "pct": 6.45
+        "pct": 11.23
       },
       {
         "symbol": "USAR",
         "name": "USA Rare Earth, Inc.",
-        "pct": 6.02
+        "pct": 6.38
       },
       {
         "symbol": "MRNA",
         "name": "Moderna, Inc.",
-        "pct": 5.89
+        "pct": 5.67
       },
       {
-        "symbol": "QBTS",
-        "name": "D-Wave Quantum Inc.",
-        "pct": 5.05
-      },
-      {
-        "symbol": "TWST",
-        "name": "Twist Bioscience Corporation",
-        "pct": 5.05
+        "symbol": "RGTI",
+        "name": "Rigetti Computing, Inc.",
+        "pct": 5.3
       },
       {
         "symbol": "OKTA",
         "name": "Okta, Inc.",
-        "pct": 4.7
+        "pct": 4.97
       },
       {
         "symbol": "YOU",
         "name": "Clear Secure, Inc.",
-        "pct": 4.46
+        "pct": 4.27
+      },
+      {
+        "symbol": "TWST",
+        "name": "Twist Bioscience Corporation",
+        "pct": 4.27
       },
       {
         "symbol": "RBRK",
         "name": "Rubrik, Inc.",
-        "pct": 4.37
+        "pct": 4.16
+      },
+      {
+        "symbol": "QBTS",
+        "name": "D-Wave Quantum Inc.",
+        "pct": 4.13
       }
     ],
     "losers": [
       {
         "symbol": "UUUU",
         "name": "Energy Fuels Inc",
-        "pct": -5.09
+        "pct": -5.18
       },
       {
         "symbol": "ALAB",
         "name": "Astera Labs, Inc.",
-        "pct": -4.37
-      },
-      {
-        "symbol": "CRDO",
-        "name": "Credo Technology Group Holding Ltd",
-        "pct": -3.4
+        "pct": -5.15
       },
       {
         "symbol": "CIFR",
         "name": "Cipher Digital Inc.",
+        "pct": -4.33
+      },
+      {
+        "symbol": "CRDO",
+        "name": "Credo Technology Group Holding Ltd",
+        "pct": -3.93
+      },
+      {
+        "symbol": "TER",
+        "name": "Teradyne, Inc.",
         "pct": -3.3
       },
       {
         "symbol": "RDDT",
         "name": "Reddit, Inc.",
-        "pct": -3.27
-      },
-      {
-        "symbol": "TER",
-        "name": "Teradyne, Inc.",
-        "pct": -2.99
+        "pct": -3.07
       },
       {
         "symbol": "NCLH",
         "name": "Norwegian Cruise Line Holdings Ltd.",
-        "pct": -2.63
+        "pct": -2.68
+      },
+      {
+        "symbol": "MSTR",
+        "name": "Strategy Inc",
+        "pct": -2.52
       },
       {
         "symbol": "BMNR",
         "name": "BitMine Immersion Technologies, Inc.",
-        "pct": -2.07
+        "pct": -2.44
       },
       {
         "symbol": "LRCX",
         "name": "Lam Research Corporation",
-        "pct": -2.03
-      },
-      {
-        "symbol": "BTI",
-        "name": "British American Tobacco  Industries, p.l.c.",
-        "pct": -2.01
+        "pct": -2.4
       }
     ],
     "universe": 210
