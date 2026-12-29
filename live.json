@@ -1,30 +1,30 @@
 {
-  "updated": "2026-12-29T15:31:28Z",
+  "updated": "2026-12-29T15:41:13Z",
   "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": -0.19,
-      "last": 7405.4
+      "pct": -0.2,
+      "last": 7404.26
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": -0.06,
-      "last": 27910.7
+      "pct": -0.0,
+      "last": 27926.62
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": -0.07,
-      "last": 50447.1
+      "pct": -0.08,
+      "last": 50439.69
     },
     {
       "key": "ftsemib",
       "label": "FTSE MIB",
-      "pct": 0.3,
-      "last": 51515.83
+      "pct": 0.31,
+      "last": 51519.51
     }
   ],
   "movers": {
@@ -32,104 +32,104 @@
       {
         "symbol": "IONQ",
         "name": "IonQ, Inc.",
-        "pct": 13.93
+        "pct": 13.1
       },
       {
         "symbol": "USAR",
         "name": "USA Rare Earth, Inc.",
-        "pct": 10.88
+        "pct": 8.86
       },
       {
         "symbol": "RGTI",
         "name": "Rigetti Computing, Inc.",
-        "pct": 9.24
+        "pct": 8.16
       },
       {
         "symbol": "QBTS",
         "name": "D-Wave Quantum Inc.",
-        "pct": 6.42
-      },
-      {
-        "symbol": "MP",
-        "name": "MP Materials Corp.",
-        "pct": 5.63
+        "pct": 6.02
       },
       {
         "symbol": "TXG",
         "name": "10x Genomics, Inc.",
-        "pct": 5.28
+        "pct": 5.5
       },
       {
         "symbol": "BEP",
         "name": "Brookfield Renewable Partners Inc. Class A S",
-        "pct": 5.25
+        "pct": 5.38
       },
       {
-        "symbol": "ASTS",
-        "name": "AST SpaceMobile, Inc.",
-        "pct": 4.68
+        "symbol": "MRNA",
+        "name": "Moderna, Inc.",
+        "pct": 4.45
       },
       {
-        "symbol": "ALM",
-        "name": "Almonty Industries Inc.",
-        "pct": 4.59
+        "symbol": "MP",
+        "name": "MP Materials Corp.",
+        "pct": 4.37
       },
       {
-        "symbol": "OKLO",
-        "name": "Oklo Inc.",
-        "pct": 4.18
+        "symbol": "TWST",
+        "name": "Twist Bioscience Corporation",
+        "pct": 4.23
+      },
+      {
+        "symbol": "YOU",
+        "name": "Clear Secure, Inc.",
+        "pct": 4.09
       }
     ],
     "losers": [
       {
-        "symbol": "SITM",
-        "name": "SiTime Corporation",
-        "pct": -4.82
-      },
-      {
         "symbol": "WHR",
         "name": "Whirlpool Corporation",
-        "pct": -4.78
+        "pct": -5.24
+      },
+      {
+        "symbol": "SITM",
+        "name": "SiTime Corporation",
+        "pct": -4.32
       },
       {
         "symbol": "AGLT",
         "name": "Agility Robotics, Inc.",
-        "pct": -4.22
-      },
-      {
-        "symbol": "MTSI",
-        "name": "MACOM Technology Solutions Holdings, Inc.",
-        "pct": -3.96
+        "pct": -4.13
       },
       {
         "symbol": "ALAB",
         "name": "Astera Labs, Inc.",
-        "pct": -3.63
+        "pct": -4.1
       },
       {
-        "symbol": "SMTC",
-        "name": "Semtech Corporation",
-        "pct": -3.61
+        "symbol": "MTSI",
+        "name": "MACOM Technology Solutions Holdings, Inc.",
+        "pct": -3.62
+      },
+      {
+        "symbol": "UUUU",
+        "name": "Energy Fuels Inc",
+        "pct": -3.43
       },
       {
         "symbol": "CRDO",
         "name": "Credo Technology Group Holding Ltd",
-        "pct": -3.33
+        "pct": -3.2
       },
       {
         "symbol": "FIGR",
         "name": "Figure Technology Solutions, Inc.",
-        "pct": -3.27
+        "pct": -3.14
+      },
+      {
+        "symbol": "FPS",
+        "name": "Forgent Power Solutions, Inc.",
+        "pct": -3.09
       },
       {
         "symbol": "OLED",
         "name": "Universal Display Corporation",
-        "pct": -2.92
-      },
-      {
-        "symbol": "TER",
-        "name": "Teradyne, Inc.",
-        "pct": -2.9
+        "pct": -2.96
       }
     ],
     "universe": 1028
