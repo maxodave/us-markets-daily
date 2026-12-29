@@ -1,24 +1,24 @@
 {
-  "updated": "2026-12-29T20:31:39Z",
+  "updated": "2026-12-29T20:41:20Z",
   "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
       "pct": -0.33,
-      "last": 7394.68
+      "last": 7394.5
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": -0.62,
-      "last": 27754.85
+      "pct": -0.6,
+      "last": 27760.1
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": 0.02,
-      "last": 50490.0
+      "pct": -0.01,
+      "last": 50478.98
     },
     {
       "key": "ftsemib",
@@ -32,104 +32,104 @@
       {
         "symbol": "SGLY",
         "name": "Compower Ltd.",
-        "pct": 21.61
+        "pct": 21.73
       },
       {
         "symbol": "IONQ",
         "name": "IonQ, Inc.",
-        "pct": 8.12
+        "pct": 8.66
       },
       {
         "symbol": "MRNA",
         "name": "Moderna, Inc.",
-        "pct": 7.46
-      },
-      {
-        "symbol": "OKTA",
-        "name": "Okta, Inc.",
-        "pct": 5.07
-      },
-      {
-        "symbol": "S",
-        "name": "SentinelOne, Inc.",
-        "pct": 4.36
+        "pct": 7.47
       },
       {
         "symbol": "USAR",
         "name": "USA Rare Earth, Inc.",
-        "pct": 4.35
+        "pct": 6.28
       },
       {
-        "symbol": "AKAM",
-        "name": "Akamai Technologies, Inc.",
-        "pct": 4.1
+        "symbol": "OKTA",
+        "name": "Okta, Inc.",
+        "pct": 5.06
       },
       {
-        "symbol": "RBRK",
-        "name": "Rubrik, Inc.",
-        "pct": 3.72
+        "symbol": "S",
+        "name": "SentinelOne, Inc.",
+        "pct": 4.46
       },
       {
         "symbol": "RGTI",
         "name": "Rigetti Computing, Inc.",
-        "pct": 3.47
+        "pct": 4.3
+      },
+      {
+        "symbol": "AKAM",
+        "name": "Akamai Technologies, Inc.",
+        "pct": 4.05
+      },
+      {
+        "symbol": "RBRK",
+        "name": "Rubrik, Inc.",
+        "pct": 3.71
       },
       {
         "symbol": "YOU",
         "name": "Clear Secure, Inc.",
-        "pct": 3.3
+        "pct": 3.34
       }
     ],
     "losers": [
       {
         "symbol": "UUUU",
         "name": "Energy Fuels Inc",
-        "pct": -6.93
-      },
-      {
-        "symbol": "CIFR",
-        "name": "Cipher Digital Inc.",
-        "pct": -5.7
+        "pct": -6.86
       },
       {
         "symbol": "ALAB",
         "name": "Astera Labs, Inc.",
-        "pct": -5.3
+        "pct": -5.63
+      },
+      {
+        "symbol": "CIFR",
+        "name": "Cipher Digital Inc.",
+        "pct": -5.07
       },
       {
         "symbol": "MU",
         "name": "Micron Technology, Inc.",
-        "pct": -4.52
-      },
-      {
-        "symbol": "CBRS",
-        "name": "Cerebras Systems Inc.",
-        "pct": -4.45
-      },
-      {
-        "symbol": "BMNR",
-        "name": "BitMine Immersion Technologies, Inc.",
-        "pct": -4.18
+        "pct": -4.6
       },
       {
         "symbol": "RDDT",
         "name": "Reddit, Inc.",
-        "pct": -4.1
+        "pct": -4.19
+      },
+      {
+        "symbol": "BMNR",
+        "name": "BitMine Immersion Technologies, Inc.",
+        "pct": -3.93
+      },
+      {
+        "symbol": "CBRS",
+        "name": "Cerebras Systems Inc.",
+        "pct": -3.92
       },
       {
         "symbol": "RVMD",
         "name": "Revolution Medicines, Inc.",
-        "pct": -4.01
+        "pct": -3.89
       },
       {
         "symbol": "CRDO",
         "name": "Credo Technology Group Holding Ltd",
-        "pct": -3.78
+        "pct": -3.64
       },
       {
         "symbol": "TER",
         "name": "Teradyne, Inc.",
-        "pct": -3.28
+        "pct": -3.37
       }
     ],
     "universe": 210
