@@ -1,137 +1,137 @@
 {
-  "updated": "2026-12-29T14:21:32Z",
-  "market_open": false,
+  "updated": "2026-12-29T14:31:46Z",
+  "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": -0.16,
-      "last": 7418.97
+      "pct": -0.05,
+      "last": 7415.66
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": -0.28,
-      "last": 27924.63
+      "pct": -0.08,
+      "last": 27906.83
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": -0.11,
-      "last": 50481.92
+      "pct": 0.01,
+      "last": 50485.96
     },
     {
       "key": "ftsemib",
       "label": "FTSE MIB",
       "pct": 0.14,
-      "last": 51435.76
+      "last": 51433.01
     }
   ],
   "movers": {
     "gainers": [
       {
-        "symbol": "USAR",
-        "name": "USA Rare Earth, Inc.",
-        "pct": 13.13
+        "symbol": "IONQ",
+        "name": "IonQ, Inc.",
+        "pct": 12.14
       },
       {
-        "symbol": "WHR",
-        "name": "Whirlpool Corporation",
-        "pct": 6.9
+        "symbol": "USAR",
+        "name": "USA Rare Earth, Inc.",
+        "pct": 6.45
+      },
+      {
+        "symbol": "RGTI",
+        "name": "Rigetti Computing, Inc.",
+        "pct": 5.72
       },
       {
         "symbol": "YOU",
         "name": "Clear Secure, Inc.",
-        "pct": 6.54
+        "pct": 5.02
       },
       {
-        "symbol": "UUUU",
-        "name": "Energy Fuels Inc",
-        "pct": 5.78
+        "symbol": "QNT",
+        "name": "Quantinuum Inc.",
+        "pct": 4.99
       },
       {
-        "symbol": "CIFR",
-        "name": "Cipher Digital Inc.",
-        "pct": 5.66
+        "symbol": "IREN",
+        "name": "IREN Limited",
+        "pct": 4.75
       },
       {
-        "symbol": "BOOT",
-        "name": "Boot Barn Holdings, Inc.",
-        "pct": 5.62
+        "symbol": "QBTS",
+        "name": "D-Wave Quantum Inc.",
+        "pct": 4.36
       },
       {
-        "symbol": "ASML",
-        "name": "ASML Holding N.V. - New York Registry Shares",
-        "pct": 4.28
+        "symbol": "TWST",
+        "name": "Twist Bioscience Corporation",
+        "pct": 3.76
       },
       {
-        "symbol": "DLTR",
-        "name": "Dollar Tree, Inc.",
-        "pct": 4.26
+        "symbol": "BEP",
+        "name": "Brookfield Renewable Partners Inc. Class A S",
+        "pct": 3.43
       },
       {
-        "symbol": "BSP",
-        "name": "Bending Spoons S.p.A.",
-        "pct": 4.16
-      },
-      {
-        "symbol": "LRCX",
-        "name": "Lam Research Corporation",
-        "pct": 3.84
+        "symbol": "FROG",
+        "name": "JFrog Ltd.",
+        "pct": 3.28
       }
     ],
     "losers": [
       {
         "symbol": "AGLT",
         "name": "Agility Robotics, Inc.",
-        "pct": -11.2
+        "pct": -3.97
       },
       {
-        "symbol": "QNT",
-        "name": "Quantinuum Inc.",
-        "pct": -7.28
+        "symbol": "JKHY",
+        "name": "Jack Henry & Associates, Inc.",
+        "pct": -2.99
       },
       {
-        "symbol": "DAVE",
-        "name": "Dave Inc.",
-        "pct": -6.59
+        "symbol": "SMTC",
+        "name": "Semtech Corporation",
+        "pct": -2.47
       },
       {
-        "symbol": "MRNA",
-        "name": "Moderna, Inc.",
-        "pct": -6.39
+        "symbol": "FBIN",
+        "name": "Fortune Brands Innovations, Inc.",
+        "pct": -2.31
       },
       {
-        "symbol": "LUNR",
-        "name": "Intuitive Machines, Inc.",
-        "pct": -5.56
+        "symbol": "SITM",
+        "name": "SiTime Corporation",
+        "pct": -2.25
       },
       {
-        "symbol": "CBRS",
-        "name": "Cerebras Systems Inc.",
-        "pct": -5.15
+        "symbol": "CRDO",
+        "name": "Credo Technology Group Holding Ltd",
+        "pct": -2.18
       },
       {
-        "symbol": "RGTI",
-        "name": "Rigetti Computing, Inc.",
-        "pct": -5.1
+        "symbol": "ARW",
+        "name": "Arrow Electronics, Inc.",
+        "pct": -2.15
       },
       {
-        "symbol": "QBTS",
-        "name": "D-Wave Quantum Inc.",
-        "pct": -5.01
+        "symbol": "BTI",
+        "name": "British American Tobacco  Industries, p.l.c.",
+        "pct": -2.06
       },
       {
-        "symbol": "SLS",
-        "name": "SELLAS Life Sciences Group, Inc.",
-        "pct": -4.96
+        "symbol": "ALAB",
+        "name": "Astera Labs, Inc.",
+        "pct": -1.92
       },
       {
-        "symbol": "AGX",
-        "name": "Argan, Inc.",
-        "pct": -4.8
+        "symbol": "MTSI",
+        "name": "MACOM Technology Solutions Holdings, Inc.",
+        "pct": -1.89
       }
     ],
-    "universe": 1028
+    "universe": 998
   }
 }
