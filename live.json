@@ -1,137 +1,137 @@
 {
-  "updated": "2026-12-29T15:41:13Z",
+  "updated": "2026-12-29T16:01:45Z",
   "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": -0.2,
-      "last": 7404.26
+      "pct": -0.33,
+      "last": 7394.92
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": -0.0,
-      "last": 27926.62
+      "pct": -0.16,
+      "last": 27882.98
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": -0.08,
-      "last": 50439.69
+      "pct": -0.18,
+      "last": 50391.74
     },
     {
       "key": "ftsemib",
       "label": "FTSE MIB",
-      "pct": 0.31,
-      "last": 51519.51
+      "pct": 0.4,
+      "last": 51566.51
     }
   ],
   "movers": {
     "gainers": [
       {
-        "symbol": "IONQ",
-        "name": "IonQ, Inc.",
-        "pct": 13.1
+        "symbol": "SGLY",
+        "name": "Compower Ltd.",
+        "pct": 33.0
       },
       {
-        "symbol": "USAR",
-        "name": "USA Rare Earth, Inc.",
-        "pct": 8.86
+        "symbol": "IONQ",
+        "name": "IonQ, Inc.",
+        "pct": 11.62
       },
       {
         "symbol": "RGTI",
         "name": "Rigetti Computing, Inc.",
-        "pct": 8.16
+        "pct": 6.45
       },
       {
-        "symbol": "QBTS",
-        "name": "D-Wave Quantum Inc.",
+        "symbol": "USAR",
+        "name": "USA Rare Earth, Inc.",
         "pct": 6.02
-      },
-      {
-        "symbol": "TXG",
-        "name": "10x Genomics, Inc.",
-        "pct": 5.5
-      },
-      {
-        "symbol": "BEP",
-        "name": "Brookfield Renewable Partners Inc. Class A S",
-        "pct": 5.38
       },
       {
         "symbol": "MRNA",
         "name": "Moderna, Inc.",
-        "pct": 4.45
+        "pct": 5.89
       },
       {
-        "symbol": "MP",
-        "name": "MP Materials Corp.",
-        "pct": 4.37
+        "symbol": "QBTS",
+        "name": "D-Wave Quantum Inc.",
+        "pct": 5.05
       },
       {
         "symbol": "TWST",
         "name": "Twist Bioscience Corporation",
-        "pct": 4.23
+        "pct": 5.05
+      },
+      {
+        "symbol": "OKTA",
+        "name": "Okta, Inc.",
+        "pct": 4.7
       },
       {
         "symbol": "YOU",
         "name": "Clear Secure, Inc.",
-        "pct": 4.09
+        "pct": 4.46
+      },
+      {
+        "symbol": "RBRK",
+        "name": "Rubrik, Inc.",
+        "pct": 4.37
       }
     ],
     "losers": [
       {
-        "symbol": "WHR",
-        "name": "Whirlpool Corporation",
-        "pct": -5.24
-      },
-      {
-        "symbol": "SITM",
-        "name": "SiTime Corporation",
-        "pct": -4.32
-      },
-      {
-        "symbol": "AGLT",
-        "name": "Agility Robotics, Inc.",
-        "pct": -4.13
+        "symbol": "UUUU",
+        "name": "Energy Fuels Inc",
+        "pct": -5.09
       },
       {
         "symbol": "ALAB",
         "name": "Astera Labs, Inc.",
-        "pct": -4.1
-      },
-      {
-        "symbol": "MTSI",
-        "name": "MACOM Technology Solutions Holdings, Inc.",
-        "pct": -3.62
-      },
-      {
-        "symbol": "UUUU",
-        "name": "Energy Fuels Inc",
-        "pct": -3.43
+        "pct": -4.37
       },
       {
         "symbol": "CRDO",
         "name": "Credo Technology Group Holding Ltd",
-        "pct": -3.2
+        "pct": -3.4
       },
       {
-        "symbol": "FIGR",
-        "name": "Figure Technology Solutions, Inc.",
-        "pct": -3.14
+        "symbol": "CIFR",
+        "name": "Cipher Digital Inc.",
+        "pct": -3.3
       },
       {
-        "symbol": "FPS",
-        "name": "Forgent Power Solutions, Inc.",
-        "pct": -3.09
+        "symbol": "RDDT",
+        "name": "Reddit, Inc.",
+        "pct": -3.27
       },
       {
-        "symbol": "OLED",
-        "name": "Universal Display Corporation",
-        "pct": -2.96
+        "symbol": "TER",
+        "name": "Teradyne, Inc.",
+        "pct": -2.99
+      },
+      {
+        "symbol": "NCLH",
+        "name": "Norwegian Cruise Line Holdings Ltd.",
+        "pct": -2.63
+      },
+      {
+        "symbol": "BMNR",
+        "name": "BitMine Immersion Technologies, Inc.",
+        "pct": -2.07
+      },
+      {
+        "symbol": "LRCX",
+        "name": "Lam Research Corporation",
+        "pct": -2.03
+      },
+      {
+        "symbol": "BTI",
+        "name": "British American Tobacco  Industries, p.l.c.",
+        "pct": -2.01
       }
     ],
-    "universe": 1028
+    "universe": 210
   }
 }
