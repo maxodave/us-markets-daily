@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-29T21:01:44Z",
+  "updated": "2026-12-29T21:11:12Z",
   "market_open": false,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
       "pct": -0.35,
-      "last": 7393.43
+      "last": 7393.4
     },
     {
       "key": "nasdaq100",
@@ -18,7 +18,7 @@
       "key": "dow",
       "label": "Dow Jones",
       "pct": -0.05,
-      "last": 50456.12
+      "last": 50455.94
     },
     {
       "key": "ftsemib",
@@ -45,6 +45,11 @@
         "pct": 6.89
       },
       {
+        "symbol": "USAR",
+        "name": "USA Rare Earth, Inc.",
+        "pct": 5.0
+      },
+      {
         "symbol": "S",
         "name": "SentinelOne, Inc.",
         "pct": 5.0
@@ -53,11 +58,6 @@
         "symbol": "OKTA",
         "name": "Okta, Inc.",
         "pct": 4.99
-      },
-      {
-        "symbol": "USAR",
-        "name": "USA Rare Earth, Inc.",
-        "pct": 4.95
       },
       {
         "symbol": "AKAM",
