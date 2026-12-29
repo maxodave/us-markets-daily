@@ -1,30 +1,30 @@
 {
-  "updated": "2026-12-29T14:31:46Z",
+  "updated": "2026-12-29T14:41:15Z",
   "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": -0.05,
-      "last": 7415.66
+      "pct": -0.04,
+      "last": 7416.12
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": -0.08,
-      "last": 27906.83
+      "pct": 0.02,
+      "last": 27932.25
     },
     {
       "key": "dow",
       "label": "Dow Jones",
       "pct": 0.01,
-      "last": 50485.96
+      "last": 50488.38
     },
     {
       "key": "ftsemib",
       "label": "FTSE MIB",
-      "pct": 0.14,
-      "last": 51433.01
+      "pct": 0.2,
+      "last": 51464.32
     }
   ],
   "movers": {
@@ -32,106 +32,106 @@
       {
         "symbol": "IONQ",
         "name": "IonQ, Inc.",
-        "pct": 12.14
+        "pct": 13.02
       },
       {
         "symbol": "USAR",
         "name": "USA Rare Earth, Inc.",
-        "pct": 6.45
+        "pct": 8.49
       },
       {
         "symbol": "RGTI",
         "name": "Rigetti Computing, Inc.",
-        "pct": 5.72
-      },
-      {
-        "symbol": "YOU",
-        "name": "Clear Secure, Inc.",
-        "pct": 5.02
-      },
-      {
-        "symbol": "QNT",
-        "name": "Quantinuum Inc.",
-        "pct": 4.99
+        "pct": 7.62
       },
       {
         "symbol": "IREN",
         "name": "IREN Limited",
-        "pct": 4.75
+        "pct": 6.76
+      },
+      {
+        "symbol": "XE",
+        "name": "X-Energy, Inc.",
+        "pct": 6.5
+      },
+      {
+        "symbol": "YOU",
+        "name": "Clear Secure, Inc.",
+        "pct": 6.42
+      },
+      {
+        "symbol": "QNT",
+        "name": "Quantinuum Inc.",
+        "pct": 6.31
+      },
+      {
+        "symbol": "APLD",
+        "name": "Applied Digital Corporation",
+        "pct": 5.96
+      },
+      {
+        "symbol": "ASTS",
+        "name": "AST SpaceMobile, Inc.",
+        "pct": 5.81
       },
       {
         "symbol": "QBTS",
         "name": "D-Wave Quantum Inc.",
-        "pct": 4.36
-      },
-      {
-        "symbol": "TWST",
-        "name": "Twist Bioscience Corporation",
-        "pct": 3.76
-      },
-      {
-        "symbol": "BEP",
-        "name": "Brookfield Renewable Partners Inc. Class A S",
-        "pct": 3.43
-      },
-      {
-        "symbol": "FROG",
-        "name": "JFrog Ltd.",
-        "pct": 3.28
+        "pct": 5.8
       }
     ],
     "losers": [
       {
         "symbol": "AGLT",
         "name": "Agility Robotics, Inc.",
-        "pct": -3.97
-      },
-      {
-        "symbol": "JKHY",
-        "name": "Jack Henry & Associates, Inc.",
-        "pct": -2.99
-      },
-      {
-        "symbol": "SMTC",
-        "name": "Semtech Corporation",
-        "pct": -2.47
-      },
-      {
-        "symbol": "FBIN",
-        "name": "Fortune Brands Innovations, Inc.",
-        "pct": -2.31
-      },
-      {
-        "symbol": "SITM",
-        "name": "SiTime Corporation",
-        "pct": -2.25
-      },
-      {
-        "symbol": "CRDO",
-        "name": "Credo Technology Group Holding Ltd",
-        "pct": -2.18
-      },
-      {
-        "symbol": "ARW",
-        "name": "Arrow Electronics, Inc.",
-        "pct": -2.15
-      },
-      {
-        "symbol": "BTI",
-        "name": "British American Tobacco  Industries, p.l.c.",
-        "pct": -2.06
-      },
-      {
-        "symbol": "ALAB",
-        "name": "Astera Labs, Inc.",
-        "pct": -1.92
+        "pct": -4.92
       },
       {
         "symbol": "MTSI",
         "name": "MACOM Technology Solutions Holdings, Inc.",
-        "pct": -1.89
+        "pct": -4.74
+      },
+      {
+        "symbol": "SITM",
+        "name": "SiTime Corporation",
+        "pct": -4.31
+      },
+      {
+        "symbol": "SMTC",
+        "name": "Semtech Corporation",
+        "pct": -2.91
+      },
+      {
+        "symbol": "ALAB",
+        "name": "Astera Labs, Inc.",
+        "pct": -2.82
+      },
+      {
+        "symbol": "TSEM",
+        "name": "Tower Semiconductor Ltd.",
+        "pct": -2.34
+      },
+      {
+        "symbol": "VIAV",
+        "name": "Viavi Solutions Inc.",
+        "pct": -2.16
+      },
+      {
+        "symbol": "BTI",
+        "name": "British American Tobacco  Industries, p.l.c.",
+        "pct": -2.11
+      },
+      {
+        "symbol": "NCLH",
+        "name": "Norwegian Cruise Line Holdings Ltd.",
+        "pct": -2.08
+      },
+      {
+        "symbol": "MKC",
+        "name": "McCormick & Company, Incorporated",
+        "pct": -2.0
       }
     ],
-    "universe": 998
+    "universe": 1024
   }
 }
