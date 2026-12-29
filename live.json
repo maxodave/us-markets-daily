@@ -1,30 +1,30 @@
 {
-  "updated": "2026-12-29T15:11:16Z",
+  "updated": "2026-12-29T15:21:17Z",
   "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": -0.16,
-      "last": 7407.29
+      "pct": -0.24,
+      "last": 7401.38
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": -0.16,
-      "last": 27882.94
+      "pct": -0.17,
+      "last": 27881.6
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": 0.05,
-      "last": 50509.77
+      "pct": -0.11,
+      "last": 50427.65
     },
     {
       "key": "ftsemib",
       "label": "FTSE MIB",
-      "pct": 0.31,
-      "last": 51521.72
+      "pct": 0.37,
+      "last": 51550.34
     }
   ],
   "movers": {
@@ -32,104 +32,104 @@
       {
         "symbol": "IONQ",
         "name": "IonQ, Inc.",
-        "pct": 14.09
+        "pct": 14.41
       },
       {
         "symbol": "USAR",
         "name": "USA Rare Earth, Inc.",
-        "pct": 10.94
+        "pct": 10.59
       },
       {
         "symbol": "RGTI",
         "name": "Rigetti Computing, Inc.",
-        "pct": 9.14
+        "pct": 9.29
       },
       {
         "symbol": "QBTS",
         "name": "D-Wave Quantum Inc.",
-        "pct": 7.17
+        "pct": 6.54
       },
       {
         "symbol": "BEP",
         "name": "Brookfield Renewable Partners Inc. Class A S",
-        "pct": 5.62
+        "pct": 5.83
       },
       {
         "symbol": "MP",
         "name": "MP Materials Corp.",
-        "pct": 5.32
+        "pct": 5.13
+      },
+      {
+        "symbol": "TXG",
+        "name": "10x Genomics, Inc.",
+        "pct": 4.65
       },
       {
         "symbol": "YOU",
         "name": "Clear Secure, Inc.",
-        "pct": 5.29
+        "pct": 4.35
       },
       {
-        "symbol": "RDW",
-        "name": "Redwire Corporation",
-        "pct": 4.25
-      },
-      {
-        "symbol": "ALM",
-        "name": "Almonty Industries Inc.",
-        "pct": 4.17
+        "symbol": "ASTS",
+        "name": "AST SpaceMobile, Inc.",
+        "pct": 4.15
       },
       {
         "symbol": "OKLO",
         "name": "Oklo Inc.",
-        "pct": 4.09
+        "pct": 3.91
       }
     ],
     "losers": [
       {
         "symbol": "SITM",
         "name": "SiTime Corporation",
-        "pct": -5.14
+        "pct": -4.63
       },
       {
         "symbol": "WHR",
         "name": "Whirlpool Corporation",
-        "pct": -4.51
+        "pct": -4.4
       },
       {
         "symbol": "MTSI",
         "name": "MACOM Technology Solutions Holdings, Inc.",
-        "pct": -4.39
+        "pct": -4.36
       },
       {
         "symbol": "ALAB",
         "name": "Astera Labs, Inc.",
-        "pct": -3.87
+        "pct": -3.92
       },
       {
         "symbol": "SMTC",
         "name": "Semtech Corporation",
-        "pct": -3.66
-      },
-      {
-        "symbol": "FPS",
-        "name": "Forgent Power Solutions, Inc.",
-        "pct": -3.54
-      },
-      {
-        "symbol": "CRDO",
-        "name": "Credo Technology Group Holding Ltd",
-        "pct": -3.3
+        "pct": -3.67
       },
       {
         "symbol": "TER",
         "name": "Teradyne, Inc.",
-        "pct": -3.26
+        "pct": -3.45
+      },
+      {
+        "symbol": "CRDO",
+        "name": "Credo Technology Group Holding Ltd",
+        "pct": -3.42
+      },
+      {
+        "symbol": "FPS",
+        "name": "Forgent Power Solutions, Inc.",
+        "pct": -3.29
       },
       {
         "symbol": "OLED",
         "name": "Universal Display Corporation",
-        "pct": -2.73
+        "pct": -2.97
       },
       {
-        "symbol": "VIAV",
-        "name": "Viavi Solutions Inc.",
-        "pct": -2.64
+        "symbol": "RDDT",
+        "name": "Reddit, Inc.",
+        "pct": -2.75
       }
     ],
     "universe": 1028
