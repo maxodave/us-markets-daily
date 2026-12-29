@@ -1,30 +1,30 @@
 {
-  "updated": "2026-12-29T16:11:16Z",
+  "updated": "2026-12-29T16:21:11Z",
   "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": -0.33,
-      "last": 7394.53
+      "pct": -0.29,
+      "last": 7397.7
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": -0.25,
-      "last": 27859.1
+      "pct": -0.21,
+      "last": 27869.73
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": -0.14,
-      "last": 50411.72
+      "pct": -0.12,
+      "last": 50422.51
     },
     {
       "key": "ftsemib",
       "label": "FTSE MIB",
-      "pct": 0.42,
-      "last": 51578.38
+      "pct": 0.46,
+      "last": 51597.01
     }
   ],
   "movers": {
@@ -37,99 +37,99 @@
       {
         "symbol": "IONQ",
         "name": "IonQ, Inc.",
-        "pct": 11.23
-      },
-      {
-        "symbol": "USAR",
-        "name": "USA Rare Earth, Inc.",
-        "pct": 6.38
+        "pct": 9.77
       },
       {
         "symbol": "MRNA",
         "name": "Moderna, Inc.",
-        "pct": 5.67
-      },
-      {
-        "symbol": "RGTI",
-        "name": "Rigetti Computing, Inc.",
-        "pct": 5.3
-      },
-      {
-        "symbol": "OKTA",
-        "name": "Okta, Inc.",
-        "pct": 4.97
-      },
-      {
-        "symbol": "YOU",
-        "name": "Clear Secure, Inc.",
-        "pct": 4.27
-      },
-      {
-        "symbol": "TWST",
-        "name": "Twist Bioscience Corporation",
-        "pct": 4.27
+        "pct": 5.77
       },
       {
         "symbol": "RBRK",
         "name": "Rubrik, Inc.",
-        "pct": 4.16
+        "pct": 4.63
       },
       {
-        "symbol": "QBTS",
-        "name": "D-Wave Quantum Inc.",
-        "pct": 4.13
+        "symbol": "OKTA",
+        "name": "Okta, Inc.",
+        "pct": 4.58
+      },
+      {
+        "symbol": "USAR",
+        "name": "USA Rare Earth, Inc.",
+        "pct": 4.42
+      },
+      {
+        "symbol": "YOU",
+        "name": "Clear Secure, Inc.",
+        "pct": 4.28
+      },
+      {
+        "symbol": "S",
+        "name": "SentinelOne, Inc.",
+        "pct": 3.53
+      },
+      {
+        "symbol": "RGTI",
+        "name": "Rigetti Computing, Inc.",
+        "pct": 3.47
+      },
+      {
+        "symbol": "TWST",
+        "name": "Twist Bioscience Corporation",
+        "pct": 3.27
       }
     ],
     "losers": [
       {
-        "symbol": "UUUU",
-        "name": "Energy Fuels Inc",
-        "pct": -5.18
-      },
-      {
         "symbol": "ALAB",
         "name": "Astera Labs, Inc.",
-        "pct": -5.15
+        "pct": -5.13
+      },
+      {
+        "symbol": "UUUU",
+        "name": "Energy Fuels Inc",
+        "pct": -4.83
       },
       {
         "symbol": "CIFR",
         "name": "Cipher Digital Inc.",
-        "pct": -4.33
+        "pct": -4.12
       },
       {
         "symbol": "CRDO",
         "name": "Credo Technology Group Holding Ltd",
-        "pct": -3.93
+        "pct": -3.97
       },
       {
         "symbol": "TER",
         "name": "Teradyne, Inc.",
-        "pct": -3.3
+        "pct": -3.39
       },
       {
         "symbol": "RDDT",
         "name": "Reddit, Inc.",
-        "pct": -3.07
+        "pct": -3.18
       },
       {
         "symbol": "NCLH",
         "name": "Norwegian Cruise Line Holdings Ltd.",
-        "pct": -2.68
+        "pct": -2.63
+      },
+      {
+        "symbol": "CBRS",
+        "name": "Cerebras Systems Inc.",
+        "pct": -2.53
+      },
+      {
+        "symbol": "ENTG",
+        "name": "Entegris, Inc.",
+        "pct": -2.48
       },
       {
         "symbol": "MSTR",
         "name": "Strategy Inc",
-        "pct": -2.52
-      },
-      {
-        "symbol": "BMNR",
-        "name": "BitMine Immersion Technologies, Inc.",
-        "pct": -2.44
-      },
-      {
-        "symbol": "LRCX",
-        "name": "Lam Research Corporation",
-        "pct": -2.4
+        "pct": -2.45
       }
     ],
     "universe": 210
