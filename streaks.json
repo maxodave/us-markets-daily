@@ -1,29 +1,20 @@
 {
-  "updated": "2026-12-29T15:48:08Z",
-  "session_date": "2026-12-28",
+  "updated": "2026-12-30T03:33:47Z",
+  "session_date": "2026-12-29",
   "universe": 558,
   "up": {
-    "count": 281,
+    "count": 233,
     "by_length": {
-      "1": 150,
-      "2": 19,
-      "3": 13,
-      "4": 30,
-      "5": 31,
-      "6": 5,
-      "7": 10,
-      "8+": 23
+      "1": 103,
+      "2": 73,
+      "3": 5,
+      "4": 5,
+      "5": 10,
+      "6": 15,
+      "7": 2,
+      "8+": 20
     },
     "top": [
-      {
-        "symbol": "AMT",
-        "name": "American Tower",
-        "indices": [
-          "sp500"
-        ],
-        "days": 12,
-        "cum_pct": 8.68
-      },
       {
         "symbol": "FTNT",
         "name": "Fortinet",
@@ -31,17 +22,8 @@
           "sp500",
           "nasdaq100"
         ],
-        "days": 10,
-        "cum_pct": 20.44
-      },
-      {
-        "symbol": "IRM",
-        "name": "Iron Mountain",
-        "indices": [
-          "sp500"
-        ],
-        "days": 10,
-        "cum_pct": 13.7
+        "days": 11,
+        "cum_pct": 23.54
       },
       {
         "symbol": "SLB",
@@ -49,8 +31,17 @@
         "indices": [
           "sp500"
         ],
-        "days": 9,
-        "cum_pct": 13.42
+        "days": 10,
+        "cum_pct": 14.05
+      },
+      {
+        "symbol": "PSX",
+        "name": "Phillips 66",
+        "indices": [
+          "sp500"
+        ],
+        "days": 10,
+        "cum_pct": 13.87
       },
       {
         "symbol": "CVX",
@@ -59,17 +50,8 @@
           "sp500",
           "dow"
         ],
-        "days": 9,
-        "cum_pct": 11.38
-      },
-      {
-        "symbol": "PSX",
-        "name": "Phillips 66",
-        "indices": [
-          "sp500"
-        ],
-        "days": 9,
-        "cum_pct": 10.44
+        "days": 10,
+        "cum_pct": 12.39
       },
       {
         "symbol": "ELV",
@@ -77,8 +59,8 @@
         "indices": [
           "sp500"
         ],
-        "days": 9,
-        "cum_pct": 9.5
+        "days": 10,
+        "cum_pct": 10.84
       },
       {
         "symbol": "UPS",
@@ -86,17 +68,8 @@
         "indices": [
           "sp500"
         ],
-        "days": 9,
-        "cum_pct": 7.67
-      },
-      {
-        "symbol": "SWK",
-        "name": "Stanley Black & Decker",
-        "indices": [
-          "sp500"
-        ],
-        "days": 9,
-        "cum_pct": 7.48
+        "days": 10,
+        "cum_pct": 8.11
       },
       {
         "symbol": "SPGI",
@@ -104,44 +77,8 @@
         "indices": [
           "sp500"
         ],
-        "days": 9,
-        "cum_pct": 7.09
-      },
-      {
-        "symbol": "ITW",
-        "name": "Illinois Tool Works",
-        "indices": [
-          "sp500"
-        ],
-        "days": 9,
-        "cum_pct": 5.96
-      },
-      {
-        "symbol": "SNA",
-        "name": "Snap-on",
-        "indices": [
-          "sp500"
-        ],
-        "days": 9,
-        "cum_pct": 5.8
-      },
-      {
-        "symbol": "ACGL",
-        "name": "Arch Capital Group",
-        "indices": [
-          "sp500"
-        ],
-        "days": 9,
-        "cum_pct": 4.95
-      },
-      {
-        "symbol": "FE",
-        "name": "FirstEnergy",
-        "indices": [
-          "sp500"
-        ],
-        "days": 9,
-        "cum_pct": 4.55
+        "days": 10,
+        "cum_pct": 7.19
       },
       {
         "symbol": "ABBV",
@@ -149,19 +86,83 @@
         "indices": [
           "sp500"
         ],
+        "days": 10,
+        "cum_pct": 5.17
+      },
+      {
+        "symbol": "APA",
+        "name": "APA Corporation",
+        "indices": [
+          "sp500"
+        ],
         "days": 9,
-        "cum_pct": 4.52
+        "cum_pct": 13.3
+      },
+      {
+        "symbol": "ROL",
+        "name": "Rollins, Inc.",
+        "indices": [
+          "sp500"
+        ],
+        "days": 9,
+        "cum_pct": 7.82
+      },
+      {
+        "symbol": "CI",
+        "name": "Cigna",
+        "indices": [
+          "sp500"
+        ],
+        "days": 9,
+        "cum_pct": 7.68
+      },
+      {
+        "symbol": "STLD",
+        "name": "Steel Dynamics",
+        "indices": [
+          "sp500"
+        ],
+        "days": 8,
+        "cum_pct": 12.19
+      },
+      {
+        "symbol": "UCG.MI",
+        "name": "UniCredit",
+        "indices": [
+          "ftsemib"
+        ],
+        "days": 8,
+        "cum_pct": 9.15
+      },
+      {
+        "symbol": "VRSN",
+        "name": "Verisign",
+        "indices": [
+          "sp500"
+        ],
+        "days": 8,
+        "cum_pct": 7.79
+      },
+      {
+        "symbol": "ISP.MI",
+        "name": "Intesa Sanpaolo",
+        "indices": [
+          "ftsemib"
+        ],
+        "days": 8,
+        "cum_pct": 7.65
       }
     ]
   },
   "down": {
-    "count": 277,
+    "count": 321,
     "by_length": {
-      "1": 135,
-      "2": 130,
-      "3": 10,
-      "6": 1,
-      "7": 1
+      "1": 149,
+      "2": 74,
+      "3": 90,
+      "4": 6,
+      "7": 1,
+      "8+": 1
     },
     "top": [
       {
@@ -171,8 +172,8 @@
           "sp500",
           "nasdaq100"
         ],
-        "days": -7,
-        "cum_pct": -13.21
+        "days": -8,
+        "cum_pct": -17.15
       },
       {
         "symbol": "KEYS",
@@ -180,18 +181,8 @@
         "indices": [
           "sp500"
         ],
-        "days": -6,
-        "cum_pct": -7.65
-      },
-      {
-        "symbol": "MRNA",
-        "name": "Moderna",
-        "indices": [
-          "sp500",
-          "nasdaq100"
-        ],
-        "days": -3,
-        "cum_pct": -6.86
+        "days": -7,
+        "cum_pct": -9.14
       },
       {
         "symbol": "NCLH",
@@ -199,8 +190,8 @@
         "indices": [
           "sp500"
         ],
-        "days": -3,
-        "cum_pct": -3.14
+        "days": -4,
+        "cum_pct": -4.71
       },
       {
         "symbol": "CIEN",
@@ -208,36 +199,8 @@
         "indices": [
           "sp500"
         ],
-        "days": -3,
-        "cum_pct": -2.94
-      },
-      {
-        "symbol": "RCL",
-        "name": "Royal Caribbean Group",
-        "indices": [
-          "sp500"
-        ],
-        "days": -3,
-        "cum_pct": -2.35
-      },
-      {
-        "symbol": "CEG",
-        "name": "Constellation Energy",
-        "indices": [
-          "sp500",
-          "nasdaq100"
-        ],
-        "days": -3,
-        "cum_pct": -2.34
-      },
-      {
-        "symbol": "CVNA",
-        "name": "Carvana",
-        "indices": [
-          "sp500"
-        ],
-        "days": -3,
-        "cum_pct": -1.93
+        "days": -4,
+        "cum_pct": -3.42
       },
       {
         "symbol": "GLW",
@@ -245,8 +208,8 @@
         "indices": [
           "sp500"
         ],
-        "days": -3,
-        "cum_pct": -1.86
+        "days": -4,
+        "cum_pct": -2.92
       },
       {
         "symbol": "JBL",
@@ -254,17 +217,17 @@
         "indices": [
           "sp500"
         ],
-        "days": -3,
-        "cum_pct": -1.57
+        "days": -4,
+        "cum_pct": -2.19
       },
       {
-        "symbol": "ULTA",
-        "name": "Ulta Beauty",
+        "symbol": "CVNA",
+        "name": "Carvana",
         "indices": [
           "sp500"
         ],
-        "days": -3,
-        "cum_pct": -1.46
+        "days": -4,
+        "cum_pct": -2.12
       },
       {
         "symbol": "WSM",
@@ -272,8 +235,8 @@
         "indices": [
           "sp500"
         ],
-        "days": -3,
-        "cum_pct": -1.14
+        "days": -4,
+        "cum_pct": -1.28
       },
       {
         "symbol": "COIN",
@@ -281,8 +244,8 @@
         "indices": [
           "sp500"
         ],
-        "days": -2,
-        "cum_pct": -3.58
+        "days": -3,
+        "cum_pct": -5.23
       },
       {
         "symbol": "MSTR",
@@ -290,8 +253,8 @@
         "indices": [
           "nasdaq100"
         ],
-        "days": -2,
-        "cum_pct": -3.49
+        "days": -3,
+        "cum_pct": -4.99
       },
       {
         "symbol": "SMCI",
@@ -299,12 +262,48 @@
         "indices": [
           "sp500"
         ],
-        "days": -2,
-        "cum_pct": -3.43
+        "days": -3,
+        "cum_pct": -4.84
+      },
+      {
+        "symbol": "ANT",
+        "name": "Anthropic",
+        "indices": [
+          "nasdaq100"
+        ],
+        "days": -3,
+        "cum_pct": -4.27
+      },
+      {
+        "symbol": "ORCL",
+        "name": "Oracle Corporation",
+        "indices": [
+          "sp500"
+        ],
+        "days": -3,
+        "cum_pct": -3.98
+      },
+      {
+        "symbol": "P",
+        "name": "Everpure",
+        "indices": [
+          "sp500"
+        ],
+        "days": -3,
+        "cum_pct": -3.59
+      },
+      {
+        "symbol": "DECK",
+        "name": "Deckers Brands",
+        "indices": [
+          "sp500"
+        ],
+        "days": -3,
+        "cum_pct": -2.85
       }
     ]
   },
   "flat": {
-    "count": 0
+    "count": 4
   }
 }
