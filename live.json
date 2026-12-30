@@ -1,30 +1,30 @@
 {
-  "updated": "2026-12-30T14:21:18Z",
-  "market_open": false,
+  "updated": "2026-12-30T14:31:37Z",
+  "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": -0.35,
-      "last": 7393.4
+      "pct": 0.07,
+      "last": 7398.86
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": -0.62,
-      "last": 27755.77
+      "pct": 0.37,
+      "last": 27858.43
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": -0.05,
-      "last": 50455.94
+      "pct": -0.04,
+      "last": 50433.65
     },
     {
       "key": "ftsemib",
       "label": "FTSE MIB",
-      "pct": 0.12,
-      "last": 51654.62
+      "pct": 0.14,
+      "last": 51667.4
     }
   ],
   "movers": {
@@ -32,106 +32,106 @@
       {
         "symbol": "SGLY",
         "name": "Compower Ltd.",
-        "pct": 22.0
+        "pct": 41.08
       },
       {
-        "symbol": "IONQ",
-        "name": "IonQ, Inc.",
-        "pct": 8.39
+        "symbol": "BB",
+        "name": "BlackBerry Limited",
+        "pct": 6.56
       },
       {
-        "symbol": "BEP",
-        "name": "Brookfield Renewable Partners Inc. Class A S",
-        "pct": 6.92
-      },
-      {
-        "symbol": "MRNA",
-        "name": "Moderna, Inc.",
-        "pct": 6.89
-      },
-      {
-        "symbol": "UTI",
-        "name": "Universal Technical Institute Inc",
-        "pct": 6.63
-      },
-      {
-        "symbol": "INSW",
-        "name": "International Seaways, Inc.",
-        "pct": 6.09
-      },
-      {
-        "symbol": "PBF",
-        "name": "PBF Energy Inc.",
-        "pct": 5.78
-      },
-      {
-        "symbol": "RPD",
-        "name": "Rapid7, Inc.",
-        "pct": 5.71
+        "symbol": "ABT",
+        "name": "Abbott Laboratories",
+        "pct": 4.87
       },
       {
         "symbol": "S",
         "name": "SentinelOne, Inc.",
-        "pct": 5.02
+        "pct": 4.87
       },
       {
-        "symbol": "USAR",
-        "name": "USA Rare Earth, Inc.",
-        "pct": 5.0
+        "symbol": "FSLY",
+        "name": "Fastly, Inc.",
+        "pct": 4.87
+      },
+      {
+        "symbol": "AKAM",
+        "name": "Akamai Technologies, Inc.",
+        "pct": 4.6
+      },
+      {
+        "symbol": "RBRK",
+        "name": "Rubrik, Inc.",
+        "pct": 4.51
+      },
+      {
+        "symbol": "NRG",
+        "name": "NRG Energy, Inc.",
+        "pct": 4.03
+      },
+      {
+        "symbol": "TENB",
+        "name": "Tenable Holdings, Inc.",
+        "pct": 3.71
+      },
+      {
+        "symbol": "OKTA",
+        "name": "Okta, Inc.",
+        "pct": 3.68
       }
     ],
     "losers": [
       {
-        "symbol": "WHR",
-        "name": "Whirlpool Corporation",
-        "pct": -9.46
+        "symbol": "USAR",
+        "name": "USA Rare Earth, Inc.",
+        "pct": -6.08
       },
       {
-        "symbol": "PURR",
-        "name": "Hyperliquid Strategies Inc",
-        "pct": -8.46
+        "symbol": "NUAI",
+        "name": "New Era Energy & Digital, Inc.",
+        "pct": -3.84
       },
       {
-        "symbol": "AGLT",
-        "name": "Agility Robotics, Inc.",
-        "pct": -7.25
+        "symbol": "QBTS",
+        "name": "D-Wave Quantum Inc.",
+        "pct": -2.68
       },
       {
-        "symbol": "AEHR",
-        "name": "Aehr Test Systems",
-        "pct": -6.47
+        "symbol": "ASTS",
+        "name": "AST SpaceMobile, Inc.",
+        "pct": -2.68
+      },
+      {
+        "symbol": "WULF",
+        "name": "TeraWulf Inc.",
+        "pct": -2.64
+      },
+      {
+        "symbol": "MOS",
+        "name": "Mosaic Company (The)",
+        "pct": -2.58
       },
       {
         "symbol": "UUUU",
         "name": "Energy Fuels Inc",
-        "pct": -6.3
+        "pct": -2.37
       },
       {
-        "symbol": "GLXY",
-        "name": "Galaxy Digital Inc.",
-        "pct": -6.29
+        "symbol": "RDW",
+        "name": "Redwire Corporation",
+        "pct": -2.27
       },
       {
-        "symbol": "CIFR",
-        "name": "Cipher Digital Inc.",
-        "pct": -5.91
+        "symbol": "AGLT",
+        "name": "Agility Robotics, Inc.",
+        "pct": -2.18
       },
       {
-        "symbol": "ALAB",
-        "name": "Astera Labs, Inc.",
-        "pct": -5.31
-      },
-      {
-        "symbol": "SITM",
-        "name": "SiTime Corporation",
-        "pct": -5.22
-      },
-      {
-        "symbol": "MU",
-        "name": "Micron Technology, Inc.",
-        "pct": -4.54
+        "symbol": "MP",
+        "name": "MP Materials Corp.",
+        "pct": -2.17
       }
     ],
-    "universe": 1082
+    "universe": 1018
   }
 }
