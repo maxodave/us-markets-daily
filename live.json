@@ -1,30 +1,30 @@
 {
-  "updated": "2026-12-30T14:31:37Z",
+  "updated": "2026-12-30T14:41:17Z",
   "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": 0.07,
-      "last": 7398.86
+      "pct": 0.02,
+      "last": 7395.07
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": 0.37,
-      "last": 27858.43
+      "pct": 0.12,
+      "last": 27790.44
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": -0.04,
-      "last": 50433.65
+      "pct": 0.06,
+      "last": 50482.7
     },
     {
       "key": "ftsemib",
       "label": "FTSE MIB",
-      "pct": 0.14,
-      "last": 51667.4
+      "pct": 0.15,
+      "last": 51672.74
     }
   ],
   "movers": {
@@ -32,106 +32,106 @@
       {
         "symbol": "SGLY",
         "name": "Compower Ltd.",
-        "pct": 41.08
+        "pct": 44.28
       },
       {
-        "symbol": "BB",
-        "name": "BlackBerry Limited",
-        "pct": 6.56
-      },
-      {
-        "symbol": "ABT",
-        "name": "Abbott Laboratories",
-        "pct": 4.87
-      },
-      {
-        "symbol": "S",
-        "name": "SentinelOne, Inc.",
-        "pct": 4.87
-      },
-      {
-        "symbol": "FSLY",
-        "name": "Fastly, Inc.",
-        "pct": 4.87
-      },
-      {
-        "symbol": "AKAM",
-        "name": "Akamai Technologies, Inc.",
-        "pct": 4.6
+        "symbol": "RPD",
+        "name": "Rapid7, Inc.",
+        "pct": 8.17
       },
       {
         "symbol": "RBRK",
         "name": "Rubrik, Inc.",
-        "pct": 4.51
-      },
-      {
-        "symbol": "NRG",
-        "name": "NRG Energy, Inc.",
-        "pct": 4.03
-      },
-      {
-        "symbol": "TENB",
-        "name": "Tenable Holdings, Inc.",
-        "pct": 3.71
+        "pct": 7.88
       },
       {
         "symbol": "OKTA",
         "name": "Okta, Inc.",
-        "pct": 3.68
+        "pct": 7.73
+      },
+      {
+        "symbol": "BB",
+        "name": "BlackBerry Limited",
+        "pct": 7.41
+      },
+      {
+        "symbol": "S",
+        "name": "SentinelOne, Inc.",
+        "pct": 7.07
+      },
+      {
+        "symbol": "NTSK",
+        "name": "Netskope, Inc.",
+        "pct": 5.89
+      },
+      {
+        "symbol": "JBS",
+        "name": "JBS N.V. Class A",
+        "pct": 5.76
+      },
+      {
+        "symbol": "ABT",
+        "name": "Abbott Laboratories",
+        "pct": 5.65
+      },
+      {
+        "symbol": "FSLY",
+        "name": "Fastly, Inc.",
+        "pct": 5.17
       }
     ],
     "losers": [
       {
         "symbol": "USAR",
         "name": "USA Rare Earth, Inc.",
-        "pct": -6.08
+        "pct": -8.15
       },
       {
         "symbol": "NUAI",
         "name": "New Era Energy & Digital, Inc.",
-        "pct": -3.84
-      },
-      {
-        "symbol": "QBTS",
-        "name": "D-Wave Quantum Inc.",
-        "pct": -2.68
-      },
-      {
-        "symbol": "ASTS",
-        "name": "AST SpaceMobile, Inc.",
-        "pct": -2.68
+        "pct": -6.43
       },
       {
         "symbol": "WULF",
         "name": "TeraWulf Inc.",
-        "pct": -2.64
+        "pct": -4.34
       },
       {
-        "symbol": "MOS",
-        "name": "Mosaic Company (The)",
-        "pct": -2.58
+        "symbol": "ASTS",
+        "name": "AST SpaceMobile, Inc.",
+        "pct": -3.7
       },
       {
-        "symbol": "UUUU",
-        "name": "Energy Fuels Inc",
-        "pct": -2.37
+        "symbol": "CLSK",
+        "name": "CleanSpark, Inc.",
+        "pct": -3.37
       },
       {
-        "symbol": "RDW",
-        "name": "Redwire Corporation",
-        "pct": -2.27
+        "symbol": "QXO",
+        "name": "QXO, Inc.",
+        "pct": -3.07
       },
       {
-        "symbol": "AGLT",
-        "name": "Agility Robotics, Inc.",
-        "pct": -2.18
+        "symbol": "SKYD",
+        "name": "Skydance Corporation",
+        "pct": -2.88
       },
       {
-        "symbol": "MP",
-        "name": "MP Materials Corp.",
-        "pct": -2.17
+        "symbol": "APLD",
+        "name": "Applied Digital Corporation",
+        "pct": -2.83
+      },
+      {
+        "symbol": "HUT",
+        "name": "Hut 8 Corp.",
+        "pct": -2.73
+      },
+      {
+        "symbol": "IREN",
+        "name": "IREN Limited",
+        "pct": -2.73
       }
     ],
-    "universe": 1018
+    "universe": 1079
   }
 }
