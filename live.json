@@ -1,24 +1,24 @@
 {
-  "updated": "2026-12-30T17:31:32Z",
+  "updated": "2026-12-30T17:41:17Z",
   "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": -0.64,
-      "last": 7345.96
+      "pct": -0.68,
+      "last": 7343.07
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": -0.52,
-      "last": 27610.54
+      "pct": -0.58,
+      "last": 27596.17
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": -0.72,
-      "last": 50091.95
+      "pct": -0.75,
+      "last": 50077.47
     },
     {
       "key": "ftsemib",
@@ -32,104 +32,104 @@
       {
         "symbol": "SGLY",
         "name": "Compower Ltd.",
-        "pct": 24.72
+        "pct": 25.62
       },
       {
         "symbol": "BB",
         "name": "BlackBerry Limited",
-        "pct": 12.43
+        "pct": 11.99
       },
       {
         "symbol": "S",
         "name": "SentinelOne, Inc.",
-        "pct": 12.33
+        "pct": 11.37
       },
       {
         "symbol": "RBRK",
         "name": "Rubrik, Inc.",
-        "pct": 11.54
+        "pct": 11.0
       },
       {
         "symbol": "OKTA",
         "name": "Okta, Inc.",
-        "pct": 8.27
+        "pct": 7.59
       },
       {
         "symbol": "NTSK",
         "name": "Netskope, Inc.",
-        "pct": 7.71
+        "pct": 6.97
       },
       {
         "symbol": "NET",
         "name": "Cloudflare, Inc.",
-        "pct": 6.67
-      },
-      {
-        "symbol": "IONQ",
-        "name": "IonQ, Inc.",
-        "pct": 5.9
+        "pct": 6.28
       },
       {
         "symbol": "ZS",
         "name": "Zscaler, Inc.",
-        "pct": 5.69
+        "pct": 5.49
+      },
+      {
+        "symbol": "IONQ",
+        "name": "IonQ, Inc.",
+        "pct": 5.37
       },
       {
         "symbol": "CRWD",
         "name": "CrowdStrike Holdings, Inc.",
-        "pct": 5.51
+        "pct": 5.2
       }
     ],
     "losers": [
       {
         "symbol": "USAR",
         "name": "USA Rare Earth, Inc.",
-        "pct": -8.63
+        "pct": -8.77
       },
       {
         "symbol": "ASTS",
         "name": "AST SpaceMobile, Inc.",
-        "pct": -7.4
+        "pct": -7.55
       },
       {
         "symbol": "WULF",
         "name": "TeraWulf Inc.",
-        "pct": -6.36
+        "pct": -6.37
       },
       {
         "symbol": "IREN",
         "name": "IREN Limited",
-        "pct": -5.62
+        "pct": -5.8
       },
       {
         "symbol": "CRWV",
         "name": "CoreWeave, Inc.",
-        "pct": -4.36
+        "pct": -4.11
       },
       {
         "symbol": "CBRS",
         "name": "Cerebras Systems Inc.",
-        "pct": -4.04
+        "pct": -3.96
       },
       {
         "symbol": "CRCL",
         "name": "Circle Internet Group, Inc.",
-        "pct": -3.51
-      },
-      {
-        "symbol": "SPCX",
-        "name": "Space Exploration Technologies Corp.",
-        "pct": -3.02
+        "pct": -3.4
       },
       {
         "symbol": "LRCX",
         "name": "Lam Research Corporation",
-        "pct": -2.94
+        "pct": -2.89
       },
       {
         "symbol": "COIN",
         "name": "Coinbase Global, Inc.",
         "pct": -2.88
+      },
+      {
+        "symbol": "SPCX",
+        "name": "Space Exploration Technologies Corp.",
+        "pct": -2.84
       }
     ],
     "universe": 118
