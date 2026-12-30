@@ -1,30 +1,30 @@
 {
-  "updated": "2026-12-30T14:41:17Z",
+  "updated": "2026-12-30T14:51:24Z",
   "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": 0.02,
-      "last": 7395.07
+      "pct": 0.03,
+      "last": 7395.65
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": 0.12,
-      "last": 27790.44
+      "pct": 0.33,
+      "last": 27848.29
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": 0.06,
-      "last": 50482.7
+      "pct": -0.06,
+      "last": 50426.01
     },
     {
       "key": "ftsemib",
       "label": "FTSE MIB",
-      "pct": 0.15,
-      "last": 51672.74
+      "pct": 0.16,
+      "last": 51676.66
     }
   ],
   "movers": {
@@ -32,106 +32,106 @@
       {
         "symbol": "SGLY",
         "name": "Compower Ltd.",
-        "pct": 44.28
-      },
-      {
-        "symbol": "RPD",
-        "name": "Rapid7, Inc.",
-        "pct": 8.17
-      },
-      {
-        "symbol": "RBRK",
-        "name": "Rubrik, Inc.",
-        "pct": 7.88
-      },
-      {
-        "symbol": "OKTA",
-        "name": "Okta, Inc.",
-        "pct": 7.73
+        "pct": 33.25
       },
       {
         "symbol": "BB",
         "name": "BlackBerry Limited",
-        "pct": 7.41
+        "pct": 9.92
+      },
+      {
+        "symbol": "RPD",
+        "name": "Rapid7, Inc.",
+        "pct": 9.05
       },
       {
         "symbol": "S",
         "name": "SentinelOne, Inc.",
-        "pct": 7.07
+        "pct": 8.99
       },
       {
-        "symbol": "NTSK",
-        "name": "Netskope, Inc.",
-        "pct": 5.89
+        "symbol": "RBRK",
+        "name": "Rubrik, Inc.",
+        "pct": 8.81
       },
       {
-        "symbol": "JBS",
-        "name": "JBS N.V. Class A",
-        "pct": 5.76
-      },
-      {
-        "symbol": "ABT",
-        "name": "Abbott Laboratories",
-        "pct": 5.65
+        "symbol": "OKTA",
+        "name": "Okta, Inc.",
+        "pct": 7.22
       },
       {
         "symbol": "FSLY",
         "name": "Fastly, Inc.",
-        "pct": 5.17
+        "pct": 6.97
+      },
+      {
+        "symbol": "JBS",
+        "name": "JBS N.V. Class A",
+        "pct": 6.23
+      },
+      {
+        "symbol": "NTSK",
+        "name": "Netskope, Inc.",
+        "pct": 6.01
+      },
+      {
+        "symbol": "ESTC",
+        "name": "Elastic N.V.",
+        "pct": 6.01
       }
     ],
     "losers": [
       {
-        "symbol": "USAR",
-        "name": "USA Rare Earth, Inc.",
-        "pct": -8.15
-      },
-      {
         "symbol": "NUAI",
         "name": "New Era Energy & Digital, Inc.",
-        "pct": -6.43
+        "pct": -7.01
       },
       {
-        "symbol": "WULF",
-        "name": "TeraWulf Inc.",
-        "pct": -4.34
+        "symbol": "USAR",
+        "name": "USA Rare Earth, Inc.",
+        "pct": -6.76
       },
       {
         "symbol": "ASTS",
         "name": "AST SpaceMobile, Inc.",
-        "pct": -3.7
-      },
-      {
-        "symbol": "CLSK",
-        "name": "CleanSpark, Inc.",
-        "pct": -3.37
-      },
-      {
-        "symbol": "QXO",
-        "name": "QXO, Inc.",
-        "pct": -3.07
+        "pct": -3.32
       },
       {
         "symbol": "SKYD",
         "name": "Skydance Corporation",
-        "pct": -2.88
+        "pct": -3.28
       },
       {
-        "symbol": "APLD",
-        "name": "Applied Digital Corporation",
-        "pct": -2.83
+        "symbol": "WULF",
+        "name": "TeraWulf Inc.",
+        "pct": -2.92
       },
       {
-        "symbol": "HUT",
-        "name": "Hut 8 Corp.",
-        "pct": -2.73
+        "symbol": "QXO",
+        "name": "QXO, Inc.",
+        "pct": -2.91
       },
       {
-        "symbol": "IREN",
-        "name": "IREN Limited",
-        "pct": -2.73
+        "symbol": "KMX",
+        "name": "CarMax Inc",
+        "pct": -2.6
+      },
+      {
+        "symbol": "FIGS",
+        "name": "FIGS, Inc.",
+        "pct": -2.57
+      },
+      {
+        "symbol": "UTI",
+        "name": "Universal Technical Institute Inc",
+        "pct": -2.43
+      },
+      {
+        "symbol": "CLSK",
+        "name": "CleanSpark, Inc.",
+        "pct": -2.35
       }
     ],
-    "universe": 1079
+    "universe": 1081
   }
 }
