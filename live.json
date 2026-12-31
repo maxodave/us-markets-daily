@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T21:21:15Z",
+  "updated": "2026-12-31T14:01:41Z",
   "market_open": false,
   "indices": [
     {
@@ -24,15 +24,30 @@
       "key": "ftsemib",
       "label": "FTSE MIB",
       "pct": 0.17,
-      "last": 51683.41
+      "last": 51683.0
     }
   ],
   "movers": {
     "gainers": [
       {
+        "symbol": "JLHL",
+        "name": "Julong Holding Limited",
+        "pct": 77.04
+      },
+      {
         "symbol": "SGLY",
         "name": "Compower Ltd.",
         "pct": 31.4
+      },
+      {
+        "symbol": "CYPH",
+        "name": "Cypherpunk Technologies Inc.",
+        "pct": 24.3
+      },
+      {
+        "symbol": "AVPT",
+        "name": "AvePoint, Inc.",
+        "pct": 13.49
       },
       {
         "symbol": "BB",
@@ -55,36 +70,31 @@
         "pct": 7.74
       },
       {
-        "symbol": "IONQ",
-        "name": "IonQ, Inc.",
-        "pct": 5.83
+        "symbol": "FSLY",
+        "name": "Fastly, Inc.",
+        "pct": 6.7
       },
       {
-        "symbol": "NET",
-        "name": "Cloudflare, Inc.",
-        "pct": 4.9
-      },
-      {
-        "symbol": "OKTA",
-        "name": "Okta, Inc.",
-        "pct": 4.76
-      },
-      {
-        "symbol": "GEN",
-        "name": "Gen Digital Inc.",
-        "pct": 4.59
-      },
-      {
-        "symbol": "ABT",
-        "name": "Abbott Laboratories",
-        "pct": 4.17
+        "symbol": "WOLF",
+        "name": "Wolfspeed, Inc.",
+        "pct": 6.33
       }
     ],
     "losers": [
       {
+        "symbol": "AGLT",
+        "name": "Agility Robotics, Inc.",
+        "pct": -9.59
+      },
+      {
         "symbol": "USAR",
         "name": "USA Rare Earth, Inc.",
         "pct": -8.43
+      },
+      {
+        "symbol": "ETSY",
+        "name": "Etsy, Inc.",
+        "pct": -7.97
       },
       {
         "symbol": "WULF",
@@ -97,41 +107,31 @@
         "pct": -7.65
       },
       {
+        "symbol": "ELVN",
+        "name": "Enliven Therapeutics, Inc.",
+        "pct": -7.36
+      },
+      {
+        "symbol": "OLN",
+        "name": "Olin Corporation",
+        "pct": -7.22
+      },
+      {
+        "symbol": "HUT",
+        "name": "Hut 8 Corp.",
+        "pct": -7.19
+      },
+      {
         "symbol": "SHAZ",
         "name": "SharonAI Holdings, Inc.",
         "pct": -6.95
       },
       {
-        "symbol": "ASTS",
-        "name": "AST SpaceMobile, Inc.",
-        "pct": -4.84
-      },
-      {
-        "symbol": "CRWV",
-        "name": "CoreWeave, Inc.",
-        "pct": -4.68
-      },
-      {
-        "symbol": "CBRS",
-        "name": "Cerebras Systems Inc.",
-        "pct": -4.02
-      },
-      {
-        "symbol": "CRCL",
-        "name": "Circle Internet Group, Inc.",
-        "pct": -3.66
-      },
-      {
-        "symbol": "COIN",
-        "name": "Coinbase Global, Inc.",
-        "pct": -3.22
-      },
-      {
-        "symbol": "NBIS",
-        "name": "Nebius Group N.V.",
-        "pct": -3.19
+        "symbol": "FIGS",
+        "name": "FIGS, Inc.",
+        "pct": -6.44
       }
     ],
-    "universe": 118
+    "universe": 1073
   }
 }
