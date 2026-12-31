@@ -1,24 +1,24 @@
 {
-  "updated": "2026-12-31T15:11:18Z",
+  "updated": "2026-12-31T15:21:16Z",
   "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": -0.45,
-      "last": 7298.62
+      "pct": -0.59,
+      "last": 7288.23
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": -0.51,
-      "last": 27410.96
+      "pct": -0.69,
+      "last": 27361.42
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": -0.52,
-      "last": 49701.27
+      "pct": -0.61,
+      "last": 49659.09
     },
     {
       "key": "ftsemib",
@@ -30,108 +30,108 @@
   "movers": {
     "gainers": [
       {
-        "symbol": "JLHL",
-        "name": "Julong Holding Limited",
-        "pct": 25.31
+        "symbol": "TGB",
+        "name": "Trekor Metals Limited",
+        "pct": 25.65
+      },
+      {
+        "symbol": "DFLI",
+        "name": "Dragonfly Energy Holdings Corp",
+        "pct": 22.5
       },
       {
         "symbol": "FCX",
         "name": "Freeport-McMoRan, Inc.",
-        "pct": 14.25
+        "pct": 13.97
       },
       {
         "symbol": "HBM",
         "name": "Hudbay Minerals Inc.",
-        "pct": 13.11
+        "pct": 12.8
       },
       {
         "symbol": "MSTR",
         "name": "Strategy Inc",
-        "pct": 6.82
-      },
-      {
-        "symbol": "PURR",
-        "name": "Hyperliquid Strategies Inc",
-        "pct": 6.67
-      },
-      {
-        "symbol": "OLN",
-        "name": "Olin Corporation",
-        "pct": 6.2
+        "pct": 6.23
       },
       {
         "symbol": "SCCO",
         "name": "Southern Copper Corporation",
-        "pct": 5.9
+        "pct": 6.13
       },
       {
-        "symbol": "TECK",
-        "name": "Teck Resources Ltd",
-        "pct": 5.3
+        "symbol": "COIN",
+        "name": "Coinbase Global, Inc.",
+        "pct": 3.27
       },
       {
-        "symbol": "CDE",
-        "name": "Coeur Mining, Inc.",
-        "pct": 5.22
+        "symbol": "BMNR",
+        "name": "BitMine Immersion Technologies, Inc.",
+        "pct": 3.23
       },
       {
-        "symbol": "PAAS",
-        "name": "Pan American Silver Corp.",
-        "pct": 4.71
+        "symbol": "CRCL",
+        "name": "Circle Internet Group, Inc.",
+        "pct": 3.07
+      },
+      {
+        "symbol": "RIO",
+        "name": "Rio Tinto Plc",
+        "pct": 2.5
       }
     ],
     "losers": [
       {
-        "symbol": "SGLY",
-        "name": "Compower Ltd.",
-        "pct": -23.07
-      },
-      {
-        "symbol": "CAVA",
-        "name": "CAVA Group, Inc.",
-        "pct": -6.44
-      },
-      {
-        "symbol": "ALK",
-        "name": "Alaska Air Group, Inc.",
-        "pct": -4.77
-      },
-      {
-        "symbol": "BXSL",
-        "name": "Blackstone Secured Lending Fund",
-        "pct": -4.59
-      },
-      {
         "symbol": "ANT",
         "name": "Anthropic, PBC",
-        "pct": -4.57
-      },
-      {
-        "symbol": "YOU",
-        "name": "Clear Secure, Inc.",
-        "pct": -4.5
+        "pct": -4.78
       },
       {
         "symbol": "MDLN",
         "name": "Medline Inc.",
-        "pct": -4.35
-      },
-      {
-        "symbol": "OTF",
-        "name": "Blue Owl Technology Finance Corp.",
-        "pct": -4.27
+        "pct": -4.51
       },
       {
         "symbol": "AXTI",
         "name": "AXT Inc",
-        "pct": -4.21
+        "pct": -4.26
       },
       {
-        "symbol": "NCLH",
-        "name": "Norwegian Cruise Line Holdings Ltd.",
-        "pct": -4.17
+        "symbol": "NLY",
+        "name": "Annaly Capital Management Inc.",
+        "pct": -3.97
+      },
+      {
+        "symbol": "CCL",
+        "name": "Carnival Corporation Ltd.",
+        "pct": -3.64
+      },
+      {
+        "symbol": "AAL",
+        "name": "American Airlines Group, Inc.",
+        "pct": -3.56
+      },
+      {
+        "symbol": "USAR",
+        "name": "USA Rare Earth, Inc.",
+        "pct": -3.39
+      },
+      {
+        "symbol": "CBRS",
+        "name": "Cerebras Systems Inc.",
+        "pct": -3.31
+      },
+      {
+        "symbol": "SHOP",
+        "name": "Shopify Inc. - Class A Subordinate Voting Sh",
+        "pct": -3.11
+      },
+      {
+        "symbol": "CRWV",
+        "name": "CoreWeave, Inc.",
+        "pct": -2.84
       }
     ],
-    "universe": 1073
+    "universe": 141
   }
 }
