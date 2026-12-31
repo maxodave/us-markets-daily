@@ -1,18 +1,17 @@
 {
-  "updated": "2026-12-30T15:05:36Z",
-  "session_date": "2026-12-29",
+  "updated": "2026-12-31T03:46:28Z",
+  "session_date": "2026-12-30",
   "universe": 558,
   "up": {
-    "count": 232,
+    "count": 92,
     "by_length": {
-      "1": 103,
-      "2": 72,
-      "3": 5,
-      "4": 5,
-      "5": 10,
-      "6": 15,
-      "7": 2,
-      "8+": 20
+      "1": 42,
+      "2": 27,
+      "3": 12,
+      "4": 1,
+      "6": 1,
+      "7": 5,
+      "8+": 4
     },
     "top": [
       {
@@ -22,108 +21,8 @@
           "sp500",
           "nasdaq100"
         ],
-        "days": 11,
-        "cum_pct": 23.54
-      },
-      {
-        "symbol": "SLB",
-        "name": "Schlumberger",
-        "indices": [
-          "sp500"
-        ],
-        "days": 10,
-        "cum_pct": 14.05
-      },
-      {
-        "symbol": "PSX",
-        "name": "Phillips 66",
-        "indices": [
-          "sp500"
-        ],
-        "days": 10,
-        "cum_pct": 13.87
-      },
-      {
-        "symbol": "CVX",
-        "name": "Chevron Corporation",
-        "indices": [
-          "sp500",
-          "dow"
-        ],
-        "days": 10,
-        "cum_pct": 12.39
-      },
-      {
-        "symbol": "ELV",
-        "name": "Elevance Health",
-        "indices": [
-          "sp500"
-        ],
-        "days": 10,
-        "cum_pct": 10.84
-      },
-      {
-        "symbol": "UPS",
-        "name": "United Parcel Service",
-        "indices": [
-          "sp500"
-        ],
-        "days": 10,
-        "cum_pct": 8.11
-      },
-      {
-        "symbol": "SPGI",
-        "name": "S&P Global",
-        "indices": [
-          "sp500"
-        ],
-        "days": 10,
-        "cum_pct": 7.19
-      },
-      {
-        "symbol": "ABBV",
-        "name": "AbbVie",
-        "indices": [
-          "sp500"
-        ],
-        "days": 10,
-        "cum_pct": 5.17
-      },
-      {
-        "symbol": "APA",
-        "name": "APA Corporation",
-        "indices": [
-          "sp500"
-        ],
-        "days": 9,
-        "cum_pct": 13.3
-      },
-      {
-        "symbol": "ROL",
-        "name": "Rollins, Inc.",
-        "indices": [
-          "sp500"
-        ],
-        "days": 9,
-        "cum_pct": 7.82
-      },
-      {
-        "symbol": "CI",
-        "name": "Cigna",
-        "indices": [
-          "sp500"
-        ],
-        "days": 9,
-        "cum_pct": 7.68
-      },
-      {
-        "symbol": "STLD",
-        "name": "Steel Dynamics",
-        "indices": [
-          "sp500"
-        ],
-        "days": 8,
-        "cum_pct": 12.19
+        "days": 12,
+        "cum_pct": 27.59
       },
       {
         "symbol": "UCG.MI",
@@ -131,8 +30,8 @@
         "indices": [
           "ftsemib"
         ],
-        "days": 8,
-        "cum_pct": 9.15
+        "days": 9,
+        "cum_pct": 9.75
       },
       {
         "symbol": "VRSN",
@@ -140,8 +39,8 @@
         "indices": [
           "sp500"
         ],
-        "days": 8,
-        "cum_pct": 7.79
+        "days": 9,
+        "cum_pct": 8.5
       },
       {
         "symbol": "ISP.MI",
@@ -149,20 +48,121 @@
         "indices": [
           "ftsemib"
         ],
-        "days": 8,
-        "cum_pct": 7.65
+        "days": 9,
+        "cum_pct": 8.0
+      },
+      {
+        "symbol": "PAYX",
+        "name": "Paychex",
+        "indices": [
+          "sp500",
+          "nasdaq100"
+        ],
+        "days": 7,
+        "cum_pct": 6.37
+      },
+      {
+        "symbol": "ACN",
+        "name": "Accenture",
+        "indices": [
+          "sp500"
+        ],
+        "days": 7,
+        "cum_pct": 5.73
+      },
+      {
+        "symbol": "ADP",
+        "name": "Automatic Data Processing",
+        "indices": [
+          "sp500",
+          "nasdaq100"
+        ],
+        "days": 7,
+        "cum_pct": 4.47
+      },
+      {
+        "symbol": "CBOE",
+        "name": "Cboe Global Markets",
+        "indices": [
+          "sp500"
+        ],
+        "days": 7,
+        "cum_pct": 3.87
+      },
+      {
+        "symbol": "DGX",
+        "name": "Quest Diagnostics",
+        "indices": [
+          "sp500"
+        ],
+        "days": 7,
+        "cum_pct": 1.97
+      },
+      {
+        "symbol": "PWR",
+        "name": "Quanta Services",
+        "indices": [
+          "sp500"
+        ],
+        "days": 6,
+        "cum_pct": 1.82
+      },
+      {
+        "symbol": "ENI.MI",
+        "name": "Eni",
+        "indices": [
+          "ftsemib"
+        ],
+        "days": 4,
+        "cum_pct": 2.57
+      },
+      {
+        "symbol": "OKTA",
+        "name": "Okta, Inc.",
+        "indices": [
+          "sp500"
+        ],
+        "days": 3,
+        "cum_pct": 10.23
+      },
+      {
+        "symbol": "SPM.MI",
+        "name": "Saipem",
+        "indices": [
+          "ftsemib"
+        ],
+        "days": 3,
+        "cum_pct": 3.65
+      },
+      {
+        "symbol": "LTMC.MI",
+        "name": "Lottomatica Group",
+        "indices": [
+          "ftsemib"
+        ],
+        "days": 3,
+        "cum_pct": 2.04
+      },
+      {
+        "symbol": "TEN.MI",
+        "name": "Tenaris",
+        "indices": [
+          "ftsemib"
+        ],
+        "days": 3,
+        "cum_pct": 1.62
       }
     ]
   },
   "down": {
-    "count": 320,
+    "count": 466,
     "by_length": {
-      "1": 148,
-      "2": 74,
-      "3": 90,
-      "4": 6,
-      "7": 1,
-      "8+": 1
+      "1": 186,
+      "2": 135,
+      "3": 58,
+      "4": 80,
+      "5": 5,
+      "8+": 2
     },
     "top": [
       {
@@ -172,8 +172,8 @@
           "sp500",
           "nasdaq100"
         ],
-        "days": -8,
-        "cum_pct": -17.15
+        "days": -9,
+        "cum_pct": -18.79
       },
       {
         "symbol": "KEYS",
@@ -181,17 +181,8 @@
         "indices": [
           "sp500"
         ],
-        "days": -7,
-        "cum_pct": -9.14
-      },
-      {
-        "symbol": "NCLH",
-        "name": "Norwegian Cruise Line Holdings",
-        "indices": [
-          "sp500"
-        ],
-        "days": -4,
-        "cum_pct": -4.71
+        "days": -8,
+        "cum_pct": -9.96
       },
       {
         "symbol": "CIEN",
@@ -199,8 +190,8 @@
         "indices": [
           "sp500"
         ],
-        "days": -4,
-        "cum_pct": -3.42
+        "days": -5,
+        "cum_pct": -4.84
       },
       {
         "symbol": "GLW",
@@ -208,17 +199,8 @@
         "indices": [
           "sp500"
         ],
-        "days": -4,
-        "cum_pct": -2.92
-      },
-      {
-        "symbol": "JBL",
-        "name": "Jabil",
-        "indices": [
-          "sp500"
-        ],
-        "days": -4,
-        "cum_pct": -2.19
+        "days": -5,
+        "cum_pct": -4.27
       },
       {
         "symbol": "CVNA",
@@ -226,8 +208,17 @@
         "indices": [
           "sp500"
         ],
-        "days": -4,
-        "cum_pct": -2.12
+        "days": -5,
+        "cum_pct": -4.26
+      },
+      {
+        "symbol": "JBL",
+        "name": "Jabil",
+        "indices": [
+          "sp500"
+        ],
+        "days": -5,
+        "cum_pct": -2.89
       },
       {
         "symbol": "WSM",
@@ -235,8 +226,8 @@
         "indices": [
           "sp500"
         ],
-        "days": -4,
-        "cum_pct": -1.28
+        "days": -5,
+        "cum_pct": -2.37
       },
       {
         "symbol": "COIN",
@@ -244,17 +235,17 @@
         "indices": [
           "sp500"
         ],
-        "days": -3,
-        "cum_pct": -5.23
+        "days": -4,
+        "cum_pct": -8.28
       },
       {
-        "symbol": "MSTR",
-        "name": "MicroStrategy",
+        "symbol": "RKT",
+        "name": "Rocket Companies",
         "indices": [
-          "nasdaq100"
+          "sp500"
         ],
-        "days": -3,
-        "cum_pct": -4.99
+        "days": -4,
+        "cum_pct": -6.59
       },
       {
         "symbol": "SMCI",
@@ -262,17 +253,8 @@
         "indices": [
           "sp500"
         ],
-        "days": -3,
-        "cum_pct": -4.84
-      },
-      {
-        "symbol": "ANT",
-        "name": "Anthropic",
-        "indices": [
-          "nasdaq100"
-        ],
-        "days": -3,
-        "cum_pct": -4.27
+        "days": -4,
+        "cum_pct": -5.82
       },
       {
         "symbol": "ORCL",
@@ -280,30 +262,49 @@
         "indices": [
           "sp500"
         ],
-        "days": -3,
-        "cum_pct": -3.98
+        "days": -4,
+        "cum_pct": -5.51
       },
       {
-        "symbol": "P",
-        "name": "Everpure",
+        "symbol": "MSTR",
+        "name": "MicroStrategy",
+        "indices": [
+          "nasdaq100"
+        ],
+        "days": -4,
+        "cum_pct": -5.28
+      },
+      {
+        "symbol": "META",
+        "name": "Meta Platforms",
+        "indices": [
+          "sp500",
+          "nasdaq100"
+        ],
+        "days": -4,
+        "cum_pct": -4.3
+      },
+      {
+        "symbol": "MELI",
+        "name": "Mercado Libre",
+        "indices": [
+          "nasdaq100"
+        ],
+        "days": -4,
+        "cum_pct": -4.23
+      },
+      {
+        "symbol": "VST",
+        "name": "Vistra Corp.",
         "indices": [
           "sp500"
         ],
-        "days": -3,
-        "cum_pct": -3.59
-      },
-      {
-        "symbol": "DECK",
-        "name": "Deckers Brands",
-        "indices": [
-          "sp500"
-        ],
-        "days": -3,
-        "cum_pct": -2.85
+        "days": -4,
+        "cum_pct": -4.21
       }
     ]
   },
   "flat": {
-    "count": 6
+    "count": 0
   }
 }

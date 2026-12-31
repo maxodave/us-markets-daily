@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30",
+  "generated_at": "2026-12-31",
   "criteria": {
     "min_dollar_volume": 50000000,
     "min_price": 5.0
@@ -9,709 +9,6439 @@
       "symbol": "NVDA",
       "name": "NVIDIA Corporation",
       "exchange": "Nasdaq",
-      "dollar_vol": 4363076386
+      "dollar_vol": 21464843232
     },
     {
       "symbol": "MU",
       "name": "Micron Technology, Inc.",
       "exchange": "Nasdaq",
-      "dollar_vol": 3432278911
+      "dollar_vol": 17527136637
     },
     {
       "symbol": "ANT",
       "name": "Anthropic, PBC",
       "exchange": "Nasdaq",
-      "dollar_vol": 3049262369
-    },
-    {
-      "symbol": "SNDK",
-      "name": "Sandisk Corporation",
-      "exchange": "Nasdaq",
-      "dollar_vol": 1717362086
+      "dollar_vol": 17229293848
     },
     {
       "symbol": "SPCX",
       "name": "Space Exploration Technologies Corp.",
       "exchange": "Nasdaq",
-      "dollar_vol": 1595727896
-    },
-    {
-      "symbol": "TSLA",
-      "name": "Tesla, Inc.",
-      "exchange": "Nasdaq",
-      "dollar_vol": 1442056166
-    },
-    {
-      "symbol": "AMD",
-      "name": "Advanced Micro Devices, Inc.",
-      "exchange": "Nasdaq",
-      "dollar_vol": 1277506212
-    },
-    {
-      "symbol": "PLTR",
-      "name": "Palantir Technologies Inc.",
-      "exchange": "Nasdaq",
-      "dollar_vol": 1191465444
-    },
-    {
-      "symbol": "PANW",
-      "name": "Palo Alto Networks, Inc.",
-      "exchange": "Nasdaq",
-      "dollar_vol": 1045397594
-    },
-    {
-      "symbol": "META",
-      "name": "Meta Platforms, Inc.",
-      "exchange": "Nasdaq",
-      "dollar_vol": 986991824
-    },
-    {
-      "symbol": "AVGO",
-      "name": "Broadcom Inc.",
-      "exchange": "Nasdaq",
-      "dollar_vol": 899171716
-    },
-    {
-      "symbol": "GOOGL",
-      "name": "Alphabet Inc.",
-      "exchange": "Nasdaq",
-      "dollar_vol": 770333551
-    },
-    {
-      "symbol": "AMZN",
-      "name": "Amazon.com, Inc.",
-      "exchange": "Nasdaq",
-      "dollar_vol": 736524574
-    },
-    {
-      "symbol": "CRWD",
-      "name": "CrowdStrike Holdings, Inc.",
-      "exchange": "Nasdaq",
-      "dollar_vol": 712455084
-    },
-    {
-      "symbol": "MSFT",
-      "name": "Microsoft Corporation",
-      "exchange": "Nasdaq",
-      "dollar_vol": 681755532
+      "dollar_vol": 14228035400
     },
     {
       "symbol": "AAPL",
       "name": "Apple Inc.",
       "exchange": "Nasdaq",
-      "dollar_vol": 656431186
+      "dollar_vol": 9439477009
+    },
+    {
+      "symbol": "META",
+      "name": "Meta Platforms, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 8202064918
+    },
+    {
+      "symbol": "TSLA",
+      "name": "Tesla, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 7625237208
+    },
+    {
+      "symbol": "MSFT",
+      "name": "Microsoft Corporation",
+      "exchange": "Nasdaq",
+      "dollar_vol": 7021055759
+    },
+    {
+      "symbol": "AMZN",
+      "name": "Amazon.com, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 6860344436
+    },
+    {
+      "symbol": "AVGO",
+      "name": "Broadcom Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 6455098756
+    },
+    {
+      "symbol": "AMD",
+      "name": "Advanced Micro Devices, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 6150122891
+    },
+    {
+      "symbol": "GOOGL",
+      "name": "Alphabet Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 5970039272
+    },
+    {
+      "symbol": "SNDK",
+      "name": "Sandisk Corporation",
+      "exchange": "Nasdaq",
+      "dollar_vol": 5922489831
+    },
+    {
+      "symbol": "PLTR",
+      "name": "Palantir Technologies Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 4599391340
+    },
+    {
+      "symbol": "PANW",
+      "name": "Palo Alto Networks, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 4233612474
     },
     {
       "symbol": "GOOG",
       "name": "Alphabet Inc. - Class C Capital Stock",
       "exchange": "Nasdaq",
-      "dollar_vol": 557121164
-    },
-    {
-      "symbol": "TSM",
-      "name": "Taiwan Semiconductor Manufacturing Company L",
-      "exchange": "NYSE",
-      "dollar_vol": 532239297
+      "dollar_vol": 4002441080
     },
     {
       "symbol": "INTC",
       "name": "Intel Corporation",
       "exchange": "Nasdaq",
-      "dollar_vol": 530248931
-    },
-    {
-      "symbol": "MRNA",
-      "name": "Moderna, Inc.",
-      "exchange": "Nasdaq",
-      "dollar_vol": 487971878
-    },
-    {
-      "symbol": "IONQ",
-      "name": "IonQ, Inc.",
-      "exchange": "NYSE",
-      "dollar_vol": 475517770
-    },
-    {
-      "symbol": "NET",
-      "name": "Cloudflare, Inc.",
-      "exchange": "NYSE",
-      "dollar_vol": 423899195
-    },
-    {
-      "symbol": "OKTA",
-      "name": "Okta, Inc.",
-      "exchange": "Nasdaq",
-      "dollar_vol": 354351770
-    },
-    {
-      "symbol": "MSTR",
-      "name": "Strategy Inc",
-      "exchange": "Nasdaq",
-      "dollar_vol": 342734247
-    },
-    {
-      "symbol": "BE",
-      "name": "Bloom Energy Corporation",
-      "exchange": "NYSE",
-      "dollar_vol": 314626297
-    },
-    {
-      "symbol": "CRWV",
-      "name": "CoreWeave, Inc.",
-      "exchange": "Nasdaq",
-      "dollar_vol": 307873286
+      "dollar_vol": 3161821737
     },
     {
       "symbol": "CSCO",
       "name": "Cisco Systems, Inc.",
       "exchange": "Nasdaq",
-      "dollar_vol": 305377242
+      "dollar_vol": 3103057122
+    },
+    {
+      "symbol": "CRWD",
+      "name": "CrowdStrike Holdings, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 2942815986
     },
     {
       "symbol": "ORCL",
       "name": "Oracle Corporation",
       "exchange": "NYSE",
-      "dollar_vol": 297632178
+      "dollar_vol": 2681407545
+    },
+    {
+      "symbol": "TSM",
+      "name": "Taiwan Semiconductor Manufacturing Company L",
+      "exchange": "NYSE",
+      "dollar_vol": 2465856051
+    },
+    {
+      "symbol": "IONQ",
+      "name": "IonQ, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 2191014794
     },
     {
       "symbol": "MRVL",
       "name": "Marvell Technology, Inc.",
       "exchange": "Nasdaq",
-      "dollar_vol": 268097151
-    },
-    {
-      "symbol": "RBRK",
-      "name": "Rubrik, Inc.",
-      "exchange": "NYSE",
-      "dollar_vol": 262211802
-    },
-    {
-      "symbol": "STX",
-      "name": "Seagate Technology Holdings PLC",
-      "exchange": "Nasdaq",
-      "dollar_vol": 253567716
-    },
-    {
-      "symbol": "DELL",
-      "name": "Dell Technologies Inc.",
-      "exchange": "NYSE",
-      "dollar_vol": 250600260
-    },
-    {
-      "symbol": "IREN",
-      "name": "IREN Limited",
-      "exchange": "Nasdaq",
-      "dollar_vol": 230611044
-    },
-    {
-      "symbol": "NBIS",
-      "name": "Nebius Group N.V.",
-      "exchange": "Nasdaq",
-      "dollar_vol": 222941266
-    },
-    {
-      "symbol": "S",
-      "name": "SentinelOne, Inc.",
-      "exchange": "NYSE",
-      "dollar_vol": 216546241
-    },
-    {
-      "symbol": "ABT",
-      "name": "Abbott Laboratories",
-      "exchange": "NYSE",
-      "dollar_vol": 215411534
-    },
-    {
-      "symbol": "NFLX",
-      "name": "Netflix, Inc.",
-      "exchange": "Nasdaq",
-      "dollar_vol": 210760680
-    },
-    {
-      "symbol": "FTNT",
-      "name": "Fortinet, Inc.",
-      "exchange": "Nasdaq",
-      "dollar_vol": 207561701
-    },
-    {
-      "symbol": "LLY",
-      "name": "Eli Lilly and Company",
-      "exchange": "NYSE",
-      "dollar_vol": 200503134
-    },
-    {
-      "symbol": "UBER",
-      "name": "Uber Technologies, Inc.",
-      "exchange": "NYSE",
-      "dollar_vol": 184295054
-    },
-    {
-      "symbol": "GEV",
-      "name": "GE Vernova Inc.",
-      "exchange": "NYSE",
-      "dollar_vol": 183595985
-    },
-    {
-      "symbol": "NOW",
-      "name": "ServiceNow, Inc.",
-      "exchange": "NYSE",
-      "dollar_vol": 180910180
-    },
-    {
-      "symbol": "SNOW",
-      "name": "Snowflake Inc.",
-      "exchange": "NYSE",
-      "dollar_vol": 177357251
-    },
-    {
-      "symbol": "USAR",
-      "name": "USA Rare Earth, Inc.",
-      "exchange": "Nasdaq",
-      "dollar_vol": 171060983
-    },
-    {
-      "symbol": "AKAM",
-      "name": "Akamai Technologies, Inc.",
-      "exchange": "Nasdaq",
-      "dollar_vol": 170362433
-    },
-    {
-      "symbol": "WDC",
-      "name": "Western Digital Corporation",
-      "exchange": "Nasdaq",
-      "dollar_vol": 166250412
-    },
-    {
-      "symbol": "BB",
-      "name": "BlackBerry Limited",
-      "exchange": "NYSE",
-      "dollar_vol": 158243253
-    },
-    {
-      "symbol": "DDOG",
-      "name": "Datadog, Inc.",
-      "exchange": "Nasdaq",
-      "dollar_vol": 155051834
-    },
-    {
-      "symbol": "ZS",
-      "name": "Zscaler, Inc.",
-      "exchange": "Nasdaq",
-      "dollar_vol": 151196327
-    },
-    {
-      "symbol": "LRCX",
-      "name": "Lam Research Corporation",
-      "exchange": "Nasdaq",
-      "dollar_vol": 146506868
-    },
-    {
-      "symbol": "CRM",
-      "name": "Salesforce, Inc.",
-      "exchange": "NYSE",
-      "dollar_vol": 143498124
-    },
-    {
-      "symbol": "ASML",
-      "name": "ASML Holding N.V. - New York Registry Shares",
-      "exchange": "Nasdaq",
-      "dollar_vol": 143071597
-    },
-    {
-      "symbol": "COHR",
-      "name": "Coherent Corp.",
-      "exchange": "NYSE",
-      "dollar_vol": 141699215
-    },
-    {
-      "symbol": "AMAT",
-      "name": "Applied Materials, Inc.",
-      "exchange": "Nasdaq",
-      "dollar_vol": 139466903
-    },
-    {
-      "symbol": "V",
-      "name": "Visa Inc.",
-      "exchange": "NYSE",
-      "dollar_vol": 137829639
-    },
-    {
-      "symbol": "LITE",
-      "name": "Lumentum Holdings Inc.",
-      "exchange": "Nasdaq",
-      "dollar_vol": 136327757
-    },
-    {
-      "symbol": "APP",
-      "name": "Applovin Corporation",
-      "exchange": "Nasdaq",
-      "dollar_vol": 132128779
-    },
-    {
-      "symbol": "RKLB",
-      "name": "Rocket Lab Corporation",
-      "exchange": "Nasdaq",
-      "dollar_vol": 126492349
-    },
-    {
-      "symbol": "LSCC",
-      "name": "Lattice Semiconductor Corporation",
-      "exchange": "Nasdaq",
-      "dollar_vol": 122819240
-    },
-    {
-      "symbol": "XOM",
-      "name": "ExxonMobil Holdings Corporation",
-      "exchange": "NYSE",
-      "dollar_vol": 119530890
-    },
-    {
-      "symbol": "HOOD",
-      "name": "Robinhood Markets, Inc.",
-      "exchange": "Nasdaq",
-      "dollar_vol": 118407153
-    },
-    {
-      "symbol": "NTSK",
-      "name": "Netskope, Inc.",
-      "exchange": "Nasdaq",
-      "dollar_vol": 113585276
-    },
-    {
-      "symbol": "SHOP",
-      "name": "Shopify Inc. - Class A Subordinate Voting Sh",
-      "exchange": "Nasdaq",
-      "dollar_vol": 112620608
-    },
-    {
-      "symbol": "ASTS",
-      "name": "AST SpaceMobile, Inc.",
-      "exchange": "Nasdaq",
-      "dollar_vol": 104667218
-    },
-    {
-      "symbol": "KO",
-      "name": "Coca-Cola Company (The)",
-      "exchange": "NYSE",
-      "dollar_vol": 99095043
-    },
-    {
-      "symbol": "CVX",
-      "name": "Chevron Corporation",
-      "exchange": "NYSE",
-      "dollar_vol": 99014411
-    },
-    {
-      "symbol": "IBM",
-      "name": "International Business Machines Corporation",
-      "exchange": "NYSE",
-      "dollar_vol": 98459049
-    },
-    {
-      "symbol": "MA",
-      "name": "Mastercard Incorporated",
-      "exchange": "NYSE",
-      "dollar_vol": 97452587
-    },
-    {
-      "symbol": "SUNB",
-      "name": "Sunbelt Rentals Holdings, Inc.",
-      "exchange": "NYSE",
-      "dollar_vol": 95728889
+      "dollar_vol": 2184571097
     },
     {
       "symbol": "JPM",
       "name": "JP Morgan Chase & Co.",
       "exchange": "NYSE",
-      "dollar_vol": 94460274
+      "dollar_vol": 2017484840
     },
     {
-      "symbol": "BMNR",
-      "name": "BitMine Immersion Technologies, Inc.",
-      "exchange": "NYSE",
-      "dollar_vol": 93460023
-    },
-    {
-      "symbol": "COIN",
-      "name": "Coinbase Global, Inc.",
+      "symbol": "CRWV",
+      "name": "CoreWeave, Inc.",
       "exchange": "Nasdaq",
-      "dollar_vol": 93191073
+      "dollar_vol": 1885309207
     },
     {
-      "symbol": "ANET",
-      "name": "Arista Networks, Inc.",
+      "symbol": "NET",
+      "name": "Cloudflare, Inc.",
       "exchange": "NYSE",
-      "dollar_vol": 92561758
+      "dollar_vol": 1826545544
+    },
+    {
+      "symbol": "LLY",
+      "name": "Eli Lilly and Company",
+      "exchange": "NYSE",
+      "dollar_vol": 1818567575
+    },
+    {
+      "symbol": "MRNA",
+      "name": "Moderna, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 1813234770
+    },
+    {
+      "symbol": "XOM",
+      "name": "ExxonMobil Holdings Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 1789084600
+    },
+    {
+      "symbol": "STX",
+      "name": "Seagate Technology Holdings PLC",
+      "exchange": "Nasdaq",
+      "dollar_vol": 1713891838
+    },
+    {
+      "symbol": "NFLX",
+      "name": "Netflix, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 1706465739
     },
     {
       "symbol": "WMT",
       "name": "Walmart Inc.",
       "exchange": "Nasdaq",
-      "dollar_vol": 92275924
+      "dollar_vol": 1656732821
     },
     {
-      "symbol": "CRDO",
-      "name": "Credo Technology Group Holding Ltd",
+      "symbol": "LRCX",
+      "name": "Lam Research Corporation",
       "exchange": "Nasdaq",
-      "dollar_vol": 91766288
+      "dollar_vol": 1651032062
     },
     {
-      "symbol": "BA",
-      "name": "Boeing Company (The)",
-      "exchange": "NYSE",
-      "dollar_vol": 86744778
+      "symbol": "MSTR",
+      "name": "Strategy Inc",
+      "exchange": "Nasdaq",
+      "dollar_vol": 1593676183
     },
     {
-      "symbol": "MP",
-      "name": "MP Materials Corp.",
+      "symbol": "V",
+      "name": "Visa Inc.",
       "exchange": "NYSE",
-      "dollar_vol": 86613670
+      "dollar_vol": 1521905556
     },
     {
-      "symbol": "GS",
-      "name": "Goldman Sachs Group, Inc. (The)",
+      "symbol": "GEV",
+      "name": "GE Vernova Inc.",
       "exchange": "NYSE",
-      "dollar_vol": 75987807
+      "dollar_vol": 1513541547
     },
     {
-      "symbol": "TGT",
-      "name": "Target Corporation",
-      "exchange": "NYSE",
-      "dollar_vol": 75138009
+      "symbol": "OKTA",
+      "name": "Okta, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 1477326173
+    },
+    {
+      "symbol": "AMAT",
+      "name": "Applied Materials, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 1461094156
+    },
+    {
+      "symbol": "LITE",
+      "name": "Lumentum Holdings Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 1453682608
     },
     {
       "symbol": "COST",
       "name": "Costco Wholesale Corporation",
       "exchange": "Nasdaq",
-      "dollar_vol": 74610369
+      "dollar_vol": 1452177679
     },
     {
-      "symbol": "HD",
-      "name": "Home Depot, Inc. (The)",
+      "symbol": "BE",
+      "name": "Bloom Energy Corporation",
       "exchange": "NYSE",
-      "dollar_vol": 71209402
+      "dollar_vol": 1399819588
     },
     {
-      "symbol": "NRG",
-      "name": "NRG Energy, Inc.",
+      "symbol": "MA",
+      "name": "Mastercard Incorporated",
       "exchange": "NYSE",
-      "dollar_vol": 71174530
+      "dollar_vol": 1336532951
     },
     {
-      "symbol": "CAT",
-      "name": "Caterpillar, Inc.",
-      "exchange": "NYSE",
-      "dollar_vol": 69030736
-    },
-    {
-      "symbol": "BAC",
-      "name": "Bank of America Corporation",
-      "exchange": "NYSE",
-      "dollar_vol": 67659028
-    },
-    {
-      "symbol": "PFE",
-      "name": "Pfizer, Inc.",
-      "exchange": "NYSE",
-      "dollar_vol": 67233109
-    },
-    {
-      "symbol": "CBRS",
-      "name": "Cerebras Systems Inc.",
+      "symbol": "WDC",
+      "name": "Western Digital Corporation",
       "exchange": "Nasdaq",
-      "dollar_vol": 66210428
+      "dollar_vol": 1331860246
     },
     {
-      "symbol": "NKE",
-      "name": "Nike, Inc.",
+      "symbol": "UBER",
+      "name": "Uber Technologies, Inc.",
       "exchange": "NYSE",
-      "dollar_vol": 65533181
+      "dollar_vol": 1305941423
     },
     {
-      "symbol": "WFC",
-      "name": "Wells Fargo & Company",
+      "symbol": "S",
+      "name": "SentinelOne, Inc.",
       "exchange": "NYSE",
-      "dollar_vol": 64390506
+      "dollar_vol": 1303820730
     },
     {
-      "symbol": "AAL",
-      "name": "American Airlines Group, Inc.",
+      "symbol": "APP",
+      "name": "Applovin Corporation",
       "exchange": "Nasdaq",
-      "dollar_vol": 63975711
-    },
-    {
-      "symbol": "RBLX",
-      "name": "Roblox Corporation",
-      "exchange": "NYSE",
-      "dollar_vol": 63959878
-    },
-    {
-      "symbol": "SMCI",
-      "name": "Super Micro Computer, Inc.",
-      "exchange": "Nasdaq",
-      "dollar_vol": 63276665
-    },
-    {
-      "symbol": "JNJ",
-      "name": "Johnson & Johnson",
-      "exchange": "NYSE",
-      "dollar_vol": 63059669
-    },
-    {
-      "symbol": "RGTI",
-      "name": "Rigetti Computing, Inc.",
-      "exchange": "Nasdaq",
-      "dollar_vol": 62631606
-    },
-    {
-      "symbol": "REGN",
-      "name": "Regeneron Pharmaceuticals, Inc.",
-      "exchange": "Nasdaq",
-      "dollar_vol": 61925363
-    },
-    {
-      "symbol": "TXN",
-      "name": "Texas Instruments Incorporated",
-      "exchange": "Nasdaq",
-      "dollar_vol": 61772174
-    },
-    {
-      "symbol": "ADBE",
-      "name": "Adobe Inc.",
-      "exchange": "Nasdaq",
-      "dollar_vol": 60041761
-    },
-    {
-      "symbol": "CRCL",
-      "name": "Circle Internet Group, Inc.",
-      "exchange": "NYSE",
-      "dollar_vol": 59295218
-    },
-    {
-      "symbol": "SOFI",
-      "name": "SoFi Technologies, Inc.",
-      "exchange": "Nasdaq",
-      "dollar_vol": 59047420
-    },
-    {
-      "symbol": "NTRA",
-      "name": "Natera, Inc.",
-      "exchange": "Nasdaq",
-      "dollar_vol": 57310709
-    },
-    {
-      "symbol": "DIS",
-      "name": "Walt Disney Company (The)",
-      "exchange": "NYSE",
-      "dollar_vol": 57283637
-    },
-    {
-      "symbol": "SGLY",
-      "name": "Compower Ltd.",
-      "exchange": "Nasdaq",
-      "dollar_vol": 55321280
-    },
-    {
-      "symbol": "SNPS",
-      "name": "Synopsys, Inc.",
-      "exchange": "Nasdaq",
-      "dollar_vol": 55073195
-    },
-    {
-      "symbol": "NATL",
-      "name": "NCR Atleos Corporation",
-      "exchange": "NYSE",
-      "dollar_vol": 54928038
+      "dollar_vol": 1286225216
     },
     {
       "symbol": "GE",
       "name": "GE Aerospace",
       "exchange": "NYSE",
-      "dollar_vol": 54743010
+      "dollar_vol": 1264093684
     },
     {
-      "symbol": "ALAB",
-      "name": "Astera Labs, Inc.",
-      "exchange": "Nasdaq",
-      "dollar_vol": 54425474
-    },
-    {
-      "symbol": "VZ",
-      "name": "Verizon Communications Inc.",
+      "symbol": "DELL",
+      "name": "Dell Technologies Inc.",
       "exchange": "NYSE",
-      "dollar_vol": 54241746
+      "dollar_vol": 1241768429
     },
     {
-      "symbol": "ISRG",
-      "name": "Intuitive Surgical, Inc.",
-      "exchange": "Nasdaq",
-      "dollar_vol": 53642238
-    },
-    {
-      "symbol": "CLS",
-      "name": "Celestica, Inc.",
+      "symbol": "RBRK",
+      "name": "Rubrik, Inc.",
       "exchange": "NYSE",
-      "dollar_vol": 53566858
+      "dollar_vol": 1208656466
     },
     {
-      "symbol": "SLAB",
-      "name": "Silicon Laboratories, Inc.",
+      "symbol": "FTNT",
+      "name": "Fortinet, Inc.",
       "exchange": "Nasdaq",
-      "dollar_vol": 53547341
+      "dollar_vol": 1163679980
     },
     {
-      "symbol": "SPOT",
-      "name": "Spotify Technology S.A.",
+      "symbol": "TXN",
+      "name": "Texas Instruments Incorporated",
+      "exchange": "Nasdaq",
+      "dollar_vol": 1158224206
+    },
+    {
+      "symbol": "NOW",
+      "name": "ServiceNow, Inc.",
       "exchange": "NYSE",
-      "dollar_vol": 52542468
+      "dollar_vol": 1111683476
     },
     {
-      "symbol": "C",
-      "name": "Citigroup, Inc.",
+      "symbol": "ABT",
+      "name": "Abbott Laboratories",
       "exchange": "NYSE",
-      "dollar_vol": 52523044
+      "dollar_vol": 1107825064
     },
     {
-      "symbol": "FFIV",
-      "name": "F5, Inc.",
-      "exchange": "Nasdaq",
-      "dollar_vol": 52440358
-    },
-    {
-      "symbol": "WULF",
-      "name": "TeraWulf Inc.",
-      "exchange": "Nasdaq",
-      "dollar_vol": 52283688
-    },
-    {
-      "symbol": "GEN",
-      "name": "Gen Digital Inc.",
-      "exchange": "Nasdaq",
-      "dollar_vol": 52262672
-    },
-    {
-      "symbol": "QCOM",
-      "name": "QUALCOMM Incorporated",
-      "exchange": "Nasdaq",
-      "dollar_vol": 51501849
-    },
-    {
-      "symbol": "SHAZ",
-      "name": "SharonAI Holdings, Inc.",
-      "exchange": "Nasdaq",
-      "dollar_vol": 51155709
-    },
-    {
-      "symbol": "DAL",
-      "name": "Delta Air Lines, Inc.",
+      "symbol": "CRM",
+      "name": "Salesforce, Inc.",
       "exchange": "NYSE",
-      "dollar_vol": 51009338
+      "dollar_vol": 1067652159
+    },
+    {
+      "symbol": "BA",
+      "name": "Boeing Company (The)",
+      "exchange": "NYSE",
+      "dollar_vol": 1008408823
+    },
+    {
+      "symbol": "CVX",
+      "name": "Chevron Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 1001983657
+    },
+    {
+      "symbol": "NBIS",
+      "name": "Nebius Group N.V.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 995054726
+    },
+    {
+      "symbol": "ANET",
+      "name": "Arista Networks, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 975433027
+    },
+    {
+      "symbol": "JNJ",
+      "name": "Johnson & Johnson",
+      "exchange": "NYSE",
+      "dollar_vol": 963781211
+    },
+    {
+      "symbol": "SHOP",
+      "name": "Shopify Inc. - Class A Subordinate Voting Sh",
+      "exchange": "Nasdaq",
+      "dollar_vol": 947009121
+    },
+    {
+      "symbol": "TMO",
+      "name": "Thermo Fisher Scientific Inc",
+      "exchange": "NYSE",
+      "dollar_vol": 942951761
+    },
+    {
+      "symbol": "IREN",
+      "name": "IREN Limited",
+      "exchange": "Nasdaq",
+      "dollar_vol": 909533477
     },
     {
       "symbol": "RTX",
       "name": "RTX Corporation",
       "exchange": "NYSE",
-      "dollar_vol": 50162416
+      "dollar_vol": 900680703
+    },
+    {
+      "symbol": "PG",
+      "name": "Procter & Gamble Company (The)",
+      "exchange": "NYSE",
+      "dollar_vol": 894962446
+    },
+    {
+      "symbol": "COHR",
+      "name": "Coherent Corp.",
+      "exchange": "NYSE",
+      "dollar_vol": 877631199
+    },
+    {
+      "symbol": "LSCC",
+      "name": "Lattice Semiconductor Corporation",
+      "exchange": "Nasdaq",
+      "dollar_vol": 872049628
+    },
+    {
+      "symbol": "BAC",
+      "name": "Bank of America Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 869502644
+    },
+    {
+      "symbol": "HOOD",
+      "name": "Robinhood Markets, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 867550361
+    },
+    {
+      "symbol": "WFC",
+      "name": "Wells Fargo & Company",
+      "exchange": "NYSE",
+      "dollar_vol": 856805437
+    },
+    {
+      "symbol": "ASML",
+      "name": "ASML Holding N.V. - New York Registry Shares",
+      "exchange": "Nasdaq",
+      "dollar_vol": 853426107
+    },
+    {
+      "symbol": "SNOW",
+      "name": "Snowflake Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 840663817
+    },
+    {
+      "symbol": "GS",
+      "name": "Goldman Sachs Group, Inc. (The)",
+      "exchange": "NYSE",
+      "dollar_vol": 840569699
+    },
+    {
+      "symbol": "DDOG",
+      "name": "Datadog, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 836360626
+    },
+    {
+      "symbol": "QCOM",
+      "name": "QUALCOMM Incorporated",
+      "exchange": "Nasdaq",
+      "dollar_vol": 825171163
+    },
+    {
+      "symbol": "CAT",
+      "name": "Caterpillar, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 824264077
+    },
+    {
+      "symbol": "KO",
+      "name": "Coca-Cola Company (The)",
+      "exchange": "NYSE",
+      "dollar_vol": 823556615
+    },
+    {
+      "symbol": "DIS",
+      "name": "Walt Disney Company (The)",
+      "exchange": "NYSE",
+      "dollar_vol": 822052620
+    },
+    {
+      "symbol": "HD",
+      "name": "Home Depot, Inc. (The)",
+      "exchange": "NYSE",
+      "dollar_vol": 798180478
+    },
+    {
+      "symbol": "AMGN",
+      "name": "Amgen Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 781072437
+    },
+    {
+      "symbol": "VLO",
+      "name": "Valero Energy Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 764610378
+    },
+    {
+      "symbol": "IBM",
+      "name": "International Business Machines Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 760440483
+    },
+    {
+      "symbol": "ABBV",
+      "name": "AbbVie Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 740515814
+    },
+    {
+      "symbol": "PEP",
+      "name": "PepsiCo, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 740224757
+    },
+    {
+      "symbol": "AKAM",
+      "name": "Akamai Technologies, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 715890498
+    },
+    {
+      "symbol": "PFE",
+      "name": "Pfizer, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 710767375
+    },
+    {
+      "symbol": "KLAC",
+      "name": "KLA Corporation",
+      "exchange": "Nasdaq",
+      "dollar_vol": 706508034
+    },
+    {
+      "symbol": "ADBE",
+      "name": "Adobe Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 702027387
+    },
+    {
+      "symbol": "NTRA",
+      "name": "Natera, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 701077657
+    },
+    {
+      "symbol": "RKLB",
+      "name": "Rocket Lab Corporation",
+      "exchange": "Nasdaq",
+      "dollar_vol": 690045630
+    },
+    {
+      "symbol": "ADI",
+      "name": "Analog Devices, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 678060539
+    },
+    {
+      "symbol": "MS",
+      "name": "Morgan Stanley",
+      "exchange": "NYSE",
+      "dollar_vol": 677713927
+    },
+    {
+      "symbol": "CEG",
+      "name": "Constellation Energy Corporation",
+      "exchange": "Nasdaq",
+      "dollar_vol": 654088539
+    },
+    {
+      "symbol": "SNPS",
+      "name": "Synopsys, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 652084856
+    },
+    {
+      "symbol": "BB",
+      "name": "BlackBerry Limited",
+      "exchange": "NYSE",
+      "dollar_vol": 643524950
+    },
+    {
+      "symbol": "COIN",
+      "name": "Coinbase Global, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 626518850
+    },
+    {
+      "symbol": "MRK",
+      "name": "Merck & Company, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 625028306
+    },
+    {
+      "symbol": "C",
+      "name": "Citigroup, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 623579149
+    },
+    {
+      "symbol": "ISRG",
+      "name": "Intuitive Surgical, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 622421422
+    },
+    {
+      "symbol": "ZS",
+      "name": "Zscaler, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 608201688
+    },
+    {
+      "symbol": "VZ",
+      "name": "Verizon Communications Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 606803976
+    },
+    {
+      "symbol": "CMCSA",
+      "name": "Comcast Corporation",
+      "exchange": "Nasdaq",
+      "dollar_vol": 604701851
+    },
+    {
+      "symbol": "INTU",
+      "name": "Intuit Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 601908267
+    },
+    {
+      "symbol": "NTSK",
+      "name": "Netskope, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 601876718
+    },
+    {
+      "symbol": "VRT",
+      "name": "Vertiv Holdings, LLC",
+      "exchange": "NYSE",
+      "dollar_vol": 600753550
+    },
+    {
+      "symbol": "PM",
+      "name": "Philip Morris International Inc",
+      "exchange": "NYSE",
+      "dollar_vol": 600058082
+    },
+    {
+      "symbol": "T",
+      "name": "AT&T Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 590627138
+    },
+    {
+      "symbol": "RVMD",
+      "name": "Revolution Medicines, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 587740233
+    },
+    {
+      "symbol": "NXPI",
+      "name": "NXP Semiconductors N.V.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 586658873
+    },
+    {
+      "symbol": "MPWR",
+      "name": "Monolithic Power Systems, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 586434250
+    },
+    {
+      "symbol": "NKE",
+      "name": "Nike, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 576030810
+    },
+    {
+      "symbol": "CDNS",
+      "name": "Cadence Design Systems, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 575597237
+    },
+    {
+      "symbol": "LMT",
+      "name": "Lockheed Martin Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 574431134
+    },
+    {
+      "symbol": "PGR",
+      "name": "Progressive Corporation (The)",
+      "exchange": "NYSE",
+      "dollar_vol": 566582400
+    },
+    {
+      "symbol": "LNG",
+      "name": "Cheniere Energy, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 554125312
+    },
+    {
+      "symbol": "BKNG",
+      "name": "Booking Holdings Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 543526335
+    },
+    {
+      "symbol": "SOFI",
+      "name": "SoFi Technologies, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 537174432
+    },
+    {
+      "symbol": "UNP",
+      "name": "Union Pacific Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 535596479
+    },
+    {
+      "symbol": "ACN",
+      "name": "Accenture plc",
+      "exchange": "NYSE",
+      "dollar_vol": 534742500
+    },
+    {
+      "symbol": "MCK",
+      "name": "McKesson Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 528972650
+    },
+    {
+      "symbol": "SYK",
+      "name": "Stryker Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 523402582
+    },
+    {
+      "symbol": "WULF",
+      "name": "TeraWulf Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 523286267
+    },
+    {
+      "symbol": "BMY",
+      "name": "Bristol-Myers Squibb Company",
+      "exchange": "NYSE",
+      "dollar_vol": 519048092
+    },
+    {
+      "symbol": "TJX",
+      "name": "TJX Companies, Inc. (The)",
+      "exchange": "NYSE",
+      "dollar_vol": 515624327
+    },
+    {
+      "symbol": "WELL",
+      "name": "Welltower Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 515300510
+    },
+    {
+      "symbol": "LIN",
+      "name": "Linde plc",
+      "exchange": "Nasdaq",
+      "dollar_vol": 514876579
+    },
+    {
+      "symbol": "DAL",
+      "name": "Delta Air Lines, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 508272891
+    },
+    {
+      "symbol": "CBRS",
+      "name": "Cerebras Systems Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 507587191
+    },
+    {
+      "symbol": "AXP",
+      "name": "American Express Company",
+      "exchange": "NYSE",
+      "dollar_vol": 501163730
+    },
+    {
+      "symbol": "GILD",
+      "name": "Gilead Sciences, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 488404355
+    },
+    {
+      "symbol": "MCD",
+      "name": "McDonald's Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 487619210
+    },
+    {
+      "symbol": "COP",
+      "name": "ConocoPhillips",
+      "exchange": "NYSE",
+      "dollar_vol": 487271188
+    },
+    {
+      "symbol": "FLEX",
+      "name": "Flex Ltd.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 483134803
+    },
+    {
+      "symbol": "TGT",
+      "name": "Target Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 482976260
+    },
+    {
+      "symbol": "LOW",
+      "name": "Lowe's Companies, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 472830487
+    },
+    {
+      "symbol": "RDDT",
+      "name": "Reddit, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 471470123
+    },
+    {
+      "symbol": "USAR",
+      "name": "USA Rare Earth, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 465038816
+    },
+    {
+      "symbol": "APH",
+      "name": "Amphenol Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 462332600
+    },
+    {
+      "symbol": "ETN",
+      "name": "Eaton Corporation, PLC",
+      "exchange": "NYSE",
+      "dollar_vol": 458595806
+    },
+    {
+      "symbol": "CVS",
+      "name": "CVS Health Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 456440427
+    },
+    {
+      "symbol": "TRP",
+      "name": "TC Energy Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 450399162
+    },
+    {
+      "symbol": "GD",
+      "name": "General Dynamics Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 450243343
+    },
+    {
+      "symbol": "AMT",
+      "name": "American Tower Corporation (REIT)",
+      "exchange": "NYSE",
+      "dollar_vol": 445267868
+    },
+    {
+      "symbol": "CB",
+      "name": "Chubb Limited",
+      "exchange": "NYSE",
+      "dollar_vol": 444032806
+    },
+    {
+      "symbol": "TER",
+      "name": "Teradyne, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 440614769
+    },
+    {
+      "symbol": "AAL",
+      "name": "American Airlines Group, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 439948942
+    },
+    {
+      "symbol": "MDT",
+      "name": "Medtronic plc.",
+      "exchange": "NYSE",
+      "dollar_vol": 439042976
+    },
+    {
+      "symbol": "KMB",
+      "name": "Kimberly-Clark Corporation",
+      "exchange": "Nasdaq",
+      "dollar_vol": 438993889
+    },
+    {
+      "symbol": "CRDO",
+      "name": "Credo Technology Group Holding Ltd",
+      "exchange": "Nasdaq",
+      "dollar_vol": 438750161
+    },
+    {
+      "symbol": "ALAB",
+      "name": "Astera Labs, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 438076383
+    },
+    {
+      "symbol": "AEM",
+      "name": "Agnico Eagle Mines Limited",
+      "exchange": "NYSE",
+      "dollar_vol": 437780470
+    },
+    {
+      "symbol": "REGN",
+      "name": "Regeneron Pharmaceuticals, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 435442050
+    },
+    {
+      "symbol": "SPOT",
+      "name": "Spotify Technology S.A.",
+      "exchange": "NYSE",
+      "dollar_vol": 434894819
+    },
+    {
+      "symbol": "USB",
+      "name": "U.S. Bancorp",
+      "exchange": "NYSE",
+      "dollar_vol": 433627408
+    },
+    {
+      "symbol": "COF",
+      "name": "Capital One Financial Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 432920107
+    },
+    {
+      "symbol": "VST",
+      "name": "Vistra Corp.",
+      "exchange": "NYSE",
+      "dollar_vol": 431115971
+    },
+    {
+      "symbol": "BMNR",
+      "name": "BitMine Immersion Technologies, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 429625412
+    },
+    {
+      "symbol": "DUK",
+      "name": "Duke Energy Corporation (Holding Company)",
+      "exchange": "NYSE",
+      "dollar_vol": 428356925
+    },
+    {
+      "symbol": "PYPL",
+      "name": "PayPal Holdings, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 427427281
+    },
+    {
+      "symbol": "SBUX",
+      "name": "Starbucks Corporation",
+      "exchange": "Nasdaq",
+      "dollar_vol": 426699128
+    },
+    {
+      "symbol": "PSX",
+      "name": "Phillips 66",
+      "exchange": "NYSE",
+      "dollar_vol": 426213400
+    },
+    {
+      "symbol": "ASTS",
+      "name": "AST SpaceMobile, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 421889686
+    },
+    {
+      "symbol": "NEE",
+      "name": "NextEra Energy, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 420678646
+    },
+    {
+      "symbol": "CIEN",
+      "name": "Ciena Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 420595964
+    },
+    {
+      "symbol": "TMUS",
+      "name": "T-Mobile US, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 420216813
+    },
+    {
+      "symbol": "GLW",
+      "name": "Corning Incorporated",
+      "exchange": "NYSE",
+      "dollar_vol": 418585086
+    },
+    {
+      "symbol": "SCHW",
+      "name": "Charles Schwab Corporation (The)",
+      "exchange": "NYSE",
+      "dollar_vol": 417820252
+    },
+    {
+      "symbol": "GM",
+      "name": "General Motors Company",
+      "exchange": "Nasdaq",
+      "dollar_vol": 417722720
+    },
+    {
+      "symbol": "MCHP",
+      "name": "Microchip Technology Incorporated",
+      "exchange": "Nasdaq",
+      "dollar_vol": 413048030
+    },
+    {
+      "symbol": "ON",
+      "name": "ON Semiconductor Corporation",
+      "exchange": "Nasdaq",
+      "dollar_vol": 408565819
+    },
+    {
+      "symbol": "TPR",
+      "name": "Tapestry, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 408193559
+    },
+    {
+      "symbol": "MP",
+      "name": "MP Materials Corp.",
+      "exchange": "NYSE",
+      "dollar_vol": 405429273
+    },
+    {
+      "symbol": "MCO",
+      "name": "Moody's Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 402569494
+    },
+    {
+      "symbol": "NEM",
+      "name": "Newmont Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 398356481
+    },
+    {
+      "symbol": "NRG",
+      "name": "NRG Energy, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 393059368
+    },
+    {
+      "symbol": "SMCI",
+      "name": "Super Micro Computer, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 390932680
+    },
+    {
+      "symbol": "DE",
+      "name": "Deere & Company",
+      "exchange": "NYSE",
+      "dollar_vol": 390416955
+    },
+    {
+      "symbol": "DVN",
+      "name": "Devon Energy Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 386834360
+    },
+    {
+      "symbol": "FCX",
+      "name": "Freeport-McMoRan, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 381623828
+    },
+    {
+      "symbol": "BSX",
+      "name": "Boston Scientific Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 380187258
+    },
+    {
+      "symbol": "RBLX",
+      "name": "Roblox Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 376451925
+    },
+    {
+      "symbol": "SPGI",
+      "name": "S&P Global Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 375087382
+    },
+    {
+      "symbol": "EQT",
+      "name": "EQT Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 371642243
+    },
+    {
+      "symbol": "AXON",
+      "name": "Axon Enterprise, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 370309604
+    },
+    {
+      "symbol": "ROIV",
+      "name": "Roivant Sciences Ltd.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 370028409
+    },
+    {
+      "symbol": "WMB",
+      "name": "Williams Companies, Inc. (The)",
+      "exchange": "NYSE",
+      "dollar_vol": 369541049
+    },
+    {
+      "symbol": "FFIV",
+      "name": "F5, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 368323880
+    },
+    {
+      "symbol": "CLS",
+      "name": "Celestica, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 367528585
+    },
+    {
+      "symbol": "BLK",
+      "name": "BlackRock, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 365303645
+    },
+    {
+      "symbol": "MDLN",
+      "name": "Medline Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 363808466
+    },
+    {
+      "symbol": "EQIX",
+      "name": "Equinix, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 361619652
+    },
+    {
+      "symbol": "TTWO",
+      "name": "Take-Two Interactive Software, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 360341356
+    },
+    {
+      "symbol": "NU",
+      "name": "Nu Holdings Ltd.",
+      "exchange": "NYSE",
+      "dollar_vol": 359758614
+    },
+    {
+      "symbol": "STZ",
+      "name": "Constellation Brands, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 358548532
+    },
+    {
+      "symbol": "CPRT",
+      "name": "Copart, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 358048150
+    },
+    {
+      "symbol": "DASH",
+      "name": "DoorDash, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 356633520
+    },
+    {
+      "symbol": "GEN",
+      "name": "Gen Digital Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 356164626
+    },
+    {
+      "symbol": "HLT",
+      "name": "Hilton Worldwide Holdings Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 355990333
+    },
+    {
+      "symbol": "CCL",
+      "name": "Carnival Corporation Ltd.",
+      "exchange": "NYSE",
+      "dollar_vol": 355728497
+    },
+    {
+      "symbol": "BX",
+      "name": "Blackstone Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 350978184
+    },
+    {
+      "symbol": "ELV",
+      "name": "Elevance Health, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 350941864
+    },
+    {
+      "symbol": "PWR",
+      "name": "Quanta Services, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 349209427
+    },
+    {
+      "symbol": "F",
+      "name": "Ford Motor Company",
+      "exchange": "NYSE",
+      "dollar_vol": 346946169
+    },
+    {
+      "symbol": "HL",
+      "name": "Hecla Mining Company",
+      "exchange": "NYSE",
+      "dollar_vol": 346284636
+    },
+    {
+      "symbol": "DG",
+      "name": "Dollar General Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 345830652
+    },
+    {
+      "symbol": "SO",
+      "name": "Southern Company (The)",
+      "exchange": "NYSE",
+      "dollar_vol": 341051070
+    },
+    {
+      "symbol": "TT",
+      "name": "Trane Technologies plc",
+      "exchange": "NYSE",
+      "dollar_vol": 338866028
+    },
+    {
+      "symbol": "MELI",
+      "name": "MercadoLibre, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 337980119
+    },
+    {
+      "symbol": "HPE",
+      "name": "Hewlett Packard Enterprise Company",
+      "exchange": "NYSE",
+      "dollar_vol": 337729575
+    },
+    {
+      "symbol": "DHR",
+      "name": "Danaher Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 336249796
+    },
+    {
+      "symbol": "ABNB",
+      "name": "Airbnb, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 334092018
+    },
+    {
+      "symbol": "VRTX",
+      "name": "Vertex Pharmaceuticals Incorporated",
+      "exchange": "Nasdaq",
+      "dollar_vol": 331433234
+    },
+    {
+      "symbol": "MPC",
+      "name": "Marathon Petroleum Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 329941240
+    },
+    {
+      "symbol": "RIVN",
+      "name": "Rivian Automotive, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 326644150
+    },
+    {
+      "symbol": "DUOL",
+      "name": "Duolingo, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 326298932
+    },
+    {
+      "symbol": "RMD",
+      "name": "ResMed Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 324393109
+    },
+    {
+      "symbol": "EBAY",
+      "name": "eBay Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 324346668
+    },
+    {
+      "symbol": "NOC",
+      "name": "Northrop Grumman Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 324267197
+    },
+    {
+      "symbol": "PLD",
+      "name": "Prologis, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 322006305
+    },
+    {
+      "symbol": "RCL",
+      "name": "Royal Caribbean Cruises Ltd.",
+      "exchange": "NYSE",
+      "dollar_vol": 318306323
+    },
+    {
+      "symbol": "JCI",
+      "name": "Johnson Controls International plc",
+      "exchange": "NYSE",
+      "dollar_vol": 316645066
+    },
+    {
+      "symbol": "NSC",
+      "name": "Norfolk Southern Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 313778991
+    },
+    {
+      "symbol": "TDG",
+      "name": "Transdigm Group Incorporated",
+      "exchange": "NYSE",
+      "dollar_vol": 313222726
+    },
+    {
+      "symbol": "CRCL",
+      "name": "Circle Internet Group, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 310908806
+    },
+    {
+      "symbol": "EOG",
+      "name": "EOG Resources, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 308634914
+    },
+    {
+      "symbol": "RKT",
+      "name": "Rocket Companies, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 308289986
+    },
+    {
+      "symbol": "CVNA",
+      "name": "Carvana Co.",
+      "exchange": "NYSE",
+      "dollar_vol": 306922865
+    },
+    {
+      "symbol": "QLYS",
+      "name": "Qualys, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 306205504
+    },
+    {
+      "symbol": "ULTA",
+      "name": "Ulta Beauty, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 305747436
+    },
+    {
+      "symbol": "TWST",
+      "name": "Twist Bioscience Corporation",
+      "exchange": "Nasdaq",
+      "dollar_vol": 305716672
+    },
+    {
+      "symbol": "NDAQ",
+      "name": "Nasdaq, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 304855261
+    },
+    {
+      "symbol": "FIX",
+      "name": "Comfort Systems USA, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 304203278
+    },
+    {
+      "symbol": "AZO",
+      "name": "AutoZone, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 299889709
+    },
+    {
+      "symbol": "MMM",
+      "name": "3M Company",
+      "exchange": "NYSE",
+      "dollar_vol": 299713824
+    },
+    {
+      "symbol": "ADSK",
+      "name": "Autodesk, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 295985732
+    },
+    {
+      "symbol": "MO",
+      "name": "Altria Group, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 295573590
+    },
+    {
+      "symbol": "XEL",
+      "name": "Xcel Energy Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 292930006
+    },
+    {
+      "symbol": "HWM",
+      "name": "Howmet Aerospace Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 292542334
+    },
+    {
+      "symbol": "CDE",
+      "name": "Coeur Mining, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 291308635
+    },
+    {
+      "symbol": "VTR",
+      "name": "Ventas, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 291197000
+    },
+    {
+      "symbol": "NCLH",
+      "name": "Norwegian Cruise Line Holdings Ltd.",
+      "exchange": "NYSE",
+      "dollar_vol": 287708674
+    },
+    {
+      "symbol": "ORLY",
+      "name": "O'Reilly Automotive, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 286927898
+    },
+    {
+      "symbol": "SHW",
+      "name": "Sherwin-Williams Company (The)",
+      "exchange": "NYSE",
+      "dollar_vol": 285886631
+    },
+    {
+      "symbol": "MSI",
+      "name": "Motorola Solutions, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 285161427
+    },
+    {
+      "symbol": "TRV",
+      "name": "The Travelers Companies, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 284647442
+    },
+    {
+      "symbol": "PNC",
+      "name": "PNC Financial Services Group, Inc. (The)",
+      "exchange": "NYSE",
+      "dollar_vol": 283133331
+    },
+    {
+      "symbol": "LYV",
+      "name": "Live Nation Entertainment, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 283004035
+    },
+    {
+      "symbol": "MDB",
+      "name": "MongoDB, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 282858739
+    },
+    {
+      "symbol": "PH",
+      "name": "Parker-Hannifin Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 281769455
+    },
+    {
+      "symbol": "CME",
+      "name": "CME Group Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 281196007
+    },
+    {
+      "symbol": "NVO",
+      "name": "Novo Nordisk A/S",
+      "exchange": "NYSE",
+      "dollar_vol": 279957117
+    },
+    {
+      "symbol": "MAR",
+      "name": "Marriott International",
+      "exchange": "Nasdaq",
+      "dollar_vol": 278882705
+    },
+    {
+      "symbol": "CARR",
+      "name": "Carrier Global Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 278151649
+    },
+    {
+      "symbol": "CTAS",
+      "name": "Cintas Corporation",
+      "exchange": "Nasdaq",
+      "dollar_vol": 278013981
+    },
+    {
+      "symbol": "CHKP",
+      "name": "Check Point Software Technologies Ltd.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 277299719
+    },
+    {
+      "symbol": "ADP",
+      "name": "Automatic Data Processing, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 276787967
+    },
+    {
+      "symbol": "LEN",
+      "name": "Lennar Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 275842253
+    },
+    {
+      "symbol": "HONA",
+      "name": "Honeywell Aerospace Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 275486557
+    },
+    {
+      "symbol": "LULU",
+      "name": "lululemon athletica inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 274820240
+    },
+    {
+      "symbol": "CMG",
+      "name": "Chipotle Mexican Grill, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 273113275
+    },
+    {
+      "symbol": "SLB",
+      "name": "SLB Limited",
+      "exchange": "NYSE",
+      "dollar_vol": 272092840
+    },
+    {
+      "symbol": "HON",
+      "name": "Honeywell International Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 269031064
+    },
+    {
+      "symbol": "CAH",
+      "name": "Cardinal Health, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 268934472
+    },
+    {
+      "symbol": "ALL",
+      "name": "Allstate Corporation (The)",
+      "exchange": "NYSE",
+      "dollar_vol": 265539721
+    },
+    {
+      "symbol": "CSX",
+      "name": "CSX Corporation",
+      "exchange": "Nasdaq",
+      "dollar_vol": 262564224
+    },
+    {
+      "symbol": "NTAP",
+      "name": "NetApp, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 261807134
+    },
+    {
+      "symbol": "CLF",
+      "name": "Cleveland-Cliffs Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 261619049
+    },
+    {
+      "symbol": "P",
+      "name": "Everpure, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 261263838
+    },
+    {
+      "symbol": "B",
+      "name": "Barrick Mining Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 261161063
+    },
+    {
+      "symbol": "KMI",
+      "name": "Kinder Morgan, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 260494511
+    },
+    {
+      "symbol": "STT",
+      "name": "State Street Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 258325947
+    },
+    {
+      "symbol": "FOXA",
+      "name": "Fox Corporation",
+      "exchange": "Nasdaq",
+      "dollar_vol": 257909025
+    },
+    {
+      "symbol": "ICE",
+      "name": "Intercontinental Exchange Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 256189006
+    },
+    {
+      "symbol": "FANG",
+      "name": "Diamondback Energy, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 255501598
+    },
+    {
+      "symbol": "MDLZ",
+      "name": "Mondelez International, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 253109549
+    },
+    {
+      "symbol": "HCA",
+      "name": "HCA Healthcare, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 250153597
+    },
+    {
+      "symbol": "CNQ",
+      "name": "Canadian Natural Resources Limited",
+      "exchange": "NYSE",
+      "dollar_vol": 249586427
+    },
+    {
+      "symbol": "XYZ",
+      "name": "Block, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 248908906
+    },
+    {
+      "symbol": "FDX",
+      "name": "FedEx Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 247885275
+    },
+    {
+      "symbol": "O",
+      "name": "Realty Income Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 247875606
+    },
+    {
+      "symbol": "CIFR",
+      "name": "Cipher Digital Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 247128570
+    },
+    {
+      "symbol": "CL",
+      "name": "Colgate-Palmolive Company",
+      "exchange": "NYSE",
+      "dollar_vol": 247124272
+    },
+    {
+      "symbol": "TRGP",
+      "name": "Targa Resources, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 246307766
+    },
+    {
+      "symbol": "GIS",
+      "name": "General Mills, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 244753766
+    },
+    {
+      "symbol": "TLN",
+      "name": "Talen Energy Corporation",
+      "exchange": "Nasdaq",
+      "dollar_vol": 243993848
+    },
+    {
+      "symbol": "FITB",
+      "name": "Fifth Third Bancorp",
+      "exchange": "NYSE",
+      "dollar_vol": 243910888
+    },
+    {
+      "symbol": "KHC",
+      "name": "The Kraft Heinz Company",
+      "exchange": "NYSE",
+      "dollar_vol": 242574481
+    },
+    {
+      "symbol": "TENB",
+      "name": "Tenable Holdings, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 242393755
+    },
+    {
+      "symbol": "ALNY",
+      "name": "Alnylam Pharmaceuticals, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 242091296
+    },
+    {
+      "symbol": "FISV",
+      "name": "Fiserv, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 241049943
+    },
+    {
+      "symbol": "APLD",
+      "name": "Applied Digital Corporation",
+      "exchange": "Nasdaq",
+      "dollar_vol": 240664675
+    },
+    {
+      "symbol": "SUNB",
+      "name": "Sunbelt Rentals Holdings, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 240028996
+    },
+    {
+      "symbol": "COR",
+      "name": "Cencora, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 239932000
+    },
+    {
+      "symbol": "MOD",
+      "name": "Modexus Solutions, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 239113568
+    },
+    {
+      "symbol": "OXY",
+      "name": "Occidental Petroleum Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 238371809
+    },
+    {
+      "symbol": "PPL",
+      "name": "PPL Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 237406411
+    },
+    {
+      "symbol": "CMI",
+      "name": "Cummins Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 235669911
+    },
+    {
+      "symbol": "WM",
+      "name": "Waste Management, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 235526483
+    },
+    {
+      "symbol": "ROST",
+      "name": "Ross Stores, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 235236177
+    },
+    {
+      "symbol": "SKYD",
+      "name": "Skydance Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 233535066
+    },
+    {
+      "symbol": "CI",
+      "name": "The Cigna Group",
+      "exchange": "NYSE",
+      "dollar_vol": 232249325
+    },
+    {
+      "symbol": "BDX",
+      "name": "Becton, Dickinson and Company",
+      "exchange": "NYSE",
+      "dollar_vol": 230860580
+    },
+    {
+      "symbol": "TD",
+      "name": "Toronto Dominion Bank (The)",
+      "exchange": "NYSE",
+      "dollar_vol": 230840989
+    },
+    {
+      "symbol": "AEP",
+      "name": "American Electric Power Company, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 230254327
+    },
+    {
+      "symbol": "DHI",
+      "name": "D.R. Horton, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 230172692
+    },
+    {
+      "symbol": "GH",
+      "name": "Guardant Health, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 230106240
+    },
+    {
+      "symbol": "IBKR",
+      "name": "Interactive Brokers Group, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 229495768
+    },
+    {
+      "symbol": "WDAY",
+      "name": "Workday, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 228250414
+    },
+    {
+      "symbol": "RGTI",
+      "name": "Rigetti Computing, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 227852334
+    },
+    {
+      "symbol": "GWW",
+      "name": "W.W. Grainger, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 227537827
+    },
+    {
+      "symbol": "SRE",
+      "name": "DBA Sempra",
+      "exchange": "NYSE",
+      "dollar_vol": 226942312
+    },
+    {
+      "symbol": "DRI",
+      "name": "Darden Restaurants, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 226275793
+    },
+    {
+      "symbol": "FAST",
+      "name": "Fastenal Company",
+      "exchange": "Nasdaq",
+      "dollar_vol": 225744523
+    },
+    {
+      "symbol": "AAOI",
+      "name": "Applied Optoelectronics, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 223874773
+    },
+    {
+      "symbol": "TWLO",
+      "name": "Twilio Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 223265136
+    },
+    {
+      "symbol": "BP",
+      "name": "BP p.l.c.",
+      "exchange": "NYSE",
+      "dollar_vol": 221555717
+    },
+    {
+      "symbol": "SPG",
+      "name": "Simon Property Group, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 220658065
+    },
+    {
+      "symbol": "BKR",
+      "name": "Baker Hughes Company",
+      "exchange": "Nasdaq",
+      "dollar_vol": 220261728
+    },
+    {
+      "symbol": "DLR",
+      "name": "Digital Realty Trust, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 218211262
+    },
+    {
+      "symbol": "DT",
+      "name": "Dynatrace, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 218130233
+    },
+    {
+      "symbol": "RIOT",
+      "name": "Riot Platforms, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 217870300
+    },
+    {
+      "symbol": "ITW",
+      "name": "Illinois Tool Works Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 217481750
+    },
+    {
+      "symbol": "KKR",
+      "name": "KKR & Co. Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 216020721
+    },
+    {
+      "symbol": "VRSK",
+      "name": "Verisk Analytics, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 216014403
+    },
+    {
+      "symbol": "PAYX",
+      "name": "Paychex, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 215352636
+    },
+    {
+      "symbol": "WEC",
+      "name": "WEC Energy Group, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 215213474
+    },
+    {
+      "symbol": "SN",
+      "name": "SharkNinja, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 215108134
+    },
+    {
+      "symbol": "D",
+      "name": "Dominion Energy, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 214370985
+    },
+    {
+      "symbol": "QXO",
+      "name": "QXO, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 214343636
+    },
+    {
+      "symbol": "NLY",
+      "name": "Annaly Capital Management Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 214144499
+    },
+    {
+      "symbol": "PCG",
+      "name": "Pacific Gas & Electric Co.",
+      "exchange": "NYSE",
+      "dollar_vol": 213548490
+    },
+    {
+      "symbol": "SU",
+      "name": "Suncor Energy  Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 212774218
+    },
+    {
+      "symbol": "CVLT",
+      "name": "Commvault Systems, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 212562577
+    },
+    {
+      "symbol": "NUE",
+      "name": "Nucor Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 212311890
+    },
+    {
+      "symbol": "KDP",
+      "name": "Keurig Dr Pepper Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 211388848
+    },
+    {
+      "symbol": "IBN",
+      "name": "ICICI Bank Limited",
+      "exchange": "NYSE",
+      "dollar_vol": 210353780
+    },
+    {
+      "symbol": "CHTR",
+      "name": "Charter Communications, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 209807356
+    },
+    {
+      "symbol": "HPQ",
+      "name": "HP Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 208993279
+    },
+    {
+      "symbol": "INSM",
+      "name": "Insmed Incorporated",
+      "exchange": "Nasdaq",
+      "dollar_vol": 207082334
+    },
+    {
+      "symbol": "TFC",
+      "name": "Truist Financial Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 207030189
+    },
+    {
+      "symbol": "MET",
+      "name": "MetLife, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 206204058
+    },
+    {
+      "symbol": "ETSY",
+      "name": "Etsy, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 206031225
+    },
+    {
+      "symbol": "SAIL",
+      "name": "SailPoint, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 204992125
+    },
+    {
+      "symbol": "STRL",
+      "name": "Sterling Infrastructure, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 204446793
+    },
+    {
+      "symbol": "OKE",
+      "name": "ONEOK, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 204319703
+    },
+    {
+      "symbol": "A",
+      "name": "Agilent Technologies, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 204230414
+    },
+    {
+      "symbol": "MLM",
+      "name": "Martin Marietta Materials, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 204103519
+    },
+    {
+      "symbol": "FROG",
+      "name": "JFrog Ltd.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 204081621
+    },
+    {
+      "symbol": "YOU",
+      "name": "Clear Secure, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 203199366
+    },
+    {
+      "symbol": "AON",
+      "name": "Aon plc",
+      "exchange": "NYSE",
+      "dollar_vol": 203035696
+    },
+    {
+      "symbol": "AZN",
+      "name": "AstraZeneca PLC",
+      "exchange": "NYSE",
+      "dollar_vol": 202254928
+    },
+    {
+      "symbol": "DKS",
+      "name": "Dick's Sporting Goods Inc",
+      "exchange": "NYSE",
+      "dollar_vol": 202080258
+    },
+    {
+      "symbol": "AXGN",
+      "name": "Axogen, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 201365122
+    },
+    {
+      "symbol": "SYF",
+      "name": "Synchrony Financial",
+      "exchange": "NYSE",
+      "dollar_vol": 200959174
+    },
+    {
+      "symbol": "FLUT",
+      "name": "Flutter Entertainment plc",
+      "exchange": "NYSE",
+      "dollar_vol": 200607166
+    },
+    {
+      "symbol": "KEYS",
+      "name": "Keysight Technologies Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 200212769
+    },
+    {
+      "symbol": "ATI",
+      "name": "ATI Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 200002561
+    },
+    {
+      "symbol": "SNAP",
+      "name": "Snap Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 199965163
+    },
+    {
+      "symbol": "CRH",
+      "name": "CRH PLC",
+      "exchange": "NYSE",
+      "dollar_vol": 199510759
+    },
+    {
+      "symbol": "TEL",
+      "name": "TE Connectivity plc",
+      "exchange": "NYSE",
+      "dollar_vol": 198472177
+    },
+    {
+      "symbol": "JBL",
+      "name": "Jabil Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 198081870
+    },
+    {
+      "symbol": "RSG",
+      "name": "Republic Services, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 197964315
+    },
+    {
+      "symbol": "MNST",
+      "name": "Monster Beverage Corporation",
+      "exchange": "Nasdaq",
+      "dollar_vol": 197627892
+    },
+    {
+      "symbol": "ECHO",
+      "name": "EchoStar Corporation",
+      "exchange": "Nasdaq",
+      "dollar_vol": 197626809
+    },
+    {
+      "symbol": "PBR",
+      "name": "Petroleo Brasileiro S.A. Petrobras ADS",
+      "exchange": "NYSE",
+      "dollar_vol": 197434767
+    },
+    {
+      "symbol": "APO",
+      "name": "Apollo Global Management, Inc. (New)",
+      "exchange": "NYSE",
+      "dollar_vol": 197336645
+    },
+    {
+      "symbol": "AME",
+      "name": "AMETEK, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 197075337
+    },
+    {
+      "symbol": "LHX",
+      "name": "L3Harris Technologies, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 196089240
+    },
+    {
+      "symbol": "VEEV",
+      "name": "Veeva Systems Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 195871374
+    },
+    {
+      "symbol": "ENTG",
+      "name": "Entegris, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 195707349
+    },
+    {
+      "symbol": "HBAN",
+      "name": "Huntington Bancshares Incorporated",
+      "exchange": "Nasdaq",
+      "dollar_vol": 194993607
+    },
+    {
+      "symbol": "EMR",
+      "name": "Emerson Electric Company",
+      "exchange": "NYSE",
+      "dollar_vol": 194460261
+    },
+    {
+      "symbol": "VIK",
+      "name": "Viking Holdings Ltd",
+      "exchange": "NYSE",
+      "dollar_vol": 193880703
+    },
+    {
+      "symbol": "HUT",
+      "name": "Hut 8 Corp.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 193468434
+    },
+    {
+      "symbol": "KR",
+      "name": "Kroger Company (The)",
+      "exchange": "NYSE",
+      "dollar_vol": 193246219
+    },
+    {
+      "symbol": "ETR",
+      "name": "Entergy Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 193013630
+    },
+    {
+      "symbol": "VICI",
+      "name": "VICI Properties Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 192165639
+    },
+    {
+      "symbol": "AGNC",
+      "name": "AGNC Investment Corp.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 191699200
+    },
+    {
+      "symbol": "EL",
+      "name": "Estee Lauder Companies, Inc. (The)",
+      "exchange": "NYSE",
+      "dollar_vol": 191004226
+    },
+    {
+      "symbol": "ECL",
+      "name": "Ecolab Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 190088333
+    },
+    {
+      "symbol": "MRSH",
+      "name": "Marsh",
+      "exchange": "NYSE",
+      "dollar_vol": 188674757
+    },
+    {
+      "symbol": "ZTS",
+      "name": "Zoetis Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 187854087
+    },
+    {
+      "symbol": "BIIB",
+      "name": "Biogen Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 187802463
+    },
+    {
+      "symbol": "APA",
+      "name": "APA Corporation",
+      "exchange": "Nasdaq",
+      "dollar_vol": 187386558
+    },
+    {
+      "symbol": "AA",
+      "name": "Alcoa Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 187235768
+    },
+    {
+      "symbol": "FPS",
+      "name": "Forgent Power Solutions, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 187175082
+    },
+    {
+      "symbol": "CF",
+      "name": "CF Industries Holdings, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 186996965
+    },
+    {
+      "symbol": "BURL",
+      "name": "Burlington Stores, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 186357173
+    },
+    {
+      "symbol": "WSM",
+      "name": "Williams-Sonoma, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 186315433
+    },
+    {
+      "symbol": "HUM",
+      "name": "Humana Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 185338598
+    },
+    {
+      "symbol": "NVR",
+      "name": "NVR, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 185332483
+    },
+    {
+      "symbol": "NXT",
+      "name": "Nextpower Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 185193831
+    },
+    {
+      "symbol": "FSLR",
+      "name": "First Solar, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 185006742
+    },
+    {
+      "symbol": "EW",
+      "name": "Edwards Lifesciences Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 184821706
+    },
+    {
+      "symbol": "BBY",
+      "name": "Best Buy Co., Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 183335692
+    },
+    {
+      "symbol": "FIGS",
+      "name": "FIGS, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 183295043
+    },
+    {
+      "symbol": "CBOE",
+      "name": "Cboe Global Markets, Inc.",
+      "exchange": "BATS",
+      "dollar_vol": 182156297
+    },
+    {
+      "symbol": "YUM",
+      "name": "Yum! Brands, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 181791616
+    },
+    {
+      "symbol": "VRSN",
+      "name": "VeriSign, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 181629366
+    },
+    {
+      "symbol": "RF",
+      "name": "Regions Financial Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 181334847
+    },
+    {
+      "symbol": "LUV",
+      "name": "Southwest Airlines Company",
+      "exchange": "NYSE",
+      "dollar_vol": 181245161
+    },
+    {
+      "symbol": "ROP",
+      "name": "Roper Technologies, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 181067586
+    },
+    {
+      "symbol": "CBRE",
+      "name": "CBRE Group Inc",
+      "exchange": "NYSE",
+      "dollar_vol": 180192524
+    },
+    {
+      "symbol": "ONON",
+      "name": "On Holding AG",
+      "exchange": "NYSE",
+      "dollar_vol": 179708186
+    },
+    {
+      "symbol": "TEAM",
+      "name": "Atlassian Corporation",
+      "exchange": "Nasdaq",
+      "dollar_vol": 179381332
+    },
+    {
+      "symbol": "MTSI",
+      "name": "MACOM Technology Solutions Holdings, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 178805740
+    },
+    {
+      "symbol": "AXTI",
+      "name": "AXT Inc",
+      "exchange": "Nasdaq",
+      "dollar_vol": 178755083
+    },
+    {
+      "symbol": "VYLR",
+      "name": "Vylor Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 178413450
+    },
+    {
+      "symbol": "BAH",
+      "name": "Booz Allen Hamilton Holding Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 177545331
+    },
+    {
+      "symbol": "IQV",
+      "name": "IQVIA Holdings, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 177373139
+    },
+    {
+      "symbol": "BNY",
+      "name": "The Bank of New York Mellon Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 177190451
+    },
+    {
+      "symbol": "AFL",
+      "name": "AFLAC Incorporated",
+      "exchange": "NYSE",
+      "dollar_vol": 176990714
+    },
+    {
+      "symbol": "AHR",
+      "name": "American Healthcare REIT, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 176749572
+    },
+    {
+      "symbol": "TKO",
+      "name": "TKO Group Holdings, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 176683500
+    },
+    {
+      "symbol": "ODFL",
+      "name": "Old Dominion Freight Line, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 174820340
+    },
+    {
+      "symbol": "AIG",
+      "name": "American International Group, Inc. New",
+      "exchange": "NYSE",
+      "dollar_vol": 174652215
+    },
+    {
+      "symbol": "STM",
+      "name": "STMicroelectronics N.V.",
+      "exchange": "NYSE",
+      "dollar_vol": 174325927
+    },
+    {
+      "symbol": "HSY",
+      "name": "The Hershey Company",
+      "exchange": "NYSE",
+      "dollar_vol": 174246215
+    },
+    {
+      "symbol": "OMC",
+      "name": "Omnicom Group Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 174002003
+    },
+    {
+      "symbol": "WCN",
+      "name": "Waste Connections, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 173966945
+    },
+    {
+      "symbol": "ESTC",
+      "name": "Elastic N.V.",
+      "exchange": "NYSE",
+      "dollar_vol": 172999418
+    },
+    {
+      "symbol": "RIO",
+      "name": "Rio Tinto Plc",
+      "exchange": "NYSE",
+      "dollar_vol": 172978557
+    },
+    {
+      "symbol": "SYY",
+      "name": "Sysco Holdings Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 172111523
+    },
+    {
+      "symbol": "FICO",
+      "name": "Fair Isaac Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 171743314
+    },
+    {
+      "symbol": "IDXX",
+      "name": "IDEXX Laboratories, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 171624687
+    },
+    {
+      "symbol": "WAT",
+      "name": "Waters Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 171240972
+    },
+    {
+      "symbol": "APD",
+      "name": "Air Products and Chemicals, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 171133609
+    },
+    {
+      "symbol": "OKLO",
+      "name": "Oklo Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 170774897
+    },
+    {
+      "symbol": "CCI",
+      "name": "Crown Castle Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 170695508
+    },
+    {
+      "symbol": "HAS",
+      "name": "Hasbro, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 170427173
+    },
+    {
+      "symbol": "CNC",
+      "name": "Centene Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 170330709
+    },
+    {
+      "symbol": "MTZ",
+      "name": "MasTec, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 170084300
+    },
+    {
+      "symbol": "WAB",
+      "name": "Westinghouse Air Brake Technologies Corporat",
+      "exchange": "NYSE",
+      "dollar_vol": 169004893
+    },
+    {
+      "symbol": "AU",
+      "name": "AngloGold Ashanti PLC",
+      "exchange": "NYSE",
+      "dollar_vol": 167820971
+    },
+    {
+      "symbol": "EXC",
+      "name": "Exelon Corporation",
+      "exchange": "Nasdaq",
+      "dollar_vol": 167545261
+    },
+    {
+      "symbol": "AVPT",
+      "name": "AvePoint, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 166979455
+    },
+    {
+      "symbol": "HAL",
+      "name": "Halliburton Company",
+      "exchange": "NYSE",
+      "dollar_vol": 166362626
+    },
+    {
+      "symbol": "VMRK",
+      "name": "Vivmark Residential",
+      "exchange": "NYSE",
+      "dollar_vol": 165894598
+    },
+    {
+      "symbol": "CPNG",
+      "name": "Coupang, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 165161367
+    },
+    {
+      "symbol": "GKOS",
+      "name": "Glaukos Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 164603110
+    },
+    {
+      "symbol": "CDW",
+      "name": "CDW Corporation",
+      "exchange": "Nasdaq",
+      "dollar_vol": 164107456
+    },
+    {
+      "symbol": "KEY",
+      "name": "KeyCorp",
+      "exchange": "NYSE",
+      "dollar_vol": 163065545
+    },
+    {
+      "symbol": "OTIS",
+      "name": "Otis Worldwide Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 160510580
+    },
+    {
+      "symbol": "QBTS",
+      "name": "D-Wave Quantum Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 160184309
+    },
+    {
+      "symbol": "ALB",
+      "name": "Albemarle Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 159995155
+    },
+    {
+      "symbol": "AWK",
+      "name": "American Water Works Company, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 159774143
+    },
+    {
+      "symbol": "COO",
+      "name": "The Cooper Companies, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 159301079
+    },
+    {
+      "symbol": "CNP",
+      "name": "CenterPoint Energy, Inc (Holding Co)",
+      "exchange": "NYSE",
+      "dollar_vol": 159208354
+    },
+    {
+      "symbol": "DECK",
+      "name": "Deckers Outdoor Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 158894378
+    },
+    {
+      "symbol": "ESE",
+      "name": "ESCO Technologies Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 158528704
+    },
+    {
+      "symbol": "AJG",
+      "name": "Arthur J. Gallagher & Co.",
+      "exchange": "NYSE",
+      "dollar_vol": 158250843
+    },
+    {
+      "symbol": "VXX",
+      "name": "iPath Series B S&P 500 VIX Short-Term Future",
+      "exchange": "BATS",
+      "dollar_vol": 157382445
+    },
+    {
+      "symbol": "VMI",
+      "name": "Valmont Industries, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 157040166
+    },
+    {
+      "symbol": "FERG",
+      "name": "Ferguson Enterprises Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 156431716
+    },
+    {
+      "symbol": "LVS",
+      "name": "Las Vegas Sands Corp.",
+      "exchange": "NYSE",
+      "dollar_vol": 156245048
+    },
+    {
+      "symbol": "KMX",
+      "name": "CarMax Inc",
+      "exchange": "NYSE",
+      "dollar_vol": 156119233
+    },
+    {
+      "symbol": "CTSH",
+      "name": "Cognizant Technology Solutions Corporation",
+      "exchange": "Nasdaq",
+      "dollar_vol": 155893897
+    },
+    {
+      "symbol": "CAG",
+      "name": "ConAgra Brands, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 155877408
+    },
+    {
+      "symbol": "JBS",
+      "name": "JBS N.V. Class A",
+      "exchange": "NYSE",
+      "dollar_vol": 155714245
+    },
+    {
+      "symbol": "CHWY",
+      "name": "Chewy, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 155326603
+    },
+    {
+      "symbol": "PRU",
+      "name": "Prudential Financial, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 154650855
+    },
+    {
+      "symbol": "DLTR",
+      "name": "Dollar Tree, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 154623243
+    },
+    {
+      "symbol": "PINS",
+      "name": "Pinterest, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 154035362
+    },
+    {
+      "symbol": "TEM",
+      "name": "Tempus AI, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 153302100
+    },
+    {
+      "symbol": "CRS",
+      "name": "Carpenter Technology Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 153004461
+    },
+    {
+      "symbol": "PCAR",
+      "name": "PACCAR Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 150682841
+    },
+    {
+      "symbol": "IRM",
+      "name": "Iron Mountain Incorporated (Delaware)",
+      "exchange": "NYSE",
+      "dollar_vol": 149861855
+    },
+    {
+      "symbol": "ENB",
+      "name": "Enbridge Inc",
+      "exchange": "NYSE",
+      "dollar_vol": 149206448
+    },
+    {
+      "symbol": "IOT",
+      "name": "Samsara Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 149046477
+    },
+    {
+      "symbol": "JLHL",
+      "name": "Julong Holding Limited",
+      "exchange": "Nasdaq",
+      "dollar_vol": 148891271
+    },
+    {
+      "symbol": "LH",
+      "name": "Labcorp Holdings Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 148428292
+    },
+    {
+      "symbol": "CMS",
+      "name": "CMS Energy Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 148361683
+    },
+    {
+      "symbol": "FE",
+      "name": "FirstEnergy Corp.",
+      "exchange": "NYSE",
+      "dollar_vol": 147891746
+    },
+    {
+      "symbol": "NATL",
+      "name": "NCR Atleos Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 147861648
+    },
+    {
+      "symbol": "PSA",
+      "name": "Public Storage",
+      "exchange": "NYSE",
+      "dollar_vol": 147692476
+    },
+    {
+      "symbol": "CRL",
+      "name": "Charles River Laboratories International, In",
+      "exchange": "NYSE",
+      "dollar_vol": 146843869
+    },
+    {
+      "symbol": "PEG",
+      "name": "Public Service Enterprise Group Incorporated",
+      "exchange": "NYSE",
+      "dollar_vol": 146666144
+    },
+    {
+      "symbol": "GRMN",
+      "name": "Garmin Ltd.",
+      "exchange": "NYSE",
+      "dollar_vol": 146212564
+    },
+    {
+      "symbol": "EXPE",
+      "name": "Expedia Group, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 145765303
+    },
+    {
+      "symbol": "VMC",
+      "name": "Vulcan Materials Company (Holding Company)",
+      "exchange": "NYSE",
+      "dollar_vol": 145012111
+    },
+    {
+      "symbol": "ROK",
+      "name": "Rockwell Automation, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 144879276
+    },
+    {
+      "symbol": "NI",
+      "name": "NiSource Inc",
+      "exchange": "NYSE",
+      "dollar_vol": 144641321
+    },
+    {
+      "symbol": "MTB",
+      "name": "M&T Bank Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 144630898
+    },
+    {
+      "symbol": "LYB",
+      "name": "LyondellBasell Industries NV",
+      "exchange": "NYSE",
+      "dollar_vol": 144225707
+    },
+    {
+      "symbol": "ILMN",
+      "name": "Illumina, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 143944743
+    },
+    {
+      "symbol": "MKSI",
+      "name": "MKS Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 143795314
+    },
+    {
+      "symbol": "FIVE",
+      "name": "Five Below, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 143650958
+    },
+    {
+      "symbol": "XYL",
+      "name": "Xylem Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 143144694
+    },
+    {
+      "symbol": "ZETA",
+      "name": "Zeta Global Holdings Corp.",
+      "exchange": "NYSE",
+      "dollar_vol": 142985710
+    },
+    {
+      "symbol": "FIS",
+      "name": "Fidelity National Information Services, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 142957335
+    },
+    {
+      "symbol": "SAIA",
+      "name": "Saia, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 142844063
+    },
+    {
+      "symbol": "PKG",
+      "name": "Packaging Corporation of America",
+      "exchange": "NYSE",
+      "dollar_vol": 142498220
+    },
+    {
+      "symbol": "NTNX",
+      "name": "Nutanix, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 142392729
+    },
+    {
+      "symbol": "QNT",
+      "name": "Quantinuum Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 141854052
+    },
+    {
+      "symbol": "ANF",
+      "name": "Abercrombie & Fitch Company",
+      "exchange": "NYSE",
+      "dollar_vol": 141404120
+    },
+    {
+      "symbol": "TSN",
+      "name": "Tyson Foods, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 141253900
+    },
+    {
+      "symbol": "FN",
+      "name": "Fabrinet",
+      "exchange": "NYSE",
+      "dollar_vol": 141232735
+    },
+    {
+      "symbol": "EFX",
+      "name": "Equifax, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 140807863
+    },
+    {
+      "symbol": "W",
+      "name": "Wayfair Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 140748682
+    },
+    {
+      "symbol": "CPAY",
+      "name": "Corpay, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 140318420
+    },
+    {
+      "symbol": "DGX",
+      "name": "Quest Diagnostics Incorporated",
+      "exchange": "NYSE",
+      "dollar_vol": 139578665
+    },
+    {
+      "symbol": "TXRH",
+      "name": "Texas Roadhouse, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 139521563
+    },
+    {
+      "symbol": "SHAZ",
+      "name": "SharonAI Holdings, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 139298371
+    },
+    {
+      "symbol": "EXR",
+      "name": "Extra Space Storage Inc",
+      "exchange": "NYSE",
+      "dollar_vol": 139136017
+    },
+    {
+      "symbol": "CCJ",
+      "name": "Cameco Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 138103875
+    },
+    {
+      "symbol": "PR",
+      "name": "Permian Resources Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 137842531
+    },
+    {
+      "symbol": "FRO",
+      "name": "Frontline Plc",
+      "exchange": "NYSE",
+      "dollar_vol": 137263212
+    },
+    {
+      "symbol": "FNV",
+      "name": "Franco-Nevada Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 137080835
+    },
+    {
+      "symbol": "TOST",
+      "name": "Toast, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 137021225
+    },
+    {
+      "symbol": "PHM",
+      "name": "PulteGroup, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 136945328
+    },
+    {
+      "symbol": "KIM",
+      "name": "Kimco Realty Corporation (HC)",
+      "exchange": "NYSE",
+      "dollar_vol": 136365681
+    },
+    {
+      "symbol": "BNS",
+      "name": "Bank Nova Scotia Halifax Pfd 3",
+      "exchange": "NYSE",
+      "dollar_vol": 136225358
+    },
+    {
+      "symbol": "CRBG",
+      "name": "Corebridge Financial Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 136208182
+    },
+    {
+      "symbol": "DKNG",
+      "name": "DraftKings Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 136119428
+    },
+    {
+      "symbol": "RY",
+      "name": "Royal Bank Of Canada",
+      "exchange": "NYSE",
+      "dollar_vol": 136114559
+    },
+    {
+      "symbol": "TEVA",
+      "name": "Teva Pharmaceutical Industries Limited",
+      "exchange": "NYSE",
+      "dollar_vol": 135877797
+    },
+    {
+      "symbol": "CFG",
+      "name": "Citizens Financial Group, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 135338500
+    },
+    {
+      "symbol": "PTC",
+      "name": "PTC Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 135100042
+    },
+    {
+      "symbol": "VKTX",
+      "name": "Viking Therapeutics, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 135098340
+    },
+    {
+      "symbol": "DXCM",
+      "name": "DexCom, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 134963861
+    },
+    {
+      "symbol": "GNRC",
+      "name": "Generac Holdlings Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 134355881
+    },
+    {
+      "symbol": "CACI",
+      "name": "CACI International, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 133490076
+    },
+    {
+      "symbol": "AG",
+      "name": "First Majestic Silver Corp.",
+      "exchange": "NYSE",
+      "dollar_vol": 133467462
+    },
+    {
+      "symbol": "ELF",
+      "name": "e.l.f. Beauty, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 132848429
+    },
+    {
+      "symbol": "EXE",
+      "name": "Expand Energy Corporation",
+      "exchange": "Nasdaq",
+      "dollar_vol": 132452395
+    },
+    {
+      "symbol": "ESLT",
+      "name": "Elbit Systems Ltd.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 132335790
+    },
+    {
+      "symbol": "CASY",
+      "name": "Caseys General Stores, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 131883878
+    },
+    {
+      "symbol": "ARCC",
+      "name": "Ares Capital Corporation - Closed End Fund",
+      "exchange": "Nasdaq",
+      "dollar_vol": 131693489
+    },
+    {
+      "symbol": "AMRZ",
+      "name": "Amrize Ltd",
+      "exchange": "NYSE",
+      "dollar_vol": 131521044
+    },
+    {
+      "symbol": "FIG",
+      "name": "Figma, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 131467464
+    },
+    {
+      "symbol": "INCY",
+      "name": "Incyte Corporation",
+      "exchange": "Nasdaq",
+      "dollar_vol": 130950006
+    },
+    {
+      "symbol": "SAP",
+      "name": "SAP  SE ADS",
+      "exchange": "NYSE",
+      "dollar_vol": 130931775
+    },
+    {
+      "symbol": "DOCU",
+      "name": "DocuSign, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 130878631
+    },
+    {
+      "symbol": "BJ",
+      "name": "BJ's Wholesale Club Holdings, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 130559219
+    },
+    {
+      "symbol": "DOW",
+      "name": "Dow Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 130033047
+    },
+    {
+      "symbol": "EVRG",
+      "name": "Evergy, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 129938603
+    },
+    {
+      "symbol": "SGI",
+      "name": "Somnigroup International Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 129593792
+    },
+    {
+      "symbol": "AMP",
+      "name": "Ameriprise Financial, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 129021188
+    },
+    {
+      "symbol": "MSCI",
+      "name": "MSCI Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 128870767
+    },
+    {
+      "symbol": "LYFT",
+      "name": "Lyft, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 128712283
+    },
+    {
+      "symbol": "CLX",
+      "name": "Clorox Company (The)",
+      "exchange": "NYSE",
+      "dollar_vol": 128322257
+    },
+    {
+      "symbol": "MTCH",
+      "name": "Match Group, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 128285560
+    },
+    {
+      "symbol": "EXPD",
+      "name": "Expeditors International of Washington, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 127977034
+    },
+    {
+      "symbol": "ADM",
+      "name": "Archer-Daniels-Midland Company",
+      "exchange": "NYSE",
+      "dollar_vol": 127792211
+    },
+    {
+      "symbol": "AR",
+      "name": "Antero Resources Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 127786892
+    },
+    {
+      "symbol": "RL",
+      "name": "Ralph Lauren Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 127714830
+    },
+    {
+      "symbol": "STLD",
+      "name": "Steel Dynamics, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 127674122
+    },
+    {
+      "symbol": "NVT",
+      "name": "nVent Electric plc",
+      "exchange": "NYSE",
+      "dollar_vol": 127543678
+    },
+    {
+      "symbol": "OCTV",
+      "name": "Octave Intelligence plc",
+      "exchange": "Nasdaq",
+      "dollar_vol": 127330440
+    },
+    {
+      "symbol": "ASST",
+      "name": "Strive, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 127326584
+    },
+    {
+      "symbol": "IR",
+      "name": "Ingersoll Rand Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 126480701
+    },
+    {
+      "symbol": "TTD",
+      "name": "The Trade Desk, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 125468752
+    },
+    {
+      "symbol": "ARES",
+      "name": "Ares Management Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 125174093
+    },
+    {
+      "symbol": "WWD",
+      "name": "Woodward, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 124555088
+    },
+    {
+      "symbol": "MOH",
+      "name": "Molina Healthcare Inc",
+      "exchange": "NYSE",
+      "dollar_vol": 124457250
+    },
+    {
+      "symbol": "GEHC",
+      "name": "GE HealthCare Technologies Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 124255720
+    },
+    {
+      "symbol": "EQNR",
+      "name": "Equinor ASA",
+      "exchange": "NYSE",
+      "dollar_vol": 123877607
+    },
+    {
+      "symbol": "HIMS",
+      "name": "Hims & Hers Health, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 123837727
+    },
+    {
+      "symbol": "HXL",
+      "name": "Hexcel Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 123073500
+    },
+    {
+      "symbol": "ACGL",
+      "name": "Arch Capital Group Ltd.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 122984443
+    },
+    {
+      "symbol": "TSCO",
+      "name": "Tractor Supply Company",
+      "exchange": "Nasdaq",
+      "dollar_vol": 122671415
+    },
+    {
+      "symbol": "TROW",
+      "name": "T. Rowe Price Group, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 122019018
+    },
+    {
+      "symbol": "THC",
+      "name": "Tenet Healthcare Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 121500568
+    },
+    {
+      "symbol": "EIX",
+      "name": "Edison International",
+      "exchange": "NYSE",
+      "dollar_vol": 121354608
+    },
+    {
+      "symbol": "CTRE",
+      "name": "CareTrust REIT, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 121262975
+    },
+    {
+      "symbol": "AGLT",
+      "name": "Agility Robotics, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 121117782
+    },
+    {
+      "symbol": "AEE",
+      "name": "Ameren Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 120937999
+    },
+    {
+      "symbol": "AFRM",
+      "name": "Affirm Holdings, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 120596003
+    },
+    {
+      "symbol": "SJM",
+      "name": "The J.M. Smucker Company",
+      "exchange": "NYSE",
+      "dollar_vol": 120396050
+    },
+    {
+      "symbol": "CHD",
+      "name": "Church & Dwight Company, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 120274000
+    },
+    {
+      "symbol": "FTAI",
+      "name": "FTAI Aviation Ltd.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 120264377
+    },
+    {
+      "symbol": "ALLE",
+      "name": "Allegion plc",
+      "exchange": "NYSE",
+      "dollar_vol": 120178295
+    },
+    {
+      "symbol": "TSEM",
+      "name": "Tower Semiconductor Ltd.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 119776712
+    },
+    {
+      "symbol": "ROL",
+      "name": "Rollins, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 119702376
+    },
+    {
+      "symbol": "TOL",
+      "name": "Toll Brothers, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 119550046
+    },
+    {
+      "symbol": "QSR",
+      "name": "Restaurant Brands International Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 119192059
+    },
+    {
+      "symbol": "CELH",
+      "name": "Celsius Holdings, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 119095725
+    },
+    {
+      "symbol": "ITT",
+      "name": "ITT Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 118737701
+    },
+    {
+      "symbol": "LQDA",
+      "name": "Liquidia Corporation",
+      "exchange": "Nasdaq",
+      "dollar_vol": 118618721
+    },
+    {
+      "symbol": "CP",
+      "name": "Canadian Pacific Kansas City Limited",
+      "exchange": "NYSE",
+      "dollar_vol": 118362610
+    },
+    {
+      "symbol": "FND",
+      "name": "Floor & Decor Holdings, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 118321325
+    },
+    {
+      "symbol": "RVTY",
+      "name": "Revvity, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 117433460
+    },
+    {
+      "symbol": "AVAV",
+      "name": "AeroVironment, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 117179767
+    },
+    {
+      "symbol": "ONTO",
+      "name": "Onto Innovation Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 115860025
+    },
+    {
+      "symbol": "MTD",
+      "name": "Mettler-Toledo International, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 115600150
+    },
+    {
+      "symbol": "WPM",
+      "name": "Wheaton Precious Metals Corp",
+      "exchange": "NYSE",
+      "dollar_vol": 115482404
+    },
+    {
+      "symbol": "HEI",
+      "name": "Heico Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 114906648
+    },
+    {
+      "symbol": "SCCO",
+      "name": "Southern Copper Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 114472005
+    },
+    {
+      "symbol": "PATH",
+      "name": "UiPath, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 114080000
+    },
+    {
+      "symbol": "WST",
+      "name": "West Pharmaceutical Services, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 113823868
+    },
+    {
+      "symbol": "PAAS",
+      "name": "Pan American Silver Corp.",
+      "exchange": "NYSE",
+      "dollar_vol": 113690453
+    },
+    {
+      "symbol": "INVH",
+      "name": "Invitation Homes Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 113610291
+    },
+    {
+      "symbol": "ADC",
+      "name": "Agree Realty Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 113259325
+    },
+    {
+      "symbol": "DOC",
+      "name": "Healthpeak Properties, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 113189396
+    },
+    {
+      "symbol": "FIGR",
+      "name": "Figure Technology Solutions, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 113077562
+    },
+    {
+      "symbol": "LPLA",
+      "name": "LPL Financial Holdings Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 112789334
+    },
+    {
+      "symbol": "FSLY",
+      "name": "Fastly, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 112755511
+    },
+    {
+      "symbol": "JAN",
+      "name": "Janus Living, Inc. Class A-1",
+      "exchange": "NYSE",
+      "dollar_vol": 112707694
+    },
+    {
+      "symbol": "WY",
+      "name": "Weyerhaeuser Company",
+      "exchange": "NYSE",
+      "dollar_vol": 112156042
+    },
+    {
+      "symbol": "FTI",
+      "name": "TechnipFMC plc",
+      "exchange": "NYSE",
+      "dollar_vol": 111917572
+    },
+    {
+      "symbol": "BCS",
+      "name": "Barclays PLC",
+      "exchange": "NYSE",
+      "dollar_vol": 111867400
+    },
+    {
+      "symbol": "RJF",
+      "name": "Raymond James Financial, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 111789213
+    },
+    {
+      "symbol": "BTI",
+      "name": "British American Tobacco  Industries, p.l.c.",
+      "exchange": "NYSE",
+      "dollar_vol": 111416770
+    },
+    {
+      "symbol": "EPD",
+      "name": "Enterprise Products Partners L.P.",
+      "exchange": "NYSE",
+      "dollar_vol": 111345362
+    },
+    {
+      "symbol": "MKC",
+      "name": "McCormick & Company, Incorporated",
+      "exchange": "NYSE",
+      "dollar_vol": 111219273
+    },
+    {
+      "symbol": "GTLB",
+      "name": "GitLab Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 110948599
+    },
+    {
+      "symbol": "FDS",
+      "name": "FactSet Research Systems Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 110907711
+    },
+    {
+      "symbol": "TRU",
+      "name": "TransUnion",
+      "exchange": "NYSE",
+      "dollar_vol": 110615175
+    },
+    {
+      "symbol": "VSNT",
+      "name": "Versant Media Group, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 110573622
+    },
+    {
+      "symbol": "WYNN",
+      "name": "Wynn Resorts, Limited",
+      "exchange": "Nasdaq",
+      "dollar_vol": 110473468
+    },
+    {
+      "symbol": "JBHT",
+      "name": "J.B. Hunt Transport Services, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 110431064
+    },
+    {
+      "symbol": "CHRW",
+      "name": "C.H. Robinson Worldwide, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 110388321
+    },
+    {
+      "symbol": "ED",
+      "name": "Consolidated Edison, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 110371366
+    },
+    {
+      "symbol": "CNH",
+      "name": "CNH Industrial N.V.",
+      "exchange": "NYSE",
+      "dollar_vol": 110063759
+    },
+    {
+      "symbol": "SWK",
+      "name": "Stanley Black & Decker, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 109882225
+    },
+    {
+      "symbol": "CROX",
+      "name": "Crocs, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 109881021
+    },
+    {
+      "symbol": "GLPI",
+      "name": "Gaming and Leisure Properties, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 109641927
+    },
+    {
+      "symbol": "BN",
+      "name": "Brookfield Corporation Ltd. Class A Limited ",
+      "exchange": "NYSE",
+      "dollar_vol": 109518250
+    },
+    {
+      "symbol": "MOS",
+      "name": "Mosaic Company (The)",
+      "exchange": "NYSE",
+      "dollar_vol": 109080845
+    },
+    {
+      "symbol": "HUBS",
+      "name": "HubSpot, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 109075425
+    },
+    {
+      "symbol": "Q",
+      "name": "Qnity Electronics, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 108872317
+    },
+    {
+      "symbol": "DAR",
+      "name": "Darling Ingredients Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 108811209
+    },
+    {
+      "symbol": "NVS",
+      "name": "Novartis AG",
+      "exchange": "NYSE",
+      "dollar_vol": 108786021
+    },
+    {
+      "symbol": "APTV",
+      "name": "Aptiv PLC",
+      "exchange": "NYSE",
+      "dollar_vol": 108286308
+    },
+    {
+      "symbol": "MDGL",
+      "name": "Madrigal Pharmaceuticals, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 108108679
+    },
+    {
+      "symbol": "EAT",
+      "name": "Brinker International, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 108103297
+    },
+    {
+      "symbol": "CHYM",
+      "name": "Chime Financial, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 108026209
+    },
+    {
+      "symbol": "LDOS",
+      "name": "Leidos Holdings, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 107110020
+    },
+    {
+      "symbol": "ALC",
+      "name": "Alcon Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 106731406
+    },
+    {
+      "symbol": "DPZ",
+      "name": "Domino's Pizza Inc",
+      "exchange": "Nasdaq",
+      "dollar_vol": 106547394
+    },
+    {
+      "symbol": "OGE",
+      "name": "OGE Energy Corp",
+      "exchange": "NYSE",
+      "dollar_vol": 106524462
+    },
+    {
+      "symbol": "PRAX",
+      "name": "Praxis Precision Medicines, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 106506831
+    },
+    {
+      "symbol": "GGG",
+      "name": "Graco Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 106319342
+    },
+    {
+      "symbol": "TXT",
+      "name": "Textron Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 106223381
+    },
+    {
+      "symbol": "TW",
+      "name": "Tradeweb Markets Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 105976645
+    },
+    {
+      "symbol": "VTRS",
+      "name": "Viatris Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 105953485
+    },
+    {
+      "symbol": "VICR",
+      "name": "Vicor Corporation",
+      "exchange": "Nasdaq",
+      "dollar_vol": 105879219
+    },
+    {
+      "symbol": "LII",
+      "name": "Lennox International, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 105627049
+    },
+    {
+      "symbol": "IFF",
+      "name": "International Flavors & Fragrances, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 105561160
+    },
+    {
+      "symbol": "EG",
+      "name": "Everest Group, Ltd.",
+      "exchange": "NYSE",
+      "dollar_vol": 105042365
+    },
+    {
+      "symbol": "SITM",
+      "name": "SiTime Corporation",
+      "exchange": "Nasdaq",
+      "dollar_vol": 104857198
+    },
+    {
+      "symbol": "FCNCA",
+      "name": "First Citizens BancShares, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 104822938
+    },
+    {
+      "symbol": "ES",
+      "name": "Eversource Energy (D/B/A)",
+      "exchange": "NYSE",
+      "dollar_vol": 104725033
+    },
+    {
+      "symbol": "GPN",
+      "name": "Global Payments Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 104684727
+    },
+    {
+      "symbol": "ORKA",
+      "name": "Oruka Therapeutics, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 104387139
+    },
+    {
+      "symbol": "ZM",
+      "name": "Zoom Communications, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 104237578
+    },
+    {
+      "symbol": "MANH",
+      "name": "Manhattan Associates, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 104229442
+    },
+    {
+      "symbol": "OWL",
+      "name": "Blue Owl Capital Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 104142893
+    },
+    {
+      "symbol": "BRO",
+      "name": "Brown & Brown, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 103752269
+    },
+    {
+      "symbol": "HDB",
+      "name": "HDFC Bank Limited",
+      "exchange": "NYSE",
+      "dollar_vol": 103568735
+    },
+    {
+      "symbol": "KTOS",
+      "name": "Kratos Defense & Security Solutions, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 103553554
+    },
+    {
+      "symbol": "KYMR",
+      "name": "Kymera Therapeutics, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 103379978
+    },
+    {
+      "symbol": "ARMK",
+      "name": "Aramark",
+      "exchange": "NYSE",
+      "dollar_vol": 103357024
+    },
+    {
+      "symbol": "HIG",
+      "name": "The Hartford Insurance Group, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 103315575
+    },
+    {
+      "symbol": "DTE",
+      "name": "DTE Energy Company",
+      "exchange": "NYSE",
+      "dollar_vol": 103153500
+    },
+    {
+      "symbol": "DINO",
+      "name": "HF Sinclair Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 103018324
+    },
+    {
+      "symbol": "GRAL",
+      "name": "GRAIL, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 102946440
+    },
+    {
+      "symbol": "COKE",
+      "name": "Coca-Cola Consolidated, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 102756941
+    },
+    {
+      "symbol": "VIAV",
+      "name": "Viavi Solutions Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 102030020
+    },
+    {
+      "symbol": "TPL",
+      "name": "Texas Pacific Land Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 101931084
+    },
+    {
+      "symbol": "AS",
+      "name": "Amer Sports, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 101799934
+    },
+    {
+      "symbol": "GPC",
+      "name": "Genuine Parts Company",
+      "exchange": "NYSE",
+      "dollar_vol": 101708688
+    },
+    {
+      "symbol": "ALK",
+      "name": "Alaska Air Group, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 101315762
+    },
+    {
+      "symbol": "NTRS",
+      "name": "Northern Trust Corporation",
+      "exchange": "Nasdaq",
+      "dollar_vol": 101246981
+    },
+    {
+      "symbol": "REG",
+      "name": "Regency Centers Corporation",
+      "exchange": "Nasdaq",
+      "dollar_vol": 100524408
+    },
+    {
+      "symbol": "TGTX",
+      "name": "TG Therapeutics, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 100474806
+    },
+    {
+      "symbol": "JLL",
+      "name": "Jones Lang LaSalle Incorporated",
+      "exchange": "NYSE",
+      "dollar_vol": 100364546
+    },
+    {
+      "symbol": "GFS",
+      "name": "GlobalFoundries Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 99951400
+    },
+    {
+      "symbol": "RYTM",
+      "name": "Rhythm Pharmaceuticals, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 99857172
+    },
+    {
+      "symbol": "SBAC",
+      "name": "SBA Communications Corporation",
+      "exchange": "Nasdaq",
+      "dollar_vol": 99852374
+    },
+    {
+      "symbol": "RGEN",
+      "name": "Repligen Corporation",
+      "exchange": "Nasdaq",
+      "dollar_vol": 99078081
+    },
+    {
+      "symbol": "TXG",
+      "name": "10x Genomics, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 98939085
+    },
+    {
+      "symbol": "UHS",
+      "name": "Universal Health Services, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 98805901
+    },
+    {
+      "symbol": "WHR",
+      "name": "Whirlpool Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 98710946
+    },
+    {
+      "symbol": "PAYC",
+      "name": "Paycom Software, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 98704654
+    },
+    {
+      "symbol": "AER",
+      "name": "AerCap Holdings N.V.",
+      "exchange": "NYSE",
+      "dollar_vol": 98506922
+    },
+    {
+      "symbol": "EME",
+      "name": "EMCOR Group, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 98467050
+    },
+    {
+      "symbol": "FWONK",
+      "name": "Liberty Media Corporation - Series C",
+      "exchange": "Nasdaq",
+      "dollar_vol": 98225238
+    },
+    {
+      "symbol": "ESS",
+      "name": "Essex Property Trust, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 97958904
+    },
+    {
+      "symbol": "PBF",
+      "name": "PBF Energy Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 97871626
+    },
+    {
+      "symbol": "VFC",
+      "name": "V.F. Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 97495114
+    },
+    {
+      "symbol": "J",
+      "name": "Jacobs Solutions Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 97126634
+    },
+    {
+      "symbol": "DOV",
+      "name": "Dover Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 96940002
+    },
+    {
+      "symbol": "HST",
+      "name": "Host Hotels & Resorts, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 96754927
+    },
+    {
+      "symbol": "FCFS",
+      "name": "FirstCash Holdings, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 96630335
+    },
+    {
+      "symbol": "CAVA",
+      "name": "CAVA Group, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 96298847
+    },
+    {
+      "symbol": "SNX",
+      "name": "TD SYNNEX Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 96244200
+    },
+    {
+      "symbol": "RPRX",
+      "name": "Royalty Pharma plc",
+      "exchange": "Nasdaq",
+      "dollar_vol": 95999361
+    },
+    {
+      "symbol": "TTMI",
+      "name": "TTM Technologies, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 95643376
+    },
+    {
+      "symbol": "FHN",
+      "name": "First Horizon Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 95587647
+    },
+    {
+      "symbol": "ATO",
+      "name": "Atmos Energy Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 95571607
+    },
+    {
+      "symbol": "AMCR",
+      "name": "Amcor plc",
+      "exchange": "NYSE",
+      "dollar_vol": 95565771
+    },
+    {
+      "symbol": "HNGE",
+      "name": "Hinge Health, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 95535045
+    },
+    {
+      "symbol": "ARE",
+      "name": "Alexandria Real Estate Equities, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 95440804
+    },
+    {
+      "symbol": "OLN",
+      "name": "Olin Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 95402793
+    },
+    {
+      "symbol": "FTV",
+      "name": "Fortive Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 95347830
+    },
+    {
+      "symbol": "NOG",
+      "name": "Northern Oil and Gas, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 95281167
+    },
+    {
+      "symbol": "PODD",
+      "name": "Insulet Corporation",
+      "exchange": "Nasdaq",
+      "dollar_vol": 94980035
+    },
+    {
+      "symbol": "MGM",
+      "name": "MGM Resorts International",
+      "exchange": "NYSE",
+      "dollar_vol": 94871440
+    },
+    {
+      "symbol": "SWKS",
+      "name": "Skyworks Solutions, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 94871389
+    },
+    {
+      "symbol": "HAE",
+      "name": "Haemonetics Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 94693965
+    },
+    {
+      "symbol": "EEFT",
+      "name": "Euronet Worldwide, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 94647956
+    },
+    {
+      "symbol": "ZBH",
+      "name": "Zimmer Biomet Holdings, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 94086001
+    },
+    {
+      "symbol": "URBN",
+      "name": "Urban Outfitters, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 94072134
+    },
+    {
+      "symbol": "TNGX",
+      "name": "Tango Therapeutics, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 93910285
+    },
+    {
+      "symbol": "HSBC",
+      "name": "HSBC Holdings, plc.",
+      "exchange": "NYSE",
+      "dollar_vol": 93627800
+    },
+    {
+      "symbol": "OHI",
+      "name": "Omega Healthcare Investors, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 93605796
+    },
+    {
+      "symbol": "BIP",
+      "name": "Brookfield Infrastructure Partners Inc. Clas",
+      "exchange": "NYSE",
+      "dollar_vol": 93094026
+    },
+    {
+      "symbol": "SSNC",
+      "name": "SS&C Technologies Holdings, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 93050061
+    },
+    {
+      "symbol": "HII",
+      "name": "Huntington Ingalls Industries, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 92541567
+    },
+    {
+      "symbol": "BWXT",
+      "name": "BWX Technologies, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 92475767
+    },
+    {
+      "symbol": "SPHR",
+      "name": "Sphere Entertainment Co.",
+      "exchange": "NYSE",
+      "dollar_vol": 92080164
+    },
+    {
+      "symbol": "MTN",
+      "name": "Vail Resorts, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 91983072
+    },
+    {
+      "symbol": "VSXY",
+      "name": "Victorias Secret & Co.",
+      "exchange": "NYSE",
+      "dollar_vol": 91901429
+    },
+    {
+      "symbol": "IP",
+      "name": "International Paper Company",
+      "exchange": "NYSE",
+      "dollar_vol": 91822988
+    },
+    {
+      "symbol": "PNW",
+      "name": "Pinnacle West Capital Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 91647679
+    },
+    {
+      "symbol": "VLTO",
+      "name": "Veralto Corp",
+      "exchange": "NYSE",
+      "dollar_vol": 91560525
+    },
+    {
+      "symbol": "PPG",
+      "name": "PPG Industries, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 91548921
+    },
+    {
+      "symbol": "BROS",
+      "name": "Dutch Bros Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 91436001
+    },
+    {
+      "symbol": "BRZE",
+      "name": "Braze, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 91391901
+    },
+    {
+      "symbol": "BUD",
+      "name": "Anheuser-Busch Inbev SA Sponsored ADR (Belgi",
+      "exchange": "NYSE",
+      "dollar_vol": 90857031
+    },
+    {
+      "symbol": "PFG",
+      "name": "Principal Financial Group Inc",
+      "exchange": "Nasdaq",
+      "dollar_vol": 90569431
+    },
+    {
+      "symbol": "OVV",
+      "name": "Ovintiv Inc. (DE)",
+      "exchange": "NYSE",
+      "dollar_vol": 90467984
+    },
+    {
+      "symbol": "GWRE",
+      "name": "Guidewire Software, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 90289890
+    },
+    {
+      "symbol": "MHK",
+      "name": "Mohawk Industries, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 90237537
+    },
+    {
+      "symbol": "GAP",
+      "name": "Gap, Inc. (The)",
+      "exchange": "NYSE",
+      "dollar_vol": 90165024
+    },
+    {
+      "symbol": "BBIO",
+      "name": "BridgeBio Pharma, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 90143928
+    },
+    {
+      "symbol": "LNT",
+      "name": "Alliant Energy Corporation",
+      "exchange": "Nasdaq",
+      "dollar_vol": 90091048
+    },
+    {
+      "symbol": "ENPH",
+      "name": "Enphase Energy, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 90075969
+    },
+    {
+      "symbol": "XPO",
+      "name": "XPO, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 89845757
+    },
+    {
+      "symbol": "WSO",
+      "name": "Watsco, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 89806484
+    },
+    {
+      "symbol": "TYL",
+      "name": "Tyler Technologies, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 89660674
+    },
+    {
+      "symbol": "KNX",
+      "name": "Knight-Swift Transportation Holdings Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 89584377
+    },
+    {
+      "symbol": "SMTC",
+      "name": "Semtech Corporation",
+      "exchange": "Nasdaq",
+      "dollar_vol": 89532737
+    },
+    {
+      "symbol": "CSL",
+      "name": "Carlisle Companies Incorporated",
+      "exchange": "NYSE",
+      "dollar_vol": 89515405
+    },
+    {
+      "symbol": "CAR",
+      "name": "Avis Budget Group, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 89512550
+    },
+    {
+      "symbol": "WPC",
+      "name": "W. P. Carey Inc. REIT",
+      "exchange": "NYSE",
+      "dollar_vol": 89322424
+    },
+    {
+      "symbol": "FRT",
+      "name": "Federal Realty Investment Trust",
+      "exchange": "NYSE",
+      "dollar_vol": 89081625
+    },
+    {
+      "symbol": "SGLY",
+      "name": "Compower Ltd.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 89006014
+    },
+    {
+      "symbol": "KGC",
+      "name": "Kinross Gold Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 88902163
+    },
+    {
+      "symbol": "AMG",
+      "name": "Affiliated Managers Group, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 88873731
+    },
+    {
+      "symbol": "UDR",
+      "name": "UDR, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 88862536
+    },
+    {
+      "symbol": "GFL",
+      "name": "GFL Environmental Inc. Subordinate voting sh",
+      "exchange": "NYSE",
+      "dollar_vol": 88398992
+    },
+    {
+      "symbol": "DHT",
+      "name": "DHT Holdings, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 88302825
+    },
+    {
+      "symbol": "UNM",
+      "name": "Unum Group",
+      "exchange": "NYSE",
+      "dollar_vol": 88228001
+    },
+    {
+      "symbol": "XE",
+      "name": "X-Energy, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 88211732
+    },
+    {
+      "symbol": "ELAN",
+      "name": "Elanco Animal Health Incorporated",
+      "exchange": "NYSE",
+      "dollar_vol": 88131950
+    },
+    {
+      "symbol": "NBIX",
+      "name": "Neurocrine Biosciences, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 88119566
+    },
+    {
+      "symbol": "BMO",
+      "name": "Bank Of Montreal",
+      "exchange": "NYSE",
+      "dollar_vol": 88081207
+    },
+    {
+      "symbol": "USFD",
+      "name": "US Foods Holding Corp.",
+      "exchange": "NYSE",
+      "dollar_vol": 87619789
+    },
+    {
+      "symbol": "NWSA",
+      "name": "News Corporation",
+      "exchange": "Nasdaq",
+      "dollar_vol": 87333625
+    },
+    {
+      "symbol": "IT",
+      "name": "Gartner, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 87252569
+    },
+    {
+      "symbol": "BBWI",
+      "name": "Bath & Body Works, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 86973319
+    },
+    {
+      "symbol": "LFTO",
+      "name": "Liftoff Mobile, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 86969467
+    },
+    {
+      "symbol": "MUSA",
+      "name": "Murphy USA Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 86760814
+    },
+    {
+      "symbol": "GME",
+      "name": "GameStop Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 86757680
+    },
+    {
+      "symbol": "M",
+      "name": "Macy's Inc",
+      "exchange": "NYSE",
+      "dollar_vol": 86728827
+    },
+    {
+      "symbol": "ORI",
+      "name": "Old Republic International Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 86699457
+    },
+    {
+      "symbol": "TDY",
+      "name": "Teledyne Technologies Incorporated",
+      "exchange": "NYSE",
+      "dollar_vol": 86597192
+    },
+    {
+      "symbol": "JKHY",
+      "name": "Jack Henry & Associates, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 86501746
+    },
+    {
+      "symbol": "BLDR",
+      "name": "Builders FirstSource, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 86497031
+    },
+    {
+      "symbol": "ELVN",
+      "name": "Enliven Therapeutics, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 86413870
+    },
+    {
+      "symbol": "IVZ",
+      "name": "Invesco Ltd",
+      "exchange": "NYSE",
+      "dollar_vol": 86403001
+    },
+    {
+      "symbol": "WLK",
+      "name": "Westlake Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 86260300
+    },
+    {
+      "symbol": "APG",
+      "name": "APi Group Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 86076603
+    },
+    {
+      "symbol": "JHX",
+      "name": "James Hardie Industries plc.",
+      "exchange": "NYSE",
+      "dollar_vol": 85971143
+    },
+    {
+      "symbol": "VSAT",
+      "name": "ViaSat, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 85879985
+    },
+    {
+      "symbol": "SFM",
+      "name": "Sprouts Farmers Market, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 85831881
+    },
+    {
+      "symbol": "FER",
+      "name": "Ferrovial N.V.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 85549419
+    },
+    {
+      "symbol": "CVE",
+      "name": "Cenovus Energy Inc",
+      "exchange": "NYSE",
+      "dollar_vol": 85477574
+    },
+    {
+      "symbol": "RGLD",
+      "name": "Royal Gold, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 85244800
+    },
+    {
+      "symbol": "CORZ",
+      "name": "Core Scientific, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 85097007
+    },
+    {
+      "symbol": "HUBB",
+      "name": "Hubbell Inc",
+      "exchange": "NYSE",
+      "dollar_vol": 84860616
+    },
+    {
+      "symbol": "FNF",
+      "name": "Fidelity National Financial, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 84814731
+    },
+    {
+      "symbol": "DTM",
+      "name": "DT Midstream, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 84491152
+    },
+    {
+      "symbol": "CNI",
+      "name": "Canadian National Railway Company",
+      "exchange": "NYSE",
+      "dollar_vol": 84292309
+    },
+    {
+      "symbol": "NAVN",
+      "name": "Navan, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 84096000
+    },
+    {
+      "symbol": "KOD",
+      "name": "Kodiak Sciences Inc",
+      "exchange": "Nasdaq",
+      "dollar_vol": 83434259
+    },
+    {
+      "symbol": "TECK",
+      "name": "Teck Resources Ltd",
+      "exchange": "NYSE",
+      "dollar_vol": 83311257
+    },
+    {
+      "symbol": "BCE",
+      "name": "BCE, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 83270437
+    },
+    {
+      "symbol": "TRI",
+      "name": "Thomson Reuters Corp",
+      "exchange": "Nasdaq",
+      "dollar_vol": 83239971
+    },
+    {
+      "symbol": "MAS",
+      "name": "Masco Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 83108106
+    },
+    {
+      "symbol": "RH",
+      "name": "RH",
+      "exchange": "NYSE",
+      "dollar_vol": 82838118
+    },
+    {
+      "symbol": "MEDP",
+      "name": "Medpace Holdings, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 82631647
+    },
+    {
+      "symbol": "COMP",
+      "name": "Compass, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 82592605
+    },
+    {
+      "symbol": "MKL",
+      "name": "Markel Group Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 82249519
+    },
+    {
+      "symbol": "TRMB",
+      "name": "Trimble Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 82001131
+    },
+    {
+      "symbol": "RPM",
+      "name": "RPM International Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 81908010
+    },
+    {
+      "symbol": "ALM",
+      "name": "Almonty Industries Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 81850299
+    },
+    {
+      "symbol": "EQH",
+      "name": "Equitable Holdings, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 80897716
+    },
+    {
+      "symbol": "UUUU",
+      "name": "Energy Fuels Inc",
+      "exchange": "NYSE American",
+      "dollar_vol": 80893790
+    },
+    {
+      "symbol": "GDDY",
+      "name": "GoDaddy Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 80797683
+    },
+    {
+      "symbol": "FRVO",
+      "name": "Fervo Energy Company",
+      "exchange": "Nasdaq",
+      "dollar_vol": 80709750
+    },
+    {
+      "symbol": "CE",
+      "name": "Celanese Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 80639287
+    },
+    {
+      "symbol": "CCEP",
+      "name": "Coca-Cola Europacific Partners plc",
+      "exchange": "Nasdaq",
+      "dollar_vol": 80613568
+    },
+    {
+      "symbol": "RITM",
+      "name": "Rithm Capital Corp.",
+      "exchange": "NYSE",
+      "dollar_vol": 80456533
+    },
+    {
+      "symbol": "EQX",
+      "name": "Equinox Gold Corp.",
+      "exchange": "NYSE American",
+      "dollar_vol": 80281522
+    },
+    {
+      "symbol": "SEI",
+      "name": "Solaris Energy Infrastructure, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 80270124
+    },
+    {
+      "symbol": "AGI",
+      "name": "Alamos Gold Inc. Class A",
+      "exchange": "NYSE",
+      "dollar_vol": 79559277
+    },
+    {
+      "symbol": "ZION",
+      "name": "Zions Bancorporation N.A.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 79552321
+    },
+    {
+      "symbol": "RNG",
+      "name": "RingCentral, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 79470300
+    },
+    {
+      "symbol": "PL",
+      "name": "Planet Labs PBC",
+      "exchange": "NYSE",
+      "dollar_vol": 79444166
+    },
+    {
+      "symbol": "DOCN",
+      "name": "DigitalOcean Holdings, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 79277400
+    },
+    {
+      "symbol": "NVTS",
+      "name": "Navitas Semiconductor Corporation",
+      "exchange": "Nasdaq",
+      "dollar_vol": 79265901
+    },
+    {
+      "symbol": "ASND",
+      "name": "Ascendis Pharma A/S",
+      "exchange": "Nasdaq",
+      "dollar_vol": 79223676
+    },
+    {
+      "symbol": "CYPH",
+      "name": "Cypherpunk Technologies Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 79047888
+    },
+    {
+      "symbol": "BG",
+      "name": "Bunge Limited",
+      "exchange": "NYSE",
+      "dollar_vol": 79030482
+    },
+    {
+      "symbol": "STWD",
+      "name": "STARWOOD PROPERTY TRUST, INC. Starwood Prope",
+      "exchange": "NYSE",
+      "dollar_vol": 78965974
+    },
+    {
+      "symbol": "BAX",
+      "name": "Baxter International Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 78896398
+    },
+    {
+      "symbol": "ALLY",
+      "name": "Ally Financial Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 78684142
+    },
+    {
+      "symbol": "AMH",
+      "name": "American Homes 4 Rent",
+      "exchange": "NYSE",
+      "dollar_vol": 78679852
+    },
+    {
+      "symbol": "PBLS",
+      "name": "Parabilis Medicines, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 78527473
+    },
+    {
+      "symbol": "RDW",
+      "name": "Redwire Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 78358846
+    },
+    {
+      "symbol": "LFUS",
+      "name": "Littelfuse, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 78223295
+    },
+    {
+      "symbol": "RBC",
+      "name": "RBC Bearings Incorporated",
+      "exchange": "NYSE",
+      "dollar_vol": 78165999
+    },
+    {
+      "symbol": "ATEN",
+      "name": "A10 Networks, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 77884188
+    },
+    {
+      "symbol": "DPC",
+      "name": "DPC Holdings PLC",
+      "exchange": "NYSE",
+      "dollar_vol": 77808606
+    },
+    {
+      "symbol": "OC",
+      "name": "Owens Corning Inc",
+      "exchange": "NYSE",
+      "dollar_vol": 77802529
+    },
+    {
+      "symbol": "OLLI",
+      "name": "Ollie's Bargain Outlet Holdings, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 77668751
+    },
+    {
+      "symbol": "WTW",
+      "name": "Willis Towers Watson Public Limited Company",
+      "exchange": "Nasdaq",
+      "dollar_vol": 77594264
+    },
+    {
+      "symbol": "DD",
+      "name": "DuPont de Nemours, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 77362375
+    },
+    {
+      "symbol": "BR",
+      "name": "Broadridge Financial Solutions, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 77279179
+    },
+    {
+      "symbol": "CTVA",
+      "name": "Corteva, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 77083413
+    },
+    {
+      "symbol": "NNN",
+      "name": "NNN REIT, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 76850229
+    },
+    {
+      "symbol": "AIZ",
+      "name": "Assurant, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 76021877
+    },
+    {
+      "symbol": "DNTH",
+      "name": "Dianthus Therapeutics, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 75813042
+    },
+    {
+      "symbol": "RMBS",
+      "name": "Rambus, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 75511974
+    },
+    {
+      "symbol": "PEN",
+      "name": "Penumbra, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 75483517
+    },
+    {
+      "symbol": "IAG",
+      "name": "Iamgold Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 75231016
+    },
+    {
+      "symbol": "OSCR",
+      "name": "Oscar Health, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 75029447
+    },
+    {
+      "symbol": "SYRE",
+      "name": "Spyre Therapeutics, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 74898807
+    },
+    {
+      "symbol": "PURR",
+      "name": "Hyperliquid Strategies Inc",
+      "exchange": "Nasdaq",
+      "dollar_vol": 74860606
+    },
+    {
+      "symbol": "RNR",
+      "name": "RenaissanceRe Holdings Ltd.",
+      "exchange": "NYSE",
+      "dollar_vol": 74648248
+    },
+    {
+      "symbol": "AGX",
+      "name": "Argan, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 74520374
+    },
+    {
+      "symbol": "WING",
+      "name": "Wingstop Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 74516100
+    },
+    {
+      "symbol": "APPN",
+      "name": "Appian Corporation",
+      "exchange": "Nasdaq",
+      "dollar_vol": 73857666
+    },
+    {
+      "symbol": "PCOR",
+      "name": "Procore Technologies, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 73520327
+    },
+    {
+      "symbol": "TAP",
+      "name": "Molson Coors Beverage Company",
+      "exchange": "NYSE",
+      "dollar_vol": 73324186
+    },
+    {
+      "symbol": "LUNR",
+      "name": "Intuitive Machines, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 73189439
+    },
+    {
+      "symbol": "MTDR",
+      "name": "Matador Resources Company",
+      "exchange": "NYSE",
+      "dollar_vol": 73149615
+    },
+    {
+      "symbol": "CCC",
+      "name": "CCC Intelligent Solutions Holdings Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 72834172
+    },
+    {
+      "symbol": "SNA",
+      "name": "Snap-On Incorporated",
+      "exchange": "NYSE",
+      "dollar_vol": 72658904
+    },
+    {
+      "symbol": "ARXS",
+      "name": "Arxis, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 72651059
+    },
+    {
+      "symbol": "CVCO",
+      "name": "Cavco Industries, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 72363373
+    },
+    {
+      "symbol": "RPD",
+      "name": "Rapid7, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 72354859
+    },
+    {
+      "symbol": "HRL",
+      "name": "Hormel Foods Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 72341287
+    },
+    {
+      "symbol": "EVR",
+      "name": "Evercore Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 72172070
+    },
+    {
+      "symbol": "NYT",
+      "name": "New York Times Company (The)",
+      "exchange": "NYSE",
+      "dollar_vol": 72156048
+    },
+    {
+      "symbol": "STE",
+      "name": "STERIS plc (Ireland)",
+      "exchange": "NYSE",
+      "dollar_vol": 72074613
+    },
+    {
+      "symbol": "AIT",
+      "name": "Applied Industrial Technologies, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 72020758
+    },
+    {
+      "symbol": "EXEL",
+      "name": "Exelixis, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 71681690
+    },
+    {
+      "symbol": "SW",
+      "name": "Smurfit WestRock plc",
+      "exchange": "NYSE",
+      "dollar_vol": 71639440
+    },
+    {
+      "symbol": "BCO",
+      "name": "Brinks Company (The)",
+      "exchange": "NYSE",
+      "dollar_vol": 71463350
+    },
+    {
+      "symbol": "EPAM",
+      "name": "EPAM Systems, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 71235827
+    },
+    {
+      "symbol": "RACE",
+      "name": "Ferrari N.V.",
+      "exchange": "NYSE",
+      "dollar_vol": 71167366
+    },
+    {
+      "symbol": "CLH",
+      "name": "Clean Harbors, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 71101882
+    },
+    {
+      "symbol": "WOLF",
+      "name": "Wolfspeed, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 70974308
+    },
+    {
+      "symbol": "CNM",
+      "name": "Core & Main, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 70943188
+    },
+    {
+      "symbol": "CPT",
+      "name": "Camden Property Trust",
+      "exchange": "NYSE",
+      "dollar_vol": 70806495
+    },
+    {
+      "symbol": "COGT",
+      "name": "Cogent Biosciences, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 70555283
+    },
+    {
+      "symbol": "SYNA",
+      "name": "Synaptics Incorporated",
+      "exchange": "Nasdaq",
+      "dollar_vol": 70525728
+    },
+    {
+      "symbol": "CSGP",
+      "name": "CoStar Group, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 70245142
+    },
+    {
+      "symbol": "BOX",
+      "name": "Box, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 70210245
+    },
+    {
+      "symbol": "IEX",
+      "name": "IDEX Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 70182520
+    },
+    {
+      "symbol": "MAIR",
+      "name": "Madison Air Solutions Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 70178725
+    },
+    {
+      "symbol": "BALL",
+      "name": "Ball Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 70072525
+    },
+    {
+      "symbol": "PDI",
+      "name": "PIMCO Dynamic Income Fund",
+      "exchange": "NYSE",
+      "dollar_vol": 69906342
+    },
+    {
+      "symbol": "VVV",
+      "name": "Valvoline Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 69892198
+    },
+    {
+      "symbol": "TTC",
+      "name": "Toro Company (The)",
+      "exchange": "NYSE",
+      "dollar_vol": 69889395
+    },
+    {
+      "symbol": "CM",
+      "name": "Canadian Imperial Bank of Commerce",
+      "exchange": "NYSE",
+      "dollar_vol": 69738013
+    },
+    {
+      "symbol": "SIRI",
+      "name": "SiriusXM Holdings Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 69611479
+    },
+    {
+      "symbol": "OSK",
+      "name": "Oshkosh Corporation (Holding Company)",
+      "exchange": "NYSE",
+      "dollar_vol": 69610439
+    },
+    {
+      "symbol": "NDSN",
+      "name": "Nordson Corporation",
+      "exchange": "Nasdaq",
+      "dollar_vol": 69528983
+    },
+    {
+      "symbol": "BAM",
+      "name": "Brookfield Asset Management Inc Class A Limi",
+      "exchange": "NYSE",
+      "dollar_vol": 69386612
+    },
+    {
+      "symbol": "EHC",
+      "name": "Encompass Health Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 69374837
+    },
+    {
+      "symbol": "BXSL",
+      "name": "Blackstone Secured Lending Fund",
+      "exchange": "NYSE",
+      "dollar_vol": 69236060
+    },
+    {
+      "symbol": "GVA",
+      "name": "Granite Construction Incorporated",
+      "exchange": "NYSE",
+      "dollar_vol": 69060285
+    },
+    {
+      "symbol": "AVT",
+      "name": "Avnet, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 68984963
+    },
+    {
+      "symbol": "ING",
+      "name": "ING Group, N.V.",
+      "exchange": "NYSE",
+      "dollar_vol": 68978058
+    },
+    {
+      "symbol": "SPXC",
+      "name": "SPX Technologies, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 68884478
+    },
+    {
+      "symbol": "CAKE",
+      "name": "The Cheesecake Factory Incorporated",
+      "exchange": "Nasdaq",
+      "dollar_vol": 68732255
+    },
+    {
+      "symbol": "BEP",
+      "name": "Brookfield Renewable Partners Inc. Class A S",
+      "exchange": "NYSE",
+      "dollar_vol": 68727500
+    },
+    {
+      "symbol": "BILL",
+      "name": "BILL Holdings, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 68378320
+    },
+    {
+      "symbol": "NEA",
+      "name": "Nuveen AMT-Free Municipal Income Fund",
+      "exchange": "NYSE",
+      "dollar_vol": 68372602
+    },
+    {
+      "symbol": "ORA",
+      "name": "Ormat Technologies, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 68215802
+    },
+    {
+      "symbol": "CUZ",
+      "name": "Cousins Properties Incorporated",
+      "exchange": "NYSE",
+      "dollar_vol": 68175801
+    },
+    {
+      "symbol": "Z",
+      "name": "Zillow Group, Inc. - Class C Capital Stock",
+      "exchange": "Nasdaq",
+      "dollar_vol": 68164714
+    },
+    {
+      "symbol": "HLI",
+      "name": "Houlihan Lokey, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 68108353
+    },
+    {
+      "symbol": "BRX",
+      "name": "Brixmor Property Group Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 67963897
+    },
+    {
+      "symbol": "LTH",
+      "name": "Life Time Group Holdings, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 67879550
+    },
+    {
+      "symbol": "DY",
+      "name": "Dycom Industries, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 67829587
+    },
+    {
+      "symbol": "EGP",
+      "name": "EastGroup Properties, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 67130399
+    },
+    {
+      "symbol": "RS",
+      "name": "Reliance, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 66972121
+    },
+    {
+      "symbol": "MYRG",
+      "name": "MYR Group, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 66579921
+    },
+    {
+      "symbol": "GMED",
+      "name": "Globus Medical, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 66464872
+    },
+    {
+      "symbol": "BAP",
+      "name": "Credicorp Ltd.",
+      "exchange": "NYSE",
+      "dollar_vol": 66427041
+    },
+    {
+      "symbol": "EXP",
+      "name": "Eagle Materials Inc",
+      "exchange": "NYSE",
+      "dollar_vol": 66277233
+    },
+    {
+      "symbol": "IONS",
+      "name": "Ionis Pharmaceuticals, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 66153115
+    },
+    {
+      "symbol": "MSM",
+      "name": "MSC Industrial Direct Company, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 66070654
+    },
+    {
+      "symbol": "FLS",
+      "name": "Flowserve Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 65961434
+    },
+    {
+      "symbol": "COLD",
+      "name": "Americold Realty Trust, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 65754002
+    },
+    {
+      "symbol": "NTR",
+      "name": "Nutrien Ltd.",
+      "exchange": "NYSE",
+      "dollar_vol": 65617437
+    },
+    {
+      "symbol": "WAL",
+      "name": "Western Alliance Bancorporation",
+      "exchange": "NYSE",
+      "dollar_vol": 65603451
+    },
+    {
+      "symbol": "SANM",
+      "name": "Sanmina Corporation",
+      "exchange": "Nasdaq",
+      "dollar_vol": 65528192
+    },
+    {
+      "symbol": "SARO",
+      "name": "StandardAero, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 65522702
+    },
+    {
+      "symbol": "SYM",
+      "name": "Symbotic Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 65320292
+    },
+    {
+      "symbol": "TTE",
+      "name": "TotalEnergies SE",
+      "exchange": "NYSE",
+      "dollar_vol": 65188887
+    },
+    {
+      "symbol": "CUBE",
+      "name": "CubeSmart",
+      "exchange": "NYSE",
+      "dollar_vol": 65107819
+    },
+    {
+      "symbol": "KGS",
+      "name": "Kodiak Gas Services, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 64890231
+    },
+    {
+      "symbol": "PNFP",
+      "name": "Pinnacle Financial Partners, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 64779643
+    },
+    {
+      "symbol": "DBX",
+      "name": "Dropbox, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 64630906
+    },
+    {
+      "symbol": "ARW",
+      "name": "Arrow Electronics, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 64425763
+    },
+    {
+      "symbol": "CPB",
+      "name": "The Campbell's Company",
+      "exchange": "Nasdaq",
+      "dollar_vol": 64072866
+    },
+    {
+      "symbol": "SIG",
+      "name": "Signet Jewelers Limited",
+      "exchange": "NYSE",
+      "dollar_vol": 64058061
+    },
+    {
+      "symbol": "ALGN",
+      "name": "Align Technology, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 64019341
+    },
+    {
+      "symbol": "AVY",
+      "name": "Avery Dennison Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 63813018
+    },
+    {
+      "symbol": "KRYS",
+      "name": "Krystal Biotech, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 63781066
+    },
+    {
+      "symbol": "AMKR",
+      "name": "Amkor Technology, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 63621424
+    },
+    {
+      "symbol": "CCK",
+      "name": "Crown Holdings, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 63586950
+    },
+    {
+      "symbol": "WTRG",
+      "name": "Essential Utilities, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 63516066
+    },
+    {
+      "symbol": "REPL",
+      "name": "Replimune Group, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 63479586
+    },
+    {
+      "symbol": "SF",
+      "name": "Stifel Financial Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 63273005
+    },
+    {
+      "symbol": "BSP",
+      "name": "Bending Spoons S.p.A.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 63271479
+    },
+    {
+      "symbol": "RELY",
+      "name": "Remitly Global, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 63190325
+    },
+    {
+      "symbol": "VG",
+      "name": "Venture Global, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 63111760
+    },
+    {
+      "symbol": "BWA",
+      "name": "BorgWarner Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 63042102
+    },
+    {
+      "symbol": "EWTX",
+      "name": "Edgewise Therapeutics, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 62802611
+    },
+    {
+      "symbol": "TMDX",
+      "name": "TransMedics Group, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 62800709
+    },
+    {
+      "symbol": "BWIN",
+      "name": "The Baldwin Insurance Group, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 62729225
+    },
+    {
+      "symbol": "MLI",
+      "name": "Mueller Industries, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 62652689
+    },
+    {
+      "symbol": "UBS",
+      "name": "UBS Group AG Registered",
+      "exchange": "NYSE",
+      "dollar_vol": 62611269
+    },
+    {
+      "symbol": "CNK",
+      "name": "Cinemark Holdings Inc Cinemark Holdings, Inc",
+      "exchange": "NYSE",
+      "dollar_vol": 62503066
+    },
+    {
+      "symbol": "ALKS",
+      "name": "Alkermes plc",
+      "exchange": "Nasdaq",
+      "dollar_vol": 62494520
+    },
+    {
+      "symbol": "BSY",
+      "name": "Bentley Systems, Incorporated",
+      "exchange": "Nasdaq",
+      "dollar_vol": 62469204
+    },
+    {
+      "symbol": "LEU",
+      "name": "Centrus Energy Corp.",
+      "exchange": "NYSE",
+      "dollar_vol": 62433798
+    },
+    {
+      "symbol": "LOAR",
+      "name": "Loar Holdings Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 62414796
+    },
+    {
+      "symbol": "CINF",
+      "name": "Cincinnati Financial Corporation",
+      "exchange": "Nasdaq",
+      "dollar_vol": 62122615
+    },
+    {
+      "symbol": "KEX",
+      "name": "Kirby Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 62058711
+    },
+    {
+      "symbol": "KTB",
+      "name": "Kontoor Brands, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 62014412
+    },
+    {
+      "symbol": "REXR",
+      "name": "Rexford Industrial Realty, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 61921711
+    },
+    {
+      "symbol": "TARS",
+      "name": "Tarsus Pharmaceuticals, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 61870643
+    },
+    {
+      "symbol": "ELS",
+      "name": "Equity Lifestyle Properties, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 61852258
+    },
+    {
+      "symbol": "AXTA",
+      "name": "Axalta Coating Systems Ltd.",
+      "exchange": "NYSE",
+      "dollar_vol": 61749361
+    },
+    {
+      "symbol": "FBIN",
+      "name": "Fortune Brands Innovations, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 61746569
+    },
+    {
+      "symbol": "DX",
+      "name": "Dynex Capital, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 61714321
+    },
+    {
+      "symbol": "OBDC",
+      "name": "Blue Owl Capital Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 61560238
+    },
+    {
+      "symbol": "FHB",
+      "name": "First Hawaiian, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 61559207
+    },
+    {
+      "symbol": "TEX",
+      "name": "Terex Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 61288148
+    },
+    {
+      "symbol": "BEN",
+      "name": "Franklin Templeton, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 61183069
+    },
+    {
+      "symbol": "FR",
+      "name": "First Industrial Realty Trust, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 61177674
+    },
+    {
+      "symbol": "IBP",
+      "name": "Installed Building Products, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 61155888
+    },
+    {
+      "symbol": "EXTR",
+      "name": "Extreme Networks, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 60770143
+    },
+    {
+      "symbol": "AVAH",
+      "name": "Aveanna Healthcare Holdings Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 60490666
+    },
+    {
+      "symbol": "TXNM",
+      "name": "TXNM Energy, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 60476042
+    },
+    {
+      "symbol": "L",
+      "name": "Loews Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 60406688
+    },
+    {
+      "symbol": "RGA",
+      "name": "Reinsurance Group of America, Incorporated",
+      "exchange": "NYSE",
+      "dollar_vol": 60204365
+    },
+    {
+      "symbol": "TTAN",
+      "name": "ServiceTitan, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 60182303
+    },
+    {
+      "symbol": "RRX",
+      "name": "Regal Rexnord Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 60169318
+    },
+    {
+      "symbol": "BIRK",
+      "name": "Birkenstock Holding plc",
+      "exchange": "NYSE",
+      "dollar_vol": 59532816
+    },
+    {
+      "symbol": "LAD",
+      "name": "Lithia Motors, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 59476923
+    },
+    {
+      "symbol": "CELC",
+      "name": "Celcuity Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 59475470
+    },
+    {
+      "symbol": "WRB",
+      "name": "W.R. Berkley Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 59375782
+    },
+    {
+      "symbol": "SM",
+      "name": "SM Energy Company",
+      "exchange": "NYSE",
+      "dollar_vol": 59257206
+    },
+    {
+      "symbol": "VSEC",
+      "name": "VSE Corporation",
+      "exchange": "Nasdaq",
+      "dollar_vol": 59217642
+    },
+    {
+      "symbol": "ICLR",
+      "name": "ICON plc",
+      "exchange": "Nasdaq",
+      "dollar_vol": 58932745
+    },
+    {
+      "symbol": "NFG",
+      "name": "National Fuel Gas Company",
+      "exchange": "NYSE",
+      "dollar_vol": 58735555
+    },
+    {
+      "symbol": "PENG",
+      "name": "Penguin Solutions, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 58714625
+    },
+    {
+      "symbol": "DDS",
+      "name": "Dillard's, Inc.",
+      "exchange": "F",
+      "dollar_vol": 58647499
+    },
+    {
+      "symbol": "CHRD",
+      "name": "Chord Energy Corporation",
+      "exchange": "Nasdaq",
+      "dollar_vol": 58637166
+    },
+    {
+      "symbol": "MBX",
+      "name": "MBX Biosciences, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 58602504
+    },
+    {
+      "symbol": "SMG",
+      "name": "Scotts Miracle-Gro Company (The)",
+      "exchange": "NYSE",
+      "dollar_vol": 58559579
+    },
+    {
+      "symbol": "CG",
+      "name": "The Carlyle Group Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 58472039
+    },
+    {
+      "symbol": "MUR",
+      "name": "Murphy Oil Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 58403031
+    },
+    {
+      "symbol": "WMS",
+      "name": "Advanced Drainage Systems, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 58298176
+    },
+    {
+      "symbol": "DAVE",
+      "name": "Dave Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 58237431
+    },
+    {
+      "symbol": "GPK",
+      "name": "Graphic Packaging Holding Company",
+      "exchange": "NYSE",
+      "dollar_vol": 58161314
+    },
+    {
+      "symbol": "H",
+      "name": "Hyatt Hotels Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 58018556
+    },
+    {
+      "symbol": "KNSL",
+      "name": "Kinsale Capital Group, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 57977548
+    },
+    {
+      "symbol": "HBM",
+      "name": "Hudbay Minerals Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 57926512
+    },
+    {
+      "symbol": "AVTR",
+      "name": "Avantor, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 57903970
+    },
+    {
+      "symbol": "HALO",
+      "name": "Halozyme Therapeutics, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 57712705
+    },
+    {
+      "symbol": "HQY",
+      "name": "HealthEquity, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 57702401
+    },
+    {
+      "symbol": "SLAB",
+      "name": "Silicon Laboratories, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 57671352
+    },
+    {
+      "symbol": "TTEK",
+      "name": "Tetra Tech, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 57564797
+    },
+    {
+      "symbol": "SMMT",
+      "name": "Summit Therapeutics Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 57372875
+    },
+    {
+      "symbol": "AEIS",
+      "name": "Advanced Energy Industries, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 57262679
+    },
+    {
+      "symbol": "DEO",
+      "name": "Diageo plc",
+      "exchange": "NYSE",
+      "dollar_vol": 57229654
+    },
+    {
+      "symbol": "AEHR",
+      "name": "Aehr Test Systems",
+      "exchange": "Nasdaq",
+      "dollar_vol": 57149337
+    },
+    {
+      "symbol": "TRMD",
+      "name": "TORM plc",
+      "exchange": "Nasdaq",
+      "dollar_vol": 57104954
+    },
+    {
+      "symbol": "EZPW",
+      "name": "EZCORP, Inc. - Class A Non-Voting",
+      "exchange": "Nasdaq",
+      "dollar_vol": 57043800
+    },
+    {
+      "symbol": "FNB",
+      "name": "F.N.B. Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 56993376
+    },
+    {
+      "symbol": "ECO",
+      "name": "Okeanis Eco Tankers Corp.",
+      "exchange": "NYSE",
+      "dollar_vol": 56768734
+    },
+    {
+      "symbol": "PFGC",
+      "name": "Performance Food Group Company",
+      "exchange": "NYSE",
+      "dollar_vol": 56759247
+    },
+    {
+      "symbol": "VNOM",
+      "name": "Viper Energy, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 56725439
+    },
+    {
+      "symbol": "COLB",
+      "name": "Columbia Banking System, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 56698597
+    },
+    {
+      "symbol": "CHDN",
+      "name": "Churchill Downs, Incorporated",
+      "exchange": "Nasdaq",
+      "dollar_vol": 56608302
+    },
+    {
+      "symbol": "COCO",
+      "name": "The Vita Coco Company, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 56417972
+    },
+    {
+      "symbol": "BRKR",
+      "name": "Bruker Corporation",
+      "exchange": "Nasdaq",
+      "dollar_vol": 56154078
+    },
+    {
+      "symbol": "KNSA",
+      "name": "Kiniksa Pharmaceuticals International, plc",
+      "exchange": "Nasdaq",
+      "dollar_vol": 56029545
+    },
+    {
+      "symbol": "GL",
+      "name": "Globe Life Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 56028612
+    },
+    {
+      "symbol": "PRMB",
+      "name": "Primo Brands Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 55885874
+    },
+    {
+      "symbol": "UPST",
+      "name": "Upstart Holdings, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 55868086
+    },
+    {
+      "symbol": "CENX",
+      "name": "Century Aluminum Company",
+      "exchange": "Nasdaq",
+      "dollar_vol": 55804308
+    },
+    {
+      "symbol": "GTX",
+      "name": "Garrett Motion Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 55763386
+    },
+    {
+      "symbol": "ACM",
+      "name": "AECOM",
+      "exchange": "NYSE",
+      "dollar_vol": 55758118
+    },
+    {
+      "symbol": "KLAR",
+      "name": "Klarna Group plc",
+      "exchange": "NYSE",
+      "dollar_vol": 55712490
+    },
+    {
+      "symbol": "MFC",
+      "name": "Manulife Financial Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 55652464
+    },
+    {
+      "symbol": "CNX",
+      "name": "CNX Resources Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 55585941
+    },
+    {
+      "symbol": "YUMC",
+      "name": "Yum China Holdings, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 55389236
+    },
+    {
+      "symbol": "KBH",
+      "name": "KB Home",
+      "exchange": "NYSE",
+      "dollar_vol": 55328001
+    },
+    {
+      "symbol": "CBT",
+      "name": "Cabot Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 55308528
+    },
+    {
+      "symbol": "CDNA",
+      "name": "CareDx, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 55245078
+    },
+    {
+      "symbol": "VCTR",
+      "name": "Victory Capital Holdings, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 55232389
+    },
+    {
+      "symbol": "ENSG",
+      "name": "The Ensign Group, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 55231298
+    },
+    {
+      "symbol": "AXSM",
+      "name": "Axsome Therapeutics, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 55224477
+    },
+    {
+      "symbol": "PSN",
+      "name": "Parsons Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 55049281
+    },
+    {
+      "symbol": "EMN",
+      "name": "Eastman Chemical Company",
+      "exchange": "NYSE",
+      "dollar_vol": 55017105
+    },
+    {
+      "symbol": "FOX",
+      "name": "Fox Corporation",
+      "exchange": "Nasdaq",
+      "dollar_vol": 54845049
+    },
+    {
+      "symbol": "CALM",
+      "name": "Cal-Maine Foods, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 54805650
+    },
+    {
+      "symbol": "CBRL",
+      "name": "Cracker Barrel Old Country Store, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 54781104
+    },
+    {
+      "symbol": "JAZZ",
+      "name": "Jazz Pharmaceuticals plc",
+      "exchange": "Nasdaq",
+      "dollar_vol": 54530628
+    },
+    {
+      "symbol": "IOVA",
+      "name": "Iovance Biotherapeutics, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 54421194
+    },
+    {
+      "symbol": "PNR",
+      "name": "Pentair plc.",
+      "exchange": "NYSE",
+      "dollar_vol": 54243421
+    },
+    {
+      "symbol": "SUPN",
+      "name": "Supernus, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 54209790
+    },
+    {
+      "symbol": "BPOP",
+      "name": "Popular, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 54056653
+    },
+    {
+      "symbol": "FDXF",
+      "name": "FedEx Freight Holding Company, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 53889147
+    },
+    {
+      "symbol": "TPG",
+      "name": "TPG Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 53848534
+    },
+    {
+      "symbol": "INSW",
+      "name": "International Seaways, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 53817942
+    },
+    {
+      "symbol": "POOL",
+      "name": "Pool Corporation",
+      "exchange": "Nasdaq",
+      "dollar_vol": 53508599
+    },
+    {
+      "symbol": "UEC",
+      "name": "Uranium Energy Corp.",
+      "exchange": "NYSE American",
+      "dollar_vol": 53490828
+    },
+    {
+      "symbol": "MAC",
+      "name": "Macerich Company (The)",
+      "exchange": "NYSE",
+      "dollar_vol": 53479614
+    },
+    {
+      "symbol": "SOLS",
+      "name": "Solstice Advanced Materials Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 53367365
+    },
+    {
+      "symbol": "SOLV",
+      "name": "Solventum Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 53261197
+    },
+    {
+      "symbol": "WCC",
+      "name": "WESCO International, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 53191300
+    },
+    {
+      "symbol": "BMRN",
+      "name": "BioMarin Pharmaceutical Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 53165994
+    },
+    {
+      "symbol": "ACI",
+      "name": "Albertsons Companies, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 53103229
+    },
+    {
+      "symbol": "RAL",
+      "name": "Ralliant Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 53001367
+    },
+    {
+      "symbol": "MGNI",
+      "name": "Magnite, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 52939319
+    },
+    {
+      "symbol": "FLG",
+      "name": "Flagstar Bank, N.A.",
+      "exchange": "NYSE",
+      "dollar_vol": 52914213
+    },
+    {
+      "symbol": "RXO",
+      "name": "RXO, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 52833252
+    },
+    {
+      "symbol": "ZBRA",
+      "name": "Zebra Technologies Corporation",
+      "exchange": "Nasdaq",
+      "dollar_vol": 52774738
+    },
+    {
+      "symbol": "OZK",
+      "name": "Bank OZK",
+      "exchange": "Nasdaq",
+      "dollar_vol": 52690212
+    },
+    {
+      "symbol": "RBA",
+      "name": "RB Global, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 52603549
+    },
+    {
+      "symbol": "CART",
+      "name": "Maplebear Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 52578624
+    },
+    {
+      "symbol": "ARWR",
+      "name": "Arrowhead Pharmaceuticals, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 52554275
+    },
+    {
+      "symbol": "KBR",
+      "name": "KBR, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 52537049
+    },
+    {
+      "symbol": "WEN",
+      "name": "Wendy's Company (The)",
+      "exchange": "Nasdaq",
+      "dollar_vol": 52505638
+    },
+    {
+      "symbol": "XP",
+      "name": "XP Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 52405322
+    },
+    {
+      "symbol": "VLY",
+      "name": "Valley National Bancorp",
+      "exchange": "Nasdaq",
+      "dollar_vol": 51888506
+    },
+    {
+      "symbol": "SAN",
+      "name": "Banco Santander, S.A. Sponsored ADR (Spain)",
+      "exchange": "NYSE",
+      "dollar_vol": 51736179
+    },
+    {
+      "symbol": "CRSP",
+      "name": "CRISPR Therapeutics AG",
+      "exchange": "Nasdaq",
+      "dollar_vol": 51646001
+    },
+    {
+      "symbol": "DVA",
+      "name": "DaVita Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 51464952
+    },
+    {
+      "symbol": "EXK",
+      "name": "Endeavour Silver Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 51447430
+    },
+    {
+      "symbol": "NAD",
+      "name": "Nuveen Municipal Income Fund",
+      "exchange": "NYSE",
+      "dollar_vol": 51363956
+    },
+    {
+      "symbol": "AFG",
+      "name": "American Financial Group, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 51276005
+    },
+    {
+      "symbol": "LW",
+      "name": "Lamb Weston Holdings, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 51213736
+    },
+    {
+      "symbol": "OTF",
+      "name": "Blue Owl Technology Finance Corp.",
+      "exchange": "NYSE",
+      "dollar_vol": 51152038
+    },
+    {
+      "symbol": "BOOT",
+      "name": "Boot Barn Holdings, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 51009780
+    },
+    {
+      "symbol": "INGR",
+      "name": "Ingredion Incorporated",
+      "exchange": "NYSE",
+      "dollar_vol": 50995394
+    },
+    {
+      "symbol": "TKR",
+      "name": "Timken Company (The)",
+      "exchange": "NYSE",
+      "dollar_vol": 50946830
+    },
+    {
+      "symbol": "EWBC",
+      "name": "East West Bancorp, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 50935734
+    },
+    {
+      "symbol": "QMCO",
+      "name": "Quantum Corporation",
+      "exchange": "Nasdaq",
+      "dollar_vol": 50821958
+    },
+    {
+      "symbol": "RYAN",
+      "name": "Ryan Specialty Holdings, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 50733537
+    },
+    {
+      "symbol": "KRG",
+      "name": "Kite Realty Group Trust",
+      "exchange": "NYSE",
+      "dollar_vol": 50648182
+    },
+    {
+      "symbol": "AN",
+      "name": "AutoNation, Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 50634146
+    },
+    {
+      "symbol": "JMKE",
+      "name": "Jersey Mike's Subs Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 50592362
+    },
+    {
+      "symbol": "BYD",
+      "name": "Boyd Gaming Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 50568932
+    },
+    {
+      "symbol": "AYI",
+      "name": "Acuity Inc.",
+      "exchange": "NYSE",
+      "dollar_vol": 50521445
+    },
+    {
+      "symbol": "INIO",
+      "name": "INNIO N.V.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 50511614
+    },
+    {
+      "symbol": "MAT",
+      "name": "Mattel, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 50489601
+    },
+    {
+      "symbol": "LEVI",
+      "name": "Levi Strauss & Co",
+      "exchange": "NYSE",
+      "dollar_vol": 50485454
+    },
+    {
+      "symbol": "CGNX",
+      "name": "Cognex Corporation",
+      "exchange": "Nasdaq",
+      "dollar_vol": 50414752
+    },
+    {
+      "symbol": "KSS",
+      "name": "Kohl's Corporation",
+      "exchange": "NYSE",
+      "dollar_vol": 50046558
+    },
+    {
+      "symbol": "SLS",
+      "name": "SELLAS Life Sciences Group, Inc.",
+      "exchange": "Nasdaq",
+      "dollar_vol": 50019157
     }
   ]
 }
