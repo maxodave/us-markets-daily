@@ -1,24 +1,24 @@
 {
-  "updated": "2026-12-31T20:41:20Z",
+  "updated": "2026-12-31T20:51:16Z",
   "market_open": true,
   "indices": [
     {
       "key": "sp500",
       "label": "S&P 500",
-      "pct": -0.95,
-      "last": 7262.07
+      "pct": -1.14,
+      "last": 7247.64
     },
     {
       "key": "nasdaq100",
       "label": "Nasdaq-100",
-      "pct": -1.1,
-      "last": 27247.82
+      "pct": -1.38,
+      "last": 27172.14
     },
     {
       "key": "dow",
       "label": "Dow Jones",
-      "pct": -0.91,
-      "last": 49506.06
+      "pct": -1.06,
+      "last": 49432.08
     },
     {
       "key": "ftsemib",
@@ -32,64 +32,84 @@
       {
         "symbol": "DFLI",
         "name": "Dragonfly Energy Holdings Corp",
-        "pct": 28.35
+        "pct": 28.25
       },
       {
         "symbol": "TGB",
         "name": "Trekor Metals Limited",
-        "pct": 24.01
+        "pct": 23.75
       },
       {
         "symbol": "FCX",
         "name": "Freeport-McMoRan, Inc.",
-        "pct": 13.27
+        "pct": 12.53
       },
       {
         "symbol": "HBM",
         "name": "Hudbay Minerals Inc.",
-        "pct": 12.94
+        "pct": 12.44
       },
       {
         "symbol": "SCCO",
         "name": "Southern Copper Corporation",
-        "pct": 4.75
+        "pct": 4.48
       },
       {
         "symbol": "MSTR",
         "name": "Strategy Inc",
-        "pct": 2.85
+        "pct": 2.21
       },
       {
         "symbol": "SNOW",
         "name": "Snowflake Inc.",
-        "pct": 2.24
-      },
-      {
-        "symbol": "CRCL",
-        "name": "Circle Internet Group, Inc.",
-        "pct": 1.87
-      },
-      {
-        "symbol": "RIO",
-        "name": "Rio Tinto Plc",
-        "pct": 1.81
+        "pct": 1.84
       },
       {
         "symbol": "RBRK",
         "name": "Rubrik, Inc.",
-        "pct": 1.73
+        "pct": 1.81
+      },
+      {
+        "symbol": "RIO",
+        "name": "Rio Tinto Plc",
+        "pct": 1.65
+      },
+      {
+        "symbol": "CRCL",
+        "name": "Circle Internet Group, Inc.",
+        "pct": 1.42
       }
     ],
     "losers": [
       {
         "symbol": "ANT",
         "name": "Anthropic, PBC",
-        "pct": -6.77
+        "pct": -6.56
       },
       {
         "symbol": "AXTI",
         "name": "AXT Inc",
-        "pct": -5.2
+        "pct": -5.76
+      },
+      {
+        "symbol": "IONQ",
+        "name": "IonQ, Inc.",
+        "pct": -4.83
+      },
+      {
+        "symbol": "CRWV",
+        "name": "CoreWeave, Inc.",
+        "pct": -4.52
+      },
+      {
+        "symbol": "CBRS",
+        "name": "Cerebras Systems Inc.",
+        "pct": -4.48
+      },
+      {
+        "symbol": "CARR",
+        "name": "Carrier Global Corporation",
+        "pct": -4.29
       },
       {
         "symbol": "CCL",
@@ -97,19 +117,9 @@
         "pct": -4.27
       },
       {
-        "symbol": "IONQ",
-        "name": "IonQ, Inc.",
-        "pct": -4.07
-      },
-      {
-        "symbol": "CARR",
-        "name": "Carrier Global Corporation",
-        "pct": -3.92
-      },
-      {
-        "symbol": "CRWV",
-        "name": "CoreWeave, Inc.",
-        "pct": -3.79
+        "symbol": "USAR",
+        "name": "USA Rare Earth, Inc.",
+        "pct": -3.85
       },
       {
         "symbol": "NLY",
@@ -117,19 +127,9 @@
         "pct": -3.74
       },
       {
-        "symbol": "CBRS",
-        "name": "Cerebras Systems Inc.",
-        "pct": -3.58
-      },
-      {
-        "symbol": "AAL",
-        "name": "American Airlines Group, Inc.",
-        "pct": -3.4
-      },
-      {
-        "symbol": "MDLN",
-        "name": "Medline Inc.",
-        "pct": -3.36
+        "symbol": "IREN",
+        "name": "IREN Limited",
+        "pct": -3.57
       }
     ],
     "universe": 141
